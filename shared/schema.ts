@@ -1,0 +1,102 @@
+import { pgTable, text, serial, integer, boolean, timestamp, jsonb } from "drizzle-orm/pg-core";
+import { createInsertSchema } from "drizzle-zod";
+import { z } from "zod";
+
+export const users = pgTable("users", {
+  id: serial("id").primaryKey(),
+  username: text("username").notNull().unique(),
+  password: text("password").notNull(),
+  email: text("email").notNull(),
+  firstName: text("first_name").notNull(),
+  lastName: text("last_name").notNull(),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const courses = pgTable("courses", {
+  id: serial("id").primaryKey(),
+  title: text("title").notNull(),
+  description: text("description").notNull(),
+  shortDescription: text("short_description").notNull(),
+  category: text("category").notNull(),
+  level: text("level").notNull(),
+  duration: integer("duration").notNull(), // in hours
+  price: integer("price").notNull(), // in cents
+  imageUrl: text("image_url").notNull(),
+  rating: integer("rating").notNull().default(50), // out of 100
+  studentCount: integer("student_count").notNull().default(0),
+  modules: jsonb("modules").notNull().default([]),
+  instructorName: text("instructor_name").notNull(),
+  instructorTitle: text("instructor_title").notNull(),
+  instructorBio: text("instructor_bio").notNull(),
+  instructorImage: text("instructor_image").notNull(),
+  features: jsonb("features").notNull().default([]),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const quizzes = pgTable("quizzes", {
+  id: serial("id").primaryKey(),
+  courseId: integer("course_id").references(() => courses.id),
+  title: text("title").notNull(),
+  description: text("description").notNull(),
+  timeLimit: integer("time_limit"), // in minutes
+  questionCount: integer("question_count").notNull(),
+  passingScore: integer("passing_score").notNull(), // percentage
+  questions: jsonb("questions").notNull().default([]),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const enrollments = pgTable("enrollments", {
+  id: serial("id").primaryKey(),
+  userId: integer("user_id").references(() => users.id),
+  courseId: integer("course_id").references(() => courses.id),
+  progress: integer("progress").notNull().default(0), // percentage
+  completedModules: jsonb("completed_modules").notNull().default([]),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const quizAttempts = pgTable("quiz_attempts", {
+  id: serial("id").primaryKey(),
+  userId: integer("user_id").references(() => users.id),
+  quizId: integer("quiz_id").references(() => quizzes.id),
+  score: integer("score").notNull(), // percentage
+  answers: jsonb("answers").notNull().default({}),
+  completedAt: timestamp("completed_at").defaultNow(),
+});
+
+// Insert schemas
+export const insertUserSchema = createInsertSchema(users).omit({
+  id: true,
+  createdAt: true,
+});
+
+export const insertCourseSchema = createInsertSchema(courses).omit({
+  id: true,
+  createdAt: true,
+});
+
+export const insertQuizSchema = createInsertSchema(quizzes).omit({
+  id: true,
+  createdAt: true,
+});
+
+export const insertEnrollmentSchema = createInsertSchema(enrollments).omit({
+  id: true,
+  createdAt: true,
+});
+
+export const insertQuizAttemptSchema = createInsertSchema(quizAttempts).omit({
+  id: true,
+  completedAt: true,
+});
+
+// Types
+export type User = typeof users.$inferSelect;
+export type InsertUser = z.infer<typeof insertUserSchema>;
+export type Course = typeof courses.$inferSelect;
+export type InsertCourse = z.infer<typeof insertCourseSchema>;
+export type Quiz = typeof quizzes.$inferSelect;
+export type InsertQuiz = z.infer<typeof insertQuizSchema>;
+export type Enrollment = typeof enrollments.$inferSelect;
+export type InsertEnrollment = z.infer<typeof insertEnrollmentSchema>;
+export type QuizAttempt = typeof quizAttempts.$inferSelect;
+export type InsertQuizAttempt = z.infer<typeof insertQuizAttemptSchema>;
