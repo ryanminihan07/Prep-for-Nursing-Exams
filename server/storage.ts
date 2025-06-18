@@ -196,11 +196,11 @@ export class DatabaseStorage implements IStorage {
 }
 
 export class MemStorage implements IStorage {
-  private users: Map<number, User>;
-  private courses: Map<number, Course>;
-  private quizzes: Map<number, Quiz>;
-  private enrollments: Map<number, Enrollment>;
-  private quizAttempts: Map<number, QuizAttempt>;
+  protected users: Map<number, User>;
+  protected courses: Map<number, Course>;
+  protected quizzes: Map<number, Quiz>;
+  protected enrollments: Map<number, Enrollment>;
+  protected quizAttempts: Map<number, QuizAttempt>;
   private currentUserId: number;
   private currentCourseId: number;
   private currentQuizId: number;
@@ -480,8 +480,6 @@ export class MemStorage implements IStorage {
   }
 }
 
-export const storage = new MemStorage();
-
 // Add missing methods to MemStorage
 export class MemStorageExtended extends MemStorage {
   async updateCourse(id: number, courseData: Partial<InsertCourse>): Promise<Course | undefined> {
@@ -516,3 +514,6 @@ export class MemStorageExtended extends MemStorage {
     return this.quizzes.delete(id);
   }
 }
+
+// Use the extended version with admin methods
+export const storage = new MemStorageExtended();
