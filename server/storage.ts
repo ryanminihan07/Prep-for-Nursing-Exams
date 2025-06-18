@@ -4,6 +4,8 @@ import {
   type Quiz, type InsertQuiz, type Enrollment, type InsertEnrollment,
   type QuizAttempt, type InsertQuizAttempt
 } from "@shared/schema";
+import { db } from "./db";
+import { eq } from "drizzle-orm";
 
 export interface IStorage {
   // Users
@@ -16,11 +18,16 @@ export interface IStorage {
   getCourse(id: number): Promise<Course | undefined>;
   getCoursesByCategory(category: string): Promise<Course[]>;
   createCourse(course: InsertCourse): Promise<Course>;
+  updateCourse(id: number, course: Partial<InsertCourse>): Promise<Course | undefined>;
+  deleteCourse(id: number): Promise<boolean>;
   
   // Quizzes
   getQuizzesByCourse(courseId: number): Promise<Quiz[]>;
+  getAllQuizzes(): Promise<Quiz[]>;
   getQuiz(id: number): Promise<Quiz | undefined>;
   createQuiz(quiz: InsertQuiz): Promise<Quiz>;
+  updateQuiz(id: number, quiz: Partial<InsertQuiz>): Promise<Quiz | undefined>;
+  deleteQuiz(id: number): Promise<boolean>;
   
   // Enrollments
   getUserEnrollments(userId: number): Promise<(Enrollment & { course: Course })[]>;
@@ -31,6 +38,161 @@ export interface IStorage {
   // Quiz Attempts
   getUserQuizAttempts(userId: number): Promise<(QuizAttempt & { quiz: Quiz })[]>;
   createQuizAttempt(attempt: InsertQuizAttempt): Promise<QuizAttempt>;
+}
+
+export class DatabaseStorage implements IStorage {
+  // User methods
+  async getUser(id: number): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.id, id));
+    return user || undefined;
+  }
+
+  async getUserByUsername(username: string): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.username, username));
+    return user || undefined;
+  }
+
+  async createUser(insertUser: InsertUser): Promise<User> {
+    const [user] = await db
+      .insert(users)
+      .values(insertUser)
+      .returning();
+    return user;
+  }
+
+  // Course methods
+  async getAllCourses(): Promise<Course[]> {
+    return await db.select().from(courses);
+  }
+
+  async getCourse(id: number): Promise<Course | undefined> {
+    const [course] = await db.select().from(courses).where(eq(courses.id, id));
+    return course || undefined;
+  }
+
+  async getCoursesByCategory(category: string): Promise<Course[]> {
+    return await db.select().from(courses).where(eq(courses.category, category));
+  }
+
+  async createCourse(insertCourse: InsertCourse): Promise<Course> {
+    const [course] = await db
+      .insert(courses)
+      .values(insertCourse)
+      .returning();
+    return course;
+  }
+
+  async updateCourse(id: number, courseData: Partial<InsertCourse>): Promise<Course | undefined> {
+    const [course] = await db
+      .update(courses)
+      .set(courseData)
+      .where(eq(courses.id, id))
+      .returning();
+    return course || undefined;
+  }
+
+  async deleteCourse(id: number): Promise<boolean> {
+    const result = await db.delete(courses).where(eq(courses.id, id));
+    return result.rowCount > 0;
+  }
+
+  // Quiz methods
+  async getQuizzesByCourse(courseId: number): Promise<Quiz[]> {
+    return await db.select().from(quizzes).where(eq(quizzes.courseId, courseId));
+  }
+
+  async getAllQuizzes(): Promise<Quiz[]> {
+    return await db.select().from(quizzes);
+  }
+
+  async getQuiz(id: number): Promise<Quiz | undefined> {
+    const [quiz] = await db.select().from(quizzes).where(eq(quizzes.id, id));
+    return quiz || undefined;
+  }
+
+  async createQuiz(insertQuiz: InsertQuiz): Promise<Quiz> {
+    const [quiz] = await db
+      .insert(quizzes)
+      .values(insertQuiz)
+      .returning();
+    return quiz;
+  }
+
+  async updateQuiz(id: number, quizData: Partial<InsertQuiz>): Promise<Quiz | undefined> {
+    const [quiz] = await db
+      .update(quizzes)
+      .set(quizData)
+      .where(eq(quizzes.id, id))
+      .returning();
+    return quiz || undefined;
+  }
+
+  async deleteQuiz(id: number): Promise<boolean> {
+    const result = await db.delete(quizzes).where(eq(quizzes.id, id));
+    return result.rowCount > 0;
+  }
+
+  // Enrollment methods
+  async getUserEnrollments(userId: number): Promise<(Enrollment & { course: Course })[]> {
+    const result = await db
+      .select()
+      .from(enrollments)
+      .leftJoin(courses, eq(enrollments.courseId, courses.id))
+      .where(eq(enrollments.userId, userId));
+    
+    return result.map(row => ({
+      ...row.enrollments,
+      course: row.courses!
+    }));
+  }
+
+  async getEnrollment(userId: number, courseId: number): Promise<Enrollment | undefined> {
+    const [enrollment] = await db
+      .select()
+      .from(enrollments)
+      .where(eq(enrollments.userId, userId))
+      .where(eq(enrollments.courseId, courseId));
+    return enrollment || undefined;
+  }
+
+  async createEnrollment(insertEnrollment: InsertEnrollment): Promise<Enrollment> {
+    const [enrollment] = await db
+      .insert(enrollments)
+      .values(insertEnrollment)
+      .returning();
+    return enrollment;
+  }
+
+  async updateEnrollmentProgress(id: number, progress: number, completedModules: string[]): Promise<Enrollment | undefined> {
+    const [enrollment] = await db
+      .update(enrollments)
+      .set({ progress, completedModules })
+      .where(eq(enrollments.id, id))
+      .returning();
+    return enrollment || undefined;
+  }
+
+  // Quiz attempt methods
+  async getUserQuizAttempts(userId: number): Promise<(QuizAttempt & { quiz: Quiz })[]> {
+    const result = await db
+      .select()
+      .from(quizAttempts)
+      .leftJoin(quizzes, eq(quizAttempts.quizId, quizzes.id))
+      .where(eq(quizAttempts.userId, userId));
+    
+    return result.map(row => ({
+      ...row.quiz_attempts,
+      quiz: row.quizzes!
+    }));
+  }
+
+  async createQuizAttempt(insertQuizAttempt: InsertQuizAttempt): Promise<QuizAttempt> {
+    const [quizAttempt] = await db
+      .insert(quizAttempts)
+      .values(insertQuizAttempt)
+      .returning();
+    return quizAttempt;
+  }
 }
 
 export class MemStorage implements IStorage {
@@ -319,3 +481,38 @@ export class MemStorage implements IStorage {
 }
 
 export const storage = new MemStorage();
+
+// Add missing methods to MemStorage
+export class MemStorageExtended extends MemStorage {
+  async updateCourse(id: number, courseData: Partial<InsertCourse>): Promise<Course | undefined> {
+    const course = this.courses.get(id);
+    if (course) {
+      const updatedCourse = { ...course, ...courseData };
+      this.courses.set(id, updatedCourse);
+      return updatedCourse;
+    }
+    return undefined;
+  }
+
+  async deleteCourse(id: number): Promise<boolean> {
+    return this.courses.delete(id);
+  }
+
+  async getAllQuizzes(): Promise<Quiz[]> {
+    return Array.from(this.quizzes.values());
+  }
+
+  async updateQuiz(id: number, quizData: Partial<InsertQuiz>): Promise<Quiz | undefined> {
+    const quiz = this.quizzes.get(id);
+    if (quiz) {
+      const updatedQuiz = { ...quiz, ...quizData };
+      this.quizzes.set(id, updatedQuiz);
+      return updatedQuiz;
+    }
+    return undefined;
+  }
+
+  async deleteQuiz(id: number): Promise<boolean> {
+    return this.quizzes.delete(id);
+  }
+}
