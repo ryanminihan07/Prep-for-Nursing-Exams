@@ -20,7 +20,8 @@ import {
   Play,
   Zap,
   BookOpen,
-  FileText
+  FileText,
+  Crown
 } from "lucide-react";
 import type { Course } from "@shared/schema";
 
@@ -300,8 +301,227 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Testimonials Section */}
+      {/* Pricing Packages Section */}
       <section className="py-20 bg-gray-50">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">
+              Choose Your Success Package
+            </h2>
+            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+              Comprehensive exam preparation packages designed to guarantee your success on the first attempt.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+            {/* TEAS Package */}
+            <div className="bg-white rounded-2xl shadow-lg p-8 border-2 border-transparent hover:border-green-500 transition-all duration-300">
+              <div className="text-center mb-6">
+                <div className="w-16 h-16 bg-gradient-to-r from-green-500 to-blue-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Target className="h-8 w-8 text-white" />
+                </div>
+                <h3 className="text-2xl font-bold text-gray-900 mb-2">TEAS Mastery</h3>
+                <p className="text-gray-600">Complete TEAS 7 preparation</p>
+              </div>
+              
+              <div className="text-center mb-6">
+                <div className="text-4xl font-bold text-gray-900 mb-2">$49</div>
+                <div className="text-gray-500">One-time payment</div>
+              </div>
+
+              <ul className="space-y-3 mb-8">
+                <li className="flex items-center">
+                  <CheckCircle className="h-5 w-5 text-green-500 mr-3" />
+                  <span>1,500+ TEAS practice questions</span>
+                </li>
+                <li className="flex items-center">
+                  <CheckCircle className="h-5 w-5 text-green-500 mr-3" />
+                  <span>All 4 subject areas covered</span>
+                </li>
+                <li className="flex items-center">
+                  <CheckCircle className="h-5 w-5 text-green-500 mr-3" />
+                  <span>Detailed explanations</span>
+                </li>
+                <li className="flex items-center">
+                  <CheckCircle className="h-5 w-5 text-green-500 mr-3" />
+                  <span>Progress tracking</span>
+                </li>
+                <li className="flex items-center">
+                  <CheckCircle className="h-5 w-5 text-green-500 mr-3" />
+                  <span>6 months access</span>
+                </li>
+              </ul>
+
+              <Link href="/teas-test-prep">
+                <Button className="w-full bg-gradient-to-r from-green-500 to-blue-500 hover:from-green-600 hover:to-blue-600 text-white">
+                  Start TEAS Prep
+                </Button>
+              </Link>
+            </div>
+
+            {/* NCLEX Package - Most Popular */}
+            <div className="bg-white rounded-2xl shadow-xl p-8 border-2 border-blue-500 relative transform scale-105">
+              <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                <div className="bg-blue-500 text-white px-6 py-2 rounded-full text-sm font-semibold">
+                  Most Popular
+                </div>
+              </div>
+              
+              <div className="text-center mb-6">
+                <div className="w-16 h-16 bg-gradient-to-r from-blue-500 to-red-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <BookOpen className="h-8 w-8 text-white" />
+                </div>
+                <h3 className="text-2xl font-bold text-gray-900 mb-2">NCLEX Mastery</h3>
+                <p className="text-gray-600">Next Generation NCLEX preparation</p>
+              </div>
+              
+              <div className="text-center mb-6">
+                <div className="text-4xl font-bold text-gray-900 mb-2">$79</div>
+                <div className="text-gray-500">One-time payment</div>
+              </div>
+
+              <ul className="space-y-3 mb-8">
+                <li className="flex items-center">
+                  <CheckCircle className="h-5 w-5 text-blue-500 mr-3" />
+                  <span>3,500+ NCLEX practice questions</span>
+                </li>
+                <li className="flex items-center">
+                  <CheckCircle className="h-5 w-5 text-blue-500 mr-3" />
+                  <span>NGN clinical judgment questions</span>
+                </li>
+                <li className="flex items-center">
+                  <CheckCircle className="h-5 w-5 text-blue-500 mr-3" />
+                  <span>CAT simulation technology</span>
+                </li>
+                <li className="flex items-center">
+                  <CheckCircle className="h-5 w-5 text-blue-500 mr-3" />
+                  <span>Comprehensive rationales</span>
+                </li>
+                <li className="flex items-center">
+                  <CheckCircle className="h-5 w-5 text-blue-500 mr-3" />
+                  <span>Performance analytics</span>
+                </li>
+                <li className="flex items-center">
+                  <CheckCircle className="h-5 w-5 text-blue-500 mr-3" />
+                  <span>12 months access</span>
+                </li>
+              </ul>
+
+              <Link href="/ngn-nclex-rn">
+                <Button className="w-full bg-gradient-to-r from-blue-500 to-red-500 hover:from-blue-600 hover:to-red-600 text-white">
+                  Start NCLEX Prep
+                </Button>
+              </Link>
+            </div>
+
+            {/* HESI Package */}
+            <div className="bg-white rounded-2xl shadow-lg p-8 border-2 border-transparent hover:border-purple-500 transition-all duration-300">
+              <div className="text-center mb-6">
+                <div className="w-16 h-16 bg-gradient-to-r from-purple-500 to-blue-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <BarChart3 className="h-8 w-8 text-white" />
+                </div>
+                <h3 className="text-2xl font-bold text-gray-900 mb-2">HESI A2 Mastery</h3>
+                <p className="text-gray-600">Complete admissions assessment prep</p>
+              </div>
+              
+              <div className="text-center mb-6">
+                <div className="text-4xl font-bold text-gray-900 mb-2">$59</div>
+                <div className="text-gray-500">One-time payment</div>
+              </div>
+
+              <ul className="space-y-3 mb-8">
+                <li className="flex items-center">
+                  <CheckCircle className="h-5 w-5 text-purple-500 mr-3" />
+                  <span>2,000+ HESI A2 questions</span>
+                </li>
+                <li className="flex items-center">
+                  <CheckCircle className="h-5 w-5 text-purple-500 mr-3" />
+                  <span>All 8 subject areas</span>
+                </li>
+                <li className="flex items-center">
+                  <CheckCircle className="h-5 w-5 text-purple-500 mr-3" />
+                  <span>Math & science focus</span>
+                </li>
+                <li className="flex items-center">
+                  <CheckCircle className="h-5 w-5 text-purple-500 mr-3" />
+                  <span>Study guides included</span>
+                </li>
+                <li className="flex items-center">
+                  <CheckCircle className="h-5 w-5 text-purple-500 mr-3" />
+                  <span>9 months access</span>
+                </li>
+              </ul>
+
+              <Link href="/hesi-test-prep">
+                <Button className="w-full bg-gradient-to-r from-purple-500 to-blue-500 hover:from-purple-600 hover:to-blue-600 text-white">
+                  Start HESI Prep
+                </Button>
+              </Link>
+            </div>
+          </div>
+
+          {/* Ultimate Package */}
+          <div className="max-w-4xl mx-auto mt-12">
+            <div className="bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl shadow-2xl p-8 text-white relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-white opacity-10 rounded-full -mr-16 -mt-16"></div>
+              <div className="relative">
+                <div className="text-center mb-8">
+                  <div className="inline-flex items-center px-4 py-2 bg-white bg-opacity-20 rounded-full text-sm font-semibold mb-4">
+                    <Crown className="h-4 w-4 mr-2" />
+                    Ultimate Package - Best Value
+                  </div>
+                  <h3 className="text-3xl font-bold mb-2">Complete Nursing Exam Bundle</h3>
+                  <p className="text-blue-100">Everything you need for all nursing exams</p>
+                </div>
+                
+                <div className="grid md:grid-cols-2 gap-8 items-center">
+                  <div>
+                    <div className="text-center md:text-left mb-6">
+                      <div className="text-5xl font-bold mb-2">$149</div>
+                      <div className="text-blue-100">Save $38 - One-time payment</div>
+                      <div className="text-sm text-blue-200 line-through">Regular price: $187</div>
+                    </div>
+                    
+                    <ul className="space-y-3">
+                      <li className="flex items-center">
+                        <CheckCircle className="h-5 w-5 text-green-400 mr-3" />
+                        <span>All TEAS, NCLEX, HESI A2 content</span>
+                      </li>
+                      <li className="flex items-center">
+                        <CheckCircle className="h-5 w-5 text-green-400 mr-3" />
+                        <span>Nursing school exam question banks</span>
+                      </li>
+                      <li className="flex items-center">
+                        <CheckCircle className="h-5 w-5 text-green-400 mr-3" />
+                        <span>7,000+ total practice questions</span>
+                      </li>
+                      <li className="flex items-center">
+                        <CheckCircle className="h-5 w-5 text-green-400 mr-3" />
+                        <span>Lifetime access</span>
+                      </li>
+                      <li className="flex items-center">
+                        <CheckCircle className="h-5 w-5 text-green-400 mr-3" />
+                        <span>Priority support</span>
+                      </li>
+                    </ul>
+                  </div>
+                  
+                  <div className="text-center">
+                    <Button size="lg" className="bg-white text-blue-600 hover:bg-gray-100 px-8 py-4 text-lg font-semibold">
+                      Get Complete Bundle
+                      <ArrowRight className="h-5 w-5 ml-2" />
+                    </Button>
+                    <p className="text-sm text-blue-200 mt-3">30-day money-back guarantee</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials Section */}
+      <section className="py-20 bg-white">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold text-gray-900 mb-4">
