@@ -34,27 +34,39 @@ export default function Home() {
   const examPrep = [
     {
       icon: Target,
-      title: "NCLEX-RN Prep",
-      description: "Comprehensive preparation for registered nurse licensing",
-      students: "25,000+",
-      badge: "Most Popular",
-      color: "from-blue-500 to-blue-600"
+      title: "TEAS",
+      description: "Pass the TEAS exam the first time with our comprehensive practice questions",
+      students: "50,000+",
+      badge: "Most Trusted",
+      color: "from-green-500 to-blue-600",
+      href: "/teas-test-prep"
     },
     {
       icon: BookOpen,
-      title: "NCLEX-PN Prep", 
-      description: "Complete practical nurse exam preparation",
-      students: "15,000+",
-      badge: null,
-      color: "from-purple-500 to-purple-600"
+      title: "NCLEX", 
+      description: "Next Generation NCLEX preparation with clinical judgment questions",
+      students: "75,000+",
+      badge: "NGN Ready",
+      color: "from-blue-500 to-red-600",
+      href: "/ngn-nclex-rn"
     },
     {
       icon: BarChart3,
-      title: "Subject Reviews",
-      description: "Focused study on specific nursing areas",
-      students: "20,000+",
+      title: "HESI A2",
+      description: "Complete HESI Admissions Assessment preparation across all subjects",
+      students: "25,000+",
       badge: null,
-      color: "from-green-500 to-green-600"
+      color: "from-purple-500 to-blue-600",
+      href: "/hesi-test-prep"
+    },
+    {
+      icon: FileText,
+      title: "Nursing School Exams",
+      description: "Excel in all your nursing school exams with our comprehensive question banks",
+      students: "100,000+",
+      badge: null,
+      color: "from-blue-500 to-green-600",
+      href: "/nursing-school-exams"
     }
   ];
 
@@ -90,28 +102,31 @@ export default function Home() {
 
   const testimonials = [
     {
-      name: "Jessica Martinez",
-      role: "RN, BSN Graduate",
+      name: "Sarah Johnson",
+      role: "TEAS Test Taker",
       location: "California",
-      content: "The adaptive learning really helped me focus on my weak areas. I passed NCLEX-RN on my first attempt with 75 questions!",
+      content: "KeyStudy helped me achieve a 92% on my TEAS exam! The practice questions were incredibly similar to the actual test.",
       rating: 5,
-      verified: true
+      verified: true,
+      exam: "TEAS"
     },
     {
-      name: "David Kim",
-      role: "LPN Graduate", 
+      name: "Michael Rodriguez",
+      role: "NCLEX-RN Graduate", 
       location: "Texas",
-      content: "KeyStudy's question bank is incredibly similar to the actual exam. The explanations helped me understand the 'why' behind each answer.",
+      content: "I passed NCLEX-RN on my first attempt with 75 questions! The NGN practice questions were exactly what I needed.",
       rating: 5,
-      verified: true
+      verified: true,
+      exam: "NCLEX-RN"
     },
     {
-      name: "Amanda Foster",
-      role: "RN, MSN",
-      location: "New York", 
-      content: "As a nursing instructor, I recommend KeyStudy to all my students. The content quality and exam simulation are outstanding.",
+      name: "Jennifer Walsh",
+      role: "HESI A2 Test Taker",
+      location: "Florida", 
+      content: "Improved my HESI A2 score from 72% to 89%! The math and science sections were perfectly aligned with the real exam.",
       rating: 5,
-      verified: true
+      verified: true,
+      exam: "HESI A2"
     }
   ];
 
@@ -124,18 +139,19 @@ export default function Home() {
           <div className="max-w-4xl mx-auto text-center">
             <div className="inline-flex items-center px-4 py-2 bg-blue-100 text-blue-700 rounded-full text-sm font-medium mb-6">
               <Trophy className="h-4 w-4 mr-2" />
-              #1 NCLEX Prep Platform • 95.8% Pass Rate
+              TEAS 7, HESI A2, NCLEX, NURSING TEST BANKS
             </div>
             
             <h1 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6 leading-tight">
-              Pass Your 
-              <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent"> NCLEX</span>
-              <br />
-              On Your First Try
+              Pass Your Nursing Exams
+              <span className="block text-4xl md:text-5xl mt-2 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                The First Time
+              </span>
             </h1>
             
             <p className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto leading-relaxed">
-              Join 50,000+ nursing students who achieved their dreams with our AI-powered adaptive learning platform and expert-validated content.
+              We are committed to providing students with only the best questions and explanations. 
+              Over a million nurses have trusted us for their nursing entrance exam preparation.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
@@ -167,10 +183,10 @@ export default function Home() {
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold text-gray-900 mb-4">
-              Choose Your Path to Success
+              Most Trusted Nursing Exam Preparation
             </h2>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Comprehensive exam preparation tailored to your nursing career goals.
+              Comprehensive preparation for TEAS, HESI A2, NCLEX, and nursing school exams with guaranteed results.
             </p>
           </div>
           
@@ -202,7 +218,7 @@ export default function Home() {
                       <span>4.9</span>
                     </div>
                   </div>
-                  <Link href="/courses">
+                  <Link href={prep.href}>
                     <Button className="w-full bg-gray-900 hover:bg-gray-800 text-white">
                       Get Started
                       <ArrowRight className="h-4 w-4 ml-2" />
