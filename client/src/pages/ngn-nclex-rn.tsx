@@ -131,52 +131,88 @@ export default function NgnNclexRn() {
 
   return (
     <div className="min-h-screen">
-      {/* Hero Section */}
-      <section className="bg-gradient-to-br from-blue-50 via-white to-red-50 py-24">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center">
-            <div className="inline-flex items-center px-4 py-2 bg-blue-100 text-blue-700 rounded-full text-sm font-medium mb-6">
-              <Stethoscope className="h-4 w-4 mr-2" />
-              Next Generation NCLEX-RN Preparation
+      {/* Hero Section - Naxlex Style */}
+      <section className="mesh-background-div relative py-24 overflow-hidden">
+        <div className="mesh-hero-gradient h-100">
+          <div className="container-lg d-flex flex-row gap-4" style={{ marginTop: '95px' }}>
+            <div className="col-lg-6 d-flex flex-column d-lg-flex align-items-start justify-content-center h-100 my-5">
+              <h1 className="mesh-page-title animate__slideDownSlightly text-white">
+                NGN NCLEX-RN is your <span className="text-warning text-lowercase">key</span> to <span className="text-warning text-lowercase">nursing</span> licensure
+              </h1>
+              <p className="mesh-page-description my-3 animate__slideUpSlightly text-white">Master the Next Generation NCLEX with clinical judgment practice</p>
+              
+              <div className="">
+                <ul className="list-inline">
+                  <li className="list-inline-item animate__slideLeftSlightly" style={{ animationDelay: '0s' }}>
+                    <div className="card l-bg-cherry">
+                      <Link href="#safe-care">
+                        <div className="card-statistic-3 p-3">
+                          <div className="card-icon card-icon-large"></div>
+                          <div className="">
+                            <span className="card-title mb-0">SAFE CARE</span>
+                          </div>
+                        </div>
+                      </Link>
+                    </div>
+                  </li>
+                  <li className="list-inline-item animate__slideLeftSlightly" style={{ animationDelay: '0.2s' }}>
+                    <div className="card l-bg-green-dark">
+                      <Link href="#health-promotion">
+                        <div className="card-statistic-3 p-3">
+                          <div className="card-icon card-icon-large"></div>
+                          <div className="">
+                            <span className="card-title mb-0">HEALTH PROMOTION</span>
+                          </div>
+                        </div>
+                      </Link>
+                    </div>
+                  </li>
+                  <li className="list-inline-item animate__slideLeftSlightly" style={{ animationDelay: '0.4s' }}>
+                    <div className="card l-bg-blue">
+                      <Link href="#psychosocial">
+                        <div className="card-statistic-3 p-3">
+                          <div className="card-icon card-icon-large"></div>
+                          <div className="">
+                            <span className="card-title mb-0">PSYCHOSOCIAL</span>
+                          </div>
+                        </div>
+                      </Link>
+                    </div>
+                  </li>
+                  <li className="list-inline-item animate__slideLeftSlightly" style={{ animationDelay: '0.6s' }}>
+                    <div className="card l-bg-orange">
+                      <Link href="#physiological">
+                        <div className="card-statistic-3 p-3">
+                          <div className="card-icon card-icon-large"></div>
+                          <div className="">
+                            <span className="card-title mb-0">PHYSIOLOGICAL</span>
+                          </div>
+                        </div>
+                      </Link>
+                    </div>
+                  </li>
+                </ul>
+              </div>
             </div>
             
-            <h1 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6 leading-tight">
-              NGN NCLEX-RN
-              <span className="block text-4xl md:text-5xl mt-2 bg-gradient-to-r from-blue-600 to-red-600 bg-clip-text text-transparent">
-                Pass on Your First Try
-              </span>
-            </h1>
-            
-            <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto leading-relaxed">
-              Master the Next Generation NCLEX with our comprehensive preparation platform. 
-              Practice with realistic NGN questions, clinical judgment scenarios, and adaptive testing technology.
-            </p>
-            
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
-              <Button size="lg" className="bg-gradient-to-r from-blue-600 to-red-600 hover:from-blue-700 hover:to-red-700 text-white font-semibold px-8 py-4 rounded-xl shadow-lg">
-                Start NCLEX Prep Now
-              </Button>
-              <Button size="lg" variant="outline" className="border-2 border-gray-300 hover:border-blue-500 hover:text-blue-600 font-semibold px-8 py-4 rounded-xl">
-                View NGN Sample Questions
-              </Button>
-            </div>
-            
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-              <div>
-                <div className="text-2xl md:text-3xl font-bold text-blue-600">95.8%</div>
-                <div className="text-sm font-medium text-gray-700">First-Time Pass Rate</div>
-              </div>
-              <div>
-                <div className="text-2xl md:text-3xl font-bold text-red-600">3500+</div>
-                <div className="text-sm font-medium text-gray-700">NCLEX Questions</div>
-              </div>
-              <div>
-                <div className="text-2xl md:text-3xl font-bold text-green-600">75K+</div>
-                <div className="text-sm font-medium text-gray-700">Nurses Trained</div>
-              </div>
-              <div>
-                <div className="text-2xl md:text-3xl font-bold text-purple-600">4.9★</div>
-                <div className="text-sm font-medium text-gray-700">Student Rating</div>
+            <div className="col-lg-6 d-flex align-items-center justify-content-center">
+              <div className="grid grid-cols-2 md:grid-cols-2 gap-6 text-center text-white">
+                <div className="p-4 bg-white bg-opacity-10 backdrop-blur-sm rounded-lg">
+                  <div className="text-2xl md:text-3xl font-bold text-white">95.8%</div>
+                  <div className="text-sm font-medium text-white opacity-90">First-Time Pass Rate</div>
+                </div>
+                <div className="p-4 bg-white bg-opacity-10 backdrop-blur-sm rounded-lg">
+                  <div className="text-2xl md:text-3xl font-bold text-white">3500+</div>
+                  <div className="text-sm font-medium text-white opacity-90">NCLEX Questions</div>
+                </div>
+                <div className="p-4 bg-white bg-opacity-10 backdrop-blur-sm rounded-lg">
+                  <div className="text-2xl md:text-3xl font-bold text-white">75K+</div>
+                  <div className="text-sm font-medium text-white opacity-90">Nurses Trained</div>
+                </div>
+                <div className="p-4 bg-white bg-opacity-10 backdrop-blur-sm rounded-lg">
+                  <div className="text-2xl md:text-3xl font-bold text-white">4.9★</div>
+                  <div className="text-sm font-medium text-white opacity-90">Student Rating</div>
+                </div>
               </div>
             </div>
           </div>

@@ -176,52 +176,88 @@ export default function HesiTestPrep() {
 
   return (
     <div className="min-h-screen">
-      {/* Hero Section */}
-      <section className="bg-gradient-to-br from-purple-50 via-white to-blue-50 py-24">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center">
-            <div className="inline-flex items-center px-4 py-2 bg-purple-100 text-purple-700 rounded-full text-sm font-medium mb-6">
-              <GraduationCap className="h-4 w-4 mr-2" />
-              HESI A2 Admissions Assessment
+      {/* Hero Section - Naxlex Style */}
+      <section className="mesh-background-div relative py-24 overflow-hidden">
+        <div className="mesh-hero-gradient h-100">
+          <div className="container-lg d-flex flex-row gap-4" style={{ marginTop: '95px' }}>
+            <div className="col-lg-6 d-flex flex-column d-lg-flex align-items-start justify-content-center h-100 my-5">
+              <h1 className="mesh-page-title animate__slideDownSlightly text-white">
+                HESI A2 is your <span className="text-warning text-lowercase">key</span> to <span className="text-warning text-lowercase">nursing program</span> admission
+              </h1>
+              <p className="mesh-page-description my-3 animate__slideUpSlightly text-white">Master all eight subject areas with realistic questions and detailed explanations</p>
+              
+              <div className="">
+                <ul className="list-inline">
+                  <li className="list-inline-item animate__slideLeftSlightly" style={{ animationDelay: '0s' }}>
+                    <div className="card l-bg-cherry">
+                      <Link href="#mathematics">
+                        <div className="card-statistic-3 p-3">
+                          <div className="card-icon card-icon-large"></div>
+                          <div className="">
+                            <span className="card-title mb-0">MATHEMATICS</span>
+                          </div>
+                        </div>
+                      </Link>
+                    </div>
+                  </li>
+                  <li className="list-inline-item animate__slideLeftSlightly" style={{ animationDelay: '0.2s' }}>
+                    <div className="card l-bg-green-dark">
+                      <Link href="#science">
+                        <div className="card-statistic-3 p-3">
+                          <div className="card-icon card-icon-large"></div>
+                          <div className="">
+                            <span className="card-title mb-0">SCIENCE</span>
+                          </div>
+                        </div>
+                      </Link>
+                    </div>
+                  </li>
+                  <li className="list-inline-item animate__slideLeftSlightly" style={{ animationDelay: '0.4s' }}>
+                    <div className="card l-bg-blue">
+                      <Link href="#reading">
+                        <div className="card-statistic-3 p-3">
+                          <div className="card-icon card-icon-large"></div>
+                          <div className="">
+                            <span className="card-title mb-0">READING</span>
+                          </div>
+                        </div>
+                      </Link>
+                    </div>
+                  </li>
+                  <li className="list-inline-item animate__slideLeftSlightly" style={{ animationDelay: '0.6s' }}>
+                    <div className="card l-bg-orange">
+                      <Link href="#grammar">
+                        <div className="card-statistic-3 p-3">
+                          <div className="card-icon card-icon-large"></div>
+                          <div className="">
+                            <span className="card-title mb-0">GRAMMAR</span>
+                          </div>
+                        </div>
+                      </Link>
+                    </div>
+                  </li>
+                </ul>
+              </div>
             </div>
             
-            <h1 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6 leading-tight">
-              HESI A2
-              <span className="block text-4xl md:text-5xl mt-2 bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
-                Test Preparation
-              </span>
-            </h1>
-            
-            <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto leading-relaxed">
-              Master the HESI Admissions Assessment (A2) with our comprehensive preparation platform. 
-              Practice all eight subject areas with realistic questions and detailed explanations.
-            </p>
-            
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
-              <Button size="lg" className="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white font-semibold px-8 py-4 rounded-xl shadow-lg">
-                Start HESI A2 Prep
-              </Button>
-              <Button size="lg" variant="outline" className="border-2 border-gray-300 hover:border-purple-500 hover:text-purple-600 font-semibold px-8 py-4 rounded-xl">
-                View Sample Questions
-              </Button>
-            </div>
-            
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-              <div>
-                <div className="text-2xl md:text-3xl font-bold text-purple-600">92%</div>
-                <div className="text-sm font-medium text-gray-700">Score Improvement</div>
-              </div>
-              <div>
-                <div className="text-2xl md:text-3xl font-bold text-blue-600">1500+</div>
-                <div className="text-sm font-medium text-gray-700">Practice Questions</div>
-              </div>
-              <div>
-                <div className="text-2xl md:text-3xl font-bold text-green-600">25K+</div>
-                <div className="text-sm font-medium text-gray-700">Students Helped</div>
-              </div>
-              <div>
-                <div className="text-2xl md:text-3xl font-bold text-orange-600">4.8★</div>
-                <div className="text-sm font-medium text-gray-700">Student Rating</div>
+            <div className="col-lg-6 d-flex align-items-center justify-content-center">
+              <div className="grid grid-cols-2 md:grid-cols-2 gap-6 text-center text-white">
+                <div className="p-4 bg-white bg-opacity-10 backdrop-blur-sm rounded-lg">
+                  <div className="text-2xl md:text-3xl font-bold text-white">92%</div>
+                  <div className="text-sm font-medium text-white opacity-90">Score Improvement</div>
+                </div>
+                <div className="p-4 bg-white bg-opacity-10 backdrop-blur-sm rounded-lg">
+                  <div className="text-2xl md:text-3xl font-bold text-white">1500+</div>
+                  <div className="text-sm font-medium text-white opacity-90">Practice Questions</div>
+                </div>
+                <div className="p-4 bg-white bg-opacity-10 backdrop-blur-sm rounded-lg">
+                  <div className="text-2xl md:text-3xl font-bold text-white">25K+</div>
+                  <div className="text-sm font-medium text-white opacity-90">Students Helped</div>
+                </div>
+                <div className="p-4 bg-white bg-opacity-10 backdrop-blur-sm rounded-lg">
+                  <div className="text-2xl md:text-3xl font-bold text-white">4.8★</div>
+                  <div className="text-sm font-medium text-white opacity-90">Student Rating</div>
+                </div>
               </div>
             </div>
           </div>

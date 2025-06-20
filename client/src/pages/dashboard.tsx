@@ -36,12 +36,24 @@ export default function Dashboard() {
   }
 
   return (
-    <div className="bg-gray-50 min-h-screen py-8">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-neutral-dark mb-2">My Learning Dashboard</h1>
-          <p className="text-gray-600">Track your progress and continue your nursing education journey</p>
+    <div className="min-h-screen">
+      {/* Hero Section - Naxlex Style */}
+      <section className="mesh-background-div relative py-16 overflow-hidden">
+        <div className="mesh-hero-gradient h-100">
+          <div className="container-lg d-flex flex-row gap-4" style={{ marginTop: '50px' }}>
+            <div className="col-lg-12 d-flex flex-column d-lg-flex align-items-center justify-content-center h-100 my-3 text-center">
+              <h1 className="mesh-page-title animate__slideDownSlightly text-white text-4xl">
+                My Learning <span className="text-warning text-lowercase">Dashboard</span>
+              </h1>
+              <p className="mesh-page-description my-2 animate__slideUpSlightly text-white">
+                Track your progress and continue your nursing education journey
+              </p>
+            </div>
+          </div>
         </div>
+      </section>
+      
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
 
         {/* Stats Overview */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">

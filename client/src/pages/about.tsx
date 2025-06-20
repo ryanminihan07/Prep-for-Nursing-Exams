@@ -47,18 +47,22 @@ export default function About() {
   ];
 
   return (
-    <div className="bg-white">
-      {/* Hero Section */}
-      <div className="medical-gradient text-white py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <h1 className="text-4xl md:text-5xl font-bold mb-4">About KeyStudy</h1>
-            <p className="text-xl text-blue-100 max-w-3xl mx-auto">
-              Empowering nursing professionals with comprehensive education and proven NCLEX preparation since 2018.
-            </p>
+    <div className="min-h-screen">
+      {/* Hero Section - Naxlex Style */}
+      <section className="mesh-background-div relative py-24 overflow-hidden">
+        <div className="mesh-hero-gradient h-100">
+          <div className="container-lg d-flex flex-row gap-4" style={{ marginTop: '95px' }}>
+            <div className="col-lg-12 d-flex flex-column d-lg-flex align-items-center justify-content-center h-100 my-5 text-center">
+              <h1 className="mesh-page-title animate__slideDownSlightly text-white">
+                About <span className="text-warning text-lowercase">KeyStudy</span>
+              </h1>
+              <p className="mesh-page-description my-3 animate__slideUpSlightly text-white max-w-4xl">
+                Empowering nursing professionals with comprehensive education and proven NCLEX preparation since 2018.
+              </p>
+            </div>
           </div>
         </div>
-      </div>
+      </section>
 
       {/* Mission Section */}
       <section className="py-20">

@@ -64,12 +64,24 @@ export default function Contact() {
   ];
 
   return (
-    <div className="bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold text-neutral-dark mb-4">Contact Us</h1>
-          <p className="text-xl text-gray-600">We're here to help you succeed in your nursing journey</p>
+    <div className="min-h-screen">
+      {/* Hero Section - Naxlex Style */}
+      <section className="mesh-background-div relative py-24 overflow-hidden">
+        <div className="mesh-hero-gradient h-100">
+          <div className="container-lg d-flex flex-row gap-4" style={{ marginTop: '95px' }}>
+            <div className="col-lg-12 d-flex flex-column d-lg-flex align-items-center justify-content-center h-100 my-5 text-center">
+              <h1 className="mesh-page-title animate__slideDownSlightly text-white">
+                Contact <span className="text-warning text-lowercase">Us</span>
+              </h1>
+              <p className="mesh-page-description my-3 animate__slideUpSlightly text-white max-w-4xl">
+                We're here to help you succeed in your nursing journey
+              </p>
+            </div>
+          </div>
         </div>
+      </section>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           {/* Contact Form */}
