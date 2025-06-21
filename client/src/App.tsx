@@ -20,6 +20,8 @@ import TeasTestPrep from "@/pages/teas-test-prep";
 import NgnNclexRn from "@/pages/ngn-nclex-rn";
 import HesiTestPrep from "@/pages/hesi-test-prep";
 import NursingSchoolExams from "@/pages/nursing-school-exams";
+import Checkout from "@/pages/checkout";
+import Subscribe from "@/pages/subscribe";
 
 function Router() {
   return (
@@ -41,6 +43,8 @@ function Router() {
           <Route path="/ngn-nclex-rn" component={NgnNclexRn} />
           <Route path="/hesi-test-prep" component={HesiTestPrep} />
           <Route path="/nursing-school-exams" component={NursingSchoolExams} />
+          <Route path="/checkout" component={Checkout} />
+          <Route path="/subscribe" component={Subscribe} />
           <Route component={NotFound} />
         </Switch>
       </main>

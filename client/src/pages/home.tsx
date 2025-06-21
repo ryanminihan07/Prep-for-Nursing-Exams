@@ -361,9 +361,9 @@ export default function Home() {
                     </h2>
                   </div>
                   <div className="pricing-price mb-4">
-                    <Link href="/teas-test-prep">
+                    <Link href="/checkout">
                       <Button className="w-full bg-gradient-to-r from-green-500 to-blue-500 hover:from-green-600 hover:to-blue-600 text-white">
-                        Get 1 Month of Access
+                        Purchase for $39
                       </Button>
                     </Link>
                   </div>
@@ -401,9 +401,9 @@ export default function Home() {
                     </h2>
                   </div>
                   <div className="pricing-price mb-4">
-                    <Link href="/ngn-nclex-rn">
+                    <Link href="/checkout">
                       <Button className="w-full bg-gradient-to-r from-blue-500 to-red-500 hover:from-blue-600 hover:to-red-600 text-white">
-                        Get 1 Month of Access
+                        Purchase for $49
                       </Button>
                     </Link>
                   </div>
@@ -441,9 +441,9 @@ export default function Home() {
                     </h2>
                   </div>
                   <div className="pricing-price mb-4">
-                    <Link href="/hesi-test-prep">
+                    <Link href="/checkout">
                       <Button className="w-full bg-gradient-to-r from-purple-500 to-blue-500 hover:from-purple-600 hover:to-blue-600 text-white">
-                        Get 1 Month of Access
+                        Purchase for $59
                       </Button>
                     </Link>
                   </div>
@@ -481,9 +481,9 @@ export default function Home() {
                     </h2>
                   </div>
                   <div className="pricing-price mb-4">
-                    <Link href="/nursing-school-exams">
+                    <Link href="/checkout">
                       <Button className="w-full bg-gradient-to-r from-green-600 to-blue-500 hover:from-green-700 hover:to-blue-600 text-white">
-                        Get 1 Month of Access
+                        Purchase for $49
                       </Button>
                     </Link>
                   </div>
