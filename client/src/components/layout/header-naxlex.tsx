@@ -31,9 +31,7 @@ export default function HeaderNaxlex() {
                   <GraduationCap className="text-white text-xl" />
                 </div>
                 <div>
-                  <span className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-                    KeyStudy
-                  </span>
+                  <span className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">NEC</span>
                   <div className="text-xs text-gray-500 font-medium">TEAS 7, HESI A2, NCLEX, NURSING TEST BANKS</div>
                 </div>
               </div>
