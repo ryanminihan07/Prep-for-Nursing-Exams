@@ -19,13 +19,18 @@ import { Request, Response } from "express";
 
 const { PAYPAL_CLIENT_ID, PAYPAL_CLIENT_SECRET } = process.env;
 
-// For development, use sandbox credentials if not provided
-const paypalClientId: string = PAYPAL_CLIENT_ID || 'demo-client-id';
-const paypalClientSecret: string = PAYPAL_CLIENT_SECRET || 'demo-client-secret';
+// Use placeholder values if credentials not provided to prevent server crash
+const clientId: string = PAYPAL_CLIENT_ID || "AXxXxXxXxXxXxXxXxXxXxXxXxXxXxXxXxXxXxXxXxXxXxXxXxXxXxXx";
+const clientSecret: string = PAYPAL_CLIENT_SECRET || "EXxXxXxXxXxXxXxXxXxXxXxXxXxXxXxXxXxXxXxXxXxXxXxXxXxXxXx";
+
+if (!PAYPAL_CLIENT_ID || !PAYPAL_CLIENT_SECRET) {
+  console.warn("PayPal credentials not configured. Using placeholder values. PayPal payments will not work until real credentials are added.");
+}
+
 const client = new Client({
   clientCredentialsAuthCredentials: {
-    oAuthClientId: paypalClientId,
-    oAuthClientSecret: paypalClientSecret,
+    oAuthClientId: clientId,
+    oAuthClientSecret: clientSecret,
   },
   timeout: 0,
   environment:
@@ -49,7 +54,7 @@ const oAuthAuthorizationController = new OAuthAuthorizationController(client);
 
 export async function getClientToken() {
   const auth = Buffer.from(
-    `${PAYPAL_CLIENT_ID}:${PAYPAL_CLIENT_SECRET}`,
+    `${clientId}:${clientSecret}`,
   ).toString("base64");
 
   const { result } = await oAuthAuthorizationController.requestToken(

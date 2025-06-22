@@ -61,7 +61,7 @@ export default function Header() {
                 </div>
                 <div>
                   <span className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-                    KeyStudy
+                    nursingexamscenter
                   </span>
                   <div className="text-xs text-gray-500 font-medium">NCLEX Success Platform</div>
                 </div>

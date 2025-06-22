@@ -1,406 +1,172 @@
-import { useState, useEffect } from "react";
-import { useStripe, Elements, PaymentElement, useElements } from '@stripe/react-stripe-js';
-import { loadStripe } from '@stripe/stripe-js';
-import { apiRequest } from "@/lib/queryClient";
-import { useToast } from "@/hooks/use-toast";
-import { Button } from "@/components/ui/button";
+import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { FaPaypal, FaShieldAlt, FaLock } from "react-icons/fa";
+import { SiVisa, SiMastercard, SiAmericanexpress } from "react-icons/si";
 import PayPalButton from "@/components/PayPalButton";
-import { CreditCard, Smartphone, Globe, Shield } from "lucide-react";
-
-const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLIC_KEY!);
-
-interface PaymentMethod {
-  id: string;
-  name: string;
-  icon: any;
-  description: string;
-  badges?: string[];
-}
-
-const paymentMethods: PaymentMethod[] = [
-  {
-    id: "stripe",
-    name: "Credit/Debit Card",
-    icon: CreditCard,
-    description: "Visa, Mastercard, American Express",
-    badges: ["Most Popular"]
-  },
-  {
-    id: "paypal",
-    name: "PayPal",
-    icon: Globe,
-    description: "Pay with your PayPal account",
-    badges: ["Buyer Protection"]
-  },
-  {
-    id: "apple",
-    name: "Apple Pay",
-    icon: Smartphone,
-    description: "Quick checkout with Touch/Face ID",
-    badges: ["iOS Only"]
-  },
-  {
-    id: "google",
-    name: "Google Pay",
-    icon: Smartphone,
-    description: "Fast payments with Google",
-    badges: ["Android Preferred"]
-  }
-];
-
-const StripeForm = ({ amount }: { amount: number }) => {
-  const stripe = useStripe();
-  const elements = useElements();
-  const { toast } = useToast();
-  const [isLoading, setIsLoading] = useState(false);
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!stripe || !elements) return;
-
-    setIsLoading(true);
-    const { error } = await stripe.confirmPayment({
-      elements,
-      confirmParams: {
-        return_url: `${window.location.origin}/dashboard?payment=success`,
-      },
-    });
-
-    if (error) {
-      toast({
-        title: "Payment Failed",
-        description: error.message,
-        variant: "destructive",
-      });
-    }
-    setIsLoading(false);
-  };
-
-  return (
-    <form onSubmit={handleSubmit} className="space-y-6">
-      <PaymentElement />
-      <Button 
-        type="submit" 
-        disabled={!stripe || isLoading}
-        className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
-      >
-        {isLoading ? "Processing..." : `Pay $${amount}`}
-      </Button>
-    </form>
-  );
-};
-
-const ApplePayButton = ({ amount }: { amount: number }) => {
-  const [isApplePaySupported, setIsApplePaySupported] = useState(false);
-  const { toast } = useToast();
-
-  useEffect(() => {
-    if ((window as any).ApplePaySession && (window as any).ApplePaySession.canMakePayments()) {
-      setIsApplePaySupported(true);
-    }
-  }, []);
-
-  const handleApplePay = async () => {
-    if (!(window as any).ApplePaySession) {
-      toast({
-        title: "Apple Pay Not Available",
-        description: "Apple Pay is only available on Safari with iOS/macOS",
-        variant: "destructive",
-      });
-      return;
-    }
-
-    try {
-      const response = await apiRequest("POST", "/api/create-payment-intent", { amount });
-      const { clientSecret } = await response.json();
-
-      const paymentRequest = {
-        countryCode: 'US',
-        currencyCode: 'USD',
-        supportedNetworks: ['visa', 'masterCard', 'amex'],
-        merchantCapabilities: ['supports3DS'],
-        total: {
-          label: 'KeyStudy Course',
-          amount: amount.toString()
-        }
-      };
-
-      const ApplePaySession = (window as any).ApplePaySession;
-      const session = new ApplePaySession(3, paymentRequest);
-      
-      session.onvalidatemerchant = async (event: any) => {
-        session.completeMerchantValidation({});
-      };
-
-      session.onpaymentauthorized = async (event: any) => {
-        toast({
-          title: "Payment Successful",
-          description: "Your Apple Pay payment was processed successfully!",
-        });
-        session.completePayment(ApplePaySession.STATUS_SUCCESS);
-        window.location.href = '/dashboard?payment=success';
-      };
-
-      session.begin();
-    } catch (error) {
-      toast({
-        title: "Apple Pay Error",
-        description: "Failed to process Apple Pay payment",
-        variant: "destructive",
-      });
-    }
-  };
-
-  if (!isApplePaySupported) {
-    return (
-      <div className="text-center p-8">
-        <Smartphone className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-        <p className="text-gray-600">Apple Pay is only available on Safari with iOS/macOS devices</p>
-      </div>
-    );
-  }
-
-  return (
-    <div className="space-y-4">
-      <Button 
-        onClick={handleApplePay}
-        className="w-full bg-black hover:bg-gray-800 text-white py-4 rounded-lg flex items-center justify-center space-x-2"
-      >
-        <Smartphone className="h-5 w-5" />
-        <span>Pay with Apple Pay - ${amount}</span>
-      </Button>
-    </div>
-  );
-};
-
-const GooglePayButton = ({ amount }: { amount: number }) => {
-  const [isGooglePayReady, setIsGooglePayReady] = useState(false);
-  const { toast } = useToast();
-
-  useEffect(() => {
-    const loadGooglePay = async () => {
-      if ((window as any).google && (window as any).google.payments) {
-        const paymentsClient = new (window as any).google.payments.api.PaymentsClient({
-          environment: 'TEST' // Change to 'PRODUCTION' for live
-        });
-
-        try {
-          await paymentsClient.isReadyToPay({
-            apiVersion: 2,
-            apiVersionMinor: 0,
-            allowedPaymentMethods: [{
-              type: 'CARD',
-              parameters: {
-                allowedAuthMethods: ['PAN_ONLY', 'CRYPTOGRAM_3DS'],
-                allowedCardNetworks: ['MASTERCARD', 'VISA']
-              }
-            }]
-          });
-          setIsGooglePayReady(true);
-        } catch (error) {
-          console.log('Google Pay not available');
-        }
-      }
-    };
-
-    loadGooglePay();
-  }, []);
-
-  const handleGooglePay = async () => {
-    try {
-      const response = await apiRequest("POST", "/api/create-payment-intent", { amount });
-      const { clientSecret } = await response.json();
-
-      const paymentsClient = new (window as any).google.payments.api.PaymentsClient({
-        environment: 'TEST'
-      });
-
-      const paymentDataRequest = {
-        apiVersion: 2,
-        apiVersionMinor: 0,
-        allowedPaymentMethods: [{
-          type: 'CARD',
-          parameters: {
-            allowedAuthMethods: ['PAN_ONLY', 'CRYPTOGRAM_3DS'],
-            allowedCardNetworks: ['MASTERCARD', 'VISA']
-          },
-          tokenizationSpecification: {
-            type: 'PAYMENT_GATEWAY',
-            parameters: {
-              gateway: 'stripe',
-              'stripe:version': '2020-08-27',
-              'stripe:publishableKey': import.meta.env.VITE_STRIPE_PUBLIC_KEY
-            }
-          }
-        }],
-        merchantInfo: {
-          merchantId: '12345678901234567890',
-          merchantName: 'KeyStudy'
-        },
-        transactionInfo: {
-          totalPriceStatus: 'FINAL',
-          totalPrice: amount.toString(),
-          currencyCode: 'USD'
-        }
-      };
-
-      const paymentData = await paymentsClient.loadPaymentData(paymentDataRequest);
-      
-      toast({
-        title: "Payment Successful",
-        description: "Your Google Pay payment was processed successfully!",
-      });
-      window.location.href = '/dashboard?payment=success';
-    } catch (error) {
-      toast({
-        title: "Google Pay Error",
-        description: "Failed to process Google Pay payment",
-        variant: "destructive",
-      });
-    }
-  };
-
-  if (!isGooglePayReady) {
-    return (
-      <div className="text-center p-8">
-        <Smartphone className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-        <p className="text-gray-600">Google Pay is not available on this device</p>
-      </div>
-    );
-  }
-
-  return (
-    <div className="space-y-4">
-      <Button 
-        onClick={handleGooglePay}
-        className="w-full bg-blue-600 hover:bg-blue-700 text-white py-4 rounded-lg flex items-center justify-center space-x-2"
-      >
-        <Smartphone className="h-5 w-5" />
-        <span>Pay with Google Pay - ${amount}</span>
-      </Button>
-    </div>
-  );
-};
+import { useToast } from "@/hooks/use-toast";
 
 export default function MultiPayment() {
-  const [clientSecret, setClientSecret] = useState("");
-  const [amount] = useState(49.99);
-  const [selectedMethod, setSelectedMethod] = useState("stripe");
-
-  useEffect(() => {
-    if (selectedMethod === "stripe") {
-      apiRequest("POST", "/api/create-payment-intent", { amount })
-        .then((res) => res.json())
-        .then((data) => setClientSecret(data.clientSecret))
-        .catch(console.error);
-    }
-  }, [amount, selectedMethod]);
-
-  if (selectedMethod === "stripe" && !clientSecret) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="text-center">
-          <div className="animate-spin w-8 h-8 border-4 border-blue-600 border-t-transparent rounded-full mx-auto mb-4" />
-          <p className="text-gray-600">Setting up secure payment...</p>
-        </div>
-      </div>
-    );
-  }
+  const [amount] = useState(39); // Default amount
+  const { toast } = useToast();
 
   return (
-    <div className="min-h-screen bg-gray-50 py-12">
-      <div className="container mx-auto px-4 max-w-4xl">
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
+      {/* Background Pattern */}
+      <div className="absolute inset-0 opacity-30">
+        <div className="absolute inset-0 bg-gradient-to-r from-blue-400/20 to-purple-400/20 backdrop-blur-3xl"></div>
+        <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_50%_50%,rgba(120,119,198,0.1),rgba(255,255,255,0))]"></div>
+      </div>
+
+      <div className="relative z-10 container mx-auto px-4 py-8">
+        {/* Header */}
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">Complete Your Purchase</h1>
-          <p className="text-gray-600">Choose your preferred payment method</p>
-          <div className="mt-4">
-            <span className="text-4xl font-bold text-blue-600">${amount}</span>
-            <span className="text-gray-600 ml-2">KeyStudy Premium Course</span>
-          </div>
+          <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">
+            Complete Your Purchase
+          </h1>
+          <p className="text-xl text-gray-600 dark:text-gray-300">
+            Secure payment powered by PayPal
+          </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8">
-          {/* Payment Method Selection */}
-          <div className="space-y-4">
-            <h3 className="text-lg font-semibold text-gray-900">Payment Methods</h3>
-            {paymentMethods.map((method) => (
-              <Card 
-                key={method.id}
-                className={`cursor-pointer transition-all ${
-                  selectedMethod === method.id 
-                    ? 'ring-2 ring-blue-500 bg-blue-50' 
-                    : 'hover:shadow-md'
-                }`}
-                onClick={() => setSelectedMethod(method.id)}
-              >
-                <CardContent className="p-4">
-                  <div className="flex items-center space-x-3">
-                    <method.icon className="h-6 w-6 text-gray-600" />
-                    <div className="flex-1">
-                      <div className="flex items-center space-x-2">
-                        <span className="font-medium">{method.name}</span>
-                        {method.badges?.map((badge) => (
-                          <Badge key={badge} variant="secondary" className="text-xs">
-                            {badge}
-                          </Badge>
-                        ))}
-                      </div>
-                      <p className="text-sm text-gray-600">{method.description}</p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
+        <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+          {/* Order Summary */}
+          <div className="md:col-span-1">
+            <Card className="shadow-lg border-0 bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm">
+              <CardHeader>
+                <CardTitle className="flex items-center space-x-2">
+                  <FaShieldAlt className="h-5 w-5 text-green-500" />
+                  <span>Order Summary</span>
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="flex justify-between items-center">
+                  <span className="text-gray-600 dark:text-gray-300">nursingexamscenter Access</span>
+                  <span className="font-semibold">${amount}</span>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span className="text-gray-600 dark:text-gray-300">Processing Fee</span>
+                  <span className="font-semibold">$0</span>
+                </div>
+                <Separator />
+                <div className="flex justify-between items-center text-lg font-bold">
+                  <span>Total</span>
+                  <span>${amount}</span>
+                </div>
+                
+                {/* What's Included */}
+                <div className="mt-6 space-y-2">
+                  <h4 className="font-semibold text-gray-900 dark:text-white">What's Included:</h4>
+                  <ul className="text-sm text-gray-600 dark:text-gray-300 space-y-1">
+                    <li>✓ Complete NCLEX-RN Preparation</li>
+                    <li>✓ TEAS Test Prep Materials</li>
+                    <li>✓ HESI Exam Practice</li>
+                    <li>✓ Nursing School Test Banks</li>
+                    <li>✓ 30-Day Access</li>
+                    <li>✓ Progress Tracking</li>
+                  </ul>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Security Badges */}
+            <div className="mt-6 text-center space-y-3">
+              <div className="flex justify-center space-x-4">
+                <SiVisa className="h-8 w-12 text-blue-600" />
+                <SiMastercard className="h-8 w-12 text-red-500" />
+                <SiAmericanexpress className="h-8 w-12 text-blue-500" />
+              </div>
+              <div className="flex items-center justify-center space-x-2 text-sm text-gray-500">
+                <FaLock className="h-4 w-4" />
+                <span>Secured by PayPal • Buyer Protection</span>
+              </div>
+            </div>
           </div>
 
           {/* Payment Form */}
           <div className="md:col-span-2">
-            <Card>
+            <Card className="shadow-lg border-0 bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm">
               <CardHeader>
                 <CardTitle className="flex items-center space-x-2">
-                  {(() => {
-                    const method = paymentMethods.find(m => m.id === selectedMethod);
-                    const IconComponent = method?.icon;
-                    return IconComponent ? <IconComponent className="h-5 w-5" /> : null;
-                  })()}
-                  <span>{paymentMethods.find(m => m.id === selectedMethod)?.name}</span>
+                  <FaPaypal className="h-5 w-5 text-blue-600" />
+                  <span>Payment Information</span>
+                  <Badge variant="secondary" className="ml-2">Secure</Badge>
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                {selectedMethod === "stripe" && clientSecret && (
-                  <Elements stripe={stripePromise} options={{ clientSecret }}>
-                    <StripeForm amount={amount} />
-                  </Elements>
-                )}
-                
-                {selectedMethod === "paypal" && (
-                  <div className="space-y-4">
-                    <div className="text-center p-8">
-                      <PayPalButton 
-                        amount={amount.toString()} 
-                        currency="USD" 
-                        intent="CAPTURE" 
-                      />
+                <div className="space-y-6">
+                  {/* PayPal Payment Section */}
+                  <div className="text-center space-y-4">
+                    <div className="p-6 border-2 border-blue-200 dark:border-blue-800 rounded-lg bg-blue-50 dark:bg-blue-900/20">
+                      <FaPaypal className="h-12 w-12 text-blue-600 mx-auto mb-4" />
+                      <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
+                        Pay with PayPal
+                      </h3>
+                      <p className="text-sm text-gray-600 dark:text-gray-300 mb-4">
+                        Use your PayPal account or pay with credit/debit card
+                      </p>
+                      
+                      <div className="flex justify-center">
+                        <div className="paypal-button-container">
+                          <PayPalButton
+                            amount={amount.toString()}
+                            currency="USD"
+                            intent="CAPTURE"
+                          />
+                        </div>
+                      </div>
                     </div>
                   </div>
-                )}
-                
-                {selectedMethod === "apple" && <ApplePayButton amount={amount} />}
-                {selectedMethod === "google" && <GooglePayButton amount={amount} />}
+
+                  {/* Payment Options */}
+                  <div className="space-y-3">
+                    <div className="flex items-center space-x-3 p-3 border rounded-lg bg-gray-50 dark:bg-gray-800">
+                      <FaPaypal className="h-5 w-5 text-blue-600" />
+                      <div>
+                        <p className="font-medium text-gray-900 dark:text-white">PayPal Account</p>
+                        <p className="text-sm text-gray-600 dark:text-gray-300">Login to your existing PayPal account</p>
+                      </div>
+                    </div>
+                    
+                    <div className="flex items-center space-x-3 p-3 border rounded-lg bg-gray-50 dark:bg-gray-800">
+                      <SiVisa className="h-5 w-8 text-blue-600" />
+                      <div>
+                        <p className="font-medium text-gray-900 dark:text-white">Credit/Debit Card</p>
+                        <p className="text-sm text-gray-600 dark:text-gray-300">Pay without a PayPal account</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Security Notice */}
+                <div className="mt-6 p-4 bg-green-50 dark:bg-green-900/20 rounded-lg border border-green-200 dark:border-green-800">
+                  <div className="flex items-start space-x-3">
+                    <FaShieldAlt className="h-5 w-5 text-green-600 mt-0.5 flex-shrink-0" />
+                    <div>
+                      <h4 className="font-semibold text-green-800 dark:text-green-200">
+                        Your payment is secure
+                      </h4>
+                      <p className="text-sm text-green-700 dark:text-green-300 mt-1">
+                        PayPal protects your financial information with industry-leading security and fraud prevention. 
+                        Your payment details are encrypted and never shared with merchants.
+                      </p>
+                    </div>
+                  </div>
+                </div>
               </CardContent>
             </Card>
           </div>
         </div>
 
-        {/* Security Notice */}
-        <div className="mt-8 text-center">
-          <div className="flex items-center justify-center space-x-2 text-gray-600">
-            <Shield className="h-4 w-4" />
-            <span className="text-sm">Your payment information is secure and encrypted</span>
-          </div>
+        {/* Additional Information */}
+        <div className="max-w-4xl mx-auto mt-8 text-center">
+          <p className="text-sm text-gray-500 dark:text-gray-400">
+            By completing this purchase, you agree to our Terms of Service and Privacy Policy.
+            <br />
+            Need help? Contact our support team at support@nursingexamscenter.com
+          </p>
         </div>
       </div>
     </div>
