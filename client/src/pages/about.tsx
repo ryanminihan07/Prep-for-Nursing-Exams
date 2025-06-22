@@ -54,7 +54,7 @@ export default function About() {
           <div className="container-lg d-flex flex-row gap-4" style={{ marginTop: '95px' }}>
             <div className="col-lg-12 d-flex flex-column d-lg-flex align-items-center justify-content-center h-100 my-5 text-center">
               <h1 className="mesh-page-title animate__slideDownSlightly text-white">
-                About <span className="text-warning text-lowercase">nursingexamscenter</span>
+                About <span className="text-warning text-lowercase">Nursing Exams Centre</span>
               </h1>
               <p className="mesh-page-description my-3 animate__slideUpSlightly text-white max-w-4xl">
                 Empowering nursing professionals with comprehensive education and proven NCLEX preparation since 2018.
@@ -71,7 +71,7 @@ export default function About() {
             <div>
               <h2 className="text-3xl font-bold text-neutral-dark mb-6">Our Mission</h2>
               <p className="text-lg text-gray-600 mb-6">
-                At nursingexamscenter, we're dedicated to providing the highest quality nursing education that prepares students for successful careers in healthcare. Our comprehensive platform combines evidence-based content with innovative learning technologies.
+                At Nursing Exams Centre (NEC), we're dedicated to providing the highest quality nursing education that prepares students for successful careers in healthcare. Our comprehensive platform combines evidence-based content with innovative learning technologies.
               </p>
               <p className="text-lg text-gray-600 mb-8">
                 We believe that every nursing student deserves access to exceptional educational resources that not only help them pass their exams but also become confident, competent healthcare professionals who make a real difference in patients' lives.

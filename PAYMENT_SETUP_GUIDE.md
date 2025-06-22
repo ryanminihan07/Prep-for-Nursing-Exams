@@ -1,4 +1,4 @@
-# PayPal Payment Setup Guide for nursingexamscenter (Kenya)
+# PayPal Payment Setup Guide for Nursing Exams Centre (Kenya)
 
 ## Overview
 Your platform now uses PayPal as the payment processor, which is perfect for Kenya and connects seamlessly with your Payoneer account for receiving funds.

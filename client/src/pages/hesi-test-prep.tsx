@@ -133,7 +133,7 @@ export default function HesiTestPrep() {
       name: "Jennifer Walsh",
       program: "Nursing Program Candidate",
       score: "89%",
-      content: "nursingexamscenter helped me improve my HESI A2 score from 72% to 89%! The math section practice was especially helpful.",
+      content: "NEC helped me improve my HESI A2 score from 72% to 89%! The math section practice was especially helpful.",
       verified: true,
       improvement: "+17 points"
     },
@@ -141,7 +141,7 @@ export default function HesiTestPrep() {
       name: "David Martinez",
       program: "Pre-Nursing Student", 
       score: "91%",
-      content: "The vocabulary section was my weakness, but after using nursingexamscenter for 3 weeks, I scored 91% overall!",
+      content: "The vocabulary section was my weakness, but after using NEC for 3 weeks, I scored 91% overall!",
       verified: true,
       improvement: "+22 points"
     },

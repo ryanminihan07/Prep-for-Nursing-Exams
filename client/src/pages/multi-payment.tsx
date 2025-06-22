@@ -43,7 +43,7 @@ export default function MultiPayment() {
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="flex justify-between items-center">
-                  <span className="text-gray-600 dark:text-gray-300">nursingexamscenter Access</span>
+                  <span className="text-gray-600 dark:text-gray-300">NEC Access</span>
                   <span className="font-semibold">${amount}</span>
                 </div>
                 <div className="flex justify-between items-center">
@@ -165,7 +165,7 @@ export default function MultiPayment() {
           <p className="text-sm text-gray-500 dark:text-gray-400">
             By completing this purchase, you agree to our Terms of Service and Privacy Policy.
             <br />
-            Need help? Contact our support team at support@nursingexamscenter.com
+            Need help? Contact our support team at support@nursingexamscentre.com
           </p>
         </div>
       </div>

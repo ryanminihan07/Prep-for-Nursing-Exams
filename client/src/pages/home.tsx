@@ -139,9 +139,9 @@ export default function Home() {
           <div className="container-lg d-flex flex-row gap-4" style={{ marginTop: '95px' }}>
             <div className="col-lg-6 d-flex flex-column d-lg-flex align-items-start justify-content-center h-100 my-5">
               <h1 className="mesh-page-title animate__slideDownSlightly text-white">
-                nursingexamscenter is your <span className="text-warning text-lowercase">key</span> to <span className="text-warning text-lowercase">mastering</span> nursing school content
+                Nursing Exams Centre is your <span className="text-warning text-lowercase">key</span> to <span className="text-warning text-lowercase">mastering</span> nursing school content
               </h1>
-              <p className="mesh-page-description my-3 animate__slideUpSlightly text-white">Start with nursingexamscenter to improve your scores</p>
+              <p className="mesh-page-description my-3 animate__slideUpSlightly text-white">Start with NEC to improve your scores</p>
               
               <div className="">
                 <ul className="list-inline">
