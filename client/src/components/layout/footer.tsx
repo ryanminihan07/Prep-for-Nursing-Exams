@@ -38,7 +38,6 @@ export default function Footer() {
           </div>
         </div>
       </div>
-
       {/* Main Footer Content */}
       <div className="py-16">
         <div className="container mx-auto px-4">
@@ -50,9 +49,7 @@ export default function Footer() {
                   <GraduationCap className="text-white text-xl" />
                 </div>
                 <div>
-                  <span className="text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
-                    KeyStudy
-                  </span>
+                  <span className="text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">NEC</span>
                   <div className="text-xs text-gray-400">NCLEX Success Platform</div>
                 </div>
               </div>
