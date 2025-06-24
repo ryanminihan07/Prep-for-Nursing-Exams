@@ -25,6 +25,8 @@ import Subscribe from "@/pages/subscribe";
 import MultiPayment from "@/pages/multi-payment";
 import Blog from "@/pages/blog";
 import BlogPost from "@/pages/blog-post";
+import PrivacyPolicy from "@/pages/privacy-policy";
+import TermsOfService from "@/pages/terms-of-service";
 
 function Router() {
   return (
@@ -51,6 +53,8 @@ function Router() {
           <Route path="/payment" component={MultiPayment} />
           <Route path="/blog" component={Blog} />
           <Route path="/blog/:slug" component={BlogPost} />
+          <Route path="/privacy-policy" component={PrivacyPolicy} />
+          <Route path="/terms-of-service" component={TermsOfService} />
           <Route component={NotFound} />
         </Switch>
       </main>
