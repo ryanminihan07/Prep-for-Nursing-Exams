@@ -113,6 +113,19 @@ export default function HeaderNaxlex() {
               </Button>
             </a>
 
+            <Link href="/blog">
+              <Button 
+                variant="ghost" 
+                className={`font-medium transition-colors ${
+                  isActive("/blog") 
+                    ? "text-blue-600 bg-blue-50" 
+                    : "text-gray-700 hover:text-blue-600"
+                }`}
+              >
+                Study Guides
+              </Button>
+            </Link>
+
             {/* Register Dropdown */}
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
