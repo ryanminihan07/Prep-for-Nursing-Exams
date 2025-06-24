@@ -1,0 +1,23 @@
+User-agent: *
+Allow: /
+
+# Allow search engines to crawl important pages
+Allow: /courses
+Allow: /about
+Allow: /contact
+Allow: /teas-test-prep
+Allow: /hesi-test-prep
+Allow: /ngn-nclex-rn
+Allow: /nursing-school-exams
+
+# Block admin and payment pages from search engines
+Disallow: /admin
+Disallow: /payment
+Disallow: /checkout
+Disallow: /subscribe
+
+# Sitemap location
+Sitemap: https://nursingexamscentre.com/sitemap.xml
+
+# Crawl delay for better server performance
+Crawl-delay: 1

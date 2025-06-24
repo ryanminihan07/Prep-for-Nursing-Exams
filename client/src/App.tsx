@@ -23,6 +23,7 @@ import NursingSchoolExams from "@/pages/nursing-school-exams";
 import Checkout from "@/pages/checkout";
 import Subscribe from "@/pages/subscribe";
 import MultiPayment from "@/pages/multi-payment";
+import Blog from "@/pages/blog";
 
 function Router() {
   return (
@@ -47,6 +48,7 @@ function Router() {
           <Route path="/checkout" component={Checkout} />
           <Route path="/subscribe" component={Subscribe} />
           <Route path="/payment" component={MultiPayment} />
+          <Route path="/blog" component={Blog} />
           <Route component={NotFound} />
         </Switch>
       </main>
