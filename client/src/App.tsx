@@ -24,6 +24,7 @@ import Checkout from "@/pages/checkout";
 import Subscribe from "@/pages/subscribe";
 import MultiPayment from "@/pages/multi-payment";
 import Blog from "@/pages/blog";
+import BlogPost from "@/pages/blog-post";
 
 function Router() {
   return (
@@ -49,6 +50,7 @@ function Router() {
           <Route path="/subscribe" component={Subscribe} />
           <Route path="/payment" component={MultiPayment} />
           <Route path="/blog" component={Blog} />
+          <Route path="/blog/:slug" component={BlogPost} />
           <Route component={NotFound} />
         </Switch>
       </main>

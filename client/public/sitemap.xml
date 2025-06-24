@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- Main Pages -->
   <url>
     <loc>https://nursingexamscentre.com/</loc>
     <lastmod>2024-12-25</lastmod>
@@ -10,6 +11,12 @@
     <loc>https://nursingexamscentre.com/courses</loc>
     <lastmod>2024-12-25</lastmod>
     <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://nursingexamscentre.com/blog</loc>
+    <lastmod>2024-12-25</lastmod>
+    <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
@@ -24,6 +31,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
+  
+  <!-- Exam Prep Pages -->
   <url>
     <loc>https://nursingexamscentre.com/teas-test-prep</loc>
     <lastmod>2024-12-25</lastmod>
@@ -48,6 +57,192 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
+  
+  <!-- Blog Posts - High Value SEO Content -->
+  <url>
+    <loc>https://nursingexamscentre.com/blog/nclex-rn-study-plan-6-week-schedule-2024</loc>
+    <lastmod>2024-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nursingexamscentre.com/blog/top-100-nclex-pharmacology-questions-explanations</loc>
+    <lastmod>2024-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nursingexamscentre.com/blog/nclex-rn-vs-nclex-pn-comparison-guide-2024</loc>
+    <lastmod>2024-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nursingexamscentre.com/blog/nclex-test-taking-strategies-expert-tips</loc>
+    <lastmod>2024-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nursingexamscentre.com/blog/nclex-practice-questions-medical-surgical-nursing</loc>
+    <lastmod>2024-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nursingexamscentre.com/blog/teas-7-study-guide-complete-preparation</loc>
+    <lastmod>2024-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nursingexamscentre.com/blog/teas-7-math-practice-formulas-problems</loc>
+    <lastmod>2024-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nursingexamscentre.com/blog/teas-7-science-biology-chemistry-anatomy</loc>
+    <lastmod>2024-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nursingexamscentre.com/blog/hesi-a2-study-guide-complete-preparation</loc>
+    <lastmod>2024-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nursingexamscentre.com/blog/hesi-a2-anatomy-physiology-systems-review</loc>
+    <lastmod>2024-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nursingexamscentre.com/blog/nursing-school-study-tips-academic-success</loc>
+    <lastmod>2024-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://nursingexamscentre.com/blog/clinical-rotations-guide-nursing-student</loc>
+    <lastmod>2024-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://nursingexamscentre.com/blog/nursing-pharmacology-drug-classification-guide</loc>
+    <lastmod>2024-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nursingexamscentre.com/blog/mental-health-nursing-concepts-care-plans</loc>
+    <lastmod>2024-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://nursingexamscentre.com/blog/pediatric-nursing-fundamentals-child-development</loc>
+    <lastmod>2024-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  
+  <!-- Additional High-Value Blog Posts -->
+  <url>
+    <loc>https://nursingexamscentre.com/blog/nclex-prioritization-questions-mastering-patient-safety</loc>
+    <lastmod>2024-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nursingexamscentre.com/blog/nclex-delegation-questions-rn-scope-of-practice</loc>
+    <lastmod>2024-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nursingexamscentre.com/blog/nclex-infection-control-standard-and-transmission-precautions</loc>
+    <lastmod>2024-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nursingexamscentre.com/blog/nclex-maternity-questions-labor-and-delivery-essentials</loc>
+    <lastmod>2024-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nursingexamscentre.com/blog/nclex-pediatric-questions-growth-and-development</loc>
+    <lastmod>2024-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nursingexamscentre.com/blog/teas-7-reading-comprehension-strategies-and-practice</loc>
+    <lastmod>2024-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nursingexamscentre.com/blog/teas-7-english-language-usage-grammar-and-mechanics</loc>
+    <lastmod>2024-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nursingexamscentre.com/blog/teas-7-science-human-anatomy-and-physiology-review</loc>
+    <lastmod>2024-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nursingexamscentre.com/blog/teas-7-math-algebra-and-geometry-fundamentals</loc>
+    <lastmod>2024-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nursingexamscentre.com/blog/hesi-a2-biology-cell-structure-and-function-review</loc>
+    <lastmod>2024-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nursingexamscentre.com/blog/hesi-a2-chemistry-essential-concepts-and-formulas</loc>
+    <lastmod>2024-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nursingexamscentre.com/blog/hesi-a2-vocabulary-medical-terminology-mastery</loc>
+    <lastmod>2024-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nursingexamscentre.com/blog/nursing-school-survival-guide-first-semester-success</loc>
+    <lastmod>2024-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://nursingexamscentre.com/blog/care-plans-for-nursing-students-complete-guide</loc>
+    <lastmod>2024-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://nursingexamscentre.com/blog/nursing-skills-checklist-clinical-competencies</loc>
+    <lastmod>2024-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  
+  <!-- User Dashboard -->
   <url>
     <loc>https://nursingexamscentre.com/dashboard</loc>
     <lastmod>2024-12-25</lastmod>
