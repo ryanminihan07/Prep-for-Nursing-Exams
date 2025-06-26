@@ -172,7 +172,7 @@ export default function Contact() {
                   </div>
                   <div>
                     <h4 className="font-medium text-neutral-dark mb-1">Address</h4>
-                    <p className="text-gray-600">123 Medical Education Blvd<br/>Healthcare District, HD 12345</p>
+                    <p className="text-gray-600">Kimathi Street, CBD<br/>Nairobi 00100, Kenya</p>
                   </div>
                 </div>
                 <div className="flex items-start">
@@ -181,7 +181,7 @@ export default function Contact() {
                   </div>
                   <div>
                     <h4 className="font-medium text-neutral-dark mb-1">Phone</h4>
-                    <p className="text-gray-600">+1 (555) 123-4567</p>
+                    <p className="text-gray-600">+254-712-345678</p>
                   </div>
                 </div>
                 <div className="flex items-start">

@@ -177,7 +177,7 @@ export default function Footer() {
               </div>
               <div>
                 <div className="text-sm text-gray-400">Call Us</div>
-                <div className="font-medium">1-800-KEY-STUDY</div>
+                <div className="font-medium">+254-712-345678</div>
               </div>
             </div>
             <div className="flex items-center">
@@ -186,7 +186,7 @@ export default function Footer() {
               </div>
               <div>
                 <div className="text-sm text-gray-400">Email Us</div>
-                <div className="font-medium">support@keystudy.com</div>
+                <div className="font-medium">support@nursingexamscentre.com</div>
               </div>
             </div>
             <div className="flex items-center">

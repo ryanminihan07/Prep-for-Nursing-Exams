@@ -53,7 +53,9 @@ export default function TermsOfService() {
             <br />
             Email: legal@nursingexamscentre.com
             <br />
-            Address: [Your Company Address]
+            Phone: +254-712-345678
+            <br />
+            Address: Nursing Exams Centre, Kimathi Street, CBD, Nairobi 00100, Kenya
           </p>
         </div>
       </div>

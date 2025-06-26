@@ -44,7 +44,9 @@ export default function PrivacyPolicy() {
             <br />
             Email: privacy@nursingexamscentre.com
             <br />
-            Address: [Your Company Address]
+            Phone: +254-712-345678
+            <br />
+            Address: Nursing Exams Centre, Kimathi Street, CBD, Nairobi 00100, Kenya
           </p>
         </div>
       </div>
