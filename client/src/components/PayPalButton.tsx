@@ -7,6 +7,7 @@
 //
 // <BEGIN_EXACT_CODE>
 import React, { useEffect } from "react";
+import { trackPaymentSuccess } from "@/lib/analytics";
 
 declare global {
   namespace JSX {
@@ -61,6 +62,11 @@ export default function PayPalButton({
     console.log("onApprove", data);
     const orderData = await captureOrder(data.orderId);
     console.log("Capture result", orderData);
+    
+    // Track successful payment
+    if (orderData && orderData.status === 'COMPLETED') {
+      trackPaymentSuccess('course_enrollment', parseFloat(amount), currency);
+    }
   };
 
   const onCancel = async (data: any) => {
