@@ -42,9 +42,7 @@
 **Status: REAL CONTACT DETAILS CONFIGURED**
 - [x] Update company address in schema markup (Kimathi Street, CBD, Nairobi 00100)
 - [x] Add real phone number for customer service (+254-712-345678)
-- [x] Set up support@nursingexamscentre.com email
-- [x] Update privacy@nursingexamscentre.com email
-- [x] Update legal@nursingexamscentre.com email
+- [x] Set up support@nursingexamscentre.com email (single contact point)
 
 ### 3. Domain & Analytics Setup
 **Status: ANALYTICS COMPLETE, DOMAIN OPTIONAL**

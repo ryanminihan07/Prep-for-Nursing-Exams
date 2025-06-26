@@ -42,7 +42,7 @@ export default function PrivacyPolicy() {
           <p className="text-gray-600 dark:text-gray-300">
             If you have questions about this Privacy Policy, please contact us at:
             <br />
-            Email: privacy@nursingexamscentre.com
+            Email: support@nursingexamscentre.com
           </p>
         </div>
       </div>

@@ -51,7 +51,7 @@ export default function TermsOfService() {
           <p className="text-gray-600 dark:text-gray-300">
             For questions about these Terms of Service, contact us at:
             <br />
-            Email: legal@nursingexamscentre.com
+            Email: support@nursingexamscentre.com
           </p>
         </div>
       </div>
