@@ -33,10 +33,7 @@ const client = new Client({
     oAuthClientSecret: clientSecret,
   },
   timeout: 0,
-  environment:
-                process.env.NODE_ENV === "production"
-                  ? Environment.Production
-                  : Environment.Sandbox,
+  environment: Environment.Production, // Using Live credentials for production
   logging: {
     logLevel: LogLevel.Info,
     logRequest: {
