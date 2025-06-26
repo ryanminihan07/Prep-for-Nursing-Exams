@@ -108,4 +108,5 @@ PAYPAL_CLIENT_SECRET=your_paypal_client_secret
 ## User Preferences
 ```
 Preferred communication style: Simple, everyday language.
+Business model: Fully online operation (email-only contact, no physical address or phone).
 ```

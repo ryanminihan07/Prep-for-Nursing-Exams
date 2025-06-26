@@ -10,7 +10,7 @@ import {
   Users,
   MessageCircle,
   Mail,
-  Phone,
+
   ArrowRight
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -170,17 +170,8 @@ export default function Footer() {
           </div>
 
           {/* Contact Info */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 py-8 border-t border-gray-800">
-            <div className="flex items-center">
-              <div className="w-12 h-12 bg-blue-600/20 rounded-lg flex items-center justify-center mr-4">
-                <Phone className="h-6 w-6 text-blue-400" />
-              </div>
-              <div>
-                <div className="text-sm text-gray-400">Call Us</div>
-                <div className="font-medium">+254-712-345678</div>
-              </div>
-            </div>
-            <div className="flex items-center">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 py-8 border-t border-gray-800 justify-center">
+            <div className="flex items-center justify-center">
               <div className="w-12 h-12 bg-purple-600/20 rounded-lg flex items-center justify-center mr-4">
                 <Mail className="h-6 w-6 text-purple-400" />
               </div>
@@ -189,12 +180,12 @@ export default function Footer() {
                 <div className="font-medium">support@nursingexamscentre.com</div>
               </div>
             </div>
-            <div className="flex items-center">
+            <div className="flex items-center justify-center">
               <div className="w-12 h-12 bg-green-600/20 rounded-lg flex items-center justify-center mr-4">
                 <MessageCircle className="h-6 w-6 text-green-400" />
               </div>
               <div>
-                <div className="text-sm text-gray-400">Live Chat</div>
+                <div className="text-sm text-gray-400">Online Support</div>
                 <div className="font-medium">Available 24/7</div>
               </div>
             </div>

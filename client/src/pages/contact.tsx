@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
-import { MapPin, Phone, Mail, Clock } from "lucide-react";
+import { Globe, Mail, Clock } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 export default function Contact() {
@@ -168,20 +168,11 @@ export default function Contact() {
               <CardContent className="space-y-6">
                 <div className="flex items-start">
                   <div className="bg-medical-blue/10 p-3 rounded-full mr-4">
-                    <MapPin className="h-5 w-5 text-medical-blue" />
+                    <Globe className="h-5 w-5 text-medical-blue" />
                   </div>
                   <div>
-                    <h4 className="font-medium text-neutral-dark mb-1">Address</h4>
-                    <p className="text-gray-600">Kimathi Street, CBD<br/>Nairobi 00100, Kenya</p>
-                  </div>
-                </div>
-                <div className="flex items-start">
-                  <div className="bg-medical-blue/10 p-3 rounded-full mr-4">
-                    <Phone className="h-5 w-5 text-medical-blue" />
-                  </div>
-                  <div>
-                    <h4 className="font-medium text-neutral-dark mb-1">Phone</h4>
-                    <p className="text-gray-600">+254-712-345678</p>
+                    <h4 className="font-medium text-neutral-dark mb-1">Online Platform</h4>
+                    <p className="text-gray-600">Fully online education platform<br/>Serving students globally</p>
                   </div>
                 </div>
                 <div className="flex items-start">

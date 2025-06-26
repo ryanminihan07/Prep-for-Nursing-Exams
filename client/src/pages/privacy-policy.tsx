@@ -43,10 +43,6 @@ export default function PrivacyPolicy() {
             If you have questions about this Privacy Policy, please contact us at:
             <br />
             Email: privacy@nursingexamscentre.com
-            <br />
-            Phone: +254-712-345678
-            <br />
-            Address: Nursing Exams Centre, Kimathi Street, CBD, Nairobi 00100, Kenya
           </p>
         </div>
       </div>
