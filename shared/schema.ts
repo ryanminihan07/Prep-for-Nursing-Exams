@@ -90,6 +90,66 @@ export const insertQuizAttemptSchema = createInsertSchema(quizAttempts).omit({
   completedAt: true,
 });
 
+// Gamification tables
+export const userAchievements = pgTable("user_achievements", {
+  id: serial("id").primaryKey(),
+  userId: integer("user_id").notNull().references(() => users.id),
+  achievementType: text("achievement_type").notNull(),
+  achievementKey: text("achievement_key").notNull(),
+  title: text("title").notNull(),
+  description: text("description").notNull(),
+  badgeIcon: text("badge_icon").notNull(),
+  badgeColor: text("badge_color").notNull(),
+  points: integer("points").notNull().default(0),
+  unlockedAt: timestamp("unlocked_at").defaultNow().notNull(),
+  isViewed: boolean("is_viewed").notNull().default(false)
+});
+
+export const userProgress = pgTable("user_progress", {
+  id: serial("id").primaryKey(),
+  userId: integer("user_id").notNull().references(() => users.id),
+  totalPoints: integer("total_points").notNull().default(0),
+  studyStreak: integer("study_streak").notNull().default(0),
+  longestStreak: integer("longest_streak").notNull().default(0),
+  lastStudyDate: timestamp("last_study_date"),
+  totalStudyTime: integer("total_study_time").notNull().default(0),
+  quizzesCompleted: integer("quizzes_completed").notNull().default(0),
+  averageScore: integer("average_score").notNull().default(0),
+  currentLevel: integer("current_level").notNull().default(1),
+  levelProgress: integer("level_progress").notNull().default(0),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull()
+});
+
+export const learningMilestones = pgTable("learning_milestones", {
+  id: serial("id").primaryKey(),
+  courseId: integer("course_id").notNull().references(() => courses.id),
+  title: text("title").notNull(),
+  description: text("description").notNull(),
+  requiredPoints: integer("required_points").notNull(),
+  requiredQuizzes: integer("required_quizzes").notNull().default(0),
+  requiredScore: integer("required_score").notNull().default(0),
+  badgeIcon: text("badge_icon").notNull(),
+  badgeColor: text("badge_color").notNull(),
+  order: integer("order").notNull(),
+  isActive: boolean("is_active").notNull().default(true)
+});
+
+export const insertUserAchievementSchema = createInsertSchema(userAchievements).omit({
+  id: true,
+  unlockedAt: true
+});
+
+export const insertUserProgressSchema = createInsertSchema(userProgress).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true
+});
+
+export const insertLearningMilestoneSchema = createInsertSchema(learningMilestones).omit({
+  id: true
+});
+
 // Types
 export type User = typeof users.$inferSelect;
 export type InsertUser = z.infer<typeof insertUserSchema>;
@@ -101,3 +161,9 @@ export type Enrollment = typeof enrollments.$inferSelect;
 export type InsertEnrollment = z.infer<typeof insertEnrollmentSchema>;
 export type QuizAttempt = typeof quizAttempts.$inferSelect;
 export type InsertQuizAttempt = z.infer<typeof insertQuizAttemptSchema>;
+export type UserAchievement = typeof userAchievements.$inferSelect;
+export type InsertUserAchievement = z.infer<typeof insertUserAchievementSchema>;
+export type UserProgress = typeof userProgress.$inferSelect;
+export type InsertUserProgress = z.infer<typeof insertUserProgressSchema>;
+export type LearningMilestone = typeof learningMilestones.$inferSelect;
+export type InsertLearningMilestone = z.infer<typeof insertLearningMilestoneSchema>;
