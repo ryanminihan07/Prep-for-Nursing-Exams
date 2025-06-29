@@ -2,6 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { createPaypalOrder, capturePaypalOrder, loadPaypalDefault } from "./paypal";
+import { createMpesaPayment, checkMpesaPaymentStatus, handleMpesaWebhook, getMpesaPaymentMethods } from "./intasend";
 
 
 import { insertCourseSchema, insertQuizSchema, insertEnrollmentSchema, insertQuizAttemptSchema } from "@shared/schema";
@@ -223,6 +224,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post("/paypal/order/:orderID/capture", async (req, res) => {
     await capturePaypalOrder(req, res);
+  });
+
+  // IntaSend M-Pesa routes
+  app.post("/api/mpesa/payment", async (req, res) => {
+    await createMpesaPayment(req, res);
+  });
+
+  app.get("/api/mpesa/status/:invoice_id", async (req, res) => {
+    await checkMpesaPaymentStatus(req, res);
+  });
+
+  app.post("/api/mpesa/webhook", async (req, res) => {
+    await handleMpesaWebhook(req, res);
+  });
+
+  app.get("/api/mpesa/methods", async (req, res) => {
+    await getMpesaPaymentMethods(req, res);
   });
 
 
