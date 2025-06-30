@@ -1,34 +1,25 @@
 import { Request, Response } from "express";
 
-// IntaSend SDK for M-Pesa integration - using dynamic import for CommonJS module
-let IntaSend: any;
+// IntaSend SDK for M-Pesa integration
+const IntaSend = require('intasend-node');
 
 const { INTASEND_TOKEN, INTASEND_PUBLIC_KEY } = process.env;
 
-// Temporarily disable IntaSend until API keys are provided
-if (!INTASEND_TOKEN || !INTASEND_PUBLIC_KEY) {
-  console.warn("IntaSend API keys not configured. M-Pesa payments will not be available.");
+if (!INTASEND_TOKEN) {
+  throw new Error("Missing INTASEND_TOKEN");
+}
+if (!INTASEND_PUBLIC_KEY) {
+  throw new Error("Missing INTASEND_PUBLIC_KEY");
 }
 
-// Initialize IntaSend dynamically
-async function getIntaSendInstance() {
-  if (!IntaSend) {
-    IntaSend = (await import('intasend-node')).default;
-  }
-  return new IntaSend(
-    INTASEND_PUBLIC_KEY,
-    INTASEND_TOKEN,
-    process.env.NODE_ENV !== "production" // test mode in development
-  );
-}
+// Initialize IntaSend with test mode for development
+const intasend = new IntaSend(
+  INTASEND_PUBLIC_KEY,
+  INTASEND_TOKEN,
+  process.env.NODE_ENV !== "production" // test mode in development
+);
 
 export async function createMpesaPayment(req: Request, res: Response) {
-  if (!INTASEND_TOKEN || !INTASEND_PUBLIC_KEY) {
-    return res.status(503).json({
-      error: "M-Pesa payment service not configured. Please contact support."
-    });
-  }
-  
   try {
     const { phone_number, amount, email, narrative } = req.body;
 
@@ -50,7 +41,6 @@ export async function createMpesaPayment(req: Request, res: Response) {
     }
 
     // Create M-Pesa STK Push payment
-    const intasend = await getIntaSendInstance();
     const response = await intasend.collection().mpesaStkPush({
       phone_number: parseInt(formattedPhone),
       email: email,
@@ -87,7 +77,6 @@ export async function checkMpesaPaymentStatus(req: Request, res: Response) {
     }
 
     // Check payment status
-    const intasend = await getIntaSendInstance();
     const status = await intasend.collection().status(invoice_id);
 
     res.json({

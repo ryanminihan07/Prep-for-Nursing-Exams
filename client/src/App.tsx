@@ -27,7 +27,6 @@ import Checkout from "@/pages/checkout";
 import Subscribe from "@/pages/subscribe";
 import MultiPayment from "@/pages/multi-payment";
 import MpesaPayment from "@/pages/mpesa-payment";
-import LearningProgress from "@/pages/learning-progress";
 import Blog from "@/pages/blog";
 import BlogPost from "@/pages/blog-post";
 import PrivacyPolicy from "@/pages/privacy-policy";
@@ -60,7 +59,6 @@ function Router() {
           <Route path="/subscribe" component={Subscribe} />
           <Route path="/payment" component={MultiPayment} />
           <Route path="/mpesa-payment" component={MpesaPayment} />
-          <Route path="/learning-progress" component={LearningProgress} />
           <Route path="/blog" component={Blog} />
           <Route path="/blog/:slug" component={BlogPost} />
           <Route path="/privacy-policy" component={PrivacyPolicy} />
