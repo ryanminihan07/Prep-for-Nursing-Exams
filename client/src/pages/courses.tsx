@@ -3,7 +3,9 @@ import { useQuery } from "@tanstack/react-query";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Card, CardContent } from "@/components/ui/card";
-import CourseCard from "@/components/course-card";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import PackageCard from "@/components/PackageCard";
+import { BookOpen, Clock, Users, Stethoscope, Heart, Brain } from "lucide-react";
 import type { Course } from "@shared/schema";
 
 export default function Courses() {
@@ -114,10 +116,66 @@ export default function Courses() {
             <p className="text-gray-500">Try adjusting your search criteria or browse all courses.</p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filteredCourses.map((course) => (
-              <CourseCard key={course.id} course={course} />
-            ))}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            {filteredCourses.map((course) => {
+              // Convert course data to PackageCard format
+              const features = Array.isArray(course.features) 
+                ? course.features as string[]
+                : [
+                    `${course.duration} hours of comprehensive content`,
+                    `Expert instruction from ${course.instructorName}`,
+                    `${course.level} level nursing education`,
+                    "Interactive learning modules and assessments"
+                  ];
+
+              const getIconByCategory = (category: string) => {
+                switch (category.toLowerCase()) {
+                  case 'nclex': return <Stethoscope className="h-16 w-16 mx-auto mb-2 text-white" />;
+                  case 'fundamentals': return <BookOpen className="h-16 w-16 mx-auto mb-2 text-white" />;
+                  case 'medical surgical': return <Heart className="h-16 w-16 mx-auto mb-2 text-white" />;
+                  case 'mental health': return <Brain className="h-16 w-16 mx-auto mb-2 text-white" />;
+                  default: return <BookOpen className="h-16 w-16 mx-auto mb-2 text-white" />;
+                }
+              };
+
+              const getGradientColors = (category: string) => {
+                switch (category.toLowerCase()) {
+                  case 'nclex': return { from: 'blue-500', to: 'blue-700' };
+                  case 'fundamentals': return { from: 'green-400', to: 'green-600' };
+                  case 'medical surgical': return { from: 'red-400', to: 'red-600' };
+                  case 'mental health': return { from: 'purple-400', to: 'purple-600' };
+                  default: return { from: 'blue-400', to: 'blue-600' };
+                }
+              };
+
+              const colors = getGradientColors(course.category);
+
+              return (
+                <PackageCard
+                  key={course.id}
+                  id={course.id.toString()}
+                  title={course.title}
+                  description={course.shortDescription}
+                  imageIcon={getIconByCategory(course.category)}
+                  features={features}
+                  price={course.price}
+                  buttonText="Enroll Now"
+                  gradientFrom={colors.from}
+                  gradientTo={colors.to}
+                  stats={{
+                    duration: `${course.duration}h`,
+                    students: course.studentCount,
+                    lessons: Array.isArray(course.modules) ? course.modules.length : 12
+                  }}
+                  testimonial={{
+                    name: "Sarah M.",
+                    role: "Nursing Student",
+                    rating: 5,
+                    comment: `This ${course.category} course helped me excel in my studies with clear explanations and practical examples.`
+                  }}
+                />
+              );
+            })}
           </div>
         )}
       </div>

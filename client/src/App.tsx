@@ -32,6 +32,8 @@ import BlogPost from "@/pages/blog-post";
 import PrivacyPolicy from "@/pages/privacy-policy";
 import TermsOfService from "@/pages/terms-of-service";
 import LearningProgress from "@/pages/learning-progress";
+import TestBanks from "@/pages/test-banks";
+import Packages from "@/pages/packages";
 
 function Router() {
   // Track page views when routes change
@@ -65,6 +67,8 @@ function Router() {
           <Route path="/privacy-policy" component={PrivacyPolicy} />
           <Route path="/terms-of-service" component={TermsOfService} />
           <Route path="/learning-progress" component={LearningProgress} />
+          <Route path="/test-banks" component={TestBanks} />
+          <Route path="/packages" component={Packages} />
           <Route component={NotFound} />
         </Switch>
       </main>
