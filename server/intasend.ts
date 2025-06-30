@@ -1,26 +1,33 @@
 import { Request, Response } from "express";
 
 // IntaSend SDK for M-Pesa integration
-const IntaSend = require('intasend-node');
+import IntaSend from 'intasend-node';
 
 const { INTASEND_TOKEN, INTASEND_PUBLIC_KEY } = process.env;
 
-if (!INTASEND_TOKEN) {
-  throw new Error("Missing INTASEND_TOKEN");
-}
-if (!INTASEND_PUBLIC_KEY) {
-  throw new Error("Missing INTASEND_PUBLIC_KEY");
-}
+// Check if IntaSend credentials are available
+const isIntaSendConfigured = INTASEND_TOKEN && INTASEND_PUBLIC_KEY;
 
-// Initialize IntaSend with test mode for development
-const intasend = new IntaSend(
-  INTASEND_PUBLIC_KEY,
-  INTASEND_TOKEN,
-  process.env.NODE_ENV !== "production" // test mode in development
-);
+// Initialize IntaSend only if credentials are available
+let intasend: any = null;
+if (isIntaSendConfigured) {
+  intasend = new IntaSend(
+    INTASEND_PUBLIC_KEY!,
+    INTASEND_TOKEN!,
+    process.env.NODE_ENV !== "production" // test mode in development
+  );
+}
 
 export async function createMpesaPayment(req: Request, res: Response) {
   try {
+    // Check if IntaSend is configured
+    if (!isIntaSendConfigured || !intasend) {
+      return res.status(503).json({
+        error: "M-Pesa payment service is not configured",
+        message: "IntaSend credentials are required to process M-Pesa payments"
+      });
+    }
+
     const { phone_number, amount, email, narrative } = req.body;
 
     // Validate required fields
@@ -68,6 +75,14 @@ export async function createMpesaPayment(req: Request, res: Response) {
 
 export async function checkMpesaPaymentStatus(req: Request, res: Response) {
   try {
+    // Check if IntaSend is configured
+    if (!isIntaSendConfigured || !intasend) {
+      return res.status(503).json({
+        error: "M-Pesa payment service is not configured",
+        message: "IntaSend credentials are required to check payment status"
+      });
+    }
+
     const { invoice_id } = req.params;
 
     if (!invoice_id) {
@@ -97,6 +112,14 @@ export async function checkMpesaPaymentStatus(req: Request, res: Response) {
 
 export async function handleMpesaWebhook(req: Request, res: Response) {
   try {
+    // Check if IntaSend is configured
+    if (!isIntaSendConfigured) {
+      console.log("IntaSend webhook received but service is not configured");
+      return res.status(503).json({
+        error: "M-Pesa webhook service is not configured"
+      });
+    }
+
     const webhookData = req.body;
     
     console.log("IntaSend webhook received:", webhookData);
