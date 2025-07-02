@@ -316,6 +316,44 @@ export class MemStorage implements IStorage {
           "Pediatric emergency procedures",
           "Growth chart interpretation"
         ]
+      },
+      {
+        title: "TEAS Mathematics Practice",
+        description: "Complete TEAS Mathematics preparation with 10 comprehensive practice sections covering all mathematical concepts tested on the TEAS exam. Master arithmetic, algebra, measurement, and data interpretation.",
+        shortDescription: "Complete TEAS Mathematics preparation with 10 practice sections.",
+        category: "TEAS",
+        level: "Intermediate",
+        duration: 40,
+        price: 2500,
+        imageUrl: "https://images.unsplash.com/photo-1509228468518-180dd4864904?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400",
+        rating: 46,
+        studentCount: 3247,
+        instructorName: "Dr. Lisa Thompson",
+        instructorTitle: "Mathematics Education Specialist",
+        instructorBio: "Dr. Thompson holds a PhD in Mathematics Education with 12+ years of experience in test preparation. She specializes in TEAS math concepts and has helped thousands of students improve their scores.",
+        instructorImage: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400",
+        modules: [
+          { id: 1, title: "Practice 1: Basic Arithmetic", lessons: 4, duration: 0.5, description: "Addition, subtraction, multiplication, division" },
+          { id: 2, title: "Practice 2: Fractions & Decimals", lessons: 4, duration: 0.5, description: "Working with fractions and decimal operations" },
+          { id: 3, title: "Practice 3: Percentages", lessons: 4, duration: 0.5, description: "Percentage calculations and applications" },
+          { id: 4, title: "Practice 4: Ratios & Proportions", lessons: 4, duration: 0.5, description: "Ratio problems and proportional relationships" },
+          { id: 5, title: "Practice 5: Algebraic Expressions", lessons: 4, duration: 0.5, description: "Solving linear equations and expressions" },
+          { id: 6, title: "Practice 6: Word Problems", lessons: 4, duration: 0.5, description: "Real-world mathematical problem solving" },
+          { id: 7, title: "Practice 7: Measurement & Conversion", lessons: 4, duration: 0.5, description: "Units of measurement and conversions" },
+          { id: 8, title: "Practice 8: Geometry", lessons: 4, duration: 0.5, description: "Basic geometric concepts and calculations" },
+          { id: 9, title: "Practice 9: Data & Statistics", lessons: 4, duration: 0.5, description: "Interpreting charts, graphs, and statistics" },
+          { id: 10, title: "Practice 10: Comprehensive Review", lessons: 4, duration: 0.5, description: "Mixed practice covering all math topics" }
+        ],
+        features: [
+          "40 hours of focused math content",
+          "10 comprehensive practice sections",
+          "Step-by-step solution explanations",
+          "Progress tracking by topic",
+          "Timed practice tests",
+          "Formula reference sheets",
+          "Performance analytics",
+          "Mobile-friendly interface"
+        ]
       }
     ];
 
@@ -351,6 +389,97 @@ export class MemStorage implements IStorage {
             rationale: "Hypokalemia (potassium < 3.5 mEq/L) increases the risk of digoxin toxicity and is a contraindication to administration."
           }
         ]
+      },
+      // TEAS Mathematics Practice Quizzes
+      {
+        courseId: 4,
+        title: "TEAS Math Practice 1: Basic Arithmetic",
+        description: "Practice addition, subtraction, multiplication, and division problems",
+        timeLimit: 25,
+        questionCount: 15,
+        passingScore: 70,
+        questions: []
+      },
+      {
+        courseId: 4,
+        title: "TEAS Math Practice 2: Fractions & Decimals",
+        description: "Master fraction and decimal operations for the TEAS exam",
+        timeLimit: 25,
+        questionCount: 15,
+        passingScore: 70,
+        questions: []
+      },
+      {
+        courseId: 4,
+        title: "TEAS Math Practice 3: Percentages",
+        description: "Practice percentage calculations and real-world applications",
+        timeLimit: 25,
+        questionCount: 15,
+        passingScore: 70,
+        questions: []
+      },
+      {
+        courseId: 4,
+        title: "TEAS Math Practice 4: Ratios & Proportions",
+        description: "Solve ratio and proportion problems effectively",
+        timeLimit: 25,
+        questionCount: 15,
+        passingScore: 70,
+        questions: []
+      },
+      {
+        courseId: 4,
+        title: "TEAS Math Practice 5: Algebraic Expressions",
+        description: "Practice solving equations and working with algebraic expressions",
+        timeLimit: 30,
+        questionCount: 15,
+        passingScore: 70,
+        questions: []
+      },
+      {
+        courseId: 4,
+        title: "TEAS Math Practice 6: Word Problems",
+        description: "Apply mathematical concepts to real-world problem scenarios",
+        timeLimit: 35,
+        questionCount: 15,
+        passingScore: 70,
+        questions: []
+      },
+      {
+        courseId: 4,
+        title: "TEAS Math Practice 7: Measurement & Conversion",
+        description: "Master unit conversions and measurement problems",
+        timeLimit: 25,
+        questionCount: 15,
+        passingScore: 70,
+        questions: []
+      },
+      {
+        courseId: 4,
+        title: "TEAS Math Practice 8: Geometry",
+        description: "Practice geometric calculations and concepts",
+        timeLimit: 30,
+        questionCount: 15,
+        passingScore: 70,
+        questions: []
+      },
+      {
+        courseId: 4,
+        title: "TEAS Math Practice 9: Data & Statistics",
+        description: "Interpret charts, graphs, and statistical data",
+        timeLimit: 25,
+        questionCount: 15,
+        passingScore: 70,
+        questions: []
+      },
+      {
+        courseId: 4,
+        title: "TEAS Math Practice 10: Comprehensive Review",
+        description: "Mixed practice covering all TEAS mathematics topics",
+        timeLimit: 40,
+        questionCount: 20,
+        passingScore: 75,
+        questions: []
       }
     ];
 
