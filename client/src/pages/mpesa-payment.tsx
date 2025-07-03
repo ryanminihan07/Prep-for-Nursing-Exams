@@ -162,10 +162,10 @@ export default function MpesaPayment() {
           <p className="text-gray-600">
             Need help with payment? Contact us at{" "}
             <a 
-              href="mailto:support@nursingexamscentre.com" 
+              href="mailto:support@prepfornursingexams.com" 
               className="text-blue-600 hover:underline"
             >
-              support@nursingexamscentre.com
+              support@prepfornursingexams.com
             </a>
           </p>
         </div>

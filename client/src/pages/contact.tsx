@@ -181,7 +181,7 @@ export default function Contact() {
                   </div>
                   <div>
                     <h4 className="font-medium text-neutral-dark mb-1">Email</h4>
-                    <p className="text-gray-600">support@keystudy.com</p>
+                    <p className="text-gray-600">support@prepfornursingexams.com</p>
                   </div>
                 </div>
                 <div className="flex items-start">

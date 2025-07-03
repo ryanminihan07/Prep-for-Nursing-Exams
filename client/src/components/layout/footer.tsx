@@ -177,7 +177,7 @@ export default function Footer() {
               </div>
               <div>
                 <div className="text-sm text-gray-400">Email Us</div>
-                <div className="font-medium">support@nursingexamscentre.com</div>
+                <div className="font-medium">support@prepfornursingexams.com</div>
               </div>
             </div>
             <div className="flex items-center justify-center">
