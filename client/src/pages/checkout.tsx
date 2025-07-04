@@ -13,7 +13,7 @@ if (!import.meta.env.VITE_STRIPE_PUBLIC_KEY) {
 }
 const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLIC_KEY);
 
-const CheckoutForm = () => {
+const CheckoutForm = ({ courseData }: { courseData: any }) => {
   const stripe = useStripe();
   const elements = useElements();
   const { toast } = useToast();
@@ -52,41 +52,88 @@ const CheckoutForm = () => {
   }
 
   return (
-    <Card className="max-w-md mx-auto">
-      <CardHeader>
-        <CardTitle>Complete Your Purchase</CardTitle>
-      </CardHeader>
-      <CardContent>
-        <form onSubmit={handleSubmit} className="space-y-6">
-          <PaymentElement />
-          <Button 
-            type="submit" 
-            disabled={!stripe || isLoading}
-            className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
-          >
-            {isLoading ? "Processing..." : "Complete Payment"}
-          </Button>
-        </form>
-      </CardContent>
-    </Card>
+    <div className="max-w-2xl mx-auto space-y-6">
+      {/* Course Summary */}
+      <Card>
+        <CardHeader>
+          <CardTitle>Order Summary</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="flex justify-between items-center">
+            <div>
+              <h3 className="font-medium text-gray-900">{courseData?.title || 'Course'}</h3>
+              <p className="text-sm text-gray-500">Full access to all materials</p>
+            </div>
+            <div className="text-right">
+              <div className="text-lg font-bold text-gray-900">
+                ${courseData?.price || 0}
+              </div>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Payment Form */}
+      <Card>
+        <CardHeader>
+          <CardTitle>Payment Information</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <form onSubmit={handleSubmit} className="space-y-6">
+            <PaymentElement />
+            <Button 
+              type="submit" 
+              disabled={!stripe || isLoading}
+              className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
+            >
+              {isLoading ? "Processing..." : `Pay $${courseData?.price || 0}`}
+            </Button>
+          </form>
+        </CardContent>
+      </Card>
+    </div>
   );
 };
 
 export default function Checkout() {
   const [clientSecret, setClientSecret] = useState("");
-  const [amount, setAmount] = useState(49.99);
+  const [courseData, setCourseData] = useState<any>(null);
+  const { toast } = useToast();
 
   useEffect(() => {
-    // Create PaymentIntent as soon as the page loads
-    apiRequest("POST", "/api/create-payment-intent", { amount: amount })
+    // Get course data from sessionStorage
+    const storedCourseData = sessionStorage.getItem('checkout-course');
+    if (!storedCourseData) {
+      toast({
+        title: "No course selected",
+        description: "Please select a course to purchase.",
+        variant: "destructive",
+      });
+      window.location.href = '/courses';
+      return;
+    }
+
+    const course = JSON.parse(storedCourseData);
+    setCourseData(course);
+
+    // Create PaymentIntent with course data
+    apiRequest("POST", "/api/create-payment-intent", { 
+      amount: course.price,
+      courseId: course.id
+    })
       .then((res) => res.json())
       .then((data) => {
         setClientSecret(data.clientSecret);
       })
       .catch((error) => {
         console.error("Error creating payment intent:", error);
+        toast({
+          title: "Payment Error",
+          description: "Failed to initialize payment. Please try again.",
+          variant: "destructive",
+        });
       });
-  }, [amount]);
+  }, [toast]);
 
   if (!clientSecret) {
     return (
@@ -109,7 +156,7 @@ export default function Checkout() {
         
         {/* Make SURE to wrap the form in <Elements> which provides the stripe context. */}
         <Elements stripe={stripePromise} options={{ clientSecret }}>
-          <CheckoutForm />
+          <CheckoutForm courseData={courseData} />
         </Elements>
       </div>
     </div>

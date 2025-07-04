@@ -200,8 +200,20 @@ export default function CourseDetail() {
                   <p className="text-sm text-gray-600">Full access to all course materials</p>
                 </div>
                 
-                <Button className="w-full bg-medical-blue hover:bg-deep-blue mb-4" size="lg">
-                  Enroll Now
+                <Button 
+                  className="w-full bg-medical-blue hover:bg-deep-blue mb-2" 
+                  size="lg"
+                  onClick={() => {
+                    // Store course data for checkout
+                    sessionStorage.setItem('checkout-course', JSON.stringify({
+                      id: course.id,
+                      title: course.title,
+                      price: course.price / 100 // Convert from cents to dollars
+                    }));
+                    window.location.href = '/checkout';
+                  }}
+                >
+                  Pay with Card - {formatPrice(course.price)}
                 </Button>
                 <Button variant="outline" className="w-full border-medical-blue text-medical-blue hover:bg-medical-blue hover:text-white mb-6">
                   Start Free Trial
