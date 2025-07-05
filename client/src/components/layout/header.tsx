@@ -14,6 +14,33 @@ import {
   Target,
   Clock
 } from "lucide-react";
+
+// Medical Cross with Book Logo Component
+const MedicalBookLogo = ({ className = "w-8 h-8" }: { className?: string }) => {
+  return (
+    <svg 
+      className={className} 
+      viewBox="0 0 100 100" 
+      fill="none" 
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      {/* Book base */}
+      <rect x="20" y="30" width="60" height="45" fill="#3B82F6" rx="3"/>
+      <rect x="22" y="32" width="56" height="41" fill="#E5F3FF" rx="2"/>
+      
+      {/* Medical Cross on book */}
+      <rect x="46" y="40" width="8" height="25" fill="#3B82F6" rx="1"/>
+      <rect x="37" y="49" width="26" height="8" fill="#3B82F6" rx="1"/>
+      
+      {/* Pages effect */}
+      <rect x="25" y="27" width="50" height="3" fill="#10B981" rx="1"/>
+      <rect x="27" y="24" width="46" height="3" fill="#F59E0B" rx="1"/>
+      
+      {/* Book spine line */}
+      <rect x="49" y="32" width="2" height="41" fill="#2563EB" rx="1"/>
+    </svg>
+  );
+};
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import {
   DropdownMenu,
@@ -56,14 +83,14 @@ export default function Header() {
           <div className="flex items-center">
             <Link href="/">
               <div className="flex-shrink-0 flex items-center cursor-pointer group">
-                <div className="bg-gradient-to-br from-blue-600 to-purple-600 p-2 rounded-xl mr-3 group-hover:scale-105 transition-transform">
-                  <GraduationCap className="text-white text-xl" />
+                <div className="mr-3 group-hover:scale-105 transition-transform">
+                  <MedicalBookLogo className="w-12 h-12" />
                 </div>
                 <div>
                   <span className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-                    Nursing Exams Centre
+                    Prep for Nursing Exams
                   </span>
-                  <div className="text-xs text-gray-500 font-medium">NCLEX Success Platform</div>
+                  <div className="text-xs text-gray-500 font-medium">Your Path to NCLEX Success</div>
                 </div>
               </div>
             </Link>
@@ -183,14 +210,14 @@ export default function Header() {
                 <div className="flex flex-col space-y-6 mt-8">
                   {/* Mobile Logo */}
                   <div className="flex items-center pb-4 border-b">
-                    <div className="bg-gradient-to-br from-blue-600 to-purple-600 p-2 rounded-xl mr-3">
-                      <GraduationCap className="text-white text-lg" />
+                    <div className="mr-3">
+                      <MedicalBookLogo className="w-10 h-10" />
                     </div>
                     <div>
                       <span className="text-xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-                        KeyStudy
+                        Prep for Nursing Exams
                       </span>
-                      <div className="text-xs text-gray-500">NCLEX Success</div>
+                      <div className="text-xs text-gray-500">Your Path to Success</div>
                     </div>
                   </div>
 
