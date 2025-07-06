@@ -2,7 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import Stripe from "stripe";
 import { storage } from "./storage";
-import { createPaypalOrder, capturePaypalOrder, loadPaypalDefault } from "./paypal";
+// PayPal integration removed - using IntaSend instead
 import { createMpesaPayment, checkMpesaPaymentStatus, handleMpesaWebhook, getMpesaPaymentMethods } from "./intasend";
 
 import { insertCourseSchema, insertQuizSchema, insertEnrollmentSchema, insertQuizAttemptSchema } from "@shared/schema";
@@ -217,18 +217,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // PayPal payment routes
-  app.get("/paypal/setup", async (req, res) => {
-    await loadPaypalDefault(req, res);
+  // IntaSend payment routes (M-Pesa and other mobile money)
+  app.post("/api/intasend/payment", async (req, res) => {
+    await createMpesaPayment(req, res);
   });
 
-  app.post("/paypal/order", async (req, res) => {
-    // Request body should contain: { intent, amount, currency }
-    await createPaypalOrder(req, res);
+  app.get("/api/intasend/payment/:id/status", async (req, res) => {
+    await checkMpesaPaymentStatus(req, res);
   });
 
-  app.post("/paypal/order/:orderID/capture", async (req, res) => {
-    await capturePaypalOrder(req, res);
+  app.post("/api/intasend/webhook", async (req, res) => {
+    await handleMpesaWebhook(req, res);
+  });
+
+  app.get("/api/intasend/payment-methods", async (req, res) => {
+    await getMpesaPaymentMethods(req, res);
   });
 
   // Stripe payment routes

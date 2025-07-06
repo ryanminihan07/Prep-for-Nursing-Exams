@@ -35,10 +35,11 @@ The application follows a full-stack architecture with clear separation between 
 - **Quiz Attempts**: Student quiz results and performance analytics
 
 ### Payment Integration
-- **Primary Processor**: PayPal (optimized for Kenya/international markets)
-- **Currency Support**: USD pricing with international payment acceptance
-- **Integration**: PayPal Server SDK for secure order creation and capture
-- **Fallback**: Stripe integration available but PayPal is the preferred method
+- **Primary Processor**: IntaSend (optimized for Kenya/African markets)
+- **Mobile Money**: M-Pesa integration via IntaSend SDK for instant mobile payments
+- **International Cards**: Stripe integration for global credit/debit card processing
+- **Currency Support**: KES for M-Pesa, USD for international card payments
+- **Integration**: IntaSend Node.js SDK + Stripe for comprehensive payment coverage
 
 ### UI/UX Design
 - **Theme**: Medical blue (#3B82F6) with professional healthcare styling
@@ -50,7 +51,7 @@ The application follows a full-stack architecture with clear separation between 
 
 1. **User Registration/Login**: Session-based authentication with role assignment
 2. **Course Discovery**: Browse courses by category (NCLEX, TEAS, HESI)
-3. **Enrollment Process**: PayPal payment → course access → progress tracking
+3. **Enrollment Process**: IntaSend M-Pesa or Stripe card payment → course access → progress tracking
 4. **Learning Experience**: Course modules → practice quizzes → performance analytics
 5. **Progress Tracking**: Real-time progress updates with completion tracking
 
@@ -84,14 +85,22 @@ The application follows a full-stack architecture with clear separation between 
 ### Environment Variables Required
 ```
 DATABASE_URL=postgresql://...
-PAYPAL_CLIENT_ID=your_paypal_client_id
-PAYPAL_CLIENT_SECRET=your_paypal_client_secret
+STRIPE_SECRET_KEY=sk_...
+VITE_STRIPE_PUBLIC_KEY=pk_...
+INTASEND_TOKEN=your_intasend_secret_token
+INTASEND_PUBLIC_KEY=your_intasend_public_key
 ```
 
 ## Recent Changes
 ```
+- July 7, 2025: PayPal removed and replaced with IntaSend integration
+  * Removed all PayPal components and server routes
+  * Integrated IntaSend M-Pesa payment system as primary method
+  * Maintained Stripe for international card payments
+  * Updated payment pages to feature mobile money prominently
+  * Enhanced payment flow for African market optimization
 - June 26, 2025: Platform ready for production deployment
-  * PayPal payment integration completed with Live credentials
+  * Payment integration completed with Live credentials
   * Google Analytics tracking implemented for all key events
   * Contact information updated with real business details
   * All placeholder data replaced with production-ready content

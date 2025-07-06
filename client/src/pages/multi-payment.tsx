@@ -3,9 +3,9 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
-import { FaPaypal, FaShieldAlt, FaLock } from "react-icons/fa";
+import { FaShieldAlt, FaLock, FaMobileAlt } from "react-icons/fa";
 import { SiVisa, SiMastercard, SiAmericanexpress } from "react-icons/si";
-import PayPalButton from "@/components/PayPalButton";
+import IntaSendButton from "@/components/IntaSendButton";
 import { useToast } from "@/hooks/use-toast";
 
 export default function MultiPayment() {
@@ -27,7 +27,7 @@ export default function MultiPayment() {
             Complete Your Purchase
           </h1>
           <p className="text-xl text-gray-600 dark:text-gray-300">
-            Secure payment powered by PayPal
+            Secure payment powered by IntaSend & Stripe
           </p>
         </div>
 
@@ -90,32 +90,43 @@ export default function MultiPayment() {
             <Card className="shadow-lg border-0 bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm">
               <CardHeader>
                 <CardTitle className="flex items-center space-x-2">
-                  <FaPaypal className="h-5 w-5 text-blue-600" />
+                  <FaMobileAlt className="h-5 w-5 text-green-600" />
                   <span>Payment Information</span>
                   <Badge variant="secondary" className="ml-2">Secure</Badge>
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="space-y-6">
-                  {/* PayPal Payment Section */}
+                  {/* IntaSend M-Pesa Payment Section */}
                   <div className="text-center space-y-4">
-                    <div className="p-6 border-2 border-blue-200 dark:border-blue-800 rounded-lg bg-blue-50 dark:bg-blue-900/20">
-                      <FaPaypal className="h-12 w-12 text-blue-600 mx-auto mb-4" />
+                    <div className="p-6 border-2 border-green-200 dark:border-green-800 rounded-lg bg-green-50 dark:bg-green-900/20">
+                      <FaMobileAlt className="h-12 w-12 text-green-600 mx-auto mb-4" />
                       <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
-                        Pay with PayPal
+                        Pay with M-Pesa
                       </h3>
                       <p className="text-sm text-gray-600 dark:text-gray-300 mb-4">
-                        Use your PayPal account or pay with credit/debit card
+                        Secure mobile money payment - Kenya's most trusted payment method
                       </p>
                       
                       <div className="flex justify-center">
-                        <div className="paypal-button-container">
-                          <PayPalButton
-                            amount={amount.toString()}
-                            currency="USD"
-                            intent="CAPTURE"
-                          />
-                        </div>
+                        <IntaSendButton
+                          amount={amount}
+                          currency="KES"
+                          description={`NEC Access - $${amount}`}
+                          onSuccess={(data) => {
+                            toast({
+                              title: "Payment Successful!",
+                              description: "Welcome to Nursing Exams Centre",
+                            });
+                          }}
+                          onError={(error) => {
+                            toast({
+                              title: "Payment Failed",
+                              description: "Please try again or contact support",
+                              variant: "destructive",
+                            });
+                          }}
+                        />
                       </div>
                     </div>
                   </div>
@@ -123,10 +134,10 @@ export default function MultiPayment() {
                   {/* Payment Options */}
                   <div className="space-y-3">
                     <div className="flex items-center space-x-3 p-3 border rounded-lg bg-gray-50 dark:bg-gray-800">
-                      <FaPaypal className="h-5 w-5 text-blue-600" />
+                      <FaMobileAlt className="h-5 w-5 text-green-600" />
                       <div>
-                        <p className="font-medium text-gray-900 dark:text-white">PayPal Account</p>
-                        <p className="text-sm text-gray-600 dark:text-gray-300">Login to your existing PayPal account</p>
+                        <p className="font-medium text-gray-900 dark:text-white">M-Pesa Mobile Money</p>
+                        <p className="text-sm text-gray-600 dark:text-gray-300">Pay using your mobile phone - no card needed</p>
                       </div>
                     </div>
                     
@@ -134,7 +145,7 @@ export default function MultiPayment() {
                       <SiVisa className="h-5 w-8 text-blue-600" />
                       <div>
                         <p className="font-medium text-gray-900 dark:text-white">Credit/Debit Card</p>
-                        <p className="text-sm text-gray-600 dark:text-gray-300">Pay without a PayPal account</p>
+                        <p className="text-sm text-gray-600 dark:text-gray-300">Secure card payment via Stripe</p>
                       </div>
                     </div>
                   </div>

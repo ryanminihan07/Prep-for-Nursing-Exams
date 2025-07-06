@@ -4,12 +4,11 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Smartphone, CreditCard } from "lucide-react";
 import IntaSendButton from "@/components/IntaSendButton";
-import PayPalButton from "@/components/PayPalButton";
 import { trackPaymentSuccess } from "@/lib/analytics";
 
 export default function MpesaPayment() {
   const [, navigate] = useLocation();
-  const [selectedMethod, setSelectedMethod] = useState<'mpesa' | 'paypal'>('mpesa');
+  const [selectedMethod, setSelectedMethod] = useState<'mpesa' | 'card'>('mpesa');
   const [courseId, setCourseId] = useState<string>("");
   const [courseName, setCourseName] = useState<string>("");
 
@@ -79,12 +78,12 @@ export default function MpesaPayment() {
               </Button>
               
               <Button
-                variant={selectedMethod === 'paypal' ? 'default' : 'outline'}
-                onClick={() => setSelectedMethod('paypal')}
+                variant={selectedMethod === 'card' ? 'default' : 'outline'}
+                onClick={() => setSelectedMethod('card')}
                 className="h-16 flex-col"
               >
                 <CreditCard className="h-6 w-6 mb-2" />
-                <span>PayPal</span>
+                <span>Credit Card</span>
                 <span className="text-sm opacity-70">USD ${coursePrice}</span>
               </Button>
             </div>
@@ -107,7 +106,7 @@ export default function MpesaPayment() {
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <CreditCard className="h-5 w-5 text-blue-600" />
-                    Pay with PayPal
+                    Pay with Credit Card
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
@@ -119,11 +118,19 @@ export default function MpesaPayment() {
                     <div className="text-sm text-gray-600 mt-1">{courseName}</div>
                   </div>
                   
-                  <PayPalButton
-                    amount={coursePrice.toString()}
-                    currency="USD"
-                    intent="CAPTURE"
-                  />
+                  <Button 
+                    className="w-full bg-blue-600 hover:bg-blue-700" 
+                    onClick={() => {
+                      // Store course data for Stripe checkout
+                      const courseData = sessionStorage.getItem('mpesa-course') || sessionStorage.getItem('checkout-course');
+                      if (courseData) {
+                        sessionStorage.setItem('checkout-course', courseData);
+                      }
+                      window.location.href = '/checkout';
+                    }}
+                  >
+                    Continue to Card Payment
+                  </Button>
                 </CardContent>
               </Card>
             </div>
@@ -145,12 +152,12 @@ export default function MpesaPayment() {
                 </ul>
               </div>
               <div>
-                <h4 className="font-medium text-gray-900">PayPal</h4>
+                <h4 className="font-medium text-gray-900">Credit Cards (Stripe)</h4>
                 <ul className="list-disc list-inside space-y-1">
                   <li>International payment accepted</li>
-                  <li>Credit/debit card support</li>
-                  <li>Buyer protection included</li>
-                  <li>Secure encryption</li>
+                  <li>Visa, Mastercard, Amex support</li>
+                  <li>3D Secure authentication</li>
+                  <li>Bank-level encryption</li>
                 </ul>
               </div>
             </div>

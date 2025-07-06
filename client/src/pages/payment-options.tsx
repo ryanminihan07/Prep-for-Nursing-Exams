@@ -6,24 +6,24 @@ import { CreditCard, Smartphone, Building2, Globe, DollarSign, Shield } from "lu
 export default function PaymentOptions() {
   const paymentMethods = [
     {
-      name: "PayPal",
-      description: "Most widely accepted digital wallet worldwide",
-      icon: Globe,
-      features: ["One-click payments", "Buyer protection", "No card details needed", "Global reach"],
+      name: "IntaSend (M-Pesa)",
+      description: "Kenya's leading mobile money payment solution",
+      icon: Smartphone,
+      features: ["Mobile money payments", "No card needed", "Instant transactions", "Kenya optimized"],
+      integration: "Easy",
+      fees: "1.5% + KES 10",
+      supported: true,
+      color: "green"
+    },
+    {
+      name: "Stripe Cards",
+      description: "Secure credit and debit card processing",
+      icon: CreditCard,
+      features: ["Global card acceptance", "3D Secure", "Instant processing", "Multiple currencies"],
       integration: "Easy",
       fees: "2.9% + $0.30",
       supported: true,
       color: "blue"
-    },
-    {
-      name: "Apple Pay",
-      description: "Seamless payments for iOS users",
-      icon: Smartphone,
-      features: ["Touch/Face ID authentication", "No card storage", "iOS native", "Instant checkout"],
-      integration: "Medium",
-      fees: "Same as card processor",
-      supported: false,
-      color: "gray"
     },
     {
       name: "Google Pay", 
