@@ -20,100 +20,93 @@ export default function HeaderNaxlex() {
   };
 
   return (
-    <nav className="bg-white shadow-lg border-b border-gray-100 sticky top-0 z-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-20">
-          {/* Logo */}
-          <div className="flex items-center">
-            <Link href="/">
-              <div className="flex-shrink-0 flex items-center cursor-pointer group">
-                <div className="bg-gradient-to-br from-blue-600 to-purple-600 p-2 rounded-xl mr-3 group-hover:scale-105 transition-transform">
-                  <GraduationCap className="text-white text-xl" />
+    <div className="sticky top-0 z-50">
+      {/* Top Navigation Bar - Dark like Naxlex */}
+      <div className="bg-slate-800 text-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-12">
+            {/* Logo */}
+            <div className="flex items-center">
+              <Link href="/">
+                <div className="flex items-center cursor-pointer group">
+                  <div className="bg-white p-1.5 rounded-lg mr-3 group-hover:scale-105 transition-transform">
+                    <GraduationCap className="text-slate-800 text-lg" />
+                  </div>
+                  <span className="text-xl font-bold text-white">Naxlex</span>
                 </div>
-                <div>
-                  <span className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">NEC</span>
-                  <div className="text-xs text-gray-500 font-medium">TEAS 7, HESI A2, NCLEX</div>
-                </div>
-              </div>
-            </Link>
-          </div>
+              </Link>
+            </div>
 
-          {/* Mobile menu button */}
-          <div className="lg:hidden">
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2"
-            >
-              <Menu className="h-6 w-6" />
-            </Button>
-          </div>
-
-          {/* Desktop Navigation - Exact Naxlex Structure */}
-          <div className="hidden lg:flex items-center space-x-8">
-            <Link href="/">
-              <Button 
-                variant="ghost" 
-                className={`font-medium transition-colors ${
+            {/* Desktop Navigation - Exact Naxlex Style */}
+            <div className="hidden lg:flex items-center space-x-8">
+              <Link href="/">
+                <span className={`font-medium transition-colors cursor-pointer ${
                   isActive("/") 
-                    ? "text-blue-600 bg-blue-50" 
-                    : "text-gray-700 hover:text-blue-600"
-                }`}
-              >
-                HOME
-              </Button>
-            </Link>
+                    ? "text-yellow-400 border-b-2 border-yellow-400 pb-1" 
+                    : "text-white hover:text-yellow-400"
+                }`}>
+                  Home
+                </span>
+              </Link>
 
-            <Link href="/teas-test-prep">
-              <Button 
-                variant="ghost" 
-                className={`font-medium transition-colors ${
+              <Link href="/teas-test-prep">
+                <span className={`font-medium transition-colors cursor-pointer ${
                   isActive("/teas-test-prep") 
-                    ? "text-blue-600 bg-blue-50" 
-                    : "text-gray-700 hover:text-blue-600"
-                }`}
-              >
-                TEAS
-              </Button>
-            </Link>
+                    ? "text-yellow-400 border-b-2 border-yellow-400 pb-1" 
+                    : "text-white hover:text-yellow-400"
+                }`}>
+                  TEAS
+                </span>
+              </Link>
 
-            <Link href="/ngn-nclex-rn">
-              <Button 
-                variant="ghost" 
-                className={`font-medium transition-colors ${
+              <Link href="/ngn-nclex-rn">
+                <span className={`font-medium transition-colors cursor-pointer ${
                   isActive("/ngn-nclex-rn") 
-                    ? "text-blue-600 bg-blue-50" 
-                    : "text-gray-700 hover:text-blue-600"
-                }`}
-              >
-                NCLEX
-              </Button>
-            </Link>
+                    ? "text-yellow-400 border-b-2 border-yellow-400 pb-1" 
+                    : "text-white hover:text-yellow-400"
+                }`}>
+                  NCLEX
+                </span>
+              </Link>
 
-            <Link href="/hesi-test-prep">
-              <Button 
-                variant="ghost" 
-                className={`font-medium transition-colors ${
+              <Link href="/hesi-test-prep">
+                <span className={`font-medium transition-colors cursor-pointer ${
                   isActive("/hesi-test-prep") 
-                    ? "text-blue-600 bg-blue-50" 
-                    : "text-gray-700 hover:text-blue-600"
-                }`}
+                    ? "text-yellow-400 border-b-2 border-yellow-400 pb-1" 
+                    : "text-white hover:text-yellow-400"
+                }`}>
+                  HESI A2
+                </span>
+              </Link>
+            </div>
+
+            {/* Mobile menu button */}
+            <div className="lg:hidden">
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                className="p-2 text-white hover:bg-slate-700"
               >
-                HESI A2
+                <Menu className="h-6 w-6" />
               </Button>
-            </Link>
+            </div>
+          </div>
+        </div>
+      </div>
 
-
-
+      {/* Secondary bar for register/login buttons */}
+      <div className="bg-white border-b border-gray-200 shadow-sm">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-end items-center h-12 space-x-4">
             {/* Register Dropdown */}
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button 
-                  className="bg-red-600 hover:bg-red-700 text-white font-medium px-6 py-2 border border-red-600 rounded flex items-center gap-1"
+                  className="bg-red-600 hover:bg-red-700 text-white font-medium px-4 py-1.5 text-sm border border-red-600 rounded flex items-center gap-1"
                 >
                   Register
-                  <ChevronDown className="h-4 w-4" />
+                  <ChevronDown className="h-3 w-3" />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent className="w-48">
@@ -133,12 +126,13 @@ export default function HeaderNaxlex() {
             {/* Login Button */}
             <Button 
               variant="outline"
-              className="border-blue-600 text-blue-600 hover:bg-blue-50 font-medium px-6 py-2"
+              className="border-blue-600 text-blue-600 hover:bg-blue-50 font-medium px-4 py-1.5 text-sm"
             >
               <Link href="/login">Login</Link>
             </Button>
           </div>
         </div>
+      </div>
 
         {/* Mobile menu */}
         {mobileMenuOpen && (
@@ -163,7 +157,6 @@ export default function HeaderNaxlex() {
                 HESI A2
               </Button>
             </Link>
-
             <div className="pt-4 space-y-2">
               <Link href="/register">
                 <Button className="w-full bg-red-600 hover:bg-red-700 text-white">
@@ -178,7 +171,6 @@ export default function HeaderNaxlex() {
             </div>
           </div>
         )}
-      </div>
-    </nav>
+    </div>
   );
 }
