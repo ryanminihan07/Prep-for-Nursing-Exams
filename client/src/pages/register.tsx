@@ -146,7 +146,7 @@ export default function Register() {
                     </SelectTrigger>
                     <SelectContent className="max-h-[200px]">
                       <SelectItem value="+1">🇺🇸 +1</SelectItem>
-                      <SelectItem value="+1">🇨🇦 +1</SelectItem>
+                      <SelectItem value="+1-ca">🇨🇦 +1</SelectItem>
                       <SelectItem value="+44">🇬🇧 +44</SelectItem>
                       <SelectItem value="+254">🇰🇪 +254</SelectItem>
                       <SelectItem value="+234">🇳🇬 +234</SelectItem>

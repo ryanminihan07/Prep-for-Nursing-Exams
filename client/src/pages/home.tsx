@@ -60,15 +60,7 @@ export default function Home() {
       color: "from-purple-500 to-blue-600",
       href: "/hesi-test-prep"
     },
-    {
-      icon: FileText,
-      title: "Nursing School Exams",
-      description: "Excel in all your nursing school exams with our comprehensive question banks",
-      students: "100,000+",
-      badge: null,
-      color: "from-blue-500 to-green-600",
-      href: "/nursing-school-exams"
-    }
+
   ];
 
   const features = [

@@ -22,7 +22,7 @@ import NotFound from "@/pages/not-found";
 import TeasTestPrep from "@/pages/teas-test-prep";
 import NgnNclexRn from "@/pages/ngn-nclex-rn";
 import HesiTestPrep from "@/pages/hesi-test-prep";
-import NursingSchoolExams from "@/pages/nursing-school-exams";
+
 import Checkout from "@/pages/checkout";
 import Subscribe from "@/pages/subscribe";
 import MultiPayment from "@/pages/multi-payment";
@@ -60,7 +60,7 @@ function Router() {
           <Route path="/teas-test-prep" component={TeasTestPrep} />
           <Route path="/ngn-nclex-rn" component={NgnNclexRn} />
           <Route path="/hesi-test-prep" component={HesiTestPrep} />
-          <Route path="/nursing-school-exams" component={NursingSchoolExams} />
+
           <Route path="/checkout" component={Checkout} />
           <Route path="/subscribe" component={Subscribe} />
           <Route path="/payment" component={MultiPayment} />

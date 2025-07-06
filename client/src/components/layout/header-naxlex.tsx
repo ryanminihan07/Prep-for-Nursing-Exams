@@ -32,7 +32,7 @@ export default function HeaderNaxlex() {
                 </div>
                 <div>
                   <span className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">NEC</span>
-                  <div className="text-xs text-gray-500 font-medium">TEAS 7, HESI A2, NCLEX, NURSING TEST BANKS</div>
+                  <div className="text-xs text-gray-500 font-medium">TEAS 7, HESI A2, NCLEX</div>
                 </div>
               </div>
             </Link>
@@ -104,27 +104,7 @@ export default function HeaderNaxlex() {
               </Button>
             </Link>
 
-            <a href="/nursing-school-exams" target="_blank" rel="noopener noreferrer">
-              <Button 
-                variant="ghost" 
-                className="text-gray-700 hover:text-blue-600 font-medium"
-              >
-                Nursing School Exams
-              </Button>
-            </a>
 
-            <Link href="/blog">
-              <Button 
-                variant="ghost" 
-                className={`font-medium transition-colors ${
-                  isActive("/blog") 
-                    ? "text-blue-600 bg-blue-50" 
-                    : "text-gray-700 hover:text-blue-600"
-                }`}
-              >
-                Study Guides
-              </Button>
-            </Link>
 
             {/* Register Dropdown */}
             <DropdownMenu>
@@ -145,11 +125,6 @@ export default function HeaderNaxlex() {
                 <DropdownMenuItem asChild>
                   <Link href="/register?exam=nclex" className="w-full">
                     NCLEX
-                  </Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <Link href="/register?exam=nursing-school" className="w-full">
-                    Nursing School
                   </Link>
                 </DropdownMenuItem>
               </DropdownMenuContent>
@@ -188,11 +163,7 @@ export default function HeaderNaxlex() {
                 HESI A2
               </Button>
             </Link>
-            <a href="/nursing-school-exams" target="_blank" rel="noopener noreferrer">
-              <Button variant="ghost" className="w-full justify-start text-left">
-                Nursing School Exams
-              </Button>
-            </a>
+
             <div className="pt-4 space-y-2">
               <Link href="/register">
                 <Button className="w-full bg-red-600 hover:bg-red-700 text-white">
