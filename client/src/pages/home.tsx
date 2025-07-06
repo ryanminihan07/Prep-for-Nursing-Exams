@@ -343,6 +343,101 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Pricing Section */}
+      <section className="py-20 bg-slate-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
+              Simple Pricing, Complete Access
+            </h2>
+            <p className="text-xl text-gray-400">
+              Choose the plan that fits your timeline. Every plan includes full access to all exams.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            {/* 1 Month Plan */}
+            <Card className="bg-slate-700 border-slate-600">
+              <CardHeader className="text-center">
+                <CardTitle className="text-2xl text-white">1 Month Access</CardTitle>
+                <Badge variant="outline" className="text-teal-400 border-teal-400 mt-2">
+                  30 Days
+                </Badge>
+              </CardHeader>
+              <CardContent className="text-center">
+                <div className="mb-6">
+                  <span className="text-4xl font-bold text-white">$39</span>
+                  <span className="text-gray-500 line-through ml-2">$59</span>
+                </div>
+                <p className="text-gray-400 mb-6">Perfect for focused exam preparation</p>
+                <Link href="/register?package=1-month" className="block">
+                  <Button className="w-full bg-teal-600 hover:bg-teal-700 text-white">
+                    Get 1 Month of Access
+                  </Button>
+                </Link>
+              </CardContent>
+            </Card>
+
+            {/* 3 Month Plan - Most Popular */}
+            <Card className="bg-slate-700 border-slate-600 relative ring-2 ring-yellow-400">
+              <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                <Badge className="bg-yellow-400 text-slate-900 px-4 py-1">
+                  MOST POPULAR
+                </Badge>
+              </div>
+              <CardHeader className="text-center pt-8">
+                <CardTitle className="text-2xl text-white">3 Months Access</CardTitle>
+                <Badge variant="outline" className="text-teal-400 border-teal-400 mt-2">
+                  90 Days
+                </Badge>
+              </CardHeader>
+              <CardContent className="text-center">
+                <div className="mb-6">
+                  <span className="text-4xl font-bold text-white">$79</span>
+                  <span className="text-gray-500 line-through ml-2">$129</span>
+                </div>
+                <p className="text-gray-400 mb-6">Most popular choice for comprehensive prep</p>
+                <Link href="/register?package=3-month" className="block">
+                  <Button className="w-full bg-blue-600 hover:bg-blue-700 text-white">
+                    Get 3 Months of Access
+                  </Button>
+                </Link>
+              </CardContent>
+            </Card>
+
+            {/* 6 Month Plan */}
+            <Card className="bg-slate-700 border-slate-600">
+              <CardHeader className="text-center">
+                <CardTitle className="text-2xl text-white">6 Months Access</CardTitle>
+                <Badge variant="outline" className="text-teal-400 border-teal-400 mt-2">
+                  180 Days
+                </Badge>
+              </CardHeader>
+              <CardContent className="text-center">
+                <div className="mb-6">
+                  <span className="text-4xl font-bold text-white">$129</span>
+                  <span className="text-gray-500 line-through ml-2">$249</span>
+                </div>
+                <p className="text-gray-400 mb-6">Best value for nursing program students</p>
+                <Link href="/register?package=6-month" className="block">
+                  <Button className="w-full bg-purple-600 hover:bg-purple-700 text-white">
+                    Get 6 Months of Access
+                  </Button>
+                </Link>
+              </CardContent>
+            </Card>
+          </div>
+
+          <div className="text-center mt-8">
+            <Link href="/packages">
+              <Button variant="link" className="text-teal-400 hover:text-teal-300">
+                View detailed features and FAQs →
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* CTA Section */}
       <section className="py-20 bg-gradient-to-r from-teal-600 to-blue-600">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">

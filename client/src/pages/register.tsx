@@ -28,20 +28,26 @@ export default function Register() {
   const [courseData, setCourseData] = useState<{id: string, title: string, price: number} | null>(null);
   const { toast } = useToast();
 
+  // Package information
+  const packageInfo = {
+    '1-month': { name: '1 Month Access', price: 39, duration: '30 days' },
+    '3-month': { name: '3 Months Access', price: 79, duration: '90 days' },
+    '6-month': { name: '6 Months Access', price: 129, duration: '180 days' }
+  };
+
   useEffect(() => {
-    // Get course data from URL parameters
+    // Get package data from URL parameters
     const urlParams = new URLSearchParams(window.location.search);
-    const courseId = urlParams.get('courseId');
-    const courseTitle = urlParams.get('courseTitle');
-    const coursePrice = urlParams.get('coursePrice');
+    const packageType = urlParams.get('package') || '3-month';
+    const examType = urlParams.get('exam') || 'all';
     
-    if (courseId && courseTitle && coursePrice) {
-      setCourseData({
-        id: courseId,
-        title: decodeURIComponent(courseTitle),
-        price: parseFloat(coursePrice)
-      });
-    }
+    const selectedPackage = packageInfo[packageType as keyof typeof packageInfo] || packageInfo['3-month'];
+    
+    setCourseData({
+      id: packageType,
+      title: `${selectedPackage.name} - ${examType === 'nclex' ? 'NCLEX' : examType === 'teas-hesi' ? 'TEAS & HESI' : 'All Exams'}`,
+      price: selectedPackage.price
+    });
   }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {

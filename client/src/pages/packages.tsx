@@ -1,371 +1,353 @@
-import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent } from "@/components/ui/card";
-import PackageCard from "@/components/PackageCard";
-import { 
-  BookOpen, 
-  GraduationCap, 
-  Stethoscope, 
-  Heart, 
-  Brain, 
-  Pill, 
-  Activity,
-  Clock,
-  Users,
-  Star,
-  TrendingUp
-} from "lucide-react";
-import type { Course } from "@shared/schema";
-
-// Test bank packages data
-const testBankPackages = [
-  {
-    id: "hesi-a2",
-    title: "HESI A2",
-    description: "Get fully prepared for the HESI A2 exam with our comprehensive study materials.",
-    features: [
-      "Get fully prepared for the HESI A2 exam with our comprehensive study materials.",
-      "Engage in interactive learning modules designed to enhance understanding and retention.",
-      "Cover all essential topics required for the HESI A2 exam, ensuring no gaps in knowledge."
-    ],
-    testimonial: {
-      name: "Ann Romin",
-      role: "Nurse",
-      rating: 5,
-      comment: "naxlex.com truly helped me conquer the HESI A2 exam! Got tailored study materials."
-    },
-    price: 4999,
-    originalPrice: 7999,
-    popular: true,
-    type: "test-bank"
-  },
-  {
-    id: "nclex-rn",
-    title: "NCLEX-RN",
-    description: "Complete NCLEX-RN preparation with comprehensive practice questions and detailed explanations.",
-    features: [
-      "Over 3,000 practice questions covering all NCLEX-RN categories",
-      "Detailed explanations for every answer with nursing rationales",
-      "Adaptive testing technology that mimics the real NCLEX-RN exam",
-      "Performance tracking and personalized study recommendations"
-    ],
-    testimonial: {
-      name: "Sarah Johnson",
-      role: "RN Graduate",
-      rating: 5,
-      comment: "Passed my NCLEX-RN on the first try! The practice questions were spot on."
-    },
-    price: 5999,
-    originalPrice: 8999,
-    type: "test-bank"
-  },
-  {
-    id: "teas",
-    title: "TEAS",
-    description: "Complete TEAS exam preparation covering all four subject areas with practice tests.",
-    features: [
-      "Comprehensive coverage of Reading, Math, Science, and English sections",
-      "Multiple full-length practice tests with detailed scoring",
-      "Subject-specific study guides and review materials",
-      "Time management strategies and test-taking tips"
-    ],
-    testimonial: {
-      name: "Jennifer Adams",
-      role: "Pre-Nursing Student",
-      rating: 5,
-      comment: "Scored in the 90th percentile thanks to these amazing TEAS prep materials!"
-    },
-    price: 2999,
-    originalPrice: 4499,
-    type: "test-bank"
-  }
-];
+import { CheckCircle, X, Star, Clock, Users, BookOpen, Award, TrendingUp, Zap, Crown } from "lucide-react";
 
 export default function Packages() {
-  const [selectedCategory, setSelectedCategory] = useState("all");
-
-  const { data: courses = [], isLoading } = useQuery<Course[]>({
-    queryKey: ["/api/courses"],
-  });
-
-  const getIconByType = (type: string, category?: string) => {
-    if (type === "test-bank") {
-      switch (category?.toLowerCase()) {
-        case 'hesi-a2': return <GraduationCap className="h-16 w-16 mx-auto mb-2 text-white" />;
-        case 'nclex-rn': case 'nclex-pn': return <Stethoscope className="h-16 w-16 mx-auto mb-2 text-white" />;
-        case 'teas': return <BookOpen className="h-16 w-16 mx-auto mb-2 text-white" />;
-        default: return <Activity className="h-16 w-16 mx-auto mb-2 text-white" />;
-      }
-    } else {
-      switch (category?.toLowerCase()) {
-        case 'nclex': return <Stethoscope className="h-16 w-16 mx-auto mb-2 text-white" />;
-        case 'fundamentals': return <BookOpen className="h-16 w-16 mx-auto mb-2 text-white" />;
-        case 'medical surgical': return <Heart className="h-16 w-16 mx-auto mb-2 text-white" />;
-        case 'mental health': return <Brain className="h-16 w-16 mx-auto mb-2 text-white" />;
-        default: return <BookOpen className="h-16 w-16 mx-auto mb-2 text-white" />;
-      }
+  const packages = [
+    {
+      id: "1-month",
+      title: "1 Month Access",
+      duration: "30 Days",
+      description: "Perfect for focused exam preparation",
+      price: 39,
+      originalPrice: 59,
+      popular: false,
+      features: [
+        "Full access to all TEAS, HESI & NCLEX questions",
+        "5,000+ practice questions with rationales",
+        "Unlimited practice tests",
+        "Performance analytics & progress tracking",
+        "Mobile app access",
+        "Email support"
+      ],
+      color: "bg-teal-600",
+      buttonText: "Get 1 Month of Access"
+    },
+    {
+      id: "3-month",
+      title: "3 Months Access",
+      duration: "90 Days",
+      description: "Most popular choice for comprehensive preparation",
+      price: 79,
+      originalPrice: 129,
+      popular: true,
+      features: [
+        "Everything in 1 Month plan",
+        "Extended 90-day access",
+        "Priority email support",
+        "Study schedule planner",
+        "Downloadable study guides",
+        "Weekly progress reports",
+        "Access to new question updates"
+      ],
+      color: "bg-blue-600",
+      buttonText: "Get 3 Months of Access"
+    },
+    {
+      id: "6-month",
+      title: "6 Months Access",
+      duration: "180 Days",
+      description: "Best value for nursing program students",
+      price: 129,
+      originalPrice: 249,
+      popular: false,
+      features: [
+        "Everything in 3 Month plan",
+        "Extended 180-day access",
+        "24/7 priority support",
+        "1-on-1 study planning session",
+        "Early access to new features",
+        "Exclusive webinars & workshops",
+        "Success guarantee",
+        "Free access extensions for retakes"
+      ],
+      color: "bg-purple-600",
+      buttonText: "Get 6 Months of Access"
     }
-  };
+  ];
 
-  const getGradientColors = (type: string, category?: string) => {
-    if (type === "test-bank") {
-      switch (category?.toLowerCase()) {
-        case 'hesi-a2': return { from: 'purple-400', to: 'purple-600' };
-        case 'nclex-rn': return { from: 'blue-500', to: 'blue-700' };
-        case 'teas': return { from: 'green-400', to: 'green-600' };
-        default: return { from: 'blue-400', to: 'blue-600' };
-      }
-    } else {
-      switch (category?.toLowerCase()) {
-        case 'nclex': return { from: 'blue-500', to: 'blue-700' };
-        case 'fundamentals': return { from: 'green-400', to: 'green-600' };
-        case 'medical surgical': return { from: 'red-400', to: 'red-600' };
-        case 'mental health': return { from: 'purple-400', to: 'purple-600' };
-        default: return { from: 'blue-400', to: 'blue-600' };
-      }
-    }
-  };
-
-  const filteredCourses = courses.filter(course => {
-    if (selectedCategory === "all") return true;
-    return course.category.toLowerCase().includes(selectedCategory.toLowerCase());
-  });
-
-  const filteredTestBanks = testBankPackages.filter(pkg => {
-    if (selectedCategory === "all") return true;
-    return pkg.id.toLowerCase().includes(selectedCategory.toLowerCase());
-  });
+  const examFeatures = [
+    { exam: "TEAS 7", questions: "2,300+", topics: "Math, Reading, Science, English" },
+    { exam: "HESI A2", questions: "2,500+", topics: "All 9 subjects including A&P" },
+    { exam: "NCLEX-RN", questions: "3,000+", topics: "NGN questions & Clinical Judgment" }
+  ];
 
   return (
-    <div className="container mx-auto px-4 py-8">
-      {/* Header */}
-      <div className="text-center mb-12">
-        <h1 className="text-4xl font-bold mb-4">Nursing Education Packages</h1>
-        <p className="text-lg text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
-          Choose from our comprehensive collection of nursing courses and test preparation materials. 
-          Everything you need to succeed in your nursing education and career.
-        </p>
-      </div>
-
-      {/* Package Categories */}
-      <Tabs value={selectedCategory} onValueChange={setSelectedCategory} className="w-full mb-12">
-        <TabsList className="grid w-full grid-cols-5 h-auto p-1 bg-gray-100 dark:bg-gray-800">
-          <TabsTrigger
-            value="all"
-            className={`px-4 py-3 text-sm font-medium rounded-md transition-all ${
-              selectedCategory === "all"
-                ? "bg-blue-500 text-white shadow-sm"
-                : "text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100"
-            }`}
-          >
-            All Packages
-          </TabsTrigger>
-          <TabsTrigger
-            value="nclex"
-            className={`px-4 py-3 text-sm font-medium rounded-md transition-all ${
-              selectedCategory === "nclex"
-                ? "bg-blue-500 text-white shadow-sm"
-                : "text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100"
-            }`}
-          >
-            NCLEX Prep
-          </TabsTrigger>
-          <TabsTrigger
-            value="hesi"
-            className={`px-4 py-3 text-sm font-medium rounded-md transition-all ${
-              selectedCategory === "hesi"
-                ? "bg-blue-500 text-white shadow-sm"
-                : "text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100"
-            }`}
-          >
-            HESI
-          </TabsTrigger>
-          <TabsTrigger
-            value="teas"
-            className={`px-4 py-3 text-sm font-medium rounded-md transition-all ${
-              selectedCategory === "teas"
-                ? "bg-blue-500 text-white shadow-sm"
-                : "text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100"
-            }`}
-          >
-            TEAS
-          </TabsTrigger>
-          <TabsTrigger
-            value="fundamentals"
-            className={`px-4 py-3 text-sm font-medium rounded-md transition-all ${
-              selectedCategory === "fundamentals"
-                ? "bg-blue-500 text-white shadow-sm"
-                : "text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100"
-            }`}
-          >
-            Courses
-          </TabsTrigger>
-        </TabsList>
-      </Tabs>
-
-      {/* Test Banks Section */}
-      {(selectedCategory === "all" || selectedCategory === "nclex" || selectedCategory === "hesi" || selectedCategory === "teas") && (
-        <div className="mb-16">
-          <div className="flex items-center justify-between mb-8">
-            <div>
-              <h2 className="text-2xl font-bold mb-2">Test Banks & Exam Prep</h2>
-              <p className="text-gray-600 dark:text-gray-400">
-                Comprehensive test preparation materials with thousands of practice questions
-              </p>
-            </div>
-            <Badge className="bg-green-100 text-green-800 dark:bg-green-900/20 dark:text-green-300">
-              95% Pass Rate
+    <div className="min-h-screen bg-slate-900">
+      {/* Hero Section */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-slate-900 via-teal-900/20 to-slate-900 px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center space-y-6">
+            <Badge className="inline-flex items-center gap-2 bg-teal-600/20 text-teal-400 border-teal-400 px-4 py-2">
+              <Star className="h-4 w-4" />
+              SIMPLE PRICING, POWERFUL RESULTS
             </Badge>
-          </div>
-          
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {filteredTestBanks.map((pkg) => {
-              const colors = getGradientColors("test-bank", pkg.id);
-              return (
-                <PackageCard
-                  key={pkg.id}
-                  id={pkg.id}
-                  title={pkg.title}
-                  description={pkg.description}
-                  imageIcon={getIconByType("test-bank", pkg.id)}
-                  features={pkg.features}
-                  price={pkg.price}
-                  originalPrice={pkg.originalPrice}
-                  popular={pkg.popular}
-                  testimonial={pkg.testimonial}
-                  buttonText="Start Preparation"
-                  gradientFrom={colors.from}
-                  gradientTo={colors.to}
-                  onButtonClick={() => {
-                    window.location.href = `/test-banks`;
-                  }}
-                />
-              );
-            })}
-          </div>
-        </div>
-      )}
+            
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight">
+              <span className="text-white">Choose Your </span>
+              <span className="text-yellow-400">Success Plan</span>
+            </h1>
+            
+            <p className="text-xl text-gray-300 max-w-3xl mx-auto">
+              One subscription gives you access to all TEAS, HESI, and NCLEX content. 
+              No hidden fees, no separate courses.
+            </p>
 
-      {/* Courses Section */}
-      {(selectedCategory === "all" || selectedCategory === "fundamentals" || selectedCategory === "nclex") && !isLoading && (
-        <div className="mb-16">
-          <div className="flex items-center justify-between mb-8">
-            <div>
-              <h2 className="text-2xl font-bold mb-2">Nursing Courses</h2>
-              <p className="text-gray-600 dark:text-gray-400">
-                In-depth nursing education courses with expert instruction and interactive content
-              </p>
+            {/* Stats */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-3xl mx-auto mt-12">
+              <div className="bg-slate-800 p-6 rounded-xl border border-slate-700">
+                <div className="text-3xl font-bold text-yellow-400">95%</div>
+                <p className="text-gray-400 mt-2">Pass Rate</p>
+              </div>
+              <div className="bg-slate-800 p-6 rounded-xl border border-slate-700">
+                <div className="text-3xl font-bold text-teal-400">50,000+</div>
+                <p className="text-gray-400 mt-2">Students Enrolled</p>
+              </div>
+              <div className="bg-slate-800 p-6 rounded-xl border border-slate-700">
+                <div className="text-3xl font-bold text-purple-400">4.9/5</div>
+                <p className="text-gray-400 mt-2">Student Rating</p>
+              </div>
             </div>
-            <Badge className="bg-blue-100 text-blue-800 dark:bg-blue-900/20 dark:text-blue-300">
-              Expert Led
-            </Badge>
           </div>
-          
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {filteredCourses.slice(0, 4).map((course) => {
-              const features = Array.isArray(course.features) 
-                ? course.features as string[]
-                : [
-                    `${course.duration} hours of comprehensive content`,
-                    `Expert instruction from ${course.instructorName}`,
-                    `${course.level} level nursing education`,
-                    "Interactive learning modules and assessments"
-                  ];
-
-              const colors = getGradientColors("course", course.category);
-
-              return (
-                <PackageCard
-                  key={course.id}
-                  id={course.id.toString()}
-                  title={course.title}
-                  description={course.shortDescription}
-                  imageIcon={getIconByType("course", course.category)}
-                  features={features}
-                  price={course.price}
-                  buttonText="Enroll Now"
-                  gradientFrom={colors.from}
-                  gradientTo={colors.to}
-                  stats={{
-                    duration: `${course.duration}h`,
-                    students: course.studentCount,
-                    lessons: Array.isArray(course.modules) ? course.modules.length : 12
-                  }}
-                  testimonial={{
-                    name: "Sarah M.",
-                    role: "Nursing Student",
-                    rating: 5,
-                    comment: `This ${course.category} course helped me excel in my studies with clear explanations and practical examples.`
-                  }}
-                  onButtonClick={() => {
-                    window.location.href = `/courses/${course.id}`;
-                  }}
-                />
-              );
-            })}
-          </div>
-          
-          {filteredCourses.length > 4 && (
-            <div className="text-center mt-8">
-              <Button 
-                variant="outline" 
-                size="lg"
-                onClick={() => window.location.href = '/courses'}
-              >
-                View All Courses ({filteredCourses.length})
-              </Button>
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* Stats Section */}
-      <div className="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 rounded-2xl p-8 mb-12">
-        <div className="text-center mb-8">
-          <h2 className="text-3xl font-bold mb-2">Why Choose Our Packages?</h2>
-          <p className="text-gray-600 dark:text-gray-400">
-            Trusted by thousands of nursing students and professionals worldwide
-          </p>
         </div>
         
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-          <div className="text-center">
-            <div className="text-4xl font-bold text-blue-600 mb-2">50,000+</div>
-            <div className="text-sm text-gray-600 dark:text-gray-400">Practice Questions</div>
-          </div>
-          <div className="text-center">
-            <div className="text-4xl font-bold text-green-600 mb-2">95%</div>
-            <div className="text-sm text-gray-600 dark:text-gray-400">Pass Rate</div>
-          </div>
-          <div className="text-center">
-            <div className="text-4xl font-bold text-purple-600 mb-2">10,000+</div>
-            <div className="text-sm text-gray-600 dark:text-gray-400">Students Served</div>
-          </div>
-          <div className="text-center">
-            <div className="text-4xl font-bold text-orange-600 mb-2">4.9/5</div>
-            <div className="text-sm text-gray-600 dark:text-gray-400">Average Rating</div>
+        {/* Background decoration */}
+        <div className="absolute top-0 right-0 -z-10 opacity-20">
+          <div className="w-96 h-96 bg-teal-500 rounded-full blur-3xl"></div>
+        </div>
+      </section>
+
+      {/* Package Cards */}
+      <section className="px-4 sm:px-6 lg:px-8 py-16 bg-slate-800">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid md:grid-cols-3 gap-8">
+            {packages.map((pkg) => (
+              <Card key={pkg.id} className={`bg-slate-700 border-slate-600 relative ${pkg.popular ? 'ring-2 ring-yellow-400' : ''}`}>
+                {pkg.popular && (
+                  <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                    <Badge className="bg-yellow-400 text-slate-900 px-4 py-1">
+                      <Zap className="h-3 w-3 mr-1" />
+                      MOST POPULAR
+                    </Badge>
+                  </div>
+                )}
+                
+                <CardHeader className="text-center pb-2 pt-8">
+                  <CardTitle className="text-2xl text-white">{pkg.title}</CardTitle>
+                  <CardDescription className="text-gray-400 mt-2">
+                    <Badge variant="outline" className="text-teal-400 border-teal-400">
+                      {pkg.duration}
+                    </Badge>
+                  </CardDescription>
+                  <p className="text-gray-300 mt-2">{pkg.description}</p>
+                </CardHeader>
+                
+                <CardContent className="text-center">
+                  <div className="mt-4 mb-6">
+                    <span className="text-5xl font-bold text-white">${pkg.price}</span>
+                    <span className="text-gray-500 line-through ml-2">${pkg.originalPrice}</span>
+                    <p className="text-sm text-gray-400 mt-2">One-time payment</p>
+                  </div>
+                  
+                  <div className="space-y-3 text-left">
+                    {pkg.features.map((feature, index) => (
+                      <div key={index} className="flex items-start">
+                        <CheckCircle className="h-5 w-5 text-teal-400 mr-3 flex-shrink-0 mt-0.5" />
+                        <span className="text-gray-300 text-sm">{feature}</span>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+                
+                <CardFooter>
+                  <Link href={`/register?package=${pkg.id}`} className="w-full">
+                    <Button className={`w-full ${pkg.color} hover:opacity-90 text-white font-medium py-6`}>
+                      {pkg.buttonText}
+                    </Button>
+                  </Link>
+                </CardFooter>
+              </Card>
+            ))}
           </div>
         </div>
-      </div>
+      </section>
+
+      {/* What's Included */}
+      <section className="px-4 sm:px-6 lg:px-8 py-16 bg-slate-900">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-white mb-4">
+              All Plans Include Full Access To
+            </h2>
+            <p className="text-xl text-gray-400">
+              Every subscription gives you complete access to all exam prep materials
+            </p>
+          </div>
+          
+          <div className="grid md:grid-cols-3 gap-8">
+            {examFeatures.map((exam, index) => (
+              <Card key={index} className="bg-slate-800 border-slate-700">
+                <CardHeader>
+                  <CardTitle className="text-xl text-white flex items-center">
+                    <Crown className="h-5 w-5 text-yellow-400 mr-2" />
+                    {exam.exam}
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-3">
+                    <div>
+                      <p className="text-2xl font-bold text-teal-400">{exam.questions}</p>
+                      <p className="text-sm text-gray-400">Practice Questions</p>
+                    </div>
+                    <div>
+                      <p className="text-gray-300">{exam.topics}</p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Features Grid */}
+      <section className="px-4 sm:px-6 lg:px-8 py-16 bg-slate-800">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-3xl font-bold text-center text-white mb-12">
+            Why Students Choose NEC
+          </h2>
+          
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="bg-slate-700 p-6 rounded-xl">
+              <div className="w-12 h-12 bg-teal-600 rounded-lg flex items-center justify-center mb-4">
+                <BookOpen className="h-6 w-6 text-white" />
+              </div>
+              <h3 className="text-lg font-semibold text-white mb-2">Comprehensive Content</h3>
+              <p className="text-gray-400">7,800+ questions covering all major nursing entrance exams</p>
+            </div>
+            
+            <div className="bg-slate-700 p-6 rounded-xl">
+              <div className="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center mb-4">
+                <TrendingUp className="h-6 w-6 text-white" />
+              </div>
+              <h3 className="text-lg font-semibold text-white mb-2">Track Your Progress</h3>
+              <p className="text-gray-400">Detailed analytics show your strengths and areas to improve</p>
+            </div>
+            
+            <div className="bg-slate-700 p-6 rounded-xl">
+              <div className="w-12 h-12 bg-purple-600 rounded-lg flex items-center justify-center mb-4">
+                <Clock className="h-6 w-6 text-white" />
+              </div>
+              <h3 className="text-lg font-semibold text-white mb-2">Study Anytime</h3>
+              <p className="text-gray-400">Access on all devices - computer, tablet, and mobile</p>
+            </div>
+            
+            <div className="bg-slate-700 p-6 rounded-xl">
+              <div className="w-12 h-12 bg-yellow-500 rounded-lg flex items-center justify-center mb-4">
+                <Award className="h-6 w-6 text-white" />
+              </div>
+              <h3 className="text-lg font-semibold text-white mb-2">Proven Results</h3>
+              <p className="text-gray-400">95% pass rate with average score improvement of 20 points</p>
+            </div>
+            
+            <div className="bg-slate-700 p-6 rounded-xl">
+              <div className="w-12 h-12 bg-green-600 rounded-lg flex items-center justify-center mb-4">
+                <Users className="h-6 w-6 text-white" />
+              </div>
+              <h3 className="text-lg font-semibold text-white mb-2">Expert Support</h3>
+              <p className="text-gray-400">Get help from nursing educators when you need it</p>
+            </div>
+            
+            <div className="bg-slate-700 p-6 rounded-xl">
+              <div className="w-12 h-12 bg-red-600 rounded-lg flex items-center justify-center mb-4">
+                <Star className="h-6 w-6 text-white" />
+              </div>
+              <h3 className="text-lg font-semibold text-white mb-2">Updated Content</h3>
+              <p className="text-gray-400">Questions updated regularly to match current exam formats</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="px-4 sm:px-6 lg:px-8 py-16 bg-slate-900">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-3xl font-bold text-center text-white mb-12">
+            Frequently Asked Questions
+          </h2>
+          
+          <div className="space-y-6">
+            <Card className="bg-slate-800 border-slate-700">
+              <CardHeader>
+                <CardTitle className="text-white">Do I get access to all exams with one subscription?</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-gray-400">
+                  Yes! Every subscription includes full access to TEAS, HESI A2, and NCLEX-RN content. There are no separate courses or additional fees.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-slate-800 border-slate-700">
+              <CardHeader>
+                <CardTitle className="text-white">Can I extend my subscription?</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-gray-400">
+                  Absolutely! You can renew your subscription at any time. We also offer discounted rates for renewals and free extensions if you need to retake an exam.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-slate-800 border-slate-700">
+              <CardHeader>
+                <CardTitle className="text-white">Is there a free trial?</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-gray-400">
+                  We offer a 3-day free trial with limited access to help you explore our platform. Full access unlocks all questions, tests, and features.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-slate-800 border-slate-700">
+              <CardHeader>
+                <CardTitle className="text-white">What if I need help during my studies?</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-gray-400">
+                  All plans include email support. Our 3-month and 6-month plans offer priority support, and the 6-month plan includes a 1-on-1 study planning session.
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
 
       {/* CTA Section */}
-      <div className="text-center bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-2xl p-12">
-        <h2 className="text-3xl font-bold mb-4">Ready to Start Your Success Journey?</h2>
-        <p className="text-xl mb-8 opacity-90">
-          Choose your package and join thousands of successful nursing professionals
-        </p>
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <Button size="lg" variant="secondary" className="px-8">
-            Browse All Packages
-          </Button>
-          <Button size="lg" variant="outline" className="px-8 border-white text-blue-600 hover:bg-white hover:text-blue-700">
-            Contact Support
-          </Button>
+      <section className="px-4 sm:px-6 lg:px-8 py-16 bg-gradient-to-r from-teal-600 to-blue-600">
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-6">
+            Ready to Pass Your Nursing Exams?
+          </h2>
+          <p className="text-xl text-white/90 mb-8">
+            Join over 50,000 students who achieved their dreams with NEC
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link href="/register">
+              <Button size="lg" className="bg-white text-teal-600 hover:bg-gray-100">
+                <BookOpen className="mr-2 h-5 w-5" />
+                Start Your Free Trial
+              </Button>
+            </Link>
+            <Button size="lg" variant="outline" className="text-white border-white hover:bg-white hover:text-teal-600">
+              View Sample Questions
+            </Button>
+          </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 }

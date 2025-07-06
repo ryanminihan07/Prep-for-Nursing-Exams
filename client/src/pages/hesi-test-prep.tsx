@@ -404,6 +404,73 @@ export default function HesiTestPrep() {
         </div>
       </section>
 
+      {/* Pricing Section */}
+      <section className="py-20 bg-slate-800">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
+              Start Your HESI A2 Prep Today
+            </h2>
+            <p className="text-xl text-gray-400">
+              Complete access to all 9 HESI subjects with practice tests
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+            <Card className="bg-slate-700 border-slate-600 text-center">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-lg text-white">1 Month</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="mb-4">
+                  <span className="text-3xl font-bold text-white">$39</span>
+                </div>
+                <Link href="/register?exam=teas-hesi&package=1-month">
+                  <Button className="w-full bg-purple-600 hover:bg-purple-700 text-white">
+                    Get 1 Month
+                  </Button>
+                </Link>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-slate-700 border-yellow-400 text-center relative">
+              <Badge className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-yellow-400 text-slate-900">
+                POPULAR
+              </Badge>
+              <CardHeader className="pb-2">
+                <CardTitle className="text-lg text-white">3 Months</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="mb-4">
+                  <span className="text-3xl font-bold text-white">$79</span>
+                </div>
+                <Link href="/register?exam=teas-hesi&package=3-month">
+                  <Button className="w-full bg-blue-600 hover:bg-blue-700 text-white">
+                    Get 3 Months
+                  </Button>
+                </Link>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-slate-700 border-slate-600 text-center">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-lg text-white">6 Months</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="mb-4">
+                  <span className="text-3xl font-bold text-white">$129</span>
+                </div>
+                <Link href="/register?exam=teas-hesi&package=6-month">
+                  <Button className="w-full bg-purple-600 hover:bg-purple-700 text-white">
+                    Get 6 Months
+                  </Button>
+                </Link>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
       {/* CTA Section */}
       <section className="py-20 bg-gradient-to-r from-purple-600 to-teal-600">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -422,7 +489,7 @@ export default function HesiTestPrep() {
             </Link>
             <Link href="/packages">
               <Button size="lg" variant="outline" className="text-white border-white hover:bg-white hover:text-purple-600">
-                View Pricing Plans
+                View All Features
               </Button>
             </Link>
           </div>
