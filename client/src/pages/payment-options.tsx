@@ -82,8 +82,8 @@ export default function PaymentOptions() {
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <CreditCard className="h-5 w-5 text-blue-600" />
-                  Pay with Instalink
+                  <CreditCard className="h-5 w-5 text-green-600" />
+                  Pay with IntaSend
                 </CardTitle>
               </CardHeader>
               <CardContent>
@@ -96,8 +96,8 @@ export default function PaymentOptions() {
                 </div>
                 
                 <div className="bg-gray-50 p-4 rounded-lg border-2 border-dashed border-gray-300 text-center">
-                  <p className="text-gray-600 mb-2">Instalink Payment Button</p>
-                  <p className="text-sm text-gray-500">Add your Instalink payment button code here</p>
+                  <p className="text-gray-600 mb-2">IntaSend Payment Button</p>
+                  <p className="text-sm text-gray-500">Add your IntaSend button code here</p>
                 </div>
               </CardContent>
             </Card>
@@ -153,7 +153,7 @@ export default function PaymentOptions() {
         {/* Support */}
         <div className="text-center mt-8">
           <p className="text-gray-600">
-            Need help with Instalink payment integration? Contact us at{" "}
+            Need help with IntaSend payment integration? Contact us at{" "}
             <a href="mailto:support@prepfornursingexams.com" className="text-blue-600 hover:underline">
               support@prepfornursingexams.com
             </a>

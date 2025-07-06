@@ -80,7 +80,7 @@ export default function MultiPayment() {
               </div>
               <div className="flex items-center justify-center space-x-2 text-sm text-gray-500">
                 <FaLock className="h-4 w-4" />
-                <span>Secured by Instalink • Bank-Level Encryption</span>
+                <span>Secured by IntaSend • Bank-Level Encryption</span>
               </div>
             </div>
           </div>
@@ -97,49 +97,49 @@ export default function MultiPayment() {
               </CardHeader>
               <CardContent>
                 <div className="space-y-6">
-                  {/* Stripe Card Payment Section */}
+                  {/* IntaSend M-Pesa Payment Section */}
                   <div className="text-center space-y-4">
-                    <div className="p-6 border-2 border-blue-200 dark:border-blue-800 rounded-lg bg-blue-50 dark:bg-blue-900/20">
-                      <CreditCard className="h-12 w-12 text-blue-600 mx-auto mb-4" />
+                    <div className="p-6 border-2 border-green-200 dark:border-green-800 rounded-lg bg-green-50 dark:bg-green-900/20">
+                      <FaMobileAlt className="h-12 w-12 text-green-600 mx-auto mb-4" />
                       <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
-                        Pay with Credit/Debit Card
+                        Pay with M-Pesa
                       </h3>
                       <p className="text-sm text-gray-600 dark:text-gray-300 mb-4">
-                        Secure payment processing with industry-leading protection
+                        Secure mobile money payment - Kenya's most trusted payment method
                       </p>
                       
                       <div className="flex justify-center">
                         <div className="bg-gray-50 p-6 rounded-lg border-2 border-dashed border-gray-300 text-center w-full">
-                          <p className="text-gray-600 mb-2">Instalink Payment Integration</p>
-                          <p className="text-sm text-gray-500">Add your Instalink payment button code here</p>
+                          <p className="text-gray-600 mb-2">IntaSend Payment Button</p>
+                          <p className="text-sm text-gray-500">Add your IntaSend button code here</p>
                         </div>
                       </div>
                     </div>
                   </div>
 
-                  {/* Payment Features */}
+                  {/* Payment Options */}
                   <div className="space-y-3">
+                    <div className="flex items-center space-x-3 p-3 border rounded-lg bg-gray-50 dark:bg-gray-800">
+                      <FaMobileAlt className="h-5 w-5 text-green-600" />
+                      <div>
+                        <p className="font-medium text-gray-900 dark:text-white">M-Pesa Mobile Money</p>
+                        <p className="text-sm text-gray-600 dark:text-gray-300">Pay using your mobile phone - no card needed</p>
+                      </div>
+                    </div>
+                    
                     <div className="flex items-center space-x-3 p-3 border rounded-lg bg-gray-50 dark:bg-gray-800">
                       <FaCreditCard className="h-5 w-5 text-blue-600" />
                       <div>
-                        <p className="font-medium text-gray-900 dark:text-white">All Major Cards Accepted</p>
-                        <p className="text-sm text-gray-600 dark:text-gray-300">Visa, Mastercard, American Express, and Discover</p>
+                        <p className="font-medium text-gray-900 dark:text-white">Credit/Debit Cards</p>
+                        <p className="text-sm text-gray-600 dark:text-gray-300">Visa, Mastercard, and American Express accepted</p>
                       </div>
                     </div>
                     
                     <div className="flex items-center space-x-3 p-3 border rounded-lg bg-gray-50 dark:bg-gray-800">
-                      <FaShieldAlt className="h-5 w-5 text-green-600" />
+                      <FaShieldAlt className="h-5 w-5 text-purple-600" />
                       <div>
                         <p className="font-medium text-gray-900 dark:text-white">Secure & Protected</p>
-                        <p className="text-sm text-gray-600 dark:text-gray-300">PCI DSS compliant with 256-bit SSL encryption</p>
-                      </div>
-                    </div>
-                    
-                    <div className="flex items-center space-x-3 p-3 border rounded-lg bg-gray-50 dark:bg-gray-800">
-                      <FaMobileAlt className="h-5 w-5 text-purple-600" />
-                      <div>
-                        <p className="font-medium text-gray-900 dark:text-white">Instant Access</p>
-                        <p className="text-sm text-gray-600 dark:text-gray-300">Start studying immediately after payment</p>
+                        <p className="text-sm text-gray-600 dark:text-gray-300">Bank-level security and fraud protection</p>
                       </div>
                     </div>
                   </div>
@@ -154,7 +154,7 @@ export default function MultiPayment() {
                         Your payment is secure
                       </h4>
                       <p className="text-sm text-green-700 dark:text-green-300 mt-1">
-                        Instalink protects your financial information with industry-leading security and fraud prevention. 
+                        IntaSend protects your financial information with industry-leading security and fraud prevention. 
                         Your payment details are encrypted and never shared with merchants.
                       </p>
                     </div>

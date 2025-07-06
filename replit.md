@@ -35,11 +35,11 @@ The application follows a full-stack architecture with clear separation between 
 - **Quiz Attempts**: Student quiz results and performance analytics
 
 ### Payment Integration
-- **Primary Processor**: Instalink (ready for integration)
-- **Payment Methods**: Multiple payment options via Instalink platform
-- **Currency Support**: USD pricing for US market
-- **Integration**: Instalink payment buttons (to be added by user)
-- **Status**: Payment placeholders ready - awaiting Instalink button integration
+- **Primary Processor**: IntaSend (intasend.com) - ready for integration
+- **Payment Methods**: M-Pesa mobile money, credit/debit cards via IntaSend
+- **Currency Support**: KES for M-Pesa, USD for card payments
+- **Integration**: IntaSend payment buttons (to be added by user)
+- **Status**: Payment placeholders ready - awaiting IntaSend button integration
 
 ### UI/UX Design
 - **Theme**: Medical blue (#3B82F6) with professional healthcare styling
@@ -51,7 +51,7 @@ The application follows a full-stack architecture with clear separation between 
 
 1. **User Registration/Login**: Session-based authentication with role assignment
 2. **Course Discovery**: Browse courses by category (NCLEX, TEAS, HESI)
-3. **Enrollment Process**: Instalink payment → course access → progress tracking
+3. **Enrollment Process**: IntaSend payment → course access → progress tracking
 4. **Learning Experience**: Course modules → practice quizzes → performance analytics
 5. **Progress Tracking**: Real-time progress updates with completion tracking
 
@@ -85,19 +85,19 @@ The application follows a full-stack architecture with clear separation between 
 ### Environment Variables Required
 ```
 DATABASE_URL=postgresql://...
-# Instalink credentials (to be added when available)
-# INSTALINK_API_KEY=your_instalink_api_key
-# INSTALINK_SECRET=your_instalink_secret
+# IntaSend credentials (to be added when available)
+# INTASEND_TOKEN=your_intasend_secret_token
+# INTASEND_PUBLIC_KEY=your_intasend_public_key
 ```
 
 ## Recent Changes
 ```
-- July 7, 2025: Prepared for Instalink payment integration
+- July 7, 2025: Prepared for IntaSend payment integration
   * Removed previous payment processors for clean integration
-  * Added Instalink payment button placeholders throughout platform
-  * Updated payment flow to accommodate Instalink buttons
-  * Simplified payment pages for easy Instalink button insertion
-  * Ready for user to add Instalink payment button code
+  * Added IntaSend payment button placeholders throughout platform
+  * Updated payment flow to accommodate IntaSend M-Pesa and card buttons
+  * Simplified payment pages for easy IntaSend button insertion
+  * Ready for user to add IntaSend payment button code
 - June 26, 2025: Platform ready for production deployment
   * Payment integration completed with Live credentials
   * Google Analytics tracking implemented for all key events
