@@ -21,10 +21,10 @@ export default function HeaderNaxlex() {
 
   return (
     <div className="sticky top-0 z-50">
-      {/* Top Navigation Bar - Dark like Naxlex */}
+      {/* Single Navigation Bar - Exact Naxlex Style */}
       <div className="bg-slate-800 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-12">
+          <div className="flex justify-between items-center h-16">
             {/* Logo */}
             <div className="flex items-center">
               <Link href="/">
@@ -37,7 +37,7 @@ export default function HeaderNaxlex() {
               </Link>
             </div>
 
-            {/* Desktop Navigation - Exact Naxlex Style */}
+            {/* Desktop Navigation - Center */}
             <div className="hidden lg:flex items-center space-x-8">
               <Link href="/">
                 <span className={`font-medium transition-colors cursor-pointer ${
@@ -80,76 +80,55 @@ export default function HeaderNaxlex() {
               </Link>
             </div>
 
-            {/* Mobile menu button */}
-            <div className="lg:hidden">
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="p-2 text-white hover:bg-slate-700"
-              >
-                <Menu className="h-6 w-6" />
-              </Button>
-            </div>
-          </div>
-        </div>
-      </div>
+            {/* Right Side - Register & Login Buttons */}
+            <div className="flex items-center space-x-3">
+              {/* Desktop Register Dropdown */}
+              <div className="hidden lg:block">
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button 
+                      className="bg-transparent border-2 border-yellow-400 text-yellow-400 hover:bg-yellow-400 hover:text-slate-800 font-medium px-4 py-2 rounded-full flex items-center gap-1"
+                    >
+                      Register
+                      <ChevronDown className="h-4 w-4" />
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent className="w-48">
+                    <DropdownMenuItem asChild>
+                      <Link href="/register?exam=teas-hesi" className="w-full">
+                        TEAS/HESI A2
+                      </Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
+                      <Link href="/register?exam=nclex" className="w-full">
+                        NCLEX
+                      </Link>
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              </div>
 
-      {/* Secondary bar for register/login buttons */}
-      <div className="bg-white border-b border-gray-200 shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-end items-center h-12 space-x-3">
-            {/* Desktop Register Links */}
-            <div className="hidden lg:flex items-center space-x-2">
-              <Link href="/register?exam=teas-hesi">
+              {/* Desktop Login Button */}
+              <div className="hidden lg:block">
                 <Button 
-                  className="bg-red-600 hover:bg-red-700 text-white font-medium px-3 py-1.5 text-sm border border-red-600 rounded whitespace-nowrap"
+                  className="bg-blue-500 hover:bg-blue-600 text-white font-medium px-6 py-2 rounded-full"
                 >
-                  TEAS/HESI A2
+                  <Link href="/login">Log In</Link>
                 </Button>
-              </Link>
-              <Link href="/register?exam=nclex">
-                <Button 
-                  className="bg-red-600 hover:bg-red-700 text-white font-medium px-3 py-1.5 text-sm border border-red-600 rounded whitespace-nowrap"
+              </div>
+
+              {/* Mobile menu button */}
+              <div className="lg:hidden">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                  className="p-2 text-white hover:bg-slate-700"
                 >
-                  NCLEX
+                  <Menu className="h-6 w-6" />
                 </Button>
-              </Link>
+              </div>
             </div>
-
-            {/* Mobile Register Dropdown */}
-            <div className="lg:hidden">
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <Button 
-                    className="bg-red-600 hover:bg-red-700 text-white font-medium px-4 py-1.5 text-sm border border-red-600 rounded flex items-center gap-1"
-                  >
-                    Register
-                    <ChevronDown className="h-3 w-3" />
-                  </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent className="w-48">
-                  <DropdownMenuItem asChild>
-                    <Link href="/register?exam=teas-hesi" className="w-full">
-                      TEAS/HESI A2
-                    </Link>
-                  </DropdownMenuItem>
-                  <DropdownMenuItem asChild>
-                    <Link href="/register?exam=nclex" className="w-full">
-                      NCLEX
-                    </Link>
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
-            </div>
-
-            {/* Login Button */}
-            <Button 
-              variant="outline"
-              className="border-blue-600 text-blue-600 hover:bg-blue-50 font-medium px-4 py-1.5 text-sm"
-            >
-              <Link href="/login">Login</Link>
-            </Button>
           </div>
         </div>
       </div>
