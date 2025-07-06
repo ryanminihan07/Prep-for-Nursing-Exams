@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -24,7 +24,24 @@ export default function Register() {
     return { question: `${a} + ${b}`, answer: a + b };
   });
   const [loading, setLoading] = useState(false);
+  const [courseData, setCourseData] = useState<{id: string, title: string, price: number} | null>(null);
   const { toast } = useToast();
+
+  useEffect(() => {
+    // Get course data from URL parameters
+    const urlParams = new URLSearchParams(window.location.search);
+    const courseId = urlParams.get('courseId');
+    const courseTitle = urlParams.get('courseTitle');
+    const coursePrice = urlParams.get('coursePrice');
+    
+    if (courseId && courseTitle && coursePrice) {
+      setCourseData({
+        id: courseId,
+        title: decodeURIComponent(courseTitle),
+        price: parseFloat(coursePrice)
+      });
+    }
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -41,18 +58,7 @@ export default function Register() {
         throw new Error("Incorrect captcha answer");
       }
 
-      // Get course data from storage
-      const courseDataString = sessionStorage.getItem('checkout-course');
-      console.log('Course data from storage:', courseDataString);
-      
-      if (!courseDataString) {
-        throw new Error("No course selected for checkout");
-      }
-      
-      const courseData = JSON.parse(courseDataString);
-      console.log('Parsed course data:', courseData);
-      
-      if (!courseData.id) {
+      if (!courseData) {
         throw new Error("No course selected for checkout");
       }
       
@@ -63,6 +69,9 @@ export default function Register() {
         phone: formData.phone,
         joinMailingList: formData.joinMailingList
       }));
+
+      // Store course data for checkout
+      sessionStorage.setItem('checkout-course', JSON.stringify(courseData));
 
       // Redirect to checkout summary page
       window.location.href = `/checkout-summary?course=${courseData.id}`;
@@ -84,6 +93,12 @@ export default function Register() {
         <Card>
           <CardHeader className="text-center">
             <CardTitle className="text-2xl font-bold text-gray-900">Create an Account</CardTitle>
+            {courseData && (
+              <div className="bg-blue-50 p-3 rounded-lg border border-blue-200 mt-2">
+                <p className="text-blue-900 font-medium">{courseData.title}</p>
+                <p className="text-blue-700 text-sm">Price: ${courseData.price}</p>
+              </div>
+            )}
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit} className="space-y-4">

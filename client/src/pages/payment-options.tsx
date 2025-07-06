@@ -99,8 +99,8 @@ export default function PaymentOptions() {
                   <Button 
                     className="w-full bg-blue-600 hover:bg-blue-700"
                     onClick={() => {
-                      // Redirect to registration flow
-                      window.location.href = '/register';
+                      // Redirect to registration flow with course data
+                      window.location.href = `/register?courseId=${courseId}&courseTitle=${encodeURIComponent(courseName)}&coursePrice=${coursePrice}`;
                     }}
                   >
                     Register & Pay - ${coursePrice}

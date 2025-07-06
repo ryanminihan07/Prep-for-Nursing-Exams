@@ -111,8 +111,9 @@ export default function MultiPayment() {
                         <Button 
                           className="bg-blue-600 hover:bg-blue-700 px-8 py-3 text-lg font-semibold" 
                           onClick={() => {
-                            // Redirect to registration flow
-                            window.location.href = '/register';
+                            // Get course data and redirect to registration
+                            const courseData = JSON.parse(sessionStorage.getItem('mpesa-course') || sessionStorage.getItem('checkout-course') || '{"id":"1","title":"NCLEX Course","price":39}');
+                            window.location.href = `/register?courseId=${courseData.id}&courseTitle=${encodeURIComponent(courseData.title)}&coursePrice=${courseData.price}`;
                           }}
                         >
                           Register & Pay Now

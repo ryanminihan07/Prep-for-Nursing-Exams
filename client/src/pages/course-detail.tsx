@@ -204,16 +204,11 @@ export default function CourseDetail() {
                   className="w-full bg-blue-600 hover:bg-blue-700 mb-2" 
                   size="lg"
                   onClick={() => {
-                    // Store course data for registration flow
-                    const courseData = {
-                      id: course.id,
-                      title: course.title,
-                      price: course.price / 100 // Convert from cents to dollars
-                    };
-                    console.log('Storing course data:', courseData);
-                    sessionStorage.setItem('checkout-course', JSON.stringify(courseData));
-                    console.log('Stored in sessionStorage:', sessionStorage.getItem('checkout-course'));
-                    window.location.href = '/register';
+                    // Pass course data via URL parameters instead of sessionStorage
+                    const courseId = course.id;
+                    const courseTitle = encodeURIComponent(course.title);
+                    const coursePrice = course.price / 100; // Convert from cents to dollars
+                    window.location.href = `/register?courseId=${courseId}&courseTitle=${courseTitle}&coursePrice=${coursePrice}`;
                   }}
                 >
                   Buy Now - {formatPrice(course.price)}
