@@ -26,7 +26,7 @@ import NursingSchoolExams from "@/pages/nursing-school-exams";
 import Checkout from "@/pages/checkout";
 import Subscribe from "@/pages/subscribe";
 import MultiPayment from "@/pages/multi-payment";
-import MpesaPayment from "@/pages/mpesa-payment";
+import PaymentOptions from "@/pages/payment-options";
 import Blog from "@/pages/blog";
 import BlogPost from "@/pages/blog-post";
 import PrivacyPolicy from "@/pages/privacy-policy";
@@ -61,7 +61,7 @@ function Router() {
           <Route path="/checkout" component={Checkout} />
           <Route path="/subscribe" component={Subscribe} />
           <Route path="/payment" component={MultiPayment} />
-          <Route path="/mpesa-payment" component={MpesaPayment} />
+          <Route path="/payment-options" component={PaymentOptions} />
           <Route path="/blog" component={Blog} />
           <Route path="/blog/:slug" component={BlogPost} />
           <Route path="/privacy-policy" component={PrivacyPolicy} />

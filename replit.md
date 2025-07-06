@@ -35,11 +35,11 @@ The application follows a full-stack architecture with clear separation between 
 - **Quiz Attempts**: Student quiz results and performance analytics
 
 ### Payment Integration
-- **Primary Processor**: IntaSend (optimized for Kenya/African markets)
-- **Mobile Money**: M-Pesa integration via IntaSend SDK for instant mobile payments
-- **International Cards**: Stripe integration for global credit/debit card processing
-- **Currency Support**: KES for M-Pesa, USD for international card payments
-- **Integration**: IntaSend Node.js SDK + Stripe for comprehensive payment coverage
+- **Primary Processor**: Stripe (optimized for United States market)
+- **Payment Methods**: Credit/debit cards (Visa, Mastercard, Amex, Discover)
+- **Currency Support**: USD pricing for US market
+- **Integration**: Stripe Payment Elements with secure 3D authentication
+- **Features**: PCI DSS compliant, bank-level encryption, instant course access
 
 ### UI/UX Design
 - **Theme**: Medical blue (#3B82F6) with professional healthcare styling
@@ -51,7 +51,7 @@ The application follows a full-stack architecture with clear separation between 
 
 1. **User Registration/Login**: Session-based authentication with role assignment
 2. **Course Discovery**: Browse courses by category (NCLEX, TEAS, HESI)
-3. **Enrollment Process**: IntaSend M-Pesa or Stripe card payment → course access → progress tracking
+3. **Enrollment Process**: Stripe card payment → course access → progress tracking
 4. **Learning Experience**: Course modules → practice quizzes → performance analytics
 5. **Progress Tracking**: Real-time progress updates with completion tracking
 
@@ -87,18 +87,16 @@ The application follows a full-stack architecture with clear separation between 
 DATABASE_URL=postgresql://...
 STRIPE_SECRET_KEY=sk_...
 VITE_STRIPE_PUBLIC_KEY=pk_...
-INTASEND_TOKEN=your_intasend_secret_token
-INTASEND_PUBLIC_KEY=your_intasend_public_key
 ```
 
 ## Recent Changes
 ```
-- July 7, 2025: PayPal removed and replaced with IntaSend integration
-  * Removed all PayPal components and server routes
-  * Integrated IntaSend M-Pesa payment system as primary method
-  * Maintained Stripe for international card payments
-  * Updated payment pages to feature mobile money prominently
-  * Enhanced payment flow for African market optimization
+- July 7, 2025: Optimized for United States market
+  * Removed IntaSend M-Pesa integration (African market focus)
+  * Streamlined to Stripe-only payment processing for US customers
+  * Updated payment flow for US credit/debit card preferences
+  * Simplified enrollment process with direct Stripe checkout
+  * Enhanced payment security messaging for US market trust
 - June 26, 2025: Platform ready for production deployment
   * Payment integration completed with Live credentials
   * Google Analytics tracking implemented for all key events
@@ -117,5 +115,5 @@ INTASEND_PUBLIC_KEY=your_intasend_public_key
 ## User Preferences
 ```
 Preferred communication style: Simple, everyday language.
-Business model: Fully online operation (single email contact: support@nursingexamscentre.com, no physical address or phone).
+Business model: Fully online operation targeting US nursing students (single email contact: support@prepfornursingexams.com, no physical address or phone).
 ```

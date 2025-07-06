@@ -1,177 +1,172 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { CreditCard, Smartphone, Building2, Globe, DollarSign, Shield } from "lucide-react";
+import { useState, useEffect } from 'react';
+import { useLocation } from 'wouter';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { ChevronLeft, CreditCard, Shield, CheckCircle, Clock } from 'lucide-react';
+import { trackPaymentSuccess } from '@/lib/analytics';
 
 export default function PaymentOptions() {
-  const paymentMethods = [
-    {
-      name: "IntaSend (M-Pesa)",
-      description: "Kenya's leading mobile money payment solution",
-      icon: Smartphone,
-      features: ["Mobile money payments", "No card needed", "Instant transactions", "Kenya optimized"],
-      integration: "Easy",
-      fees: "1.5% + KES 10",
-      supported: true,
-      color: "green"
-    },
-    {
-      name: "Stripe Cards",
-      description: "Secure credit and debit card processing",
-      icon: CreditCard,
-      features: ["Global card acceptance", "3D Secure", "Instant processing", "Multiple currencies"],
-      integration: "Easy",
-      fees: "2.9% + $0.30",
-      supported: true,
-      color: "blue"
-    },
-    {
-      name: "Google Pay", 
-      description: "Fast checkout for Android users",
-      icon: Smartphone,
-      features: ["One-tap payments", "Secure tokenization", "Android integration", "Quick setup"],
-      integration: "Medium",
-      fees: "Same as card processor",
-      supported: false,
-      color: "green"
-    },
-    {
-      name: "Square",
-      description: "Complete payment solution",
-      icon: Building2,
-      features: ["In-person & online", "Inventory management", "Analytics dashboard", "No monthly fees"],
-      integration: "Easy",
-      fees: "2.9% + $0.30",
-      supported: false,
-      color: "purple"
-    },
-    {
-      name: "Authorize.Net",
-      description: "Enterprise payment gateway",
-      icon: Shield,
-      features: ["Advanced fraud detection", "Recurring billing", "Virtual terminal", "24/7 support"],
-      integration: "Complex",
-      fees: "$25/month + 2.9%",
-      supported: false,
-      color: "red"
-    },
-    {
-      name: "Braintree",
-      description: "PayPal's developer-focused platform",
-      icon: CreditCard,
-      features: ["Multiple payment methods", "Vault storage", "Advanced reporting", "Mobile SDKs"],
-      integration: "Medium",
-      fees: "2.9% + $0.30",
-      supported: false,
-      color: "indigo"
+  const [, navigate] = useLocation();
+  const [courseId, setCourseId] = useState<string>('');
+  const [courseName, setCourseName] = useState<string>('');
+
+  useEffect(() => {
+    const courseData = sessionStorage.getItem('mpesa-course') || sessionStorage.getItem('checkout-course');
+    if (courseData) {
+      const { id, name } = JSON.parse(courseData);
+      setCourseId(id);
+      setCourseName(name);
     }
-  ];
+  }, []);
+
+  const coursePrice = 39; // $39 USD
+
+  const handlePaymentSuccess = (paymentData: any) => {
+    console.log("Payment successful:", paymentData);
+    
+    // Track successful payment
+    trackPaymentSuccess(courseId, coursePrice, 'USD');
+    
+    // Navigate to success page
+    navigate('/dashboard?enrolled=true');
+  };
+
+  const handlePaymentError = (error: any) => {
+    console.error("Payment failed:", error);
+  };
 
   return (
-    <div className="min-h-screen bg-gray-50 py-12">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold text-gray-900 mb-4">Payment Method Options</h1>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Choose from multiple secure payment processors to best serve your students
-          </p>
+    <div className="min-h-screen bg-gray-50 py-8">
+      <div className="container mx-auto px-4 max-w-2xl">
+        {/* Header */}
+        <div className="mb-8">
+          <Button 
+            variant="ghost" 
+            onClick={() => navigate('/courses')}
+            className="mb-4"
+          >
+            <ChevronLeft className="h-4 w-4 mr-2" />
+            Back to Courses
+          </Button>
+          
+          <div className="text-center">
+            <h1 className="text-3xl font-bold text-gray-900 mb-2">Secure Payment</h1>
+            <p className="text-gray-600">Complete your enrollment with secure card payment</p>
+          </div>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
-          {paymentMethods.map((method, index) => (
-            <Card key={index} className={`relative overflow-hidden ${method.supported ? 'ring-2 ring-green-500' : ''}`}>
-              {method.supported && (
-                <Badge className="absolute top-4 right-4 bg-green-500 text-white">
-                  Active
-                </Badge>
-              )}
-              
-              <CardHeader className="pb-4">
-                <div className="flex items-center space-x-3">
-                  <div className={`p-3 rounded-lg bg-${method.color}-100`}>
-                    <method.icon className={`h-6 w-6 text-${method.color}-600`} />
-                  </div>
-                  <div>
-                    <CardTitle className="text-xl">{method.name}</CardTitle>
-                    <p className="text-sm text-gray-600">{method.description}</p>
-                  </div>
-                </div>
+        {/* Course Summary */}
+        <Card className="mb-8">
+          <CardContent className="pt-6">
+            <div className="flex justify-between items-start mb-4">
+              <div>
+                <h3 className="font-semibold text-lg">{courseName}</h3>
+                <p className="text-gray-600">30-day access to all course materials</p>
+              </div>
+              <Badge variant="secondary">Premium</Badge>
+            </div>
+            
+            <div className="border-t pt-4">
+              <div className="flex justify-between items-center text-lg font-semibold">
+                <span>Total</span>
+                <span>USD ${coursePrice}</span>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Payment Method Selection */}
+        <div className="space-y-6">
+          <div className="w-full max-w-md mx-auto">
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <CreditCard className="h-5 w-5 text-blue-600" />
+                  Pay with Credit Card
+                </CardTitle>
               </CardHeader>
-              
-              <CardContent className="space-y-4">
-                <div>
-                  <h4 className="font-semibold text-gray-900 mb-2">Features:</h4>
-                  <ul className="space-y-1">
-                    {method.features.map((feature, idx) => (
-                      <li key={idx} className="text-sm text-gray-600 flex items-center">
-                        <div className="w-1.5 h-1.5 bg-gray-400 rounded-full mr-2"></div>
-                        {feature}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                
-                <div className="grid grid-cols-2 gap-4 text-sm">
-                  <div>
-                    <span className="font-medium text-gray-900">Integration:</span>
-                    <div className={`inline-block ml-2 px-2 py-1 rounded text-xs ${
-                      method.integration === 'Easy' ? 'bg-green-100 text-green-700' :
-                      method.integration === 'Medium' ? 'bg-yellow-100 text-yellow-700' :
-                      'bg-red-100 text-red-700'
-                    }`}>
-                      {method.integration}
-                    </div>
+              <CardContent>
+                <div className="bg-gray-50 p-3 rounded-lg mb-4">
+                  <div className="flex justify-between items-center">
+                    <span className="font-medium">Amount:</span>
+                    <span className="text-lg font-bold">USD ${coursePrice}</span>
                   </div>
-                  <div>
-                    <span className="font-medium text-gray-900">Fees:</span>
-                    <div className="text-gray-600 text-xs mt-1">{method.fees}</div>
-                  </div>
+                  <div className="text-sm text-gray-600 mt-1">{courseName}</div>
                 </div>
                 
                 <Button 
-                  className="w-full" 
-                  variant={method.supported ? "default" : "outline"}
-                  disabled={method.supported}
+                  className="w-full bg-blue-600 hover:bg-blue-700" 
+                  onClick={() => {
+                    // Store course data for Stripe checkout
+                    const courseData = sessionStorage.getItem('mpesa-course') || sessionStorage.getItem('checkout-course');
+                    if (courseData) {
+                      sessionStorage.setItem('checkout-course', courseData);
+                    }
+                    window.location.href = '/checkout';
+                  }}
                 >
-                  {method.supported ? "Currently Active" : "Set Up Integration"}
+                  Continue to Secure Payment
                 </Button>
               </CardContent>
             </Card>
-          ))}
+          </div>
         </div>
 
-        <div className="mt-16 max-w-4xl mx-auto">
-          <Card className="p-8">
-            <h3 className="text-2xl font-bold text-gray-900 mb-6">Integration Recommendations</h3>
-            
-            <div className="space-y-6">
+        {/* Payment Security Info */}
+        <Card className="mt-8">
+          <CardContent className="pt-6">
+            <h3 className="font-semibold mb-4 flex items-center gap-2">
+              <Shield className="h-5 w-5 text-green-600" />
+              Secure Payment
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-gray-600">
               <div>
-                <h4 className="text-lg font-semibold text-gray-900 mb-2">For Educational Platforms:</h4>
-                <p className="text-gray-600 mb-3">
-                  PayPal is ideal for educational platforms as it's widely trusted by students globally and offers buyer protection.
-                </p>
-                <div className="bg-blue-50 p-4 rounded-lg">
-                  <p className="text-sm text-blue-800">
-                    <strong>Recommended:</strong> Stripe + PayPal combination provides maximum payment coverage and flexibility.
-                  </p>
-                </div>
+                <h4 className="font-medium text-gray-900 mb-2">Payment Security</h4>
+                <ul className="space-y-2">
+                  <li className="flex items-center gap-2">
+                    <CheckCircle className="h-4 w-4 text-green-500" />
+                    <span>256-bit SSL encryption</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle className="h-4 w-4 text-green-500" />
+                    <span>PCI DSS compliant</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle className="h-4 w-4 text-green-500" />
+                    <span>3D Secure authentication</span>
+                  </li>
+                </ul>
               </div>
-              
               <div>
-                <h4 className="text-lg font-semibold text-gray-900 mb-2">Mobile-First Approach:</h4>
-                <p className="text-gray-600 mb-3">
-                  Add Apple Pay and Google Pay for mobile users who prefer quick, secure checkout.
-                </p>
-              </div>
-              
-              <div>
-                <h4 className="text-lg font-semibold text-gray-900 mb-2">Enterprise Features:</h4>
-                <p className="text-gray-600 mb-3">
-                  For advanced fraud protection and enterprise-grade features, consider Authorize.Net or Braintree.
-                </p>
+                <h4 className="font-medium text-gray-900 mb-2">Accepted Cards</h4>
+                <ul className="space-y-2">
+                  <li className="flex items-center gap-2">
+                    <CheckCircle className="h-4 w-4 text-green-500" />
+                    <span>Visa, Mastercard, Amex</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle className="h-4 w-4 text-green-500" />
+                    <span>Discover, JCB</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <Clock className="h-4 w-4 text-blue-500" />
+                    <span>Instant access after payment</span>
+                  </li>
+                </ul>
               </div>
             </div>
-          </Card>
+          </CardContent>
+        </Card>
+
+        {/* Support */}
+        <div className="text-center mt-8">
+          <p className="text-gray-600">
+            Need help with payment? Contact us at{" "}
+            <a href="mailto:support@prepfornursingexams.com" className="text-blue-600 hover:underline">
+              support@prepfornursingexams.com
+            </a>
+          </p>
         </div>
       </div>
     </div>

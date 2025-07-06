@@ -80,7 +80,7 @@ export default function MultiPayment() {
               </div>
               <div className="flex items-center justify-center space-x-2 text-sm text-gray-500">
                 <FaLock className="h-4 w-4" />
-                <span>Secured by PayPal • Buyer Protection</span>
+                <span>Secured by Stripe • Bank-Level Encryption</span>
               </div>
             </div>
           </div>
@@ -97,55 +97,57 @@ export default function MultiPayment() {
               </CardHeader>
               <CardContent>
                 <div className="space-y-6">
-                  {/* IntaSend M-Pesa Payment Section */}
+                  {/* Stripe Card Payment Section */}
                   <div className="text-center space-y-4">
-                    <div className="p-6 border-2 border-green-200 dark:border-green-800 rounded-lg bg-green-50 dark:bg-green-900/20">
-                      <FaMobileAlt className="h-12 w-12 text-green-600 mx-auto mb-4" />
+                    <div className="p-6 border-2 border-blue-200 dark:border-blue-800 rounded-lg bg-blue-50 dark:bg-blue-900/20">
+                      <CreditCard className="h-12 w-12 text-blue-600 mx-auto mb-4" />
                       <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
-                        Pay with M-Pesa
+                        Pay with Credit/Debit Card
                       </h3>
                       <p className="text-sm text-gray-600 dark:text-gray-300 mb-4">
-                        Secure mobile money payment - Kenya's most trusted payment method
+                        Secure payment processing with industry-leading protection
                       </p>
                       
                       <div className="flex justify-center">
-                        <IntaSendButton
-                          amount={amount}
-                          currency="KES"
-                          description={`NEC Access - $${amount}`}
-                          onSuccess={(data) => {
-                            toast({
-                              title: "Payment Successful!",
-                              description: "Welcome to Nursing Exams Centre",
-                            });
+                        <Button 
+                          className="bg-blue-600 hover:bg-blue-700 px-8 py-3 text-lg font-semibold" 
+                          onClick={() => {
+                            const courseData = sessionStorage.getItem('mpesa-course') || sessionStorage.getItem('checkout-course');
+                            if (courseData) {
+                              sessionStorage.setItem('checkout-course', courseData);
+                            }
+                            window.location.href = '/checkout';
                           }}
-                          onError={(error) => {
-                            toast({
-                              title: "Payment Failed",
-                              description: "Please try again or contact support",
-                              variant: "destructive",
-                            });
-                          }}
-                        />
+                        >
+                          Continue to Secure Payment
+                        </Button>
                       </div>
                     </div>
                   </div>
 
-                  {/* Payment Options */}
+                  {/* Payment Features */}
                   <div className="space-y-3">
                     <div className="flex items-center space-x-3 p-3 border rounded-lg bg-gray-50 dark:bg-gray-800">
-                      <FaMobileAlt className="h-5 w-5 text-green-600" />
+                      <FaCreditCard className="h-5 w-5 text-blue-600" />
                       <div>
-                        <p className="font-medium text-gray-900 dark:text-white">M-Pesa Mobile Money</p>
-                        <p className="text-sm text-gray-600 dark:text-gray-300">Pay using your mobile phone - no card needed</p>
+                        <p className="font-medium text-gray-900 dark:text-white">All Major Cards Accepted</p>
+                        <p className="text-sm text-gray-600 dark:text-gray-300">Visa, Mastercard, American Express, and Discover</p>
                       </div>
                     </div>
                     
                     <div className="flex items-center space-x-3 p-3 border rounded-lg bg-gray-50 dark:bg-gray-800">
-                      <SiVisa className="h-5 w-8 text-blue-600" />
+                      <FaShieldAlt className="h-5 w-5 text-green-600" />
                       <div>
-                        <p className="font-medium text-gray-900 dark:text-white">Credit/Debit Card</p>
-                        <p className="text-sm text-gray-600 dark:text-gray-300">Secure card payment via Stripe</p>
+                        <p className="font-medium text-gray-900 dark:text-white">Secure & Protected</p>
+                        <p className="text-sm text-gray-600 dark:text-gray-300">PCI DSS compliant with 256-bit SSL encryption</p>
+                      </div>
+                    </div>
+                    
+                    <div className="flex items-center space-x-3 p-3 border rounded-lg bg-gray-50 dark:bg-gray-800">
+                      <FaMobileAlt className="h-5 w-5 text-purple-600" />
+                      <div>
+                        <p className="font-medium text-gray-900 dark:text-white">Instant Access</p>
+                        <p className="text-sm text-gray-600 dark:text-gray-300">Start studying immediately after payment</p>
                       </div>
                     </div>
                   </div>
@@ -160,7 +162,7 @@ export default function MultiPayment() {
                         Your payment is secure
                       </h4>
                       <p className="text-sm text-green-700 dark:text-green-300 mt-1">
-                        PayPal protects your financial information with industry-leading security and fraud prevention. 
+                        Stripe protects your financial information with industry-leading security and fraud prevention. 
                         Your payment details are encrypted and never shared with merchants.
                       </p>
                     </div>
