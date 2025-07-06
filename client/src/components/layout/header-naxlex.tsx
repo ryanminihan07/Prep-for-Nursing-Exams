@@ -98,21 +98,21 @@ export default function HeaderNaxlex() {
       {/* Secondary bar for register/login buttons */}
       <div className="bg-white border-b border-gray-200 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-end items-center h-12 space-x-4">
+          <div className="flex justify-end items-center h-12 space-x-3">
             {/* Desktop Register Links */}
-            <div className="hidden lg:flex items-center space-x-4">
+            <div className="hidden lg:flex items-center space-x-2">
               <Link href="/register?exam=teas-hesi">
                 <Button 
-                  className="bg-red-600 hover:bg-red-700 text-white font-medium px-4 py-1.5 text-sm border border-red-600 rounded"
+                  className="bg-red-600 hover:bg-red-700 text-white font-medium px-3 py-1.5 text-sm border border-red-600 rounded whitespace-nowrap"
                 >
-                  Register TEAS/HESI A2
+                  TEAS/HESI A2
                 </Button>
               </Link>
               <Link href="/register?exam=nclex">
                 <Button 
-                  className="bg-red-600 hover:bg-red-700 text-white font-medium px-4 py-1.5 text-sm border border-red-600 rounded"
+                  className="bg-red-600 hover:bg-red-700 text-white font-medium px-3 py-1.5 text-sm border border-red-600 rounded whitespace-nowrap"
                 >
-                  Register NCLEX
+                  NCLEX
                 </Button>
               </Link>
             </div>
