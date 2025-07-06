@@ -24,7 +24,7 @@ export default function HeaderNaxlex() {
       {/* Single Navigation Bar - Exact Naxlex Style */}
       <div className="bg-slate-800 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
+          <div className="flex items-center h-16">
             {/* Logo */}
             <div className="flex items-center">
               <Link href="/">
@@ -37,8 +37,8 @@ export default function HeaderNaxlex() {
               </Link>
             </div>
 
-            {/* Desktop Navigation - Center */}
-            <div className="hidden lg:flex items-center space-x-8">
+            {/* Desktop Navigation - Centered */}
+            <div className="hidden lg:flex items-center space-x-8 flex-1 justify-center">
               <Link href="/">
                 <span className={`font-medium transition-colors cursor-pointer ${
                   isActive("/") 
@@ -81,7 +81,7 @@ export default function HeaderNaxlex() {
             </div>
 
             {/* Right Side - Register & Login Buttons */}
-            <div className="flex items-center space-x-3">
+            <div className="flex items-center space-x-3 ml-auto">
               {/* Desktop Register Dropdown */}
               <div className="hidden lg:block">
                 <DropdownMenu>
