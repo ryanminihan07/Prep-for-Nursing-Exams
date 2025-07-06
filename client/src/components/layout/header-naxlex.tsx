@@ -32,7 +32,7 @@ export default function HeaderNaxlex() {
                   <div className="bg-white p-1.5 rounded-lg mr-3 group-hover:scale-105 transition-transform">
                     <GraduationCap className="text-slate-800 text-lg" />
                   </div>
-                  <span className="text-xl font-bold text-white">Naxlex</span>
+                  <span className="text-xl font-bold text-white">NEC</span>
                 </div>
               </Link>
             </div>
