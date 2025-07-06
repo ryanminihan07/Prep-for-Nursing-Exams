@@ -8,11 +8,16 @@ import { insertCourseSchema, insertQuizSchema, insertEnrollmentSchema, insertQui
 // IntaSend configuration
 let intasend: IntaSend | null = null;
 if (process.env.INTASEND_TOKEN && process.env.INTASEND_PUBLIC_KEY) {
-  intasend = new IntaSend(
-    process.env.INTASEND_TOKEN,
-    process.env.INTASEND_PUBLIC_KEY,
-    process.env.NODE_ENV === 'production' // test mode in development
-  );
+  try {
+    intasend = new IntaSend(
+      process.env.INTASEND_PUBLIC_KEY,
+      process.env.INTASEND_TOKEN,
+      false // Use live mode since you provided live keys
+    );
+    console.log('IntaSend initialized successfully');
+  } catch (error) {
+    console.error('IntaSend initialization error:', error);
+  }
 }
 
 export async function registerRoutes(app: Express): Promise<Server> {
@@ -241,15 +246,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
         first_name: first_name || "Student",
         last_name: last_name || "User",
         phone_number: phone_number,
-        redirect_url: `${process.env.VITE_APP_URL || 'http://localhost:5000'}/payment-success`,
-        webhook_url: `${process.env.VITE_APP_URL || 'http://localhost:5000'}/api/intasend/webhook`,
-        metadata: {
-          courseId: courseId || '',
-        },
+        redirect_url: `${req.protocol}://${req.get('host')}/payment-success`,
+        webhook_url: `${req.protocol}://${req.get('host')}/api/intasend/webhook`,
+        api_ref: `course_${courseId}_${Date.now()}`, // Unique reference
       };
 
+      console.log('Creating IntaSend payment with data:', paymentData);
+      
       const collection = intasend.collection();
       const response = await collection.charge(paymentData);
+      
+      console.log('IntaSend response:', response);
       
       res.json({ 
         payment_url: response.url,
