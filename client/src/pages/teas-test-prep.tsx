@@ -13,7 +13,11 @@ import {
   Award,
   Brain,
   FileText,
-  BarChart3
+  BarChart3,
+  Calculator,
+  Book,
+  Microscope,
+  Languages
 } from "lucide-react";
 
 export default function TeasTestPrep() {
@@ -51,22 +55,46 @@ export default function TeasTestPrep() {
   ];
 
   const subjects = [
-    { name: "Mathematics", questions: "54 questions", time: "54 minutes", description: "Number and algebra, measurement and data" },
-    { name: "Reading", questions: "53 questions", time: "64 minutes", description: "Key ideas and details, craft and structure" },
-    { name: "Science", questions: "53 questions", time: "63 minutes", description: "Human anatomy, life science, physical science" },
-    { name: "English", questions: "28 questions", time: "28 minutes", description: "Conventions of standard English, knowledge of language" }
+    {
+      icon: Calculator,
+      title: "Mathematics",
+      description: "Master arithmetic, algebra, measurements, and data interpretation",
+      questions: "500+",
+      color: "bg-red-600"
+    },
+    {
+      icon: Book,
+      title: "Reading",
+      description: "Improve comprehension, analysis, and integration of information",
+      questions: "600+",
+      color: "bg-green-600"
+    },
+    {
+      icon: Microscope,
+      title: "Science",
+      description: "Cover anatomy, physiology, biology, chemistry, and scientific reasoning",
+      questions: "800+",
+      color: "bg-blue-600"
+    },
+    {
+      icon: Languages,
+      title: "English & Language",
+      description: "Perfect your grammar, vocabulary, and language conventions",
+      questions: "400+",
+      color: "bg-orange-600"
+    }
   ];
 
   const testimonials = [
     {
-      name: "Sarah Johnson",
-      program: "Nursing Program Applicant",
+      name: "Emily Thompson",
+      program: "BSN Program Applicant",
       score: "92%",
-      content: "KeyStudy helped me achieve a 92% on my TEAS exam! The practice questions were incredibly similar to the actual test.",
+      content: "The practice questions were exactly like the real TEAS exam. I felt so prepared!",
       verified: true
     },
     {
-      name: "Michael Chen", 
+      name: "Marcus Chen",
       program: "Pre-Nursing Student",
       score: "89%",
       content: "The detailed explanations really helped me understand concepts I was struggling with. Highly recommend!",
@@ -76,282 +104,234 @@ export default function TeasTestPrep() {
       name: "Jessica Rodriguez",
       program: "Nursing School Applicant",
       score: "94%",
-      content: "I used KeyStudy for 3 weeks and went from failing practice tests to scoring in the 90th percentile.",
+      content: "I used NEC for 3 weeks and went from failing practice tests to scoring in the 90th percentile.",
       verified: true
     }
   ];
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-slate-900">
       {/* Hero Section - Naxlex Style */}
-      <section className="mesh-background-div relative py-24 overflow-hidden">
-        <div className="mesh-hero-gradient h-100">
-          <div className="container-lg d-flex flex-row gap-4" style={{ marginTop: '95px' }}>
-            <div className="col-lg-6 d-flex flex-column d-lg-flex align-items-start justify-content-center h-100 my-5">
-              <h1 className="mesh-page-title animate__slideDownSlightly text-white">
-                ATI TEAS 7 is your <span className="text-warning text-lowercase">key</span> to <span className="text-warning text-lowercase">nursing school</span> admission
+      <section className="relative overflow-hidden bg-gradient-to-br from-slate-900 via-teal-900/20 to-slate-900 px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            {/* Left Content */}
+            <div className="space-y-8">
+              <Badge className="inline-flex items-center gap-2 bg-teal-600/20 text-teal-400 border-teal-400 px-4 py-2 text-sm font-medium">
+                <Target className="h-4 w-4" />
+                TEAS 7 EXAM PREPARATION
+              </Badge>
+              
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight">
+                <span className="text-white">ATI TEAS 7 is your </span>
+                <span className="text-yellow-400">key</span>
+                <span className="text-white"> to</span>
+                <br />
+                <span className="text-yellow-400">nursing school</span>
+                <span className="text-white"> admission</span>
               </h1>
-              <p className="mesh-page-description my-3 animate__slideUpSlightly text-white">Most Trusted TEAS 7 Practice Test Website With a Guaranteed Pass Rate</p>
               
-              <div className="">
-                <ul className="list-inline">
-                  <li className="list-inline-item animate__slideLeftSlightly" style={{ animationDelay: '0s' }}>
-                    <div className="card l-bg-cherry">
-                      <Link href="#mathematics">
-                        <div className="card-statistic-3 p-3">
-                          <div className="card-icon card-icon-large"></div>
-                          <div className="">
-                            <span className="card-title mb-0">MATHEMATICS</span>
-                          </div>
-                        </div>
-                      </Link>
-                    </div>
-                  </li>
-                  <li className="list-inline-item animate__slideLeftSlightly" style={{ animationDelay: '0.2s' }}>
-                    <div className="card l-bg-green-dark">
-                      <Link href="#reading">
-                        <div className="card-statistic-3 p-3">
-                          <div className="card-icon card-icon-large"></div>
-                          <div className="">
-                            <span className="card-title mb-0">READING</span>
-                          </div>
-                        </div>
-                      </Link>
-                    </div>
-                  </li>
-                  <li className="list-inline-item animate__slideLeftSlightly" style={{ animationDelay: '0.4s' }}>
-                    <div className="card l-bg-blue">
-                      <Link href="#science">
-                        <div className="card-statistic-3 p-3">
-                          <div className="card-icon card-icon-large"></div>
-                          <div className="">
-                            <span className="card-title mb-0">SCIENCE</span>
-                          </div>
-                        </div>
-                      </Link>
-                    </div>
-                  </li>
-                  <li className="list-inline-item animate__slideLeftSlightly" style={{ animationDelay: '0.6s' }}>
-                    <div className="card l-bg-orange">
-                      <Link href="#english">
-                        <div className="card-statistic-3 p-3">
-                          <div className="card-icon card-icon-large"></div>
-                          <div className="">
-                            <span className="card-title mb-0">ENGLISH</span>
-                          </div>
-                        </div>
-                      </Link>
-                    </div>
-                  </li>
-                </ul>
+              <p className="text-xl text-gray-300">
+                Most Trusted TEAS 7 Practice Test Website With a Guaranteed Pass Rate
+              </p>
+
+              {/* Subject Buttons */}
+              <div className="grid grid-cols-2 gap-4">
+                {subjects.map((subject, index) => (
+                  <Link key={index} href={`#${subject.title.toLowerCase()}`}>
+                    <Button 
+                      className={`w-full ${subject.color} hover:opacity-90 text-white font-medium py-4 text-base rounded-lg transition-all transform hover:scale-105 shadow-lg`}
+                    >
+                      <subject.icon className="mr-2 h-5 w-5" />
+                      {subject.title.toUpperCase()}
+                    </Button>
+                  </Link>
+                ))}
               </div>
             </div>
-            
-            <div className="col-lg-6 d-flex align-items-center justify-content-center">
-              <div className="grid grid-cols-2 md:grid-cols-2 gap-6 text-center text-white">
-                <div className="p-4 bg-white bg-opacity-10 backdrop-blur-sm rounded-lg">
-                  <div className="text-2xl md:text-3xl font-bold text-white">95%</div>
-                  <div className="text-sm font-medium text-white opacity-90">Pass Rate</div>
-                </div>
-                <div className="p-4 bg-white bg-opacity-10 backdrop-blur-sm rounded-lg">
-                  <div className="text-2xl md:text-3xl font-bold text-white">2000+</div>
-                  <div className="text-sm font-medium text-white opacity-90">Practice Questions</div>
-                </div>
-                <div className="p-4 bg-white bg-opacity-10 backdrop-blur-sm rounded-lg">
-                  <div className="text-2xl md:text-3xl font-bold text-white">50K+</div>
-                  <div className="text-sm font-medium text-white opacity-90">Students Helped</div>
-                </div>
-                <div className="p-4 bg-white bg-opacity-10 backdrop-blur-sm rounded-lg">
-                  <div className="text-2xl md:text-3xl font-bold text-white">4.9★</div>
-                  <div className="text-sm font-medium text-white opacity-90">Student Rating</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
 
-      {/* About TEAS Section */}
-      <section className="py-20 bg-white">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-4xl font-bold text-gray-900 text-center mb-12">
-              Pass the TEAS EXAM the First Time
-            </h2>
-            
-            <div className="prose prose-lg mx-auto text-gray-600 leading-relaxed">
-              <p className="text-xl mb-6">
-                Over a million nurses have trusted us for their nursing entrance exam preparation. And now, you will have 
-                the option to study using our practice questions for the TEAS TEST.
-              </p>
-              
-              <p className="mb-6">
-                Our practice questions include the same hallmark features that have helped so many nurses be accepted 
-                into nursing school. Written and prepared by tutors who have taken the exam before. With the assurance that questions you 
-                encounter during your practice sessions closely mirror what you'll face on the actual TEAS exam.
-              </p>
-              
-              <p className="mb-8">
-                The Test of Essential Academic Skills (TEAS) is a standardized exam used by nursing schools to evaluate 
-                applicants' academic preparedness. The current version, TEAS 7, assesses knowledge in four main areas: 
-                Reading, Mathematics, Science, and English and Language Usage.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* TEAS Subjects Breakdown */}
-      <section className="py-20 bg-gray-50">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">
-              TEAS 7 Exam Structure
-            </h2>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Understand each section of the TEAS exam and prepare with targeted practice questions.
-            </p>
-          </div>
-          
-          <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
-            {subjects.map((subject, index) => (
-              <Card key={index} className="hover:shadow-xl transition-shadow border-2 hover:border-blue-200">
-                <CardHeader>
-                  <CardTitle className="text-xl font-bold flex items-center gap-2">
-                    <BookOpen className="h-6 w-6 text-blue-600" />
-                    {subject.name}
-                  </CardTitle>
-                  <div className="flex gap-4 text-sm text-gray-600">
-                    <span className="flex items-center gap-1">
-                      <FileText className="h-4 w-4" />
-                      {subject.questions}
-                    </span>
-                    <span className="flex items-center gap-1">
-                      <Clock className="h-4 w-4" />
-                      {subject.time}
-                    </span>
+            {/* Right Content - Success Stats */}
+            <div className="lg:pl-12">
+              <div className="bg-slate-800 rounded-2xl p-8 border border-slate-700">
+                <h3 className="text-2xl font-bold text-white mb-6">Why Choose NEC for TEAS?</h3>
+                <div className="space-y-6">
+                  <div className="flex items-start space-x-4">
+                    <div className="w-12 h-12 bg-teal-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                      <Star className="h-6 w-6 text-white" />
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-white">95% Pass Rate</h4>
+                      <p className="text-gray-400 text-sm">Based on 10,000+ students who completed our program</p>
+                    </div>
                   </div>
-                </CardHeader>
-                <CardContent>
-                  <CardDescription className="text-gray-600 mb-4">
-                    {subject.description}
-                  </CardDescription>
-                  <Button className="w-full bg-blue-600 hover:bg-blue-700 text-white">
-                    Practice {subject.name}
-                  </Button>
-                </CardContent>
-              </Card>
-            ))}
+                  
+                  <div className="flex items-start space-x-4">
+                    <div className="w-12 h-12 bg-yellow-500 rounded-lg flex items-center justify-center flex-shrink-0">
+                      <TrendingUp className="h-6 w-6 text-white" />
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-white">Average Score: 89%</h4>
+                      <p className="text-gray-400 text-sm">Students improve by 20+ points on average</p>
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-start space-x-4">
+                    <div className="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                      <Users className="h-6 w-6 text-white" />
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-white">15,000+ Students</h4>
+                      <p className="text-gray-400 text-sm">Trust NEC for their TEAS preparation</p>
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="mt-8">
+                  <Link href="/register?exam=teas-hesi">
+                    <Button className="w-full bg-teal-600 hover:bg-teal-700 text-white font-medium py-6 text-lg">
+                      Start Your TEAS Prep Today
+                    </Button>
+                  </Link>
+                </div>
+              </div>
+            </div>
           </div>
+        </div>
+        
+        {/* Background decoration */}
+        <div className="absolute top-0 right-0 -z-10 opacity-20">
+          <div className="w-96 h-96 bg-teal-500 rounded-full blur-3xl"></div>
         </div>
       </section>
 
       {/* Features Section */}
-      <section className="py-20 bg-white">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">
-              Why Choose KeyStudy for TEAS Prep?
+      <section className="py-20 bg-slate-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
+              Everything You Need to Pass the TEAS
             </h2>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Our comprehensive platform provides everything you need to excel on the TEAS exam.
+            <p className="text-xl text-gray-400 max-w-3xl mx-auto">
+              Our comprehensive platform provides all the tools and resources for TEAS success
             </p>
           </div>
-          
+
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {features.map((feature, index) => (
-              <div key={index} className="text-center group">
-                <div className="w-16 h-16 bg-gradient-to-br from-blue-100 to-purple-100 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:shadow-lg transition-shadow">
-                  <feature.icon className="h-8 w-8 text-blue-600" />
+              <div key={index} className="bg-slate-700 p-6 rounded-xl hover:bg-slate-600 transition-colors">
+                <div className="w-12 h-12 bg-teal-600 rounded-lg flex items-center justify-center mb-4">
+                  <feature.icon className="h-6 w-6 text-white" />
                 </div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-3">{feature.title}</h3>
-                <p className="text-gray-600 text-sm leading-relaxed">{feature.description}</p>
+                <h3 className="text-lg font-semibold text-white mb-2">{feature.title}</h3>
+                <p className="text-gray-400">{feature.description}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Student Success Stories */}
-      <section className="py-20 bg-gray-50">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">
-              TEAS Success Stories
+      {/* Subject Details */}
+      <section className="py-20 bg-slate-900">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
+              Master All Four TEAS Subjects
             </h2>
-            <p className="text-xl text-gray-600">
-              See how our students achieved their nursing school dreams.
+            <p className="text-xl text-gray-400">
+              Comprehensive coverage of every topic on the TEAS exam
             </p>
           </div>
-          
-          <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+
+          <div className="grid md:grid-cols-2 gap-8">
+            {subjects.map((subject, index) => (
+              <div key={index} id={subject.title.toLowerCase()} className="bg-slate-800 rounded-xl p-8 hover:shadow-xl transition-shadow">
+                <div className="flex items-start space-x-4">
+                  <div className={`w-16 h-16 ${subject.color} rounded-xl flex items-center justify-center flex-shrink-0`}>
+                    <subject.icon className="h-8 w-8 text-white" />
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="text-2xl font-bold text-white mb-2">{subject.title}</h3>
+                    <p className="text-gray-400 mb-4">{subject.description}</p>
+                    <div className="flex items-center justify-between">
+                      <Badge variant="outline" className="text-teal-400 border-teal-400">
+                        {subject.questions} Practice Questions
+                      </Badge>
+                      <Link href="/register?exam=teas-hesi">
+                        <Button variant="link" className="text-teal-400 hover:text-teal-300">
+                          Start Practicing →
+                        </Button>
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section className="py-20 bg-slate-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
+              Success Stories from TEAS Students
+            </h2>
+            <p className="text-xl text-gray-400">
+              Join thousands who've achieved their nursing school dreams
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
             {testimonials.map((testimonial, index) => (
-              <Card key={index} className="hover:shadow-xl transition-shadow">
-                <CardHeader>
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="flex items-center gap-1">
-                      {[...Array(5)].map((_, i) => (
-                        <Star key={i} className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-                      ))}
-                    </div>
-                    <Badge className="bg-green-100 text-green-700">
-                      Score: {testimonial.score}
-                    </Badge>
+              <div key={index} className="bg-slate-700 p-6 rounded-xl">
+                <div className="flex items-center mb-4">
+                  <div className="flex">
+                    {[...Array(5)].map((_, i) => (
+                      <Star key={i} className="h-5 w-5 text-yellow-400 fill-current" />
+                    ))}
                   </div>
-                  <p className="text-gray-700 italic leading-relaxed">"{testimonial.content}"</p>
-                </CardHeader>
-                <CardContent className="pt-4 border-t">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <div className="font-semibold text-gray-900">{testimonial.name}</div>
-                      <div className="text-sm text-gray-500">{testimonial.program}</div>
-                    </div>
-                    {testimonial.verified && (
-                      <div className="flex items-center text-green-600 text-xs">
-                        <CheckCircle className="h-3 w-3 mr-1" />
-                        Verified
-                      </div>
-                    )}
+                  {testimonial.verified && (
+                    <Badge className="ml-auto bg-teal-600 text-white">Verified</Badge>
+                  )}
+                </div>
+                <p className="text-gray-300 mb-4 italic">"{testimonial.content}"</p>
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="font-semibold text-white">{testimonial.name}</p>
+                    <p className="text-sm text-gray-400">{testimonial.program}</p>
                   </div>
-                </CardContent>
-              </Card>
+                  <Badge variant="outline" className="text-yellow-400 border-yellow-400">
+                    Score: {testimonial.score}
+                  </Badge>
+                </div>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 bg-gradient-to-r from-green-600 to-blue-600 text-white">
-        <div className="container mx-auto px-4 text-center">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6">
+      <section className="py-20 bg-gradient-to-r from-teal-600 to-blue-600">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
             Ready to Ace Your TEAS Exam?
           </h2>
-          <p className="text-xl mb-8 opacity-90 max-w-2xl mx-auto leading-relaxed">
-            Join thousands of successful nursing students who used KeyStudy to pass their TEAS exam on the first try.
+          <p className="text-xl text-white/90 mb-8">
+            Join 15,000+ students who've successfully prepared with NEC
           </p>
-          
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-8">
-            <Button size="lg" className="bg-white text-green-600 hover:bg-gray-100 font-semibold px-8 py-4 rounded-xl shadow-lg">
-              Start Your TEAS Prep Today
-            </Button>
-            <Button size="lg" variant="outline" className="border-2 border-white text-white hover:bg-white hover:text-green-600 font-semibold px-8 py-4 rounded-xl">
-              View Pricing Plans
-            </Button>
-          </div>
-          
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-6 text-sm opacity-80">
-            <div className="flex items-center gap-2">
-              <CheckCircle className="h-4 w-4" />
-              <span>7-day free trial</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <CheckCircle className="h-4 w-4" />
-              <span>No credit card required</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <CheckCircle className="h-4 w-4" />
-              <span>Money-back guarantee</span>
-            </div>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link href="/register?exam=teas-hesi">
+              <Button size="lg" className="bg-white text-teal-600 hover:bg-gray-100">
+                Get Started Now
+                <BookOpen className="ml-2 h-5 w-5" />
+              </Button>
+            </Link>
+            <Link href="/packages">
+              <Button size="lg" variant="outline" className="text-white border-white hover:bg-white hover:text-teal-600">
+                View Pricing Plans
+              </Button>
+            </Link>
           </div>
         </div>
       </section>

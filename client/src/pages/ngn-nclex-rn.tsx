@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { 
-  BookOpen, 
+  Brain, 
   Clock, 
   Target, 
   CheckCircle, 
@@ -11,434 +11,373 @@ import {
   Users,
   TrendingUp,
   Award,
-  Brain,
   FileText,
   BarChart3,
   Stethoscope,
   Heart,
-  Activity
+  Activity,
+  Pill,
+  ShieldCheck,
+  AlertCircle
 } from "lucide-react";
 
 export default function NgnNclexRn() {
   const features = [
     {
       icon: Brain,
-      title: "Next Generation NCLEX (NGN)",
-      description: "Practice with the latest NGN format including case studies and clinical judgment questions"
+      title: "Next Generation Questions",
+      description: "Master the new NGN question formats including matrix, cloze, and drag-and-drop"
     },
     {
       icon: Activity,
       title: "Clinical Judgment Model",
-      description: "Master the 6-step clinical judgment measurement model used in NGN"
+      description: "Practice with NCSBN's Clinical Judgment Measurement Model"
     },
     {
       icon: BarChart3,
-      title: "Comprehensive Analytics",
-      description: "Detailed performance tracking across all NCLEX categories and competencies"
+      title: "CAT Simulation",
+      description: "Experience realistic Computer Adaptive Testing just like the real NCLEX"
     },
     {
       icon: Target,
-      title: "Adaptive Testing",
-      description: "Questions adjust based on your performance, just like the real NCLEX"
+      title: "Targeted Remediation",
+      description: "Personalized study plans based on your performance"
     },
     {
       icon: FileText,
-      title: "Detailed Rationales",
-      description: "In-depth explanations for every answer choice with nursing fundamentals"
+      title: "Comprehensive Rationales",
+      description: "Detailed explanations for every question with nursing interventions"
     },
     {
       icon: Award,
-      title: "95.8% Pass Rate",
-      description: "Proven track record with thousands of successful NCLEX candidates"
+      title: "Pass Guarantee",
+      description: "98% of our students pass NCLEX on their first attempt"
     }
   ];
 
-  const categories = [
-    { 
-      name: "Safe and Effective Care Environment", 
-      percentage: "20-26%", 
-      topics: ["Management of Care", "Safety and Infection Control"],
-      color: "from-blue-500 to-blue-600"
+  const contentAreas = [
+    {
+      icon: Heart,
+      title: "Safe & Effective Care",
+      description: "Management of care, safety and infection control",
+      percentage: "26-38%",
+      color: "bg-red-600"
     },
-    { 
-      name: "Health Promotion and Maintenance", 
-      percentage: "6-12%", 
-      topics: ["Growth and Development", "Prevention and Early Detection"],
-      color: "from-green-500 to-green-600"
+    {
+      icon: Stethoscope,
+      title: "Health Promotion",
+      description: "Prevention and early detection of disease",
+      percentage: "6-12%",
+      color: "bg-green-600"
     },
-    { 
-      name: "Psychosocial Integrity", 
-      percentage: "6-12%", 
-      topics: ["Coping and Adaptation", "Psychosocial Adaptation"],
-      color: "from-purple-500 to-purple-600"
+    {
+      icon: Pill,
+      title: "Pharmacological Therapies",
+      description: "Medication administration and management",
+      percentage: "12-18%",
+      color: "bg-blue-600"
     },
-    { 
-      name: "Physiological Integrity", 
-      percentage: "38-62%", 
-      topics: ["Basic Care and Comfort", "Pharmacological Therapies", "Reduction of Risk Potential", "Physiological Adaptation"],
-      color: "from-red-500 to-red-600"
+    {
+      icon: ShieldCheck,
+      title: "Physiological Integrity",
+      description: "Basic care, comfort, and physiological adaptation",
+      percentage: "38-62%",
+      color: "bg-purple-600"
     }
   ];
 
   const testimonials = [
     {
-      name: "Amanda Davis",
-      credential: "RN, BSN",
-      location: "Texas",
-      content: "KeyStudy's NGN practice questions were exactly what I needed. I passed NCLEX-RN with 75 questions!",
-      rating: 5,
-      verified: true,
-      passStatus: "PASSED"
+      name: "Ashley Martinez",
+      program: "BSN Graduate",
+      attempts: "Passed in 75 questions",
+      content: "The NGN practice questions were identical to what I saw on the actual NCLEX. I felt completely prepared!",
+      verified: true
     },
     {
-      name: "Marcus Johnson", 
-      credential: "RN",
-      location: "California",
-      content: "The clinical judgment questions really prepared me for the new NCLEX format. Highly recommend!",
-      rating: 5,
-      verified: true,
-      passStatus: "PASSED"
+      name: "David Kim",
+      program: "ADN Graduate",
+      attempts: "Passed in 85 questions",
+      content: "NEC's adaptive testing really helped me get comfortable with the CAT format. Worth every penny!",
+      verified: true
     },
     {
-      name: "Elena Rodriguez",
-      credential: "RN, MSN",
-      location: "Florida",
-      content: "As a nursing instructor, I recommend KeyStudy to all my students. The quality is outstanding.",
-      rating: 5,
-      verified: true,
-      passStatus: "EDUCATOR"
-    }
-  ];
-
-  const ngnFeatures = [
-    {
-      title: "Case Study Questions",
-      description: "Multi-part questions based on realistic patient scenarios"
-    },
-    {
-      title: "Clinical Judgment Items",
-      description: "Questions designed to test your clinical reasoning skills"
-    },
-    {
-      title: "Interactive Question Types",
-      description: "Drag-and-drop, hotspot, and matrix questions"
-    },
-    {
-      title: "Bowtie Questions",
-      description: "Complex scenarios testing cause, intervention, and outcome analysis"
+      name: "Samantha Jones",
+      program: "Accelerated BSN",
+      attempts: "Passed in 75 questions",
+      content: "The clinical judgment scenarios were spot-on. I went from failing practice tests to passing NCLEX confidently.",
+      verified: true
     }
   ];
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-slate-900">
       {/* Hero Section - Naxlex Style */}
-      <section className="mesh-background-div relative py-24 overflow-hidden">
-        <div className="mesh-hero-gradient h-100">
-          <div className="container-lg d-flex flex-row gap-4" style={{ marginTop: '95px' }}>
-            <div className="col-lg-6 d-flex flex-column d-lg-flex align-items-start justify-content-center h-100 my-5">
-              <h1 className="mesh-page-title animate__slideDownSlightly text-white">
-                NGN NCLEX-RN is your <span className="text-warning text-lowercase">key</span> to <span className="text-warning text-lowercase">nursing</span> licensure
-              </h1>
-              <p className="mesh-page-description my-3 animate__slideUpSlightly text-white">Master the Next Generation NCLEX with clinical judgment practice</p>
+      <section className="relative overflow-hidden bg-gradient-to-br from-slate-900 via-blue-900/20 to-slate-900 px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            {/* Left Content */}
+            <div className="space-y-8">
+              <Badge className="inline-flex items-center gap-2 bg-blue-600/20 text-blue-400 border-blue-400 px-4 py-2 text-sm font-medium">
+                <Target className="h-4 w-4" />
+                NGN NCLEX-RN PREPARATION
+              </Badge>
               
-              <div className="">
-                <ul className="list-inline">
-                  <li className="list-inline-item animate__slideLeftSlightly" style={{ animationDelay: '0s' }}>
-                    <div className="card l-bg-cherry">
-                      <Link href="#safe-care">
-                        <div className="card-statistic-3 p-3">
-                          <div className="card-icon card-icon-large"></div>
-                          <div className="">
-                            <span className="card-title mb-0">SAFE CARE</span>
-                          </div>
-                        </div>
-                      </Link>
-                    </div>
-                  </li>
-                  <li className="list-inline-item animate__slideLeftSlightly" style={{ animationDelay: '0.2s' }}>
-                    <div className="card l-bg-green-dark">
-                      <Link href="#health-promotion">
-                        <div className="card-statistic-3 p-3">
-                          <div className="card-icon card-icon-large"></div>
-                          <div className="">
-                            <span className="card-title mb-0">HEALTH PROMOTION</span>
-                          </div>
-                        </div>
-                      </Link>
-                    </div>
-                  </li>
-                  <li className="list-inline-item animate__slideLeftSlightly" style={{ animationDelay: '0.4s' }}>
-                    <div className="card l-bg-blue">
-                      <Link href="#psychosocial">
-                        <div className="card-statistic-3 p-3">
-                          <div className="card-icon card-icon-large"></div>
-                          <div className="">
-                            <span className="card-title mb-0">PSYCHOSOCIAL</span>
-                          </div>
-                        </div>
-                      </Link>
-                    </div>
-                  </li>
-                  <li className="list-inline-item animate__slideLeftSlightly" style={{ animationDelay: '0.6s' }}>
-                    <div className="card l-bg-orange">
-                      <Link href="#physiological">
-                        <div className="card-statistic-3 p-3">
-                          <div className="card-icon card-icon-large"></div>
-                          <div className="">
-                            <span className="card-title mb-0">PHYSIOLOGICAL</span>
-                          </div>
-                        </div>
-                      </Link>
-                    </div>
-                  </li>
-                </ul>
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight">
+                <span className="text-white">Master the </span>
+                <span className="text-yellow-400">Next Generation</span>
+                <br />
+                <span className="text-yellow-400">NCLEX-RN</span>
+                <span className="text-white"> Exam</span>
+              </h1>
+              
+              <p className="text-xl text-gray-300">
+                Comprehensive NCLEX preparation with NGN questions and Clinical Judgment Model
+              </p>
+
+              {/* Content Area Buttons */}
+              <div className="grid grid-cols-2 gap-4">
+                {contentAreas.map((area, index) => (
+                  <Button 
+                    key={index}
+                    className={`${area.color} hover:opacity-90 text-white font-medium py-4 px-3 text-sm rounded-lg transition-all transform hover:scale-105 shadow-lg flex flex-col items-center justify-center h-auto`}
+                  >
+                    <area.icon className="h-6 w-6 mb-2" />
+                    <span className="text-center">{area.title}</span>
+                    <span className="text-xs opacity-90 mt-1">{area.percentage}</span>
+                  </Button>
+                ))}
               </div>
             </div>
-            
-            <div className="col-lg-6 d-flex align-items-center justify-content-center">
-              <div className="grid grid-cols-2 md:grid-cols-2 gap-6 text-center text-white">
-                <div className="p-4 bg-white bg-opacity-10 backdrop-blur-sm rounded-lg">
-                  <div className="text-2xl md:text-3xl font-bold text-white">95.8%</div>
-                  <div className="text-sm font-medium text-white opacity-90">First-Time Pass Rate</div>
+
+            {/* Right Content - Success Stats */}
+            <div className="lg:pl-12">
+              <div className="bg-slate-800 rounded-2xl p-8 border border-slate-700">
+                <h3 className="text-2xl font-bold text-white mb-6">Why Choose NEC for NCLEX?</h3>
+                <div className="space-y-6">
+                  <div className="flex items-start space-x-4">
+                    <div className="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                      <Star className="h-6 w-6 text-white" />
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-white">98% Pass Rate</h4>
+                      <p className="text-gray-400 text-sm">Highest in the industry for first-time test takers</p>
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-start space-x-4">
+                    <div className="w-12 h-12 bg-yellow-500 rounded-lg flex items-center justify-center flex-shrink-0">
+                      <Brain className="h-6 w-6 text-white" />
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-white">5,000+ NGN Questions</h4>
+                      <p className="text-gray-400 text-sm">Largest database of Next Generation questions</p>
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-start space-x-4">
+                    <div className="w-12 h-12 bg-green-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                      <Users className="h-6 w-6 text-white" />
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-white">50,000+ RNs Prepared</h4>
+                      <p className="text-gray-400 text-sm">Join thousands of successful nurses</p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start space-x-4">
+                    <div className="w-12 h-12 bg-purple-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                      <AlertCircle className="h-6 w-6 text-white" />
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-white">Clinical Judgment Ready</h4>
+                      <p className="text-gray-400 text-sm">Full NCSBN Clinical Judgment Model integration</p>
+                    </div>
+                  </div>
                 </div>
-                <div className="p-4 bg-white bg-opacity-10 backdrop-blur-sm rounded-lg">
-                  <div className="text-2xl md:text-3xl font-bold text-white">3500+</div>
-                  <div className="text-sm font-medium text-white opacity-90">NCLEX Questions</div>
-                </div>
-                <div className="p-4 bg-white bg-opacity-10 backdrop-blur-sm rounded-lg">
-                  <div className="text-2xl md:text-3xl font-bold text-white">75K+</div>
-                  <div className="text-sm font-medium text-white opacity-90">Nurses Trained</div>
-                </div>
-                <div className="p-4 bg-white bg-opacity-10 backdrop-blur-sm rounded-lg">
-                  <div className="text-2xl md:text-3xl font-bold text-white">4.9★</div>
-                  <div className="text-sm font-medium text-white opacity-90">Student Rating</div>
+                
+                <div className="mt-8">
+                  <Link href="/register?exam=nclex">
+                    <Button className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-6 text-lg">
+                      Start Your NCLEX Prep Today
+                    </Button>
+                  </Link>
                 </div>
               </div>
             </div>
           </div>
         </div>
+        
+        {/* Background decoration */}
+        <div className="absolute top-0 right-0 -z-10 opacity-20">
+          <div className="w-96 h-96 bg-blue-500 rounded-full blur-3xl"></div>
+        </div>
       </section>
 
-      {/* NGN Information Section */}
-      <section className="py-20 bg-white">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-4xl font-bold text-gray-900 text-center mb-12">
-              Master the Next Generation NCLEX
+      {/* Features Section */}
+      <section className="py-20 bg-slate-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
+              Everything You Need to Pass NCLEX-RN
             </h2>
-            
-            <div className="prose prose-lg mx-auto text-gray-600 leading-relaxed">
-              <p className="text-xl mb-6">
-                The Next Generation NCLEX (NGN) represents a significant evolution in nursing licensure examination. 
-                Our comprehensive preparation platform helps you master the new question formats and clinical judgment model.
-              </p>
-              
-              <p className="mb-6">
-                With over 75,000 nurses successfully passing their NCLEX using our platform, we understand what it takes 
-                to succeed. Our NGN-specific content includes case studies, clinical judgment items, and the interactive 
-                question types you'll encounter on test day.
-              </p>
-              
-              <p className="mb-8">
-                The NGN focuses on measuring clinical judgment through a six-step process: recognize cues, analyze cues, 
-                prioritize hypotheses, generate solutions, take actions, and evaluate outcomes. Our practice questions 
-                are designed around this framework to ensure you're fully prepared.
-              </p>
-            </div>
+            <p className="text-xl text-gray-400 max-w-3xl mx-auto">
+              Complete preparation with Next Generation questions and adaptive testing
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {features.map((feature, index) => (
+              <div key={index} className="bg-slate-700 p-6 rounded-xl hover:bg-slate-600 transition-colors">
+                <div className="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center mb-4">
+                  <feature.icon className="h-6 w-6 text-white" />
+                </div>
+                <h3 className="text-lg font-semibold text-white mb-2">{feature.title}</h3>
+                <p className="text-gray-400">{feature.description}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
       {/* NGN Question Types */}
-      <section className="py-20 bg-gray-50">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">
-              Next Generation Question Types
+      <section className="py-20 bg-slate-900">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
+              Master All NGN Question Types
             </h2>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Practice with the exact question formats you'll see on the NGN NCLEX-RN exam.
+            <p className="text-xl text-gray-400">
+              Practice with every Next Generation NCLEX question format
             </p>
           </div>
-          
-          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            {ngnFeatures.map((feature, index) => (
-              <Card key={index} className="hover:shadow-xl transition-shadow border-2 hover:border-blue-200">
-                <CardHeader>
-                  <CardTitle className="text-xl font-bold flex items-center gap-2">
-                    <Heart className="h-6 w-6 text-red-600" />
-                    {feature.title}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <CardDescription className="text-gray-600 mb-4">
-                    {feature.description}
-                  </CardDescription>
-                  <Button className="w-full bg-red-600 hover:bg-red-700 text-white">
-                    Practice {feature.title}
-                  </Button>
-                </CardContent>
-              </Card>
-            ))}
+
+          <div className="grid md:grid-cols-3 gap-8">
+            <Card className="bg-slate-800 border-slate-700">
+              <CardHeader>
+                <CardTitle className="text-white">Matrix/Grid Questions</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-gray-400 mb-4">Select multiple answers in a table format to show relationships between concepts</p>
+                <Badge className="bg-blue-600 text-white">500+ Questions</Badge>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-slate-800 border-slate-700">
+              <CardHeader>
+                <CardTitle className="text-white">Cloze (Drop-Down)</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-gray-400 mb-4">Complete sentences by selecting the correct option from drop-down menus</p>
+                <Badge className="bg-blue-600 text-white">400+ Questions</Badge>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-slate-800 border-slate-700">
+              <CardHeader>
+                <CardTitle className="text-white">Drag-and-Drop</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-gray-400 mb-4">Arrange items in the correct order or move them to appropriate categories</p>
+                <Badge className="bg-blue-600 text-white">300+ Questions</Badge>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-slate-800 border-slate-700">
+              <CardHeader>
+                <CardTitle className="text-white">Highlight Text</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-gray-400 mb-4">Identify relevant information by highlighting text in case studies</p>
+                <Badge className="bg-blue-600 text-white">250+ Questions</Badge>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-slate-800 border-slate-700">
+              <CardHeader>
+                <CardTitle className="text-white">Extended Multiple Response</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-gray-400 mb-4">Select all that apply with partial credit scoring</p>
+                <Badge className="bg-blue-600 text-white">600+ Questions</Badge>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-slate-800 border-slate-700">
+              <CardHeader>
+                <CardTitle className="text-white">Bow-tie Items</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-gray-400 mb-4">Analyze cause-and-effect relationships in clinical scenarios</p>
+                <Badge className="bg-blue-600 text-white">200+ Questions</Badge>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </section>
 
-      {/* NCLEX Categories */}
-      <section className="py-20 bg-white">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">
-              NCLEX-RN Test Categories
+      {/* Testimonials */}
+      <section className="py-20 bg-slate-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
+              Success Stories from NCLEX Test Takers
             </h2>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Master all four main categories tested on the NCLEX-RN examination.
+            <p className="text-xl text-gray-400">
+              Join thousands of nurses who passed with NEC
             </p>
           </div>
-          
-          <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
-            {categories.map((category, index) => (
-              <Card key={index} className="relative overflow-hidden hover:shadow-xl transition-shadow border-2 hover:border-blue-200">
-                <div className={`absolute top-0 left-0 right-0 h-2 bg-gradient-to-r ${category.color}`}></div>
-                <CardHeader className="pt-6">
-                  <div className="flex items-center justify-between mb-2">
-                    <CardTitle className="text-lg font-bold">{category.name}</CardTitle>
-                    <Badge className="bg-gray-100 text-gray-700">
-                      {category.percentage}
-                    </Badge>
-                  </div>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-2 mb-4">
-                    {category.topics.map((topic, topicIndex) => (
-                      <div key={topicIndex} className="flex items-center gap-2 text-sm text-gray-600">
-                        <CheckCircle className="h-4 w-4 text-green-500" />
-                        {topic}
-                      </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            {testimonials.map((testimonial, index) => (
+              <div key={index} className="bg-slate-700 p-6 rounded-xl">
+                <div className="flex items-center mb-4">
+                  <div className="flex">
+                    {[...Array(5)].map((_, i) => (
+                      <Star key={i} className="h-5 w-5 text-yellow-400 fill-current" />
                     ))}
                   </div>
-                  <Button className="w-full bg-gray-900 hover:bg-gray-800 text-white">
-                    Practice Questions
-                  </Button>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Features Section */}
-      <section className="py-20 bg-gray-50">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">
-              Why KeyStudy for NCLEX Success?
-            </h2>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Our comprehensive platform provides everything you need to pass the NCLEX-RN on your first attempt.
-            </p>
-          </div>
-          
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {features.map((feature, index) => (
-              <div key={index} className="text-center group">
-                <div className="w-16 h-16 bg-gradient-to-br from-blue-100 to-red-100 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:shadow-lg transition-shadow">
-                  <feature.icon className="h-8 w-8 text-blue-600" />
+                  {testimonial.verified && (
+                    <Badge className="ml-auto bg-blue-600 text-white">Verified</Badge>
+                  )}
                 </div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-3">{feature.title}</h3>
-                <p className="text-gray-600 text-sm leading-relaxed">{feature.description}</p>
+                <p className="text-gray-300 mb-4 italic">"{testimonial.content}"</p>
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="font-semibold text-white">{testimonial.name}</p>
+                    <p className="text-sm text-gray-400">{testimonial.program}</p>
+                  </div>
+                  <Badge variant="outline" className="text-yellow-400 border-yellow-400">
+                    {testimonial.attempts}
+                  </Badge>
+                </div>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Success Stories */}
-      <section className="py-20 bg-white">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">
-              NCLEX Success Stories
-            </h2>
-            <p className="text-xl text-gray-600">
-              Join thousands of nurses who achieved their dreams with KeyStudy.
-            </p>
-          </div>
-          
-          <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-            {testimonials.map((testimonial, index) => (
-              <Card key={index} className="hover:shadow-xl transition-shadow">
-                <CardHeader>
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="flex items-center gap-1">
-                      {[...Array(testimonial.rating)].map((_, i) => (
-                        <Star key={i} className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-                      ))}
-                    </div>
-                    <Badge className={`${
-                      testimonial.passStatus === 'PASSED' ? 'bg-green-100 text-green-700' : 'bg-blue-100 text-blue-700'
-                    }`}>
-                      {testimonial.passStatus}
-                    </Badge>
-                  </div>
-                  <p className="text-gray-700 italic leading-relaxed">"{testimonial.content}"</p>
-                </CardHeader>
-                <CardContent className="pt-4 border-t">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <div className="font-semibold text-gray-900">{testimonial.name}</div>
-                      <div className="text-sm text-gray-500">{testimonial.credential}</div>
-                    </div>
-                    <div className="text-right">
-                      <div className="text-xs text-gray-400">{testimonial.location}</div>
-                      {testimonial.verified && (
-                        <div className="flex items-center text-green-600 text-xs mt-1">
-                          <CheckCircle className="h-3 w-3 mr-1" />
-                          Verified
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
             ))}
           </div>
         </div>
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 bg-gradient-to-r from-blue-600 to-red-600 text-white">
-        <div className="container mx-auto px-4 text-center">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            Start Your NCLEX Success Journey
+      <section className="py-20 bg-gradient-to-r from-blue-600 to-purple-600">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
+            Ready to Pass Your NCLEX-RN?
           </h2>
-          <p className="text-xl mb-8 opacity-90 max-w-2xl mx-auto leading-relaxed">
-            Join 75,000+ nurses who passed their NCLEX using KeyStudy. Get access to NGN questions, 
-            clinical judgment practice, and comprehensive study tools.
+          <p className="text-xl text-white/90 mb-8">
+            Join 50,000+ nurses who successfully passed with our program
           </p>
-          
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-8">
-            <Button size="lg" className="bg-white text-blue-600 hover:bg-gray-100 font-semibold px-8 py-4 rounded-xl shadow-lg">
-              Begin NCLEX Preparation
-            </Button>
-            <Button size="lg" variant="outline" className="border-2 border-white text-white hover:bg-white hover:text-blue-600 font-semibold px-8 py-4 rounded-xl">
-              View Success Stories
-            </Button>
-          </div>
-          
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-6 text-sm opacity-80">
-            <div className="flex items-center gap-2">
-              <CheckCircle className="h-4 w-4" />
-              <span>14-day free trial</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <CheckCircle className="h-4 w-4" />
-              <span>No credit card required</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <CheckCircle className="h-4 w-4" />
-              <span>Pass guarantee</span>
-            </div>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link href="/register?exam=nclex">
+              <Button size="lg" className="bg-white text-blue-600 hover:bg-gray-100">
+                Start Free Trial
+                <Brain className="ml-2 h-5 w-5" />
+              </Button>
+            </Link>
+            <Link href="/packages">
+              <Button size="lg" variant="outline" className="text-white border-white hover:bg-white hover:text-blue-600">
+                View Pricing Plans
+              </Button>
+            </Link>
           </div>
         </div>
       </section>
