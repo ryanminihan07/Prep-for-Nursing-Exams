@@ -24,11 +24,14 @@ export default function CheckoutSummary() {
       return;
     }
 
-    setUserDetails(JSON.parse(userData));
-    setCourseDetails(JSON.parse(courseData));
+    const parsedUserData = JSON.parse(userData);
+    const parsedCourseData = JSON.parse(courseData);
+    
+    setUserDetails(parsedUserData);
+    setCourseDetails(parsedCourseData);
     
     // Generate reference number
-    setReferenceNo(`#course_${JSON.parse(courseData).id}_${Date.now()}`);
+    setReferenceNo(`#course_${parsedCourseData.id}_${Date.now()}`);
   }, [setLocation]);
 
   const handlePayment = async () => {

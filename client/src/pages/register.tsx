@@ -44,6 +44,10 @@ export default function Register() {
       // Get course data from storage
       const courseData = JSON.parse(sessionStorage.getItem('checkout-course') || '{}');
       
+      if (!courseData.id) {
+        throw new Error("No course selected for checkout");
+      }
+      
       // Store user data for checkout
       sessionStorage.setItem('user-registration', JSON.stringify({
         name: formData.name,
@@ -52,7 +56,7 @@ export default function Register() {
         joinMailingList: formData.joinMailingList
       }));
 
-      // Redirect to checkout
+      // Redirect to checkout summary page
       window.location.href = `/checkout-summary?course=${courseData.id}`;
       
     } catch (error: any) {
