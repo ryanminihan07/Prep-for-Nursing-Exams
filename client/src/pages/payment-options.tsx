@@ -100,19 +100,22 @@ export default function PaymentOptions() {
                     className="w-full bg-blue-600 hover:bg-blue-700"
                     onClick={async () => {
                       try {
-                        // Create IntaSend payment request
+                        // Create IntaSend payment request (protected route - requires login)
                         const response = await fetch('/api/intasend/payment-request', {
                           method: 'POST',
                           headers: { 'Content-Type': 'application/json' },
                           body: JSON.stringify({
                             amount: parseFloat(coursePrice),
                             currency: 'USD',
-                            courseId: courseData?.id,
-                            email: 'student@example.com', // Replace with actual user email
-                            first_name: 'Student',
-                            last_name: 'User'
+                            courseId: courseId
                           })
                         });
+                        
+                        if (response.status === 401) {
+                          // User needs to login first
+                          window.location.href = '/api/login';
+                          return;
+                        }
                         
                         if (response.ok) {
                           const data = await response.json();
@@ -123,16 +126,16 @@ export default function PaymentOptions() {
                         }
                       } catch (error) {
                         console.error('Payment error:', error);
-                        // Fallback to demo for now
-                        window.location.href = '/payment-success?payment_id=demo789&checkout_id=demo012';
+                        // If error, redirect to login
+                        window.location.href = '/api/login';
                       }
                     }}
                   >
-                    Secure Payment - ${coursePrice}
+                    Continue to Payment - ${coursePrice}
                   </Button>
-                  <div className="bg-blue-50 p-3 rounded-lg border border-blue-200">
-                    <p className="text-blue-800 text-sm text-center">
-                      <strong>Multiple Payment Options:</strong> Cards, Apple Pay, Google Pay, CashApp
+                  <div className="bg-amber-50 p-3 rounded-lg border border-amber-200">
+                    <p className="text-amber-800 text-sm text-center">
+                      <strong>Secure Checkout:</strong> Create account → Complete payment → Instant access
                     </p>
                   </div>
                 </div>

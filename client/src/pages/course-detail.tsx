@@ -213,11 +213,11 @@ export default function CourseDetail() {
                     window.location.href = '/payment-options';
                   }}
                 >
-                  Secure Payment - {formatPrice(course.price)}
+                  Create Account & Enroll - {formatPrice(course.price)}
                 </Button>
-                <div className="bg-blue-50 p-3 rounded-lg border border-blue-200 mb-2">
-                  <p className="text-blue-800 text-sm text-center">
-                    <strong>Multiple Payment Options:</strong> Cards, Apple Pay, Google Pay, CashApp
+                <div className="bg-green-50 p-3 rounded-lg border border-green-200 mb-2">
+                  <p className="text-green-800 text-sm text-center">
+                    <strong>Quick Signup:</strong> Create account → Pay → Instant course access
                   </p>
                 </div>
                 <Button variant="outline" className="w-full border-gray-300 text-gray-600 hover:bg-gray-50 hover:text-gray-700 mb-6">

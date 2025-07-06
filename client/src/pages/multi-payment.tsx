@@ -120,12 +120,15 @@ export default function MultiPayment() {
                                 body: JSON.stringify({
                                   amount: courseData.price || 39,
                                   currency: 'USD',
-                                  courseId: courseData.id,
-                                  email: 'student@example.com',
-                                  first_name: 'Student',
-                                  last_name: 'User'
+                                  courseId: courseData.id
                                 })
                               });
+                              
+                              if (response.status === 401) {
+                                // User needs to login first
+                                window.location.href = '/api/login';
+                                return;
+                              }
                               
                               if (response.ok) {
                                 const data = await response.json();
@@ -135,11 +138,12 @@ export default function MultiPayment() {
                               }
                             } catch (error) {
                               console.error('Payment error:', error);
-                              window.location.href = '/payment-success?payment_id=demo123';
+                              // If error, redirect to login
+                              window.location.href = '/api/login';
                             }
                           }}
                         >
-                          Continue to Payment
+                          Create Account & Pay
                         </Button>
                       </div>
                     </div>
