@@ -13,6 +13,7 @@ export default function Register() {
     name: "",
     email: "",
     phone: "",
+    countryCode: "+1",
     password: "",
     confirmPassword: "",
     captcha: "",
@@ -66,15 +67,23 @@ export default function Register() {
       sessionStorage.setItem('user-registration', JSON.stringify({
         name: formData.name,
         email: formData.email,
-        phone: formData.phone,
+        phone: `${formData.countryCode}${formData.phone}`,
         joinMailingList: formData.joinMailingList
       }));
 
       // Store course data for checkout
       sessionStorage.setItem('checkout-course', JSON.stringify(courseData));
 
-      // Redirect to checkout summary page
-      window.location.href = `/checkout-summary?course=${courseData.id}`;
+      // Show success message like Naxlex and redirect to payment
+      toast({
+        title: "Account Created Successfully!",
+        description: "Please complete your payment to access the course.",
+      });
+
+      // Small delay then redirect to payment
+      setTimeout(() => {
+        window.location.href = `/checkout-summary?course=${courseData.id}`;
+      }, 1500);
       
     } catch (error: any) {
       toast({
@@ -131,21 +140,31 @@ export default function Register() {
               <div>
                 <Label htmlFor="phone">Phone</Label>
                 <div className="flex mt-1">
-                  <Select defaultValue="+1">
-                    <SelectTrigger className="w-20">
+                  <Select value={formData.countryCode} onValueChange={(value) => setFormData({ ...formData, countryCode: value })}>
+                    <SelectTrigger className="w-24">
                       <SelectValue />
                     </SelectTrigger>
-                    <SelectContent>
+                    <SelectContent className="max-h-[200px]">
                       <SelectItem value="+1">🇺🇸 +1</SelectItem>
-                      <SelectItem value="+254">🇰🇪 +254</SelectItem>
+                      <SelectItem value="+1">🇨🇦 +1</SelectItem>
                       <SelectItem value="+44">🇬🇧 +44</SelectItem>
+                      <SelectItem value="+254">🇰🇪 +254</SelectItem>
                       <SelectItem value="+234">🇳🇬 +234</SelectItem>
+                      <SelectItem value="+27">🇿🇦 +27</SelectItem>
+                      <SelectItem value="+49">🇩🇪 +49</SelectItem>
+                      <SelectItem value="+33">🇫🇷 +33</SelectItem>
+                      <SelectItem value="+39">🇮🇹 +39</SelectItem>
+                      <SelectItem value="+34">🇪🇸 +34</SelectItem>
+                      <SelectItem value="+91">🇮🇳 +91</SelectItem>
+                      <SelectItem value="+86">🇨🇳 +86</SelectItem>
+                      <SelectItem value="+81">🇯🇵 +81</SelectItem>
+                      <SelectItem value="+61">🇦🇺 +61</SelectItem>
                     </SelectContent>
                   </Select>
                   <Input
                     id="phone"
                     type="tel"
-                    placeholder="Phone No"
+                    placeholder="Phone number"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                     required
@@ -208,17 +227,20 @@ export default function Register() {
 
               <Button 
                 type="submit" 
-                className="w-full bg-blue-600 hover:bg-blue-700"
+                className="w-full bg-blue-600 hover:bg-blue-700 py-3"
                 disabled={loading}
               >
-                {loading ? "Creating Account..." : "Create Account"}
+                {loading ? "Creating Account..." : "Sign up"}
               </Button>
             </form>
 
             <div className="mt-4 text-center">
-              <Link href="/" className="text-blue-600 hover:underline text-sm">
-                ← Back to courses
-              </Link>
+              <p className="text-sm text-gray-600">
+                Already have an account?{" "}
+                <Link href="/login" className="text-blue-600 hover:underline font-medium">
+                  Login now
+                </Link>
+              </p>
             </div>
           </CardContent>
         </Card>

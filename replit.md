@@ -92,6 +92,13 @@ DATABASE_URL=postgresql://...
 
 ## Recent Changes
 ```
+- July 7, 2025: Implemented exact Naxlex.com payment flow
+  * Analyzed and replicated Naxlex's complete registration and payment process
+  * Registration form matches Naxlex: Name, Email, Phone (with country codes), Password, Confirm Password, Math captcha, Mailing list option
+  * Button text changed to "Get X Month of Access" to match Naxlex
+  * Checkout summary page styled like Naxlex with "PAY USD XX" button and payment method icons
+  * URL parameter system ensures reliable course data flow between pages
+  * Success messaging and redirect timing matches Naxlex user experience
 - July 7, 2025: IntaSend payment integration completed and activated
   * Built complete IntaSend API integration using Node.js SDK
   * Live payment processing now active with user's credentials

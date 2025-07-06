@@ -134,22 +134,36 @@ export default function CheckoutSummary() {
               <Button 
                 onClick={handlePayment}
                 disabled={loading}
-                className="w-full bg-blue-600 hover:bg-blue-700 text-lg py-6"
+                className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-4 text-lg"
               >
-                {loading ? "Processing..." : `Pay USD ${courseDetails.price}`}
+                {loading ? "Processing..." : `PAY USD ${courseDetails.price}`}
               </Button>
 
-              {/* Payment Methods */}
-              <div className="flex justify-center space-x-2 opacity-75">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Visa_Inc._logo.svg/200px-Visa_Inc._logo.svg.png" alt="Visa" className="h-6" />
-                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Mastercard-logo.svg/200px-Mastercard-logo.svg.png" alt="Mastercard" className="h-6" />
-                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/American_Express_logo_%282018%29.svg/200px-American_Express_logo_%282018%29.svg.png" alt="Amex" className="h-6" />
-                <div className="text-xs text-gray-600 flex items-center">+ More</div>
+              {/* Payment Methods Icons */}
+              <div className="flex justify-center items-center space-x-3 py-2">
+                <div className="flex items-center space-x-2">
+                  <div className="w-8 h-6 bg-blue-600 rounded flex items-center justify-center">
+                    <span className="text-white text-xs font-bold">VISA</span>
+                  </div>
+                  <div className="w-8 h-6 bg-red-500 rounded flex items-center justify-center">
+                    <span className="text-white text-xs font-bold">MC</span>
+                  </div>
+                  <div className="w-8 h-6 bg-green-600 rounded flex items-center justify-center">
+                    <span className="text-white text-xs font-bold">MP</span>
+                  </div>
+                  <div className="w-8 h-6 bg-black rounded flex items-center justify-center">
+                    <span className="text-white text-xs font-bold">AP</span>
+                  </div>
+                  <div className="w-8 h-6 bg-gray-600 rounded flex items-center justify-center">
+                    <span className="text-white text-xs font-bold">GP</span>
+                  </div>
+                </div>
               </div>
 
               <div className="text-center">
-                <p className="text-xs text-gray-500">
-                  Powered by IntaSend - Secure Payment Processing
+                <p className="text-xs text-gray-500 flex items-center justify-center">
+                  <span className="mr-1">⚡</span>
+                  Powered By IntaSend
                 </p>
               </div>
             </div>

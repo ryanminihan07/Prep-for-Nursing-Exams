@@ -211,7 +211,7 @@ export default function CourseDetail() {
                     window.location.href = `/register?courseId=${courseId}&courseTitle=${courseTitle}&coursePrice=${coursePrice}`;
                   }}
                 >
-                  Buy Now - {formatPrice(course.price)}
+                  Get 1 Month of Access
                 </Button>
                 <div className="bg-blue-50 p-3 rounded-lg border border-blue-200 mb-2">
                   <p className="text-blue-800 text-sm text-center">
