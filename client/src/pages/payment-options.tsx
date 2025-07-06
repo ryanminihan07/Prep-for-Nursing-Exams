@@ -97,46 +97,10 @@ export default function PaymentOptions() {
                 
                 <div className="space-y-3">
                   <Button 
-                    className="w-full bg-green-600 hover:bg-green-700" 
+                    className="w-full bg-blue-600 hover:bg-blue-700"
                     onClick={async () => {
                       try {
                         // Create IntaSend payment request
-                        const response = await fetch('/api/intasend/payment-request', {
-                          method: 'POST',
-                          headers: { 'Content-Type': 'application/json' },
-                          body: JSON.stringify({
-                            amount: parseFloat(coursePrice),
-                            currency: 'USD',
-                            courseId: courseData?.id,
-                            email: 'student@example.com', // Replace with actual user email
-                            first_name: 'Student',
-                            last_name: 'User',
-                            phone_number: '+254700000000' // Optional for M-Pesa
-                          })
-                        });
-                        
-                        if (response.ok) {
-                          const data = await response.json();
-                          // Redirect to IntaSend payment page
-                          window.location.href = data.payment_url;
-                        } else {
-                          throw new Error('Payment request failed');
-                        }
-                      } catch (error) {
-                        console.error('Payment error:', error);
-                        // Fallback to demo for now
-                        window.location.href = '/payment-success?payment_id=demo123&checkout_id=demo456';
-                      }
-                    }}
-                  >
-                    Pay with M-Pesa - ${coursePrice}
-                  </Button>
-                  <Button 
-                    variant="outline"
-                    className="w-full border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white"
-                    onClick={async () => {
-                      try {
-                        // Create IntaSend payment request for cards
                         const response = await fetch('/api/intasend/payment-request', {
                           method: 'POST',
                           headers: { 'Content-Type': 'application/json' },
@@ -164,11 +128,11 @@ export default function PaymentOptions() {
                       }
                     }}
                   >
-                    Pay with Card - ${coursePrice}
+                    Secure Payment - ${coursePrice}
                   </Button>
-                  <div className="bg-green-50 p-3 rounded-lg border border-green-200">
-                    <p className="text-green-800 text-sm text-center">
-                      <strong>Live IntaSend Integration Active!</strong> M-Pesa and card payments ready
+                  <div className="bg-blue-50 p-3 rounded-lg border border-blue-200">
+                    <p className="text-blue-800 text-sm text-center">
+                      <strong>Multiple Payment Options:</strong> Cards, Apple Pay, Google Pay, CashApp
                     </p>
                   </div>
                 </div>

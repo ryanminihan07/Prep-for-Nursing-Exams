@@ -36,9 +36,9 @@ The application follows a full-stack architecture with clear separation between 
 
 ### Payment Integration
 - **Primary Processor**: IntaSend (intasend.com) - ready for integration
-- **Payment Methods**: M-Pesa mobile money, credit/debit cards via IntaSend
-- **Currency Support**: KES for M-Pesa, USD for card payments
-- **Integration**: IntaSend payment buttons (to be added by user)
+- **Payment Methods**: Credit/debit cards, Apple Pay, Google Pay, CashApp via IntaSend
+- **Currency Support**: USD for international payments
+- **Integration**: IntaSend payment buttons with live API integration
 - **Status**: Live IntaSend integration active and processing payments
 
 ### UI/UX Design
@@ -97,7 +97,7 @@ DATABASE_URL=postgresql://...
   * Live payment processing now active with user's credentials
   * Payment buttons generate real IntaSend checkout URLs
   * Webhook handler ready for automatic course enrollment
-  * Supports card payments, Apple Pay, Google Pay, and CashApp
+  * Supports card payments, Apple Pay, Google Pay, and CashApp (M-Pesa removed)
   * Professional payment success page with enrollment confirmation
 - June 26, 2025: Platform ready for production deployment
   * Payment integration completed with Live credentials

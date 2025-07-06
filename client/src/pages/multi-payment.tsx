@@ -89,27 +89,27 @@ export default function MultiPayment() {
             <Card className="shadow-lg border-0 bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm">
               <CardHeader>
                 <CardTitle className="flex items-center space-x-2">
-                  <FaMobileAlt className="h-5 w-5 text-green-600" />
+                  <FaCreditCard className="h-5 w-5 text-blue-600" />
                   <span>Payment Information</span>
                   <Badge variant="secondary" className="ml-2">Secure</Badge>
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="space-y-6">
-                  {/* IntaSend M-Pesa Payment Section */}
+                  {/* IntaSend Payment Section */}
                   <div className="text-center space-y-4">
-                    <div className="p-6 border-2 border-green-200 dark:border-green-800 rounded-lg bg-green-50 dark:bg-green-900/20">
-                      <FaMobileAlt className="h-12 w-12 text-green-600 mx-auto mb-4" />
+                    <div className="p-6 border-2 border-blue-200 dark:border-blue-800 rounded-lg bg-blue-50 dark:bg-blue-900/20">
+                      <FaCreditCard className="h-12 w-12 text-blue-600 mx-auto mb-4" />
                       <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
-                        Pay with M-Pesa
+                        Secure Payment
                       </h3>
                       <p className="text-sm text-gray-600 dark:text-gray-300 mb-4">
-                        Secure mobile money payment - Kenya's most trusted payment method
+                        Pay securely with cards, Apple Pay, Google Pay, or CashApp
                       </p>
                       
                       <div className="flex justify-center">
                         <Button 
-                          className="bg-green-600 hover:bg-green-700 px-8 py-3 text-lg font-semibold" 
+                          className="bg-blue-600 hover:bg-blue-700 px-8 py-3 text-lg font-semibold" 
                           onClick={async () => {
                             try {
                               const courseData = JSON.parse(sessionStorage.getItem('mpesa-course') || sessionStorage.getItem('checkout-course') || '{}');
@@ -139,7 +139,7 @@ export default function MultiPayment() {
                             }
                           }}
                         >
-                          Continue to IntaSend Payment
+                          Continue to Payment
                         </Button>
                       </div>
                     </div>

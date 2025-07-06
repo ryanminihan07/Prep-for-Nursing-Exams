@@ -201,11 +201,11 @@ export default function CourseDetail() {
                 </div>
                 
                 <Button 
-                  className="w-full bg-green-600 hover:bg-green-700 mb-2" 
+                  className="w-full bg-blue-600 hover:bg-blue-700 mb-2" 
                   size="lg"
                   onClick={() => {
                     // Store course data for IntaSend payment
-                    sessionStorage.setItem('mpesa-course', JSON.stringify({
+                    sessionStorage.setItem('checkout-course', JSON.stringify({
                       id: course.id,
                       title: course.title,
                       price: course.price / 100 // Convert from cents to dollars
@@ -213,24 +213,13 @@ export default function CourseDetail() {
                     window.location.href = '/payment-options';
                   }}
                 >
-                  Pay with M-Pesa - {formatPrice(course.price)}
+                  Secure Payment - {formatPrice(course.price)}
                 </Button>
-                <Button 
-                  variant="outline"
-                  className="w-full border-medical-blue text-medical-blue hover:bg-medical-blue hover:text-white mb-2" 
-                  size="lg"
-                  onClick={() => {
-                    // Store course data for card checkout
-                    sessionStorage.setItem('checkout-course', JSON.stringify({
-                      id: course.id,
-                      title: course.title,
-                      price: course.price / 100 // Convert from cents to dollars
-                    }));
-                    window.location.href = '/checkout';
-                  }}
-                >
-                  Pay with Card - {formatPrice(course.price)}
-                </Button>
+                <div className="bg-blue-50 p-3 rounded-lg border border-blue-200 mb-2">
+                  <p className="text-blue-800 text-sm text-center">
+                    <strong>Multiple Payment Options:</strong> Cards, Apple Pay, Google Pay, CashApp
+                  </p>
+                </div>
                 <Button variant="outline" className="w-full border-gray-300 text-gray-600 hover:bg-gray-50 hover:text-gray-700 mb-6">
                   Start Free Trial
                 </Button>
