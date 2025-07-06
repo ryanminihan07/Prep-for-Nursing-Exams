@@ -80,7 +80,7 @@ export default function MultiPayment() {
               </div>
               <div className="flex items-center justify-center space-x-2 text-sm text-gray-500">
                 <FaLock className="h-4 w-4" />
-                <span>Secured by Stripe • Bank-Level Encryption</span>
+                <span>Secured by Instalink • Bank-Level Encryption</span>
               </div>
             </div>
           </div>
@@ -109,18 +109,10 @@ export default function MultiPayment() {
                       </p>
                       
                       <div className="flex justify-center">
-                        <Button 
-                          className="bg-blue-600 hover:bg-blue-700 px-8 py-3 text-lg font-semibold" 
-                          onClick={() => {
-                            const courseData = sessionStorage.getItem('mpesa-course') || sessionStorage.getItem('checkout-course');
-                            if (courseData) {
-                              sessionStorage.setItem('checkout-course', courseData);
-                            }
-                            window.location.href = '/checkout';
-                          }}
-                        >
-                          Continue to Secure Payment
-                        </Button>
+                        <div className="bg-gray-50 p-6 rounded-lg border-2 border-dashed border-gray-300 text-center w-full">
+                          <p className="text-gray-600 mb-2">Instalink Payment Integration</p>
+                          <p className="text-sm text-gray-500">Add your Instalink payment button code here</p>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -162,7 +154,7 @@ export default function MultiPayment() {
                         Your payment is secure
                       </h4>
                       <p className="text-sm text-green-700 dark:text-green-300 mt-1">
-                        Stripe protects your financial information with industry-leading security and fraud prevention. 
+                        Instalink protects your financial information with industry-leading security and fraud prevention. 
                         Your payment details are encrypted and never shared with merchants.
                       </p>
                     </div>

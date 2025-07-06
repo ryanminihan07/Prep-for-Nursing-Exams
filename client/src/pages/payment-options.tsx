@@ -83,7 +83,7 @@ export default function PaymentOptions() {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <CreditCard className="h-5 w-5 text-blue-600" />
-                  Pay with Credit Card
+                  Pay with Instalink
                 </CardTitle>
               </CardHeader>
               <CardContent>
@@ -95,19 +95,10 @@ export default function PaymentOptions() {
                   <div className="text-sm text-gray-600 mt-1">{courseName}</div>
                 </div>
                 
-                <Button 
-                  className="w-full bg-blue-600 hover:bg-blue-700" 
-                  onClick={() => {
-                    // Store course data for Stripe checkout
-                    const courseData = sessionStorage.getItem('mpesa-course') || sessionStorage.getItem('checkout-course');
-                    if (courseData) {
-                      sessionStorage.setItem('checkout-course', courseData);
-                    }
-                    window.location.href = '/checkout';
-                  }}
-                >
-                  Continue to Secure Payment
-                </Button>
+                <div className="bg-gray-50 p-4 rounded-lg border-2 border-dashed border-gray-300 text-center">
+                  <p className="text-gray-600 mb-2">Instalink Payment Button</p>
+                  <p className="text-sm text-gray-500">Add your Instalink payment button code here</p>
+                </div>
               </CardContent>
             </Card>
           </div>
@@ -162,7 +153,7 @@ export default function PaymentOptions() {
         {/* Support */}
         <div className="text-center mt-8">
           <p className="text-gray-600">
-            Need help with payment? Contact us at{" "}
+            Need help with Instalink payment integration? Contact us at{" "}
             <a href="mailto:support@prepfornursingexams.com" className="text-blue-600 hover:underline">
               support@prepfornursingexams.com
             </a>

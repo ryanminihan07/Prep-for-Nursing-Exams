@@ -200,36 +200,19 @@ export default function CourseDetail() {
                   <p className="text-sm text-gray-600">Full access to all course materials</p>
                 </div>
                 
-                <Button 
-                  className="w-full bg-medical-blue hover:bg-blue-700 mb-2" 
-                  size="lg"
-                  onClick={() => {
-                    // Store course data for payment
-                    sessionStorage.setItem('checkout-course', JSON.stringify({
-                      id: course.id,
-                      title: course.title,
-                      price: course.price / 100 // Convert from cents to dollars
-                    }));
-                    window.location.href = '/checkout';
-                  }}
-                >
-                  Enroll Now - {formatPrice(course.price)}
-                </Button>
+                {/* Instalink Payment Button Placeholder */}
+                <div className="bg-gray-50 p-4 rounded-lg border-2 border-dashed border-gray-300 text-center mb-2">
+                  <p className="text-gray-600 mb-2">Instalink Payment Button</p>
+                  <p className="text-sm text-gray-500">Add your Instalink payment button code here</p>
+                  <p className="text-lg font-semibold mt-2">{formatPrice(course.price)}</p>
+                </div>
                 <Button 
                   variant="outline"
                   className="w-full border-gray-300 text-gray-600 hover:bg-gray-50 hover:text-gray-700 mb-2" 
                   size="lg"
-                  onClick={() => {
-                    // Store course data for payment options
-                    sessionStorage.setItem('checkout-course', JSON.stringify({
-                      id: course.id,
-                      title: course.title,
-                      price: course.price / 100 // Convert from cents to dollars
-                    }));
-                    window.location.href = '/payment-options';
-                  }}
+                  disabled
                 >
-                  View Payment Options
+                  Payment Integration Ready for Instalink
                 </Button>
                 <Button variant="outline" className="w-full border-gray-300 text-gray-600 hover:bg-gray-50 hover:text-gray-700 mb-6">
                   Start Free Trial

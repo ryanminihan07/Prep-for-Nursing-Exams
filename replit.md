@@ -35,11 +35,11 @@ The application follows a full-stack architecture with clear separation between 
 - **Quiz Attempts**: Student quiz results and performance analytics
 
 ### Payment Integration
-- **Primary Processor**: Stripe (optimized for United States market)
-- **Payment Methods**: Credit/debit cards (Visa, Mastercard, Amex, Discover)
+- **Primary Processor**: Instalink (ready for integration)
+- **Payment Methods**: Multiple payment options via Instalink platform
 - **Currency Support**: USD pricing for US market
-- **Integration**: Stripe Payment Elements with secure 3D authentication
-- **Features**: PCI DSS compliant, bank-level encryption, instant course access
+- **Integration**: Instalink payment buttons (to be added by user)
+- **Status**: Payment placeholders ready - awaiting Instalink button integration
 
 ### UI/UX Design
 - **Theme**: Medical blue (#3B82F6) with professional healthcare styling
@@ -51,7 +51,7 @@ The application follows a full-stack architecture with clear separation between 
 
 1. **User Registration/Login**: Session-based authentication with role assignment
 2. **Course Discovery**: Browse courses by category (NCLEX, TEAS, HESI)
-3. **Enrollment Process**: Stripe card payment → course access → progress tracking
+3. **Enrollment Process**: Instalink payment → course access → progress tracking
 4. **Learning Experience**: Course modules → practice quizzes → performance analytics
 5. **Progress Tracking**: Real-time progress updates with completion tracking
 
@@ -85,18 +85,19 @@ The application follows a full-stack architecture with clear separation between 
 ### Environment Variables Required
 ```
 DATABASE_URL=postgresql://...
-STRIPE_SECRET_KEY=sk_...
-VITE_STRIPE_PUBLIC_KEY=pk_...
+# Instalink credentials (to be added when available)
+# INSTALINK_API_KEY=your_instalink_api_key
+# INSTALINK_SECRET=your_instalink_secret
 ```
 
 ## Recent Changes
 ```
-- July 7, 2025: Optimized for United States market
-  * Removed IntaSend M-Pesa integration (African market focus)
-  * Streamlined to Stripe-only payment processing for US customers
-  * Updated payment flow for US credit/debit card preferences
-  * Simplified enrollment process with direct Stripe checkout
-  * Enhanced payment security messaging for US market trust
+- July 7, 2025: Prepared for Instalink payment integration
+  * Removed previous payment processors for clean integration
+  * Added Instalink payment button placeholders throughout platform
+  * Updated payment flow to accommodate Instalink buttons
+  * Simplified payment pages for easy Instalink button insertion
+  * Ready for user to add Instalink payment button code
 - June 26, 2025: Platform ready for production deployment
   * Payment integration completed with Live credentials
   * Google Analytics tracking implemented for all key events
