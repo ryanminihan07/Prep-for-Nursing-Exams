@@ -99,29 +99,49 @@ export default function HeaderNaxlex() {
       <div className="bg-white border-b border-gray-200 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-end items-center h-12 space-x-4">
-            {/* Register Dropdown */}
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
+            {/* Desktop Register Links */}
+            <div className="hidden lg:flex items-center space-x-4">
+              <Link href="/register?exam=teas-hesi">
                 <Button 
-                  className="bg-red-600 hover:bg-red-700 text-white font-medium px-4 py-1.5 text-sm border border-red-600 rounded flex items-center gap-1"
+                  className="bg-red-600 hover:bg-red-700 text-white font-medium px-4 py-1.5 text-sm border border-red-600 rounded"
                 >
-                  Register
-                  <ChevronDown className="h-3 w-3" />
+                  Register TEAS/HESI A2
                 </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent className="w-48">
-                <DropdownMenuItem asChild>
-                  <Link href="/register?exam=teas-hesi" className="w-full">
-                    TEAS/HESI A2
-                  </Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <Link href="/register?exam=nclex" className="w-full">
-                    NCLEX
-                  </Link>
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
+              </Link>
+              <Link href="/register?exam=nclex">
+                <Button 
+                  className="bg-red-600 hover:bg-red-700 text-white font-medium px-4 py-1.5 text-sm border border-red-600 rounded"
+                >
+                  Register NCLEX
+                </Button>
+              </Link>
+            </div>
+
+            {/* Mobile Register Dropdown */}
+            <div className="lg:hidden">
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button 
+                    className="bg-red-600 hover:bg-red-700 text-white font-medium px-4 py-1.5 text-sm border border-red-600 rounded flex items-center gap-1"
+                  >
+                    Register
+                    <ChevronDown className="h-3 w-3" />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent className="w-48">
+                  <DropdownMenuItem asChild>
+                    <Link href="/register?exam=teas-hesi" className="w-full">
+                      TEAS/HESI A2
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem asChild>
+                    <Link href="/register?exam=nclex" className="w-full">
+                      NCLEX
+                    </Link>
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </div>
 
             {/* Login Button */}
             <Button 
