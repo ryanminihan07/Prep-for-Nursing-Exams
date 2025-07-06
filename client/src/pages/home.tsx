@@ -21,7 +21,9 @@ import {
   Zap,
   BookOpen,
   FileText,
-  Crown
+  Crown,
+  Monitor,
+  Phone
 } from "lucide-react";
 import type { Course } from "@shared/schema";
 
@@ -32,35 +34,11 @@ export default function Home() {
 
   const featuredCourses = courses.slice(0, 3);
 
-  const examPrep = [
-    {
-      icon: Target,
-      title: "TEAS",
-      description: "Pass the TEAS exam the first time with our comprehensive practice questions",
-      students: "50,000+",
-      badge: "Most Trusted",
-      color: "from-green-500 to-blue-600",
-      href: "/teas-test-prep"
-    },
-    {
-      icon: BookOpen,
-      title: "NCLEX", 
-      description: "Next Generation NCLEX preparation with clinical judgment questions",
-      students: "75,000+",
-      badge: "NGN Ready",
-      color: "from-blue-500 to-red-600",
-      href: "/ngn-nclex-rn"
-    },
-    {
-      icon: BarChart3,
-      title: "HESI A2",
-      description: "Complete HESI Admissions Assessment preparation across all subjects",
-      students: "25,000+",
-      badge: null,
-      color: "from-purple-500 to-blue-600",
-      href: "/hesi-test-prep"
-    },
-
+  const stats = [
+    { number: "95.8%", label: "First-Time Pass Rate", sublabel: "Above national average" },
+    { number: "50,000+", label: "Students Prepared", sublabel: "Since 2020" },
+    { number: "15,000+", label: "Practice Questions", sublabel: "Updated monthly" },
+    { number: "4.9/5", label: "Student Rating", sublabel: "Based on 5,000+ reviews" }
   ];
 
   const features = [
@@ -86,27 +64,20 @@ export default function Home() {
     }
   ];
 
-  const stats = [
-    { number: "95.8%", label: "First-Time Pass Rate", sublabel: "Above national average" },
-    { number: "50,000+", label: "Students Prepared", sublabel: "Since 2020" },
-    { number: "15,000+", label: "Practice Questions", sublabel: "Updated monthly" },
-    { number: "4.9/5", label: "Student Rating", sublabel: "Based on 5,000+ reviews" }
-  ];
-
   const testimonials = [
     {
       name: "Sarah Johnson",
       role: "TEAS Test Taker",
       location: "California",
-      content: "KeyStudy helped me achieve a 92% on my TEAS exam! The practice questions were incredibly similar to the actual test.",
+      content: "Scored 91% on my TEAS exam! The practice questions were spot on with what I saw on test day.",
       rating: 5,
       verified: true,
       exam: "TEAS"
     },
     {
-      name: "Michael Rodriguez",
-      role: "NCLEX-RN Graduate", 
-      location: "Texas",
+      name: "Michael Chen",
+      role: "NCLEX-RN Success Story",
+      location: "New York",
       content: "I passed NCLEX-RN on my first attempt with 75 questions! The NGN practice questions were exactly what I needed.",
       rating: 5,
       verified: true,
@@ -124,513 +95,275 @@ export default function Home() {
   ];
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-slate-900">
       {/* Hero Section - Naxlex Style */}
-      <section className="mesh-background-div relative py-24 overflow-hidden">
-        <div className="mesh-hero-gradient h-100">
-          <div className="container-lg d-flex flex-row gap-4" style={{ marginTop: '95px' }}>
-            <div className="col-lg-6 d-flex flex-column d-lg-flex align-items-start justify-content-center h-100 my-5">
-              <h1 className="mesh-page-title animate__slideDownSlightly text-white">
-                Master Your NCLEX with <span className="text-warning text-lowercase">5000+</span> Practice <span className="text-warning text-lowercase">Questions</span>
+      <section className="relative overflow-hidden bg-gradient-to-br from-slate-900 via-teal-900/30 to-slate-900 px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            {/* Left Content */}
+            <div className="space-y-8 z-10">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight">
+                <span className="text-white">NEC is your </span>
+                <span className="text-yellow-400">key</span>
+                <span className="text-white"> to</span>
+                <br />
+                <span className="text-yellow-400">mastering</span>
+                <span className="text-white"> nursing school content</span>
               </h1>
-              <p className="mesh-page-description my-3 animate__slideUpSlightly text-white">Join 50,000+ nursing students with 95% NCLEX pass rates. Expert-created questions with detailed explanations.</p>
               
-              <div className="">
-                <ul className="list-inline">
-                  <li className="list-inline-item animate__slideLeftSlightly" style={{ animationDelay: '0s' }}>
-                    <div className="card l-bg-cherry">
-                      <Link href="/teas-test-prep">
-                        <div className="card-statistic-3 p-3">
-                          <div className="card-icon card-icon-large"></div>
-                          <div className="">
-                            <span className="card-title mb-0">ATI TEAS 7</span>
-                          </div>
-                        </div>
-                      </Link>
-                    </div>
-                  </li>
-                  <li className="list-inline-item animate__slideLeftSlightly" style={{ animationDelay: '0.2s' }}>
-                    <div className="card l-bg-green-dark">
-                      <Link href="/nursing-school-exams">
-                        <div className="card-statistic-3 p-3">
-                          <div className="card-icon card-icon-large"></div>
-                          <div className="">
-                            <span className="card-title mb-0">NURSING TEST BANKS</span>
-                          </div>
-                        </div>
-                      </Link>
-                    </div>
-                  </li>
-                  <li className="list-inline-item animate__slideLeftSlightly" style={{ animationDelay: '0.4s' }}>
-                    <div className="card l-bg-blue">
-                      <Link href="/ngn-nclex-rn">
-                        <div className="card-statistic-3 p-3">
-                          <div className="card-icon card-icon-large"></div>
-                          <div className="">
-                            <span className="card-title mb-0">NGN NCLEX-RN</span>
-                          </div>
-                        </div>
-                      </Link>
-                    </div>
-                  </li>
-                  <li className="list-inline-item animate__slideLeftSlightly" style={{ animationDelay: '0.6s' }}>
-                    <div className="card l-bg-orange">
-                      <Link href="/hesi-test-prep">
-                        <div className="card-statistic-3 p-3">
-                          <div className="card-icon card-icon-large"></div>
-                          <div className="">
-                            <span className="card-title mb-0">HESI A2</span>
-                          </div>
-                        </div>
-                      </Link>
-                    </div>
-                  </li>
-                </ul>
+              <p className="text-xl text-gray-300">
+                Start with NEC to improve your scores
+              </p>
+
+              {/* Exam Buttons Grid */}
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-4">
+                <Link href="/teas-test-prep">
+                  <Button 
+                    className="w-full bg-teal-600 hover:bg-teal-700 text-white font-medium py-5 text-base rounded-lg transition-all transform hover:scale-105 shadow-lg"
+                  >
+                    ATI TEAS 7
+                  </Button>
+                </Link>
+                <Link href="/ngn-nclex-rn">
+                  <Button 
+                    className="w-full bg-teal-600 hover:bg-teal-700 text-white font-medium py-5 text-base rounded-lg transition-all transform hover:scale-105 shadow-lg"
+                  >
+                    NCLEX
+                  </Button>
+                </Link>
+                <Link href="/hesi-test-prep">
+                  <Button 
+                    className="w-full bg-teal-600 hover:bg-teal-700 text-white font-medium py-5 text-base rounded-lg transition-all transform hover:scale-105 shadow-lg"
+                  >
+                    HESI A2
+                  </Button>
+                </Link>
               </div>
             </div>
-            
-            <div className="col-lg-6 d-flex align-items-center justify-content-center">
-              <div className="grid grid-cols-2 md:grid-cols-2 gap-6 text-center text-white">
-                {stats.map((stat, index) => (
-                  <div key={index} className="p-4 bg-white bg-opacity-10 backdrop-blur-sm rounded-lg">
-                    <div className="text-2xl md:text-3xl font-bold text-white">{stat.number}</div>
-                    <div className="text-sm font-medium text-white opacity-90">{stat.label}</div>
-                    <div className="text-xs text-white opacity-70">{stat.sublabel}</div>
+
+            {/* Right Content - Dashboard Preview */}
+            <div className="relative lg:pl-12">
+              <div className="relative z-10">
+                {/* Laptop Frame */}
+                <div className="bg-gray-900 rounded-t-2xl px-6 py-2 mx-auto w-full max-w-md">
+                  <div className="flex space-x-2">
+                    <div className="w-3 h-3 bg-red-500 rounded-full"></div>
+                    <div className="w-3 h-3 bg-yellow-500 rounded-full"></div>
+                    <div className="w-3 h-3 bg-green-500 rounded-full"></div>
                   </div>
-                ))}
+                </div>
+                <div className="bg-white rounded-b-2xl shadow-2xl p-6 mx-auto w-full max-w-md">
+                  <div className="space-y-4">
+                    {/* Mock Dashboard */}
+                    <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                      <div className="flex items-center space-x-3">
+                        <div className="w-12 h-12 bg-teal-600 rounded-lg flex items-center justify-center">
+                          <Trophy className="h-6 w-6 text-white" />
+                        </div>
+                        <div>
+                          <p className="text-sm font-medium text-gray-600">Current Score</p>
+                          <p className="text-2xl font-bold text-teal-600">85%</p>
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <p className="text-xs text-gray-500">Progress</p>
+                        <div className="w-20 h-2 bg-gray-200 rounded-full mt-1">
+                          <div className="w-4/5 h-full bg-teal-600 rounded-full"></div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    {/* Mock Chart */}
+                    <div className="bg-gray-50 rounded-lg p-4">
+                      <p className="text-sm font-medium text-gray-700 mb-3">Performance Analytics</p>
+                      <div className="flex items-end space-x-2 justify-between">
+                        <div className="w-8 h-20 bg-teal-500 rounded"></div>
+                        <div className="w-8 h-24 bg-teal-600 rounded"></div>
+                        <div className="w-8 h-16 bg-teal-500 rounded"></div>
+                        <div className="w-8 h-28 bg-teal-600 rounded"></div>
+                        <div className="w-8 h-22 bg-teal-500 rounded"></div>
+                        <div className="w-8 h-26 bg-teal-600 rounded"></div>
+                      </div>
+                    </div>
+
+                    {/* Mock Stats */}
+                    <div className="grid grid-cols-2 gap-3">
+                      <div className="bg-blue-50 p-3 rounded-lg">
+                        <p className="text-xs text-gray-600">Questions Solved</p>
+                        <p className="text-xl font-bold text-blue-600">1,234</p>
+                      </div>
+                      <div className="bg-green-50 p-3 rounded-lg">
+                        <p className="text-xs text-gray-600">Study Hours</p>
+                        <p className="text-xl font-bold text-green-600">124h</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              {/* Phone Preview */}
+              <div className="absolute -bottom-6 -right-4 w-32 transform rotate-12 hidden lg:block">
+                <div className="bg-gray-900 rounded-3xl p-2">
+                  <div className="bg-white rounded-2xl p-3">
+                    <div className="space-y-2">
+                      <div className="w-full h-6 bg-gray-200 rounded"></div>
+                      <div className="w-3/4 h-4 bg-gray-200 rounded"></div>
+                      <div className="w-full h-16 bg-teal-600 rounded-lg"></div>
+                      <div className="grid grid-cols-2 gap-1">
+                        <div className="h-12 bg-gray-100 rounded"></div>
+                        <div className="h-12 bg-gray-100 rounded"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
+        
+        {/* Background decoration */}
+        <div className="absolute top-0 right-0 -z-10 opacity-20">
+          <div className="w-96 h-96 bg-teal-500 rounded-full blur-3xl"></div>
+        </div>
+        <div className="absolute bottom-0 left-0 -z-10 opacity-20">
+          <div className="w-96 h-96 bg-blue-500 rounded-full blur-3xl"></div>
+        </div>
       </section>
 
-      {/* Exam Prep Section */}
-      <section className="py-20 bg-white">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">
-              Most Trusted Nursing Exam Preparation
-            </h2>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Comprehensive preparation for TEAS, HESI A2, NCLEX, and nursing school exams with guaranteed results.
-            </p>
-          </div>
-          
-          <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-            {examPrep.map((prep, index) => (
-              <Card key={index} className="relative overflow-hidden hover:shadow-xl transition-all duration-300 border-2 hover:border-blue-200">
-                <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${prep.color}`}></div>
-                {prep.badge && (
-                  <div className="absolute top-4 right-4">
-                    <Badge className="bg-blue-100 text-blue-700 border-blue-200">
-                      {prep.badge}
-                    </Badge>
-                  </div>
-                )}
-                <CardHeader className="pb-4">
-                  <div className={`w-12 h-12 bg-gradient-to-r ${prep.color} rounded-xl flex items-center justify-center mb-4`}>
-                    <prep.icon className="h-6 w-6 text-white" />
-                  </div>
-                  <CardTitle className="text-xl font-bold">{prep.title}</CardTitle>
-                  <CardDescription className="text-gray-600">
-                    {prep.description}
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className="flex items-center justify-between text-sm text-gray-500 mb-4">
-                    <span>{prep.students} students</span>
-                    <div className="flex items-center">
-                      <Star className="h-4 w-4 fill-yellow-400 text-yellow-400 mr-1" />
-                      <span>4.9</span>
-                    </div>
-                  </div>
-                  <Link href={prep.href}>
-                    <Button className="w-full bg-gray-900 hover:bg-gray-800 text-white">
-                      Get Started
-                      <ArrowRight className="h-4 w-4 ml-2" />
-                    </Button>
-                  </Link>
-                </CardContent>
-              </Card>
+      {/* Stats Section */}
+      <section className="py-16 bg-slate-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+            {stats.map((stat, index) => (
+              <div key={index} className="text-center">
+                <div className="text-3xl font-bold text-yellow-400">{stat.number}</div>
+                <div className="text-sm font-medium text-gray-300 mt-1">{stat.label}</div>
+                <div className="text-xs text-gray-500">{stat.sublabel}</div>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* Features Section */}
-      <section className="py-20 bg-gray-50">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">
-              Why 95.8% of Our Students Pass
+      <section className="py-20 bg-slate-900">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
+              Why Choose NEC for Your Exam Prep?
             </h2>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Advanced technology meets expert content to create the most effective NCLEX preparation experience.
+            <p className="text-xl text-gray-400 max-w-3xl mx-auto">
+              Our comprehensive platform provides everything you need to succeed in your nursing exams
             </p>
           </div>
-          
+
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             {features.map((feature, index) => (
-              <div key={index} className="text-center group">
-                <div className="w-16 h-16 bg-white rounded-2xl shadow-lg flex items-center justify-center mx-auto mb-6 group-hover:shadow-xl transition-shadow">
-                  <feature.icon className="h-8 w-8 text-blue-600" />
+              <div key={index} className="bg-slate-800 p-6 rounded-xl hover:bg-slate-700 transition-colors">
+                <div className="w-12 h-12 bg-teal-600 rounded-lg flex items-center justify-center mb-4">
+                  <feature.icon className="h-6 w-6 text-white" />
                 </div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-3">{feature.title}</h3>
-                <p className="text-gray-600 text-sm leading-relaxed">{feature.description}</p>
+                <h3 className="text-lg font-semibold text-white mb-2">{feature.title}</h3>
+                <p className="text-gray-400 text-sm">{feature.description}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Course Preview Section */}
-      <section className="py-20 bg-white">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">
-              Popular Nursing Courses
-            </h2>
-            <p className="text-xl text-gray-600">
-              Start your journey with our most popular nursing education programs.
-            </p>
-          </div>
-          
-          {isLoading ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {[1, 2, 3].map((i) => (
-                <Card key={i} className="overflow-hidden">
-                  <div className="w-full h-48 bg-gray-200 animate-pulse" />
-                  <CardContent className="p-6">
-                    <div className="h-4 bg-gray-200 animate-pulse rounded mb-2" />
-                    <div className="h-4 bg-gray-200 animate-pulse rounded w-3/4" />
-                  </CardContent>
-                </Card>
-              ))}
+      {/* Featured Courses */}
+      {featuredCourses.length > 0 && (
+        <section className="py-20 bg-slate-800">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
+                Featured Courses
+              </h2>
+              <p className="text-xl text-gray-400">
+                Start your journey with our most popular courses
+              </p>
             </div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               {featuredCourses.map((course) => (
                 <CourseCard key={course.id} course={course} />
               ))}
             </div>
-          )}
-          
-          <div className="text-center mt-12">
-            <Link href="/courses">
-              <Button size="lg" className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold px-8 py-3 rounded-xl">
-                View All Courses
-                <ArrowRight className="h-5 w-5 ml-2" />
-              </Button>
-            </Link>
-          </div>
-        </div>
-      </section>
 
-      {/* Pricing Packages Section - Naxlex Style */}
-      <section id="pricing" className="pricing-content py-20 bg-gray-50">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">
-              Package Pricing
-            </h2>
-            <p className="text-xl text-gray-600">
-              Trusted with 24 hours support
-            </p>
-          </div>
-
-          {/* Pricing Cards Grid - Naxlex Style */}
-          <div className="row align-items-center text-center justify-content-center">
-            
-            {/* TEAS Package */}
-            <div className="col-xs-12 col-sm-6 col-md-4 col-lg-3 mb-3">
-              <div className="pricing_design">
-                <div className="single-pricing pricing-box">
-                  <div className="price-head">
-                    <h2 className="text-2xl font-bold text-gray-900 mb-2">ATI TEAS 7</h2>
-                    <h2 className="price">
-                      <span className="text-green-600 text-4xl font-bold">$69</span> 
-                      <small className="text-gray-500">/ 30 Days</small>
-                    </h2>
-                  </div>
-                  <div className="pricing-price mb-4">
-                    <Link href="/payment">
-                      <Button className="w-full bg-gradient-to-r from-green-500 to-blue-500 hover:from-green-600 hover:to-blue-600 text-white">
-                        Purchase for $39
-                      </Button>
-                    </Link>
-                  </div>
-                  <ul className="text-start px-2 d-flex flex-column space-y-2">
-                    <li className="flex items-center">
-                      <CheckCircle className="h-5 w-5 text-yellow-500 mr-3" />
-                      <span>Well detailed study guides</span>
-                    </li>
-                    <li className="flex items-center">
-                      <CheckCircle className="h-5 w-5 text-yellow-500 mr-3" />
-                      <span>1,500+ practice questions</span>
-                    </li>
-                    <li className="flex items-center">
-                      <CheckCircle className="h-5 w-5 text-yellow-500 mr-3" />
-                      <span>All 4 subject areas</span>
-                    </li>
-                    <li className="flex items-center">
-                      <CheckCircle className="h-5 w-5 text-yellow-500 mr-3" />
-                      <span>Progress tracking</span>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            {/* NCLEX Package */}
-            <div className="col-xs-12 col-sm-6 col-md-4 col-lg-3 mb-3">
-              <div className="pricing_design">
-                <div className="single-pricing pricing-box">
-                  <div className="price-head">
-                    <h2 className="text-2xl font-bold text-gray-900 mb-2">NGN NCLEX-RN</h2>
-                    <h2 className="price">
-                      <span className="text-blue-600 text-4xl font-bold">$89</span> 
-                      <small className="text-gray-500">/ 30 Days</small>
-                    </h2>
-                  </div>
-                  <div className="pricing-price mb-4">
-                    <Link href="/payment">
-                      <Button className="w-full bg-gradient-to-r from-blue-500 to-red-500 hover:from-blue-600 hover:to-red-600 text-white">
-                        Purchase for $49
-                      </Button>
-                    </Link>
-                  </div>
-                  <ul className="text-start px-2 d-flex flex-column space-y-2">
-                    <li className="flex items-center">
-                      <CheckCircle className="h-5 w-5 text-yellow-500 mr-3" />
-                      <span>NGN practice questions</span>
-                    </li>
-                    <li className="flex items-center">
-                      <CheckCircle className="h-5 w-5 text-yellow-500 mr-3" />
-                      <span>Clinical judgment scenarios</span>
-                    </li>
-                    <li className="flex items-center">
-                      <CheckCircle className="h-5 w-5 text-yellow-500 mr-3" />
-                      <span>Detailed rationales</span>
-                    </li>
-                    <li className="flex items-center">
-                      <CheckCircle className="h-5 w-5 text-yellow-500 mr-3" />
-                      <span>Performance analytics</span>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            {/* HESI Package */}
-            <div className="col-xs-12 col-sm-6 col-md-4 col-lg-3 mb-3">
-              <div className="pricing_design">
-                <div className="single-pricing pricing-box">
-                  <div className="price-head">
-                    <h2 className="text-2xl font-bold text-gray-900 mb-2">HESI A2</h2>
-                    <h2 className="price">
-                      <span className="text-purple-600 text-4xl font-bold">$59</span> 
-                      <small className="text-gray-500">/ 30 Days</small>
-                    </h2>
-                  </div>
-                  <div className="pricing-price mb-4">
-                    <Link href="/payment">
-                      <Button className="w-full bg-gradient-to-r from-purple-500 to-blue-500 hover:from-purple-600 hover:to-blue-600 text-white">
-                        Purchase for $59
-                      </Button>
-                    </Link>
-                  </div>
-                  <ul className="text-start px-2 d-flex flex-column space-y-2">
-                    <li className="flex items-center">
-                      <CheckCircle className="h-5 w-5 text-yellow-500 mr-3" />
-                      <span>Math & Science prep</span>
-                    </li>
-                    <li className="flex items-center">
-                      <CheckCircle className="h-5 w-5 text-yellow-500 mr-3" />
-                      <span>Reading & Grammar</span>
-                    </li>
-                    <li className="flex items-center">
-                      <CheckCircle className="h-5 w-5 text-yellow-500 mr-3" />
-                      <span>Vocabulary & spelling</span>
-                    </li>
-                    <li className="flex items-center">
-                      <CheckCircle className="h-5 w-5 text-yellow-500 mr-3" />
-                      <span>Comprehensive review</span>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            {/* Nursing Test Banks Package */}
-            <div className="col-xs-12 col-sm-6 col-md-4 col-lg-3 mb-3">
-              <div className="pricing_design">
-                <div className="single-pricing pricing-box">
-                  <div className="price-head">
-                    <h2 className="text-2xl font-bold text-gray-900 mb-2">Test Banks</h2>
-                    <h2 className="price">
-                      <span className="text-green-700 text-4xl font-bold">$49</span> 
-                      <small className="text-gray-500">/ 30 Days</small>
-                    </h2>
-                  </div>
-                  <div className="pricing-price mb-4">
-                    <Link href="/payment">
-                      <Button className="w-full bg-gradient-to-r from-green-600 to-blue-500 hover:from-green-700 hover:to-blue-600 text-white">
-                        Purchase for $49
-                      </Button>
-                    </Link>
-                  </div>
-                  <ul className="text-start px-2 d-flex flex-column space-y-2">
-                    <li className="flex items-center">
-                      <CheckCircle className="h-5 w-5 text-yellow-500 mr-3" />
-                      <span>RN & LPN test banks</span>
-                    </li>
-                    <li className="flex items-center">
-                      <CheckCircle className="h-5 w-5 text-yellow-500 mr-3" />
-                      <span>Nursing school exams</span>
-                    </li>
-                    <li className="flex items-center">
-                      <CheckCircle className="h-5 w-5 text-yellow-500 mr-3" />
-                      <span>Subject-specific tests</span>
-                    </li>
-                    <li className="flex items-center">
-                      <CheckCircle className="h-5 w-5 text-yellow-500 mr-3" />
-                      <span>Updated content</span>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      {/* Test Banks Section - Like Naxlex */}
-      <section className="py-20 bg-white">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">
-              Nursing Test Banks
-            </h2>
-            <p className="text-xl text-gray-600">
-              Comprehensive test question banks for nursing students
-            </p>
-          </div>
-          
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
-            <div className="card mb-3 custom-hover shadow-none border border-gray-300">
-              <Link href="/nursing-school-exams">
-                <div className="card-body p-4 text-center">
-                  <h5 className="text-lg font-semibold mb-0">RN</h5>
-                  <p className="card-text text-gray-600 text-sm">Registered Nurse Test Bank</p>
-                </div>
-              </Link>
-            </div>
-            
-            <div className="card mb-3 custom-hover shadow-none border border-gray-300">
-              <Link href="/nursing-school-exams">
-                <div className="card-body p-4 text-center">
-                  <h5 className="text-lg font-semibold mb-0">LPN</h5>
-                  <p className="card-text text-gray-600 text-sm">Licensed Practical Nurse</p>
-                </div>
-              </Link>
-            </div>
-            
-            <div className="card mb-3 custom-hover shadow-none border border-gray-300">
-              <Link href="/nursing-school-exams">
-                <div className="card-body p-4 text-center">
-                  <h5 className="text-lg font-semibold mb-0">Fundamentals</h5>
-                  <p className="card-text text-gray-600 text-sm">Nursing Fundamentals</p>
-                </div>
-              </Link>
-            </div>
-            
-            <div className="card mb-3 custom-hover shadow-none border border-gray-300">
-              <Link href="/nursing-school-exams">
-                <div className="card-body p-4 text-center">
-                  <h5 className="text-lg font-semibold mb-0">Med-Surg</h5>
-                  <p className="card-text text-gray-600 text-sm">Medical Surgical</p>
-                </div>
-              </Link>
-            </div>
-            
-            <div className="card mb-3 custom-hover shadow-none border border-gray-300">
-              <Link href="/nursing-school-exams">
-                <div className="card-body p-4 text-center">
-                  <h5 className="text-lg font-semibold mb-0">Pediatrics</h5>
-                  <p className="card-text text-gray-600 text-sm">Pediatric Nursing</p>
-                </div>
-              </Link>
-            </div>
-            
-            <div className="card mb-3 custom-hover shadow-none border border-gray-300">
-              <Link href="/nursing-school-exams">
-                <div className="card-body p-4 text-center">
-                  <h5 className="text-lg font-semibold mb-0">Maternity</h5>
-                  <p className="card-text text-gray-600 text-sm">Maternity Nursing</p>
-                </div>
-              </Link>
-            </div>
-            
-            <div className="card mb-3 custom-hover shadow-none border border-gray-300">
-              <Link href="/nursing-school-exams">
-                <div className="card-body p-4 text-center">
-                  <h5 className="text-lg font-semibold mb-0">Psychiatric</h5>
-                  <p className="card-text text-gray-600 text-sm">Mental Health Nursing</p>
-                </div>
-              </Link>
-            </div>
-            
-            <div className="card mb-3 custom-hover shadow-none border border-gray-300">
-              <Link href="/nursing-school-exams">
-                <div className="card-body p-4 text-center">
-                  <h5 className="text-lg font-semibold mb-0">Community</h5>
-                  <p className="card-text text-gray-600 text-sm">Community Health</p>
-                </div>
+            <div className="text-center mt-12">
+              <Link href="/courses">
+                <Button size="lg" className="bg-teal-600 hover:bg-teal-700 text-white">
+                  View All Courses
+                  <ArrowRight className="ml-2 h-5 w-5" />
+                </Button>
               </Link>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Testimonials Section */}
-      <section className="py-20 bg-gray-50">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">
-              Student Success Stories
+      <section className="py-20 bg-slate-900">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
+              Success Stories from Our Students
             </h2>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              See how KeyStudy helped students pass their nursing exams on the first try
+            <p className="text-xl text-gray-400">
+              Join thousands who've achieved their nursing goals
             </p>
           </div>
-          
-          <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+
+          <div className="grid md:grid-cols-3 gap-8">
             {testimonials.map((testimonial, index) => (
-              <Card key={index} className="p-6 bg-white border-0 shadow-lg">
+              <div key={index} className="bg-slate-800 p-6 rounded-xl">
                 <div className="flex items-center mb-4">
-                  <div className="flex text-yellow-400">
+                  <div className="flex">
                     {[...Array(testimonial.rating)].map((_, i) => (
-                      <Star key={i} className="h-5 w-5 fill-current" />
+                      <Star key={i} className="h-5 w-5 text-yellow-400 fill-current" />
                     ))}
                   </div>
                   {testimonial.verified && (
-                    <Badge className="ml-2 bg-green-100 text-green-700 text-xs">
-                      Verified
-                    </Badge>
+                    <Badge className="ml-auto bg-teal-600 text-white">Verified</Badge>
                   )}
                 </div>
-                <p className="text-gray-600 mb-4 italic">"{testimonial.content}"</p>
-                <div className="border-t pt-4">
-                  <div className="font-semibold text-gray-900">{testimonial.name}</div>
-                  <div className="text-sm text-gray-500">{testimonial.role}</div>
-                  <div className="text-sm text-gray-500">{testimonial.location}</div>
-                  <Badge className="mt-2 bg-blue-100 text-blue-700 text-xs">
+                <p className="text-gray-300 mb-4 italic">"{testimonial.content}"</p>
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="font-semibold text-white">{testimonial.name}</p>
+                    <p className="text-sm text-gray-400">{testimonial.role}</p>
+                  </div>
+                  <Badge variant="outline" className="text-teal-400 border-teal-400">
                     {testimonial.exam}
                   </Badge>
                 </div>
-              </Card>
+              </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-20 bg-gradient-to-r from-teal-600 to-blue-600">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
+            Ready to Start Your Success Journey?
+          </h2>
+          <p className="text-xl text-white/90 mb-8">
+            Join 50,000+ nursing students who've already improved their scores
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link href="/register">
+              <Button size="lg" className="bg-white text-teal-600 hover:bg-gray-100">
+                Get Started Now
+                <ArrowRight className="ml-2 h-5 w-5" />
+              </Button>
+            </Link>
+            <Link href="/packages">
+              <Button size="lg" variant="outline" className="text-white border-white hover:bg-white hover:text-teal-600">
+                View Pricing
+              </Button>
+            </Link>
           </div>
         </div>
       </section>
