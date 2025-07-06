@@ -110,40 +110,12 @@ export default function MultiPayment() {
                       <div className="flex justify-center">
                         <Button 
                           className="bg-blue-600 hover:bg-blue-700 px-8 py-3 text-lg font-semibold" 
-                          onClick={async () => {
-                            try {
-                              const courseData = JSON.parse(sessionStorage.getItem('mpesa-course') || sessionStorage.getItem('checkout-course') || '{}');
-                              
-                              const response = await fetch('/api/intasend/payment-request', {
-                                method: 'POST',
-                                headers: { 'Content-Type': 'application/json' },
-                                body: JSON.stringify({
-                                  amount: courseData.price || 39,
-                                  currency: 'USD',
-                                  courseId: courseData.id
-                                })
-                              });
-                              
-                              if (response.status === 401) {
-                                // User needs to login first
-                                window.location.href = '/api/login';
-                                return;
-                              }
-                              
-                              if (response.ok) {
-                                const data = await response.json();
-                                window.location.href = data.payment_url;
-                              } else {
-                                throw new Error('Payment request failed');
-                              }
-                            } catch (error) {
-                              console.error('Payment error:', error);
-                              // If error, redirect to login
-                              window.location.href = '/api/login';
-                            }
+                          onClick={() => {
+                            // Redirect to registration flow
+                            window.location.href = '/register';
                           }}
                         >
-                          Create Account & Pay
+                          Register & Pay Now
                         </Button>
                       </div>
                     </div>

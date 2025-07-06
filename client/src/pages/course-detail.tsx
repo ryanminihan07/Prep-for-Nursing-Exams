@@ -204,20 +204,20 @@ export default function CourseDetail() {
                   className="w-full bg-blue-600 hover:bg-blue-700 mb-2" 
                   size="lg"
                   onClick={() => {
-                    // Store course data for IntaSend payment
+                    // Store course data for registration flow
                     sessionStorage.setItem('checkout-course', JSON.stringify({
                       id: course.id,
                       title: course.title,
                       price: course.price / 100 // Convert from cents to dollars
                     }));
-                    window.location.href = '/payment-options';
+                    window.location.href = '/register';
                   }}
                 >
-                  Create Account & Enroll - {formatPrice(course.price)}
+                  Buy Now - {formatPrice(course.price)}
                 </Button>
-                <div className="bg-green-50 p-3 rounded-lg border border-green-200 mb-2">
-                  <p className="text-green-800 text-sm text-center">
-                    <strong>Quick Signup:</strong> Create account → Pay → Instant course access
+                <div className="bg-blue-50 p-3 rounded-lg border border-blue-200 mb-2">
+                  <p className="text-blue-800 text-sm text-center">
+                    <strong>Simple Process:</strong> Register → Pay securely → Access immediately
                   </p>
                 </div>
                 <Button variant="outline" className="w-full border-gray-300 text-gray-600 hover:bg-gray-50 hover:text-gray-700 mb-6">

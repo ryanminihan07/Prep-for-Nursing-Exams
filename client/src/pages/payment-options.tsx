@@ -98,44 +98,16 @@ export default function PaymentOptions() {
                 <div className="space-y-3">
                   <Button 
                     className="w-full bg-blue-600 hover:bg-blue-700"
-                    onClick={async () => {
-                      try {
-                        // Create IntaSend payment request (protected route - requires login)
-                        const response = await fetch('/api/intasend/payment-request', {
-                          method: 'POST',
-                          headers: { 'Content-Type': 'application/json' },
-                          body: JSON.stringify({
-                            amount: parseFloat(coursePrice),
-                            currency: 'USD',
-                            courseId: courseId
-                          })
-                        });
-                        
-                        if (response.status === 401) {
-                          // User needs to login first
-                          window.location.href = '/api/login';
-                          return;
-                        }
-                        
-                        if (response.ok) {
-                          const data = await response.json();
-                          // Redirect to IntaSend payment page
-                          window.location.href = data.payment_url;
-                        } else {
-                          throw new Error('Payment request failed');
-                        }
-                      } catch (error) {
-                        console.error('Payment error:', error);
-                        // If error, redirect to login
-                        window.location.href = '/api/login';
-                      }
+                    onClick={() => {
+                      // Redirect to registration flow
+                      window.location.href = '/register';
                     }}
                   >
-                    Continue to Payment - ${coursePrice}
+                    Register & Pay - ${coursePrice}
                   </Button>
-                  <div className="bg-amber-50 p-3 rounded-lg border border-amber-200">
-                    <p className="text-amber-800 text-sm text-center">
-                      <strong>Secure Checkout:</strong> Create account → Complete payment → Instant access
+                  <div className="bg-blue-50 p-3 rounded-lg border border-blue-200">
+                    <p className="text-blue-800 text-sm text-center">
+                      <strong>Simple Process:</strong> Register → Pay securely → Access immediately
                     </p>
                   </div>
                 </div>

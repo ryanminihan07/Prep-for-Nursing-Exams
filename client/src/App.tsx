@@ -4,7 +4,6 @@ import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { initGA } from "./lib/analytics";
 import { useAnalytics } from "./hooks/use-analytics";
-import { useAuth } from "./hooks/useAuth";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import HeaderNaxlex from "@/components/layout/header-naxlex";
@@ -36,35 +35,12 @@ import LearningProgress from "@/pages/learning-progress";
 import TestBanks from "@/pages/test-banks";
 import Packages from "@/pages/packages";
 import PaymentSuccess from "@/pages/payment-success";
-import Landing from "@/pages/landing";
+import Register from "@/pages/register";
+import CheckoutSummary from "@/pages/checkout-summary";
 
 function Router() {
-  const { isAuthenticated, isLoading } = useAuth();
   // Track page views when routes change
   useAnalytics();
-
-  // Show loading spinner while checking authentication
-  if (isLoading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-spin w-8 h-8 border-4 border-blue-600 border-t-transparent rounded-full"></div>
-      </div>
-    );
-  }
-
-  // Show landing page for unauthenticated users
-  if (!isAuthenticated) {
-    return (
-      <div className="min-h-screen">
-        <Switch>
-          <Route path="/payment-success" component={PaymentSuccess} />
-          <Route path="/privacy-policy" component={PrivacyPolicy} />
-          <Route path="/terms-of-service" component={TermsOfService} />
-          <Route component={Landing} />
-        </Switch>
-      </div>
-    );
-  }
   
   return (
     <div className="min-h-screen flex flex-col">
@@ -97,6 +73,8 @@ function Router() {
           <Route path="/test-banks" component={TestBanks} />
           <Route path="/packages" component={Packages} />
           <Route path="/payment-success" component={PaymentSuccess} />
+          <Route path="/register" component={Register} />
+          <Route path="/checkout-summary" component={CheckoutSummary} />
           <Route component={NotFound} />
         </Switch>
       </main>

@@ -2,7 +2,6 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import IntaSend from "intasend-node";
 import { storage } from "./storage";
-import { setupAuth, isAuthenticated } from "./replitAuth";
 
 import { insertCourseSchema, insertQuizSchema, insertEnrollmentSchema, insertQuizAttemptSchema } from "@shared/schema";
 
@@ -22,21 +21,6 @@ if (process.env.INTASEND_TOKEN && process.env.INTASEND_PUBLIC_KEY) {
 }
 
 export async function registerRoutes(app: Express): Promise<Server> {
-  // Auth middleware
-  await setupAuth(app);
-
-  // Auth routes
-  app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
-    try {
-      const userId = req.user.claims.sub;
-      const user = await storage.getUser(userId);
-      res.json(user);
-    } catch (error) {
-      console.error("Error fetching user:", error);
-      res.status(500).json({ message: "Failed to fetch user" });
-    }
-  });
-
   // Courses
   app.get("/api/courses", async (req, res) => {
     try {
@@ -255,22 +239,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
 
       // Create payment request
-      // Get user info from authentication
-      const userId = req.user.claims.sub;
-      const userEmail = req.user.claims.email || email;
-      const userFirstName = req.user.claims.first_name || first_name || "Student";
-      const userLastName = req.user.claims.last_name || last_name || "User";
-
       const paymentData = {
         amount: amount,
         currency: currency,
-        email: userEmail,
-        first_name: userFirstName,
-        last_name: userLastName,
+        email: email,
+        first_name: first_name || "Student",
+        last_name: last_name || "User",
         phone_number: phone_number,
-        redirect_url: `${req.protocol}://${req.get('host')}/payment-success?userId=${userId}&courseId=${courseId}`,
+        redirect_url: `${req.protocol}://${req.get('host')}/payment-success?courseId=${courseId}`,
         webhook_url: `${req.protocol}://${req.get('host')}/api/intasend/webhook`,
-        api_ref: `course_${courseId}_user_${userId}_${Date.now()}`, // Unique reference
+        api_ref: `course_${courseId}_${Date.now()}`, // Unique reference
       };
 
       console.log('Creating IntaSend payment with data:', paymentData);
