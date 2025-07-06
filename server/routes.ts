@@ -1,16 +1,19 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
-import Stripe from "stripe";
+import IntaSend from "intasend-node";
 import { storage } from "./storage";
-// PayPal integration removed - using IntaSend instead
-
 
 import { insertCourseSchema, insertQuizSchema, insertEnrollmentSchema, insertQuizAttemptSchema } from "@shared/schema";
 
-if (!process.env.STRIPE_SECRET_KEY) {
-  throw new Error('Missing required Stripe secret: STRIPE_SECRET_KEY');
+// IntaSend configuration
+let intasend: IntaSend | null = null;
+if (process.env.INTASEND_TOKEN && process.env.INTASEND_PUBLIC_KEY) {
+  intasend = new IntaSend(
+    process.env.INTASEND_TOKEN,
+    process.env.INTASEND_PUBLIC_KEY,
+    process.env.NODE_ENV === 'production' // test mode in development
+  );
 }
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Courses
@@ -217,66 +220,116 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Removed IntaSend/M-Pesa integration - focusing on US market with Stripe
-
-  // Stripe payment routes
-  app.post("/api/create-payment-intent", async (req, res) => {
+  // IntaSend Payment Routes
+  app.post("/api/intasend/payment-request", async (req, res) => {
     try {
-      const { amount, courseId, currency = "usd" } = req.body;
+      if (!intasend) {
+        return res.status(500).json({ error: "IntaSend not configured. Please add INTASEND_TOKEN and INTASEND_PUBLIC_KEY environment variables." });
+      }
+
+      const { amount, courseId, currency = "USD", phone_number, email, first_name, last_name } = req.body;
       
       if (!amount || amount <= 0) {
         return res.status(400).json({ error: "Invalid amount" });
       }
 
-      const paymentIntent = await stripe.paymentIntents.create({
-        amount: Math.round(amount * 100), // Convert to cents
+      // Create payment request
+      const paymentData = {
+        amount: amount,
         currency: currency,
+        email: email,
+        first_name: first_name || "Student",
+        last_name: last_name || "User",
+        phone_number: phone_number,
+        redirect_url: `${process.env.VITE_APP_URL || 'http://localhost:5000'}/payment-success`,
+        webhook_url: `${process.env.VITE_APP_URL || 'http://localhost:5000'}/api/intasend/webhook`,
         metadata: {
           courseId: courseId || '',
         },
-      });
+      };
 
-      res.json({ clientSecret: paymentIntent.client_secret });
+      const collection = intasend.collection();
+      const response = await collection.charge(paymentData);
+      
+      res.json({ 
+        payment_url: response.url,
+        payment_id: response.id,
+        checkout_id: response.checkout_id
+      });
     } catch (error: any) {
-      console.error("Error creating payment intent:", error);
-      res.status(500).json({ error: "Failed to create payment intent" });
+      console.error("Error creating IntaSend payment:", error);
+      res.status(500).json({ error: "Failed to create payment request" });
     }
   });
 
-  // Stripe webhook endpoint
-  app.post("/api/stripe/webhook", async (req, res) => {
+  // IntaSend webhook endpoint
+  app.post("/api/intasend/webhook", async (req, res) => {
     try {
-      const sig = req.headers['stripe-signature'];
-      let event;
-
-      if (sig && process.env.STRIPE_WEBHOOK_SECRET) {
-        try {
-          const signature = Array.isArray(sig) ? sig[0] : sig;
-          event = stripe.webhooks.constructEvent(req.body, signature, process.env.STRIPE_WEBHOOK_SECRET);
-        } catch (err: any) {
-          console.log(`Webhook signature verification failed.`, err.message);
-          return res.status(400).send(`Webhook Error: ${err.message}`);
+      const { id, state, amount, currency, created_at, updated_at, meta } = req.body;
+      
+      console.log('IntaSend webhook received:', { id, state, amount, currency });
+      
+      // Handle payment success
+      if (state === 'COMPLETE') {
+        console.log('Payment completed successfully!', id);
+        
+        // Extract course ID from metadata
+        const courseId = meta?.courseId;
+        
+        if (courseId) {
+          // Here you would:
+          // 1. Create enrollment for the student
+          // 2. Send confirmation email
+          // 3. Grant access to course materials
+          console.log(`Creating enrollment for course ${courseId}`);
+          
+          // Example: Create enrollment (you'll need to implement user identification)
+          // const enrollment = await storage.createEnrollment({
+          //   userId: user.id,
+          //   courseId: parseInt(courseId),
+          //   enrolledAt: new Date(),
+          //   progress: 0
+          // });
         }
-      } else {
-        // For development, just parse the body directly
-        event = req.body;
       }
-
-      // Handle the event
-      switch (event.type) {
-        case 'payment_intent.succeeded':
-          const paymentIntent = event.data.object;
-          console.log('PaymentIntent was successful!', paymentIntent.id);
-          // Here you could create enrollment, send confirmation email, etc.
-          break;
-        default:
-          console.log(`Unhandled event type ${event.type}`);
-      }
-
+      
       res.json({ received: true });
     } catch (error: any) {
-      console.error("Webhook error:", error);
+      console.error("IntaSend webhook error:", error);
       res.status(500).json({ error: "Webhook handler failed" });
+    }
+  });
+
+  // M-Pesa STK Push endpoint
+  app.post("/api/intasend/mpesa-stk", async (req, res) => {
+    try {
+      if (!intasend) {
+        return res.status(500).json({ error: "IntaSend not configured" });
+      }
+
+      const { amount, phone_number, courseId } = req.body;
+      
+      if (!amount || !phone_number) {
+        return res.status(400).json({ error: "Amount and phone number are required" });
+      }
+
+      // Create M-Pesa STK push
+      const paymentData = {
+        amount: amount,
+        phone_number: phone_number,
+        narrative: "Course Payment",
+        metadata: {
+          courseId: courseId || '',
+        },
+      };
+
+      const collection = intasend.collection();
+      const response = await collection.mpesaStkPush(paymentData);
+      
+      res.json(response);
+    } catch (error: any) {
+      console.error("Error creating M-Pesa STK push:", error);
+      res.status(500).json({ error: "Failed to create M-Pesa payment" });
     }
   });
 

@@ -3,9 +3,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
-import { FaShieldAlt, FaLock, FaMobileAlt } from "react-icons/fa";
+import { FaShieldAlt, FaLock, FaMobileAlt, FaCreditCard } from "react-icons/fa";
 import { SiVisa, SiMastercard, SiAmericanexpress } from "react-icons/si";
-import IntaSendButton from "@/components/IntaSendButton";
 import { useToast } from "@/hooks/use-toast";
 
 export default function MultiPayment() {

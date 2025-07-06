@@ -95,9 +95,31 @@ export default function PaymentOptions() {
                   <div className="text-sm text-gray-600 mt-1">{courseName}</div>
                 </div>
                 
-                <div className="bg-gray-50 p-4 rounded-lg border-2 border-dashed border-gray-300 text-center">
-                  <p className="text-gray-600 mb-2">IntaSend Payment Button</p>
-                  <p className="text-sm text-gray-500">Add your IntaSend button code here</p>
+                <div className="space-y-3">
+                  <Button 
+                    className="w-full bg-green-600 hover:bg-green-700" 
+                    onClick={() => {
+                      // For demo purposes - would integrate with IntaSend API
+                      window.location.href = '/payment-success?payment_id=demo123&checkout_id=demo456';
+                    }}
+                  >
+                    Pay with M-Pesa - ${coursePrice}
+                  </Button>
+                  <Button 
+                    variant="outline"
+                    className="w-full border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white"
+                    onClick={() => {
+                      // For demo purposes - would integrate with IntaSend API
+                      window.location.href = '/payment-success?payment_id=demo789&checkout_id=demo012';
+                    }}
+                  >
+                    Pay with Card - ${coursePrice}
+                  </Button>
+                  <div className="bg-yellow-50 p-3 rounded-lg border border-yellow-200">
+                    <p className="text-yellow-800 text-sm text-center">
+                      <strong>Demo Mode:</strong> Replace these buttons with your IntaSend API integration
+                    </p>
+                  </div>
                 </div>
               </CardContent>
             </Card>

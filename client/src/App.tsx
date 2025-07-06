@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, lazy } from "react";
 import { Switch, Route } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
@@ -34,6 +34,7 @@ import TermsOfService from "@/pages/terms-of-service";
 import LearningProgress from "@/pages/learning-progress";
 import TestBanks from "@/pages/test-banks";
 import Packages from "@/pages/packages";
+import PaymentSuccess from "@/pages/payment-success";
 
 function Router() {
   // Track page views when routes change
@@ -69,6 +70,7 @@ function Router() {
           <Route path="/learning-progress" component={LearningProgress} />
           <Route path="/test-banks" component={TestBanks} />
           <Route path="/packages" component={Packages} />
+          <Route path="/payment-success" component={PaymentSuccess} />
           <Route component={NotFound} />
         </Switch>
       </main>
