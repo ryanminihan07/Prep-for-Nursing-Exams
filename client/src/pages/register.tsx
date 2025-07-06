@@ -42,7 +42,15 @@ export default function Register() {
       }
 
       // Get course data from storage
-      const courseData = JSON.parse(sessionStorage.getItem('checkout-course') || '{}');
+      const courseDataString = sessionStorage.getItem('checkout-course');
+      console.log('Course data from storage:', courseDataString);
+      
+      if (!courseDataString) {
+        throw new Error("No course selected for checkout");
+      }
+      
+      const courseData = JSON.parse(courseDataString);
+      console.log('Parsed course data:', courseData);
       
       if (!courseData.id) {
         throw new Error("No course selected for checkout");

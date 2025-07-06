@@ -205,11 +205,14 @@ export default function CourseDetail() {
                   size="lg"
                   onClick={() => {
                     // Store course data for registration flow
-                    sessionStorage.setItem('checkout-course', JSON.stringify({
+                    const courseData = {
                       id: course.id,
                       title: course.title,
                       price: course.price / 100 // Convert from cents to dollars
-                    }));
+                    };
+                    console.log('Storing course data:', courseData);
+                    sessionStorage.setItem('checkout-course', JSON.stringify(courseData));
+                    console.log('Stored in sessionStorage:', sessionStorage.getItem('checkout-course'));
                     window.location.href = '/register';
                   }}
                 >
