@@ -30,25 +30,23 @@ export default function Dashboard() {
   if (statsLoading || enrollmentsLoading || attemptsLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-medical-blue"></div>
+        <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-brand-coral"></div>
       </div>
     );
   }
 
   return (
     <div className="min-h-screen">
-      {/* Hero Section - Naxlex Style */}
-      <section className="mesh-background-div relative py-16 overflow-hidden">
-        <div className="mesh-hero-gradient h-100">
-          <div className="container-lg d-flex flex-row gap-4" style={{ marginTop: '50px' }}>
-            <div className="col-lg-12 d-flex flex-column d-lg-flex align-items-center justify-content-center h-100 my-3 text-center">
-              <h1 className="mesh-page-title animate__slideDownSlightly text-white text-4xl">
-                My Learning <span className="text-warning text-lowercase">Dashboard</span>
-              </h1>
-              <p className="mesh-page-description my-2 animate__slideUpSlightly text-white">
-                Track your progress and continue your nursing education journey
-              </p>
-            </div>
+      {/* Hero Section */}
+      <section className="relative py-16 overflow-hidden bg-brand-gray">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center">
+            <h1 className="text-4xl font-bold text-brand-navy mb-4">
+              My Learning <span className="text-brand-coral">Dashboard</span>
+            </h1>
+            <p className="text-xl text-gray-600">
+              Track your progress and continue your nursing education journey
+            </p>
           </div>
         </div>
       </section>

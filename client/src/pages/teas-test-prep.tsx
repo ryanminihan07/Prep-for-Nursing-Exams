@@ -20,36 +20,55 @@ import {
 export default function TeasTestPrep() {
   const plans = [
     {
-      name: "ATI TEAS 7",
-      price: "$69",
+      name: "1 Month Access",
+      price: "$39",
+      originalPrice: "$59",
       duration: "30 Days",
       features: [
+        "Full access to TEAS, NCLEX & HESI content",
         "Well detailed study guides",
         "Performance tracking", 
-        "Questions and well-detailed explanation",
-        "Video explanation",
-        "Detailed performance analysis",
-        "1250 questions with 99% accuracy prediction of real exam"
+        "Questions and well-detailed explanations",
+        "Video explanations",
+        "Detailed performance analysis"
       ],
       buttonText: "Get 1 Month of Access",
       link: "/register?exam=teas-hesi&package=1-month"
     },
     {
-      name: "ATI TEAS 7",
-      price: "$149",
+      name: "3 Months Access",
+      price: "$79",
+      originalPrice: "$129",
       duration: "90 Days",
       features: [
+        "Full access to TEAS, NCLEX & HESI content",
         "Well detailed study guides",
         "Performance tracking",
         "Questions and well-detailed explanations",
         "Video explanations",
-        "1250 questions with 99% accuracy prediction of real exam",
+        "1250+ questions with 99% accuracy prediction",
         "Live videos (maths & science)",
-        "Two self assessment"
+        "Multiple self assessments"
       ],
       buttonText: "Get 3 Months of Access",
       link: "/register?exam=teas-hesi&package=3-month",
       popular: true
+    },
+    {
+      name: "6 Months Access",
+      price: "$129",
+      originalPrice: "$249",
+      duration: "180 Days",
+      features: [
+        "Full access to TEAS, NCLEX & HESI content",
+        "Everything in 3-month plan",
+        "Extended access for nursing program students",
+        "Priority support",
+        "Unlimited practice tests",
+        "Comprehensive progress tracking"
+      ],
+      buttonText: "Get 6 Months of Access",
+      link: "/register?exam=teas-hesi&package=6-month"
     }
   ];
 
@@ -145,7 +164,7 @@ export default function TeasTestPrep() {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+          <div className="grid md:grid-cols-3 gap-8 max-w-7xl mx-auto">
             {plans.map((plan, index) => (
               <Card key={index} className={`bg-white ${plan.popular ? 'border-brand-coral relative shadow-lg' : 'border-gray-200'}`}>
                 {plan.popular && (
@@ -157,7 +176,10 @@ export default function TeasTestPrep() {
                   <CardTitle className="text-xl text-brand-navy">{plan.name}</CardTitle>
                   <div className="mt-4">
                     <span className="text-5xl font-bold text-brand-navy">{plan.price}</span>
-                    <span className="text-gray-600 ml-2">/ {plan.duration}</span>
+                    {plan.originalPrice && (
+                      <span className="text-gray-500 line-through ml-2">{plan.originalPrice}</span>
+                    )}
+                    <div className="text-gray-600 mt-2">{plan.duration}</div>
                   </div>
                 </CardHeader>
                 <CardContent>

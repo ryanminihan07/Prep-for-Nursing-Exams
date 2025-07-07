@@ -26,27 +26,27 @@ export default function PaymentSuccess() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-blue-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
+    <div className="min-h-screen bg-brand-gray">
       <div className="container mx-auto px-4 py-16">
         <div className="max-w-2xl mx-auto">
           {/* Success Header */}
           <div className="text-center mb-8">
             <div className="inline-flex items-center justify-center w-16 h-16 bg-green-100 rounded-full mb-4">
-              <CheckCircle className="w-8 h-8 text-green-600" />
+              <CheckCircle className="w-8 h-8 text-brand-success" />
             </div>
-            <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
+            <h1 className="text-3xl font-bold text-brand-navy mb-2">
               Payment Successful!
             </h1>
-            <p className="text-lg text-gray-600 dark:text-gray-300">
+            <p className="text-lg text-gray-600">
               Your enrollment has been confirmed. Welcome to your nursing exam preparation journey!
             </p>
           </div>
 
           {/* Payment Details */}
-          <Card className="mb-8">
+          <Card className="mb-8 shadow-lg border-gray-200">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <BookOpen className="w-5 h-5" />
+              <CardTitle className="flex items-center gap-2 text-brand-navy">
+                <BookOpen className="w-5 h-5 text-brand-teal" />
                 Enrollment Details
               </CardTitle>
             </CardHeader>

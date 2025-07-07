@@ -85,11 +85,11 @@ export default function CheckoutSummary() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 py-12">
+    <div className="min-h-screen bg-brand-gray py-12">
       <div className="container mx-auto px-4 max-w-md">
-        <Card>
+        <Card className="shadow-lg border-gray-200">
           <CardHeader>
-            <CardTitle className="text-2xl font-bold text-gray-900">Check Out</CardTitle>
+            <CardTitle className="text-2xl font-bold text-brand-navy">Check Out</CardTitle>
             <p className="text-sm text-gray-600">
               Reference No. {referenceNo}
             </p>
@@ -97,10 +97,10 @@ export default function CheckoutSummary() {
           <CardContent className="space-y-6">
             {/* Course Details */}
             <div>
-              <h3 className="font-semibold text-gray-900 mb-2">Course</h3>
-              <div className="bg-blue-50 p-3 rounded-lg border border-blue-200">
-                <p className="font-medium text-blue-900">{courseDetails.title}</p>
-                <p className="text-blue-700 text-sm">Price: ${courseDetails.price}</p>
+              <h3 className="font-semibold text-brand-navy mb-2">Course</h3>
+              <div className="bg-blue-50 p-3 rounded-lg border border-brand-blue/20">
+                <p className="font-medium text-brand-navy">{courseDetails.title}</p>
+                <p className="text-brand-blue text-sm">Price: ${courseDetails.price}</p>
               </div>
             </div>
 
@@ -108,20 +108,20 @@ export default function CheckoutSummary() {
 
             {/* User Details */}
             <div>
-              <h3 className="font-semibold text-gray-900 mb-3">Your Details</h3>
+              <h3 className="font-semibold text-brand-navy mb-3">Your Details</h3>
               <div className="space-y-2">
                 <div>
-                  <p className="text-sm font-medium text-gray-700">Name</p>
-                  <p className="text-gray-900">{userDetails.name}</p>
+                  <p className="text-sm font-medium text-gray-600">Name</p>
+                  <p className="text-brand-navy">{userDetails.name}</p>
                 </div>
                 <div>
-                  <p className="text-sm font-medium text-gray-700">Email</p>
-                  <p className="text-gray-900">{userDetails.email}</p>
+                  <p className="text-sm font-medium text-gray-600">Email</p>
+                  <p className="text-brand-navy">{userDetails.email}</p>
                 </div>
                 {userDetails.phone && (
                   <div>
-                    <p className="text-sm font-medium text-gray-700">Phone</p>
-                    <p className="text-gray-900">{userDetails.phone}</p>
+                    <p className="text-sm font-medium text-gray-600">Phone</p>
+                    <p className="text-brand-navy">{userDetails.phone}</p>
                   </div>
                 )}
               </div>
@@ -134,7 +134,7 @@ export default function CheckoutSummary() {
               <Button 
                 onClick={handlePayment}
                 disabled={loading}
-                className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-4 text-lg"
+                className="w-full bg-brand-coral hover:bg-brand-coral-alt text-white font-semibold py-4 text-lg"
               >
                 {loading ? "Processing..." : `PAY USD ${courseDetails.price}`}
               </Button>

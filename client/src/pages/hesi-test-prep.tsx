@@ -157,48 +157,128 @@ export default function HesiTestPrep() {
       </section>
 
       {/* Pricing Section */}
-      <section id="pricing" className="py-20 bg-slate-900">
+      <section id="pricing" className="py-20 bg-brand-gray">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-white mb-4">
-              HESI A2 Pricing (one-time payment)
+            <h2 className="text-3xl font-bold text-brand-navy mb-4">
+              Choose Your Plan
             </h2>
+            <p className="text-gray-600 text-lg">
+              One subscription, full access to all exam content
+            </p>
           </div>
 
-          <div className="max-w-md mx-auto">
-            <Card className="bg-slate-800 border-teal-500">
-              <CardHeader className="text-center pb-8">
-                <div className="text-5xl font-bold text-white mb-2">$59</div>
-                <div className="text-gray-400">/ 30 Days</div>
+          <div className="grid md:grid-cols-3 gap-8 max-w-7xl mx-auto">
+            {/* 1 Month Plan */}
+            <Card className="bg-white border-gray-200">
+              <CardHeader className="text-center">
+                <CardTitle className="text-2xl text-brand-navy">1 Month Access</CardTitle>
+                <Badge variant="outline" className="text-brand-teal border-brand-teal mt-2">
+                  30 Days
+                </Badge>
               </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="space-y-3">
-                  <div className="flex items-start gap-3">
-                    <CheckCircle2 className="h-5 w-5 text-teal-500 mt-0.5 flex-shrink-0" />
-                    <span className="text-gray-300">Access to all detailed subject's study guides</span>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <CheckCircle2 className="h-5 w-5 text-teal-500 mt-0.5 flex-shrink-0" />
-                    <span className="text-gray-300">Performance tracking</span>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <CheckCircle2 className="h-5 w-5 text-teal-500 mt-0.5 flex-shrink-0" />
-                    <span className="text-gray-300">Questions and well-detailed explanations</span>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <CheckCircle2 className="h-5 w-5 text-teal-500 mt-0.5 flex-shrink-0" />
-                    <span className="text-gray-300">Detailed performance analysis available upon completion</span>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <CheckCircle2 className="h-5 w-5 text-teal-500 mt-0.5 flex-shrink-0" />
-                    <span className="text-gray-300">1000 questions with 99% accuracy prediction of real exam</span>
-                  </div>
+              <CardContent className="text-center">
+                <div className="mb-6">
+                  <span className="text-4xl font-bold text-brand-navy">$39</span>
+                  <span className="text-gray-500 line-through ml-2">$59</span>
                 </div>
-                <Link href="/register?exam=teas-hesi&package=1-month">
-                  <Button className="w-full bg-teal-600 hover:bg-teal-700 text-white text-lg py-6">
+                <p className="text-gray-600 mb-6">Perfect for focused exam preparation</p>
+                <Link href="/register?exam=teas-hesi&package=1-month" className="block">
+                  <Button className="w-full bg-brand-coral hover:bg-brand-coral-alt text-white">
                     Get 1 Month of Access
                   </Button>
                 </Link>
+                <div className="mt-6 space-y-3 text-left">
+                  <div className="flex items-start gap-3">
+                    <CheckCircle2 className="h-5 w-5 text-brand-teal mt-0.5 flex-shrink-0" />
+                    <span className="text-sm text-gray-600">Full access to TEAS, NCLEX & HESI content</span>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <CheckCircle2 className="h-5 w-5 text-brand-teal mt-0.5 flex-shrink-0" />
+                    <span className="text-sm text-gray-600">Performance tracking and analytics</span>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <CheckCircle2 className="h-5 w-5 text-brand-teal mt-0.5 flex-shrink-0" />
+                    <span className="text-sm text-gray-600">Questions with detailed explanations</span>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* 3 Month Plan - Most Popular */}
+            <Card className="bg-white border-brand-coral relative ring-2 ring-brand-coral shadow-lg">
+              <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                <Badge className="bg-brand-coral text-white px-4 py-1">
+                  MOST POPULAR
+                </Badge>
+              </div>
+              <CardHeader className="text-center pt-8">
+                <CardTitle className="text-2xl text-brand-navy">3 Months Access</CardTitle>
+                <Badge variant="outline" className="text-brand-teal border-brand-teal mt-2">
+                  90 Days
+                </Badge>
+              </CardHeader>
+              <CardContent className="text-center">
+                <div className="mb-6">
+                  <span className="text-4xl font-bold text-brand-navy">$79</span>
+                  <span className="text-gray-500 line-through ml-2">$129</span>
+                </div>
+                <p className="text-gray-600 mb-6">Most popular choice for comprehensive prep</p>
+                <Link href="/register?exam=teas-hesi&package=3-month" className="block">
+                  <Button className="w-full bg-brand-blue hover:bg-blue-700 text-white">
+                    Get 3 Months of Access
+                  </Button>
+                </Link>
+                <div className="mt-6 space-y-3 text-left">
+                  <div className="flex items-start gap-3">
+                    <CheckCircle2 className="h-5 w-5 text-brand-teal mt-0.5 flex-shrink-0" />
+                    <span className="text-sm text-gray-600">Everything in 1-month plan</span>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <CheckCircle2 className="h-5 w-5 text-brand-teal mt-0.5 flex-shrink-0" />
+                    <span className="text-sm text-gray-600">1000+ questions with 99% accuracy prediction</span>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <CheckCircle2 className="h-5 w-5 text-brand-teal mt-0.5 flex-shrink-0" />
+                    <span className="text-sm text-gray-600">Priority support and feedback</span>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* 6 Month Plan */}
+            <Card className="bg-white border-gray-200">
+              <CardHeader className="text-center">
+                <CardTitle className="text-2xl text-brand-navy">6 Months Access</CardTitle>
+                <Badge variant="outline" className="text-brand-teal border-brand-teal mt-2">
+                  180 Days
+                </Badge>
+              </CardHeader>
+              <CardContent className="text-center">
+                <div className="mb-6">
+                  <span className="text-4xl font-bold text-brand-navy">$129</span>
+                  <span className="text-gray-500 line-through ml-2">$249</span>
+                </div>
+                <p className="text-gray-600 mb-6">Best value for nursing program students</p>
+                <Link href="/register?exam=teas-hesi&package=6-month" className="block">
+                  <Button className="w-full bg-brand-coral hover:bg-brand-coral-alt text-white">
+                    Get 6 Months of Access
+                  </Button>
+                </Link>
+                <div className="mt-6 space-y-3 text-left">
+                  <div className="flex items-start gap-3">
+                    <CheckCircle2 className="h-5 w-5 text-brand-teal mt-0.5 flex-shrink-0" />
+                    <span className="text-sm text-gray-600">Everything in 3-month plan</span>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <CheckCircle2 className="h-5 w-5 text-brand-teal mt-0.5 flex-shrink-0" />
+                    <span className="text-sm text-gray-600">Extended access for full program support</span>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <CheckCircle2 className="h-5 w-5 text-brand-teal mt-0.5 flex-shrink-0" />
+                    <span className="text-sm text-gray-600">Unlimited practice attempts</span>
+                  </div>
+                </div>
               </CardContent>
             </Card>
           </div>

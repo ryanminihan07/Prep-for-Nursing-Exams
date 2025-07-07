@@ -63,15 +63,15 @@ export default function Landing() {
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
             <div>
-              <div className="text-4xl font-bold text-blue-600 mb-2">50,000+</div>
+              <div className="text-4xl font-bold text-brand-blue mb-2">50,000+</div>
               <div className="text-gray-600">Students Enrolled</div>
             </div>
             <div>
-              <div className="text-4xl font-bold text-green-600 mb-2">95%</div>
+              <div className="text-4xl font-bold text-brand-teal mb-2">95%</div>
               <div className="text-gray-600">Pass Rate</div>
             </div>
             <div>
-              <div className="text-4xl font-bold text-purple-600 mb-2">10,000+</div>
+              <div className="text-4xl font-bold text-brand-coral mb-2">10,000+</div>
               <div className="text-gray-600">Practice Questions</div>
             </div>
           </div>
@@ -90,10 +90,10 @@ export default function Landing() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {/* Feature Cards */}
-            <Card className="hover:shadow-lg transition-shadow">
+            <Card className="hover:shadow-lg transition-shadow border-gray-200">
               <CardHeader>
-                <BookOpen className="h-10 w-10 text-blue-600 mb-2" />
-                <CardTitle>Comprehensive Study Materials</CardTitle>
+                <BookOpen className="h-10 w-10 text-brand-blue mb-2" />
+                <CardTitle className="text-brand-navy">Comprehensive Study Materials</CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-gray-600">

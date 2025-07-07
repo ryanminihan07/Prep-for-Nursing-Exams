@@ -63,18 +63,28 @@ export default function NgnNclexRn() {
 
   const plans = [
     {
-      name: "Premium Plan",
-      description: "Ideal for students needing more time for their NCLEX-RN prep.",
-      price: "$64",
-      duration: "/30 days",
+      name: "1 Month Access",
+      description: "Perfect for focused NCLEX-RN exam preparation",
+      price: "$39",
+      originalPrice: "$59",
+      duration: "30 days",
       recommended: false
     },
     {
-      name: "Premium Plus",
-      description: "Ideal for students needing more time for their NCLEX-RN prep.",
-      price: "$128",
-      duration: "/90 days",
+      name: "3 Months Access",
+      description: "Most popular choice for comprehensive prep",
+      price: "$79",
+      originalPrice: "$129",
+      duration: "90 days",
       recommended: true
+    },
+    {
+      name: "6 Months Access",
+      description: "Best value for nursing program students",
+      price: "$129",
+      originalPrice: "$249",
+      duration: "180 days",
+      recommended: false
     }
   ];
 
@@ -140,44 +150,47 @@ export default function NgnNclexRn() {
       </section>
 
       {/* Pricing Plans Section */}
-      <section className="py-20 bg-slate-800">
+      <section className="py-20 bg-brand-gray">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-white mb-4">
+            <h2 className="text-3xl font-bold text-brand-navy mb-4">
               Or Get a plan that grows with you.
             </h2>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+          <div className="grid md:grid-cols-3 gap-8 max-w-7xl mx-auto">
             {plans.map((plan, index) => (
-              <Card key={index} className={`bg-slate-700 ${plan.recommended ? 'border-teal-500 relative' : 'border-slate-600'}`}>
+              <Card key={index} className={`bg-white ${plan.recommended ? 'border-brand-coral relative shadow-lg' : 'border-gray-200'}`}>
                 {plan.recommended && (
-                  <Badge className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-teal-600 text-white">
-                    RECOMMENDED
+                  <Badge className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-brand-coral text-white">
+                    MOST POPULAR
                   </Badge>
                 )}
                 <CardHeader className="text-center pb-2">
-                  <CardTitle className="text-xl text-white">{plan.name}</CardTitle>
-                  <CardDescription className="text-gray-400">{plan.description}</CardDescription>
+                  <CardTitle className="text-xl text-brand-navy">{plan.name}</CardTitle>
+                  <CardDescription className="text-gray-600">{plan.description}</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="text-center mb-6">
-                    <span className="text-5xl font-bold text-white">{plan.price}</span>
-                    <span className="text-gray-400">{plan.duration}</span>
+                    <span className="text-4xl font-bold text-brand-navy">{plan.price}</span>
+                    {plan.originalPrice && (
+                      <span className="text-gray-500 line-through ml-2">{plan.originalPrice}</span>
+                    )}
+                    <div className="text-gray-600 mt-2">{plan.duration}</div>
                   </div>
                   
-                  <Link href={`/register?exam=nclex&package=${plan.duration.includes('30') ? '1-month' : '3-month'}`}>
-                    <Button className="w-full bg-teal-600 hover:bg-teal-700 text-white text-lg py-6 mb-6">
-                      Get {plan.duration.includes('30') ? '30' : '90'} Days Access
+                  <Link href={`/register?exam=nclex&package=${plan.duration.includes('30') ? '1-month' : plan.duration.includes('90') ? '3-month' : '6-month'}`}>
+                    <Button className={`w-full ${plan.recommended ? 'bg-brand-blue hover:bg-blue-700' : 'bg-brand-coral hover:bg-brand-coral-alt'} text-white text-lg py-6 mb-6`}>
+                      Get {plan.duration.includes('30') ? '1 Month' : plan.duration.includes('90') ? '3 Months' : '6 Months'} of Access
                     </Button>
                   </Link>
 
-                  <div className="border-t border-slate-600 pt-4">
+                  <div className="border-t border-gray-200 pt-4">
                     <div className="space-y-3">
                       {planFeatures.map((feature, i) => (
                         <div key={i} className="flex items-start gap-3">
-                          <CheckCircle2 className="h-4 w-4 text-teal-500 mt-0.5 flex-shrink-0" />
-                          <span className="text-sm text-gray-300">{feature}</span>
+                          <CheckCircle2 className="h-4 w-4 text-brand-teal mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-600">{feature}</span>
                         </div>
                       ))}
                     </div>

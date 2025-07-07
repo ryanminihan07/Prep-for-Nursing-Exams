@@ -103,15 +103,15 @@ export default function Register() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 py-12">
+    <div className="min-h-screen bg-brand-gray py-12">
       <div className="container mx-auto px-4 max-w-md">
-        <Card>
+        <Card className="shadow-lg border-gray-200">
           <CardHeader className="text-center">
-            <CardTitle className="text-2xl font-bold text-gray-900">Create an Account</CardTitle>
+            <CardTitle className="text-2xl font-bold text-brand-navy">Create an Account</CardTitle>
             {courseData && (
-              <div className="bg-blue-50 p-3 rounded-lg border border-blue-200 mt-2">
-                <p className="text-blue-900 font-medium">{courseData.title}</p>
-                <p className="text-blue-700 text-sm">Price: ${courseData.price}</p>
+              <div className="bg-blue-50 p-3 rounded-lg border border-brand-blue/20 mt-2">
+                <p className="text-brand-navy font-medium">{courseData.title}</p>
+                <p className="text-brand-blue text-sm">Price: ${courseData.price}</p>
               </div>
             )}
           </CardHeader>
@@ -233,10 +233,10 @@ export default function Register() {
 
               <Button 
                 type="submit" 
-                className="w-full bg-blue-600 hover:bg-blue-700 py-3"
+                className="w-full bg-brand-coral hover:bg-brand-coral-alt py-3"
                 disabled={loading}
               >
-                {loading ? "Creating Account..." : "Sign up"}
+                {loading ? "Creating Account..." : `Get ${courseData?.id === '1-month' ? '1 Month' : courseData?.id === '3-month' ? '3 Months' : '6 Months'} of Access`}
               </Button>
             </form>
 
