@@ -1,0 +1,19 @@
+| Category                     | What Naxlex Offers                                        | What You Should Offer                                                            |
+| ---------------------------- | --------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| 🧠 **Practice Questions**    | Thousands of curated questions for HESI, TEAS, NCLEX, ATI | ✅ Include structured question banks categorized by topic, difficulty, and exam   |
+| 📊 **Real-Time Scoring**     | Instant results with scores and feedback                  | ✅ Auto-score quizzes and show detailed result breakdown with explanations        |
+| 📈 **Performance Tracking**  | Users can see their progress, topic mastery, score trends | ✅ Create a performance dashboard with charts and "strength vs weakness" analysis |
+| 🧪 **Simulated Exams**       | Full-length exams under timed conditions                  | ✅ Offer "Timed Practice Mode" and "Untimed Review Mode"                          |
+| 📚 **Study Guides**          | Downloadable or viewable study guides (PDF, notes)        | ✅ Provide downloadable or interactive study material per topic                   |
+| 📅 **Study Plans**           | Custom study plans by timeline (7-day, 30-day, etc.)      | ✅ Let users choose a study goal and get a day-by-day schedule                    |
+| 💬 **Explanations**          | Each question includes a clear explanation                | ✅ Ensure every answer has a concise and helpful explanation                      |
+| 🆓 **Free Access**           | Free sample quizzes or trials                             | ✅ Offer free content to build trust + email capture                              |
+| 💵 **Subscription Plans**    | Affordable pricing: monthly, quarterly, yearly            | ✅ Offer flexible, Stripe-based pricing tiers (and discounts for longer terms)    |
+| 🔐 **Secure Login System**   | User account with saved data                              | ✅ Include JWT auth, password recovery, saved session handling                    |
+| 📥 **Email Reminders**       | Performance summaries or study reminders (optional)       | ✅ Add email summary after quizzes and weekly progress insights                   |
+| 🧑‍🏫 **Tutor Chat/Support** | Some offer chat or tutor guidance (email support)         | ✅ Add simple support system or chatbot with preset FAQs                          |
+| 📰 **Blog Content**          | SEO blog for organic traffic and authority                | ✅ Post exam tips, success stories, nursing news — boost SEO and trust            |
+| 🧩 **Subject Categories**    | Sorts by Anatomy, Math, Grammar, etc.                     | ✅ Build topic filters for every question bank                                    |
+| 📌 **Bookmark & Review**     | Save questions for later                                  | ✅ Let users bookmark tough questions for review sessions                         |
+| 🎯 **Success Rate Claims**   | Claims like “95% pass rate” (even if anecdotal)           | ✅ Add testimonials and soft social proof to build trust                          |
+| 🧬 **Mobile Optimized**      | Clean and mobile-friendly experience                      | ✅ Make your UI responsive with React + Tailwind                                  |
