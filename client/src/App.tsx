@@ -28,6 +28,8 @@ import Checkout from "@/pages/checkout";
 import Subscribe from "@/pages/subscribe";
 import MultiPayment from "@/pages/multi-payment";
 import PaymentOptions from "@/pages/payment-options";
+import TestImage from "@/components/TestImage";
+import ImageTest from "@/pages/image-test";
 import Blog from "@/pages/blog";
 import BlogPost from "@/pages/blog-post";
 import PrivacyPolicy from "@/pages/privacy-policy";
@@ -107,6 +109,8 @@ function Router() {
           <Route path="/learning-progress" component={LearningProgress} />
           <Route path="/test-banks" component={TestBanks} />
           <Route path="/packages" component={Packages} />
+          <Route path="/test-images" component={TestImage} />
+          <Route path="/image-test" component={ImageTest} />
           <Route path="/payment-success" component={PaymentSuccess} />
           <Route path="/register" component={Register} />
           <Route path="/checkout-summary" component={CheckoutSummary} />

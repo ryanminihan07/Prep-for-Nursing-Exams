@@ -1,4 +1,5 @@
 import type { Express } from "express";
+import express from "express";
 import { createServer, type Server } from "http";
 import IntaSend from "intasend-node";
 import bcrypt from "bcrypt";
@@ -24,6 +25,15 @@ if (process.env.INTASEND_TOKEN && process.env.INTASEND_PUBLIC_KEY) {
 }
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Serve static files from client/public directory
+  app.use(express.static('client/public', {
+    setHeaders: (res, path) => {
+      if (path.endsWith('.svg')) {
+        res.set('Content-Type', 'image/svg+xml');
+      }
+    }
+  }));
+  
   // Auth middleware
   await setupAuth(app);
 
