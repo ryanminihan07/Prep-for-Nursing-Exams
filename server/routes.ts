@@ -37,6 +37,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Admin bypass route - temporary for testing
+  app.get('/api/admin/bypass', async (req, res) => {
+    // Create a mock admin user session
+    const adminUser = {
+      id: 'admin-1',
+      email: 'admin@prepfornursingexams.com',
+      firstName: 'Admin',
+      lastName: 'User',
+      role: 'admin',
+      profileImageUrl: null,
+      createdAt: new Date(),
+      updatedAt: new Date()
+    };
+    
+    res.json(adminUser);
+  });
+
   // Courses
   app.get("/api/courses", async (req, res) => {
     try {
