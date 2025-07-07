@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { 
-  Brain, 
+  BookOpen, 
   Clock, 
   Target, 
   CheckCircle, 
@@ -11,228 +11,255 @@ import {
   Users,
   TrendingUp,
   Award,
+  Brain,
   FileText,
   BarChart3,
-  Stethoscope,
-  Heart,
-  Activity,
-  Pill,
-  ShieldCheck,
-  AlertCircle
+  Shield,
+  ChevronRight,
+  Play,
+  CheckCircle2,
+  ArrowRight,
+  Sparkles,
+  LineChart,
+  Zap
 } from "lucide-react";
 
 export default function NgnNclexRn() {
   const features = [
     {
-      icon: Brain,
-      title: "Next Generation Questions",
-      description: "Master the new NGN question formats including matrix, cloze, and drag-and-drop"
+      title: "Q-Bank + CAT",
+      description: "They mirror the precise experience you'll face on the NCLEX-RN.",
+      icon: BookOpen
     },
     {
-      icon: Activity,
-      title: "Clinical Judgment Model",
-      description: "Practice with NCSBN's Clinical Judgment Measurement Model"
+      title: "Readiness Assessments",
+      description: "They allow you to methodically monitor your improvement.",
+      icon: BarChart3
     },
     {
-      icon: BarChart3,
-      title: "CAT Simulation",
-      description: "Experience realistic Computer Adaptive Testing just like the real NCLEX"
-    },
-    {
-      icon: Target,
-      title: "Targeted Remediation",
-      description: "Personalized study plans based on your performance"
-    },
-    {
-      icon: FileText,
-      title: "Comprehensive Rationales",
-      description: "Detailed explanations for every question with nursing interventions"
-    },
-    {
-      icon: Award,
-      title: "Pass Guarantee",
-      description: "98% of our students pass NCLEX on their first attempt"
+      title: "Guaranteed Pass",
+      description: "Guaranteed to get 50% of our questions on your NCLEX-RN exam.",
+      icon: Shield
     }
   ];
 
-  const contentAreas = [
+  const highlights = [
     {
-      icon: Heart,
-      title: "Safe & Effective Care",
-      description: "Management of care, safety and infection control",
-      percentage: "26-38%",
-      color: "bg-red-600"
+      title: "Similar Questions",
+      description: "Most similar questions to actual NCLEX-RN exam.",
+      icon: Target
     },
     {
-      icon: Stethoscope,
-      title: "Health Promotion",
-      description: "Prevention and early detection of disease",
-      percentage: "6-12%",
-      color: "bg-green-600"
+      title: "Q-banks",
+      description: "Over 2500 questions, +1k ngn questions.",
+      icon: FileText
     },
     {
-      icon: Pill,
-      title: "Pharmacological Therapies",
-      description: "Medication administration and management",
-      percentage: "12-18%",
-      color: "bg-blue-600"
-    },
-    {
-      icon: ShieldCheck,
-      title: "Physiological Integrity",
-      description: "Basic care, comfort, and physiological adaptation",
-      percentage: "38-62%",
-      color: "bg-purple-600"
+      title: "Similar Exam Interface",
+      description: "Exam interface and content designed to mimic real exam.",
+      icon: Brain
     }
   ];
 
-  const testimonials = [
+  const plans = [
     {
-      name: "Ashley Martinez",
-      program: "BSN Graduate",
-      attempts: "Passed in 75 questions",
-      content: "The NGN practice questions were identical to what I saw on the actual NCLEX. I felt completely prepared!",
-      verified: true
+      name: "Premium Plan",
+      description: "Ideal for students needing more time for their NCLEX-RN prep.",
+      price: "$64",
+      duration: "/30 days",
+      recommended: false
     },
     {
-      name: "David Kim",
-      program: "ADN Graduate",
-      attempts: "Passed in 85 questions",
-      content: "NEC's adaptive testing really helped me get comfortable with the CAT format. Worth every penny!",
-      verified: true
-    },
-    {
-      name: "Samantha Jones",
-      program: "Accelerated BSN",
-      attempts: "Passed in 75 questions",
-      content: "The clinical judgment scenarios were spot-on. I went from failing practice tests to passing NCLEX confidently.",
-      verified: true
+      name: "Premium Plus",
+      description: "Ideal for students needing more time for their NCLEX-RN prep.",
+      price: "$128",
+      duration: "/90 days",
+      recommended: true
     }
+  ];
+
+  const planFeatures = [
+    "Most similar questions to actual NCLEX-RN exam.",
+    "Cheat sheet for every question.",
+    "Peer performance comparison.",
+    "+2500 questions, +1k ngn questions.",
+    "Multiple Assessments Tests.",
+    "Multiple NCLEX-RN CAT Mock Tests.",
+    "Exam interface that mimics real exam.",
+    "Accurate Pass Prediction."
   ];
 
   return (
     <div className="min-h-screen bg-slate-900">
-      {/* Hero Section - Naxlex Style */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-slate-900 via-blue-900/20 to-slate-900 px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            {/* Left Content */}
-            <div className="space-y-8">
-              <Badge className="inline-flex items-center gap-2 bg-blue-600/20 text-blue-400 border-blue-400 px-4 py-2 text-sm font-medium">
-                <Target className="h-4 w-4" />
-                NGN NCLEX-RN PREPARATION
-              </Badge>
-              
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight">
-                <span className="text-white">Master the </span>
-                <span className="text-yellow-400">Next Generation</span>
-                <br />
-                <span className="text-yellow-400">NCLEX-RN</span>
-                <span className="text-white"> Exam</span>
-              </h1>
-              
-              <p className="text-xl text-gray-300">
-                Comprehensive NCLEX preparation with NGN questions and Clinical Judgment Model
-              </p>
-
-              {/* Content Area Buttons */}
-              <div className="grid grid-cols-2 gap-4">
-                {contentAreas.map((area, index) => (
-                  <Button 
-                    key={index}
-                    className={`${area.color} hover:opacity-90 text-white font-medium py-4 px-3 text-sm rounded-lg transition-all transform hover:scale-105 shadow-lg flex flex-col items-center justify-center h-auto`}
-                  >
-                    <area.icon className="h-6 w-6 mb-2" />
-                    <span className="text-center">{area.title}</span>
-                    <span className="text-xs opacity-90 mt-1">{area.percentage}</span>
-                  </Button>
-                ))}
+      {/* Hero Section */}
+      <section className="relative overflow-hidden bg-gradient-to-b from-slate-900 to-slate-800 py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6">
+              Qbank just like NCLEX-RN®
+            </h1>
+            <h2 className="text-2xl text-gray-300 mb-8">
+              The most similar questions to actual NCLEX exam.
+            </h2>
+            
+            <div className="flex flex-col gap-2 mb-8 max-w-2xl mx-auto">
+              <div className="flex items-center gap-2 text-gray-300">
+                <CheckCircle className="h-5 w-5 text-teal-500" />
+                <span>New questions added weekly. Start practicing now and ace your exam!</span>
+              </div>
+              <div className="flex items-center gap-2 text-gray-300">
+                <CheckCircle className="h-5 w-5 text-teal-500" />
+                <span>Free 14-day unlimited access on all resources.</span>
+              </div>
+              <div className="flex items-center gap-2 text-gray-300">
+                <CheckCircle className="h-5 w-5 text-teal-500" />
+                <span>Guaranteed pass on the NCLEX Exam.</span>
               </div>
             </div>
 
-            {/* Right Content - Success Stats */}
-            <div className="lg:pl-12">
-              <div className="bg-slate-800 rounded-2xl p-8 border border-slate-700">
-                <h3 className="text-2xl font-bold text-white mb-6">Why Choose NEC for NCLEX?</h3>
-                <div className="space-y-6">
-                  <div className="flex items-start space-x-4">
-                    <div className="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center flex-shrink-0">
-                      <Star className="h-6 w-6 text-white" />
-                    </div>
-                    <div>
-                      <h4 className="font-semibold text-white">98% Pass Rate</h4>
-                      <p className="text-gray-400 text-sm">Highest in the industry for first-time test takers</p>
-                    </div>
-                  </div>
-                  
-                  <div className="flex items-start space-x-4">
-                    <div className="w-12 h-12 bg-yellow-500 rounded-lg flex items-center justify-center flex-shrink-0">
-                      <Brain className="h-6 w-6 text-white" />
-                    </div>
-                    <div>
-                      <h4 className="font-semibold text-white">5,000+ NGN Questions</h4>
-                      <p className="text-gray-400 text-sm">Largest database of Next Generation questions</p>
-                    </div>
-                  </div>
-                  
-                  <div className="flex items-start space-x-4">
-                    <div className="w-12 h-12 bg-green-600 rounded-lg flex items-center justify-center flex-shrink-0">
-                      <Users className="h-6 w-6 text-white" />
-                    </div>
-                    <div>
-                      <h4 className="font-semibold text-white">50,000+ RNs Prepared</h4>
-                      <p className="text-gray-400 text-sm">Join thousands of successful nurses</p>
-                    </div>
-                  </div>
+            <Link href="/register?exam=nclex">
+              <Button size="lg" className="bg-teal-600 hover:bg-teal-700 text-white text-lg px-8 py-6">
+                Get a Free trial for 14 days! Try now
+                <ChevronRight className="ml-2 h-5 w-5" />
+              </Button>
+            </Link>
+          </div>
 
-                  <div className="flex items-start space-x-4">
-                    <div className="w-12 h-12 bg-purple-600 rounded-lg flex items-center justify-center flex-shrink-0">
-                      <AlertCircle className="h-6 w-6 text-white" />
-                    </div>
-                    <div>
-                      <h4 className="font-semibold text-white">Clinical Judgment Ready</h4>
-                      <p className="text-gray-400 text-sm">Full NCSBN Clinical Judgment Model integration</p>
-                    </div>
-                  </div>
-                </div>
-                
-                <div className="mt-8">
-                  <Link href="/register?exam=nclex">
-                    <Button className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-6 text-lg">
-                      Start Your NCLEX Prep Today
-                    </Button>
-                  </Link>
+          {/* Dashboard Preview */}
+          <div className="mt-16 relative">
+            <div className="bg-slate-800 rounded-xl shadow-2xl p-4 border border-slate-700">
+              <div className="aspect-video bg-slate-700 rounded-lg flex items-center justify-center">
+                <div className="text-center">
+                  <BarChart3 className="h-16 w-16 text-teal-500 mx-auto mb-4" />
+                  <p className="text-gray-400">NCLEX-RN Dashboard Preview</p>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-        
-        {/* Background decoration */}
-        <div className="absolute top-0 right-0 -z-10 opacity-20">
-          <div className="w-96 h-96 bg-blue-500 rounded-full blur-3xl"></div>
         </div>
       </section>
 
-      {/* Features Section */}
+      {/* Pricing Plans Section */}
       <section className="py-20 bg-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
-              Everything You Need to Pass NCLEX-RN
+            <h2 className="text-3xl font-bold text-white mb-4">
+              Or Get a plan that grows with you.
             </h2>
-            <p className="text-xl text-gray-400 max-w-3xl mx-auto">
-              Complete preparation with Next Generation questions and adaptive testing
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            {plans.map((plan, index) => (
+              <Card key={index} className={`bg-slate-700 ${plan.recommended ? 'border-teal-500 relative' : 'border-slate-600'}`}>
+                {plan.recommended && (
+                  <Badge className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-teal-600 text-white">
+                    RECOMMENDED
+                  </Badge>
+                )}
+                <CardHeader className="text-center pb-2">
+                  <CardTitle className="text-xl text-white">{plan.name}</CardTitle>
+                  <CardDescription className="text-gray-400">{plan.description}</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="text-center mb-6">
+                    <span className="text-5xl font-bold text-white">{plan.price}</span>
+                    <span className="text-gray-400">{plan.duration}</span>
+                  </div>
+                  
+                  <Link href={`/register?exam=nclex&package=${plan.duration.includes('30') ? '1-month' : '3-month'}`}>
+                    <Button className="w-full bg-teal-600 hover:bg-teal-700 text-white text-lg py-6 mb-6">
+                      Get {plan.duration.includes('30') ? '30' : '90'} Days Access
+                    </Button>
+                  </Link>
+
+                  <div className="border-t border-slate-600 pt-4">
+                    <div className="space-y-3">
+                      {planFeatures.map((feature, i) => (
+                        <div key={i} className="flex items-start gap-3">
+                          <CheckCircle2 className="h-4 w-4 text-teal-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-300">{feature}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+
+          <div className="text-center mt-8">
+            <Link href="/register?exam=nclex">
+              <Button variant="link" className="text-teal-400 hover:text-teal-300">
+                Or Sign Up Here to Try Our Free Trial
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Empower Your NCLEX-RN Prep Journey */}
+      <section className="py-20 bg-slate-900">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <div className="flex items-center justify-center gap-2 mb-6">
+            <Zap className="h-6 w-6 text-teal-500" />
+            <span className="text-teal-500 font-semibold">Empower Your NCLEX-RN Prep Journey Today</span>
+          </div>
+          <h2 className="text-4xl sm:text-5xl font-bold text-white mb-6">
+            The #1 NCLEX Prep Platform
+          </h2>
+          <p className="text-xl text-gray-300 mb-8">
+            Master NCLEX-RN and achieve exam success with optimized preparation at every step of your journey with NEC.
+          </p>
+          
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+            <div className="flex items-center gap-2 text-gray-300">
+              <CheckCircle className="h-5 w-5 text-teal-500" />
+              <span>Most similar questions to the actual NCLEX-RN exam</span>
+            </div>
+            <div className="flex items-center gap-2 text-gray-300">
+              <CheckCircle className="h-5 w-5 text-teal-500" />
+              <span>Comparison of peer performance</span>
+            </div>
+            <div className="flex items-center gap-2 text-gray-300">
+              <CheckCircle className="h-5 w-5 text-teal-500" />
+              <span>Precise pass predictions</span>
+            </div>
+          </div>
+
+          <div className="flex flex-col sm:flex-row gap-4 justify-center mt-8">
+            <Link href="/register?exam=nclex">
+              <Button size="lg" className="bg-teal-600 hover:bg-teal-700 text-white">
+                Sign Up Now
+              </Button>
+            </Link>
+            <Button size="lg" variant="outline" className="text-white border-white hover:bg-white hover:text-slate-900">
+              Or Explore Our Plans
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* NCLEX-RN Features */}
+      <section className="py-20 bg-slate-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h3 className="text-lg text-teal-500 mb-2">NCLEX-RN</h3>
+            <h2 className="text-3xl font-bold text-white mb-4">
+              Discover NEC NCLEX's exclusive features designed to enhance your learning journey!
+            </h2>
+            <p className="text-gray-400">
+              Refer friends to get more 15 days of free access!
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-3 gap-8">
             {features.map((feature, index) => (
-              <div key={index} className="bg-slate-700 p-6 rounded-xl hover:bg-slate-600 transition-colors">
-                <div className="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center mb-4">
-                  <feature.icon className="h-6 w-6 text-white" />
+              <div key={index} className="bg-slate-700 rounded-xl p-6 text-center">
+                <div className="w-16 h-16 bg-teal-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <feature.icon className="h-8 w-8 text-white" />
                 </div>
-                <h3 className="text-lg font-semibold text-white mb-2">{feature.title}</h3>
+                <h3 className="text-xl font-semibold text-white mb-2">{feature.title}</h3>
                 <p className="text-gray-400">{feature.description}</p>
               </div>
             ))}
@@ -240,209 +267,249 @@ export default function NgnNclexRn() {
         </div>
       </section>
 
-      {/* NGN Question Types */}
+      {/* Dashboard Highlights Section */}
       <section className="py-20 bg-slate-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
-              Master All NGN Question Types
-            </h2>
-            <p className="text-xl text-gray-400">
-              Practice with every Next Generation NCLEX question format
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            <Card className="bg-slate-800 border-slate-700">
-              <CardHeader>
-                <CardTitle className="text-white">Matrix/Grid Questions</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-gray-400 mb-4">Select multiple answers in a table format to show relationships between concepts</p>
-                <Badge className="bg-blue-600 text-white">500+ Questions</Badge>
-              </CardContent>
-            </Card>
-
-            <Card className="bg-slate-800 border-slate-700">
-              <CardHeader>
-                <CardTitle className="text-white">Cloze (Drop-Down)</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-gray-400 mb-4">Complete sentences by selecting the correct option from drop-down menus</p>
-                <Badge className="bg-blue-600 text-white">400+ Questions</Badge>
-              </CardContent>
-            </Card>
-
-            <Card className="bg-slate-800 border-slate-700">
-              <CardHeader>
-                <CardTitle className="text-white">Drag-and-Drop</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-gray-400 mb-4">Arrange items in the correct order or move them to appropriate categories</p>
-                <Badge className="bg-blue-600 text-white">300+ Questions</Badge>
-              </CardContent>
-            </Card>
-
-            <Card className="bg-slate-800 border-slate-700">
-              <CardHeader>
-                <CardTitle className="text-white">Highlight Text</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-gray-400 mb-4">Identify relevant information by highlighting text in case studies</p>
-                <Badge className="bg-blue-600 text-white">250+ Questions</Badge>
-              </CardContent>
-            </Card>
-
-            <Card className="bg-slate-800 border-slate-700">
-              <CardHeader>
-                <CardTitle className="text-white">Extended Multiple Response</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-gray-400 mb-4">Select all that apply with partial credit scoring</p>
-                <Badge className="bg-blue-600 text-white">600+ Questions</Badge>
-              </CardContent>
-            </Card>
-
-            <Card className="bg-slate-800 border-slate-700">
-              <CardHeader>
-                <CardTitle className="text-white">Bow-tie Items</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-gray-400 mb-4">Analyze cause-and-effect relationships in clinical scenarios</p>
-                <Badge className="bg-blue-600 text-white">200+ Questions</Badge>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </section>
-
-      {/* Testimonials */}
-      <section className="py-20 bg-slate-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
-              Success Stories from NCLEX Test Takers
-            </h2>
-            <p className="text-xl text-gray-400">
-              Join thousands of nurses who passed with NEC
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            {testimonials.map((testimonial, index) => (
-              <div key={index} className="bg-slate-700 p-6 rounded-xl">
-                <div className="flex items-center mb-4">
-                  <div className="flex">
-                    {[...Array(5)].map((_, i) => (
-                      <Star key={i} className="h-5 w-5 text-yellow-400 fill-current" />
-                    ))}
-                  </div>
-                  {testimonial.verified && (
-                    <Badge className="ml-auto bg-blue-600 text-white">Verified</Badge>
-                  )}
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <h3 className="text-lg text-teal-500 mb-2">Dashboard-rich Highlights</h3>
+              <h2 className="text-3xl font-bold text-white mb-6">
+                Study progress & key insights at a glance
+              </h2>
+              
+              <div className="space-y-6">
+                <div>
+                  <h4 className="text-xl font-semibold text-white mb-2">Ease of access</h4>
+                  <p className="text-gray-400">
+                    Assess your exam preparedness tests easily from the dashboard.
+                  </p>
                 </div>
-                <p className="text-gray-300 mb-4 italic">"{testimonial.content}"</p>
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="font-semibold text-white">{testimonial.name}</p>
-                    <p className="text-sm text-gray-400">{testimonial.program}</p>
-                  </div>
-                  <Badge variant="outline" className="text-yellow-400 border-yellow-400">
-                    {testimonial.attempts}
-                  </Badge>
+                <div>
+                  <h4 className="text-xl font-semibold text-white mb-2">CATs insights</h4>
+                  <p className="text-gray-400">
+                    The dashboard provides comprehensive CATs insights.
+                  </p>
+                </div>
+                <div>
+                  <h4 className="text-xl font-semibold text-white mb-2">Detailed Performance</h4>
+                  <p className="text-gray-400">
+                    Stay on track with detailed performance tracking.
+                  </p>
                 </div>
               </div>
-            ))}
+
+              <div className="mt-8">
+                <Link href="/register?exam=nclex">
+                  <Button size="lg" className="bg-teal-600 hover:bg-teal-700 text-white">
+                    Start Studying Now
+                  </Button>
+                </Link>
+              </div>
+            </div>
+
+            <div className="bg-slate-800 rounded-xl p-8">
+              <div className="aspect-video bg-slate-700 rounded-lg flex items-center justify-center">
+                <div className="text-center">
+                  <LineChart className="h-16 w-16 text-teal-500 mx-auto mb-4" />
+                  <p className="text-gray-400">Dashboard Analytics Preview</p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Pricing Section */}
+      {/* Practice Questions Section */}
+      <section className="py-20 bg-slate-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div className="bg-slate-700 rounded-xl p-8">
+              <div className="aspect-video bg-slate-800 rounded-lg flex items-center justify-center">
+                <div className="text-center">
+                  <Brain className="h-16 w-16 text-teal-500 mx-auto mb-4" />
+                  <p className="text-gray-400">Question Interface Preview</p>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h3 className="text-lg text-teal-500 mb-2">Our Questions simulate real NCLEX-RN®</h3>
+              <h2 className="text-3xl font-bold text-white mb-6">
+                Practice with the most relevant and effective questions
+              </h2>
+              
+              <div className="space-y-6">
+                {highlights.map((highlight, index) => (
+                  <div key={index}>
+                    <h4 className="text-xl font-semibold text-white mb-2">{highlight.title}</h4>
+                    <p className="text-gray-400">{highlight.description}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-8">
+                <Link href="/register?exam=nclex">
+                  <Button size="lg" className="bg-teal-600 hover:bg-teal-700 text-white">
+                    Start Studying Now
+                  </Button>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Cheat Sheets Section */}
       <section className="py-20 bg-slate-900">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
-              Start Your NCLEX Prep Today
-            </h2>
-            <p className="text-xl text-gray-400">
-              Full access to 5,000+ NGN questions with complete rationales
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
-            <Card className="bg-slate-800 border-slate-700 text-center">
-              <CardHeader className="pb-2">
-                <CardTitle className="text-lg text-white">1 Month</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="mb-4">
-                  <span className="text-3xl font-bold text-white">$39</span>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <h3 className="text-lg text-teal-500 mb-2">we go beyond traditional test prep</h3>
+              <h2 className="text-3xl font-bold text-white mb-6">
+                We provide comprehensive cheat sheets for every question
+              </h2>
+              
+              <div className="space-y-6">
+                <div>
+                  <h4 className="text-xl font-semibold text-white mb-2">Understand the Rationale</h4>
+                  <p className="text-gray-400">
+                    Each answer is broken down, so you know why it's correct or incorrect.
+                  </p>
                 </div>
-                <Link href="/register?exam=nclex&package=1-month">
-                  <Button className="w-full bg-blue-600 hover:bg-blue-700 text-white">
-                    Get 1 Month
+                <div>
+                  <h4 className="text-xl font-semibold text-white mb-2">Master Key Concepts</h4>
+                  <p className="text-gray-400">
+                    Summarize essential nursing principles relevant to the question.
+                  </p>
+                </div>
+                <div>
+                  <h4 className="text-xl font-semibold text-white mb-2">Learn Faster</h4>
+                  <p className="text-gray-400">
+                    Clear, focused explanations make it easier to retain critical information.
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-8">
+                <Link href="/register?exam=nclex">
+                  <Button size="lg" className="bg-teal-600 hover:bg-teal-700 text-white">
+                    Start Studying Now
                   </Button>
                 </Link>
-              </CardContent>
-            </Card>
+              </div>
+            </div>
 
-            <Card className="bg-slate-800 border-yellow-400 text-center relative">
-              <Badge className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-yellow-400 text-slate-900">
-                POPULAR
-              </Badge>
-              <CardHeader className="pb-2">
-                <CardTitle className="text-lg text-white">3 Months</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="mb-4">
-                  <span className="text-3xl font-bold text-white">$79</span>
+            <div className="bg-slate-800 rounded-xl p-8">
+              <div className="aspect-video bg-slate-700 rounded-lg p-6">
+                <div className="space-y-3">
+                  <div className="bg-slate-800 p-4 rounded">
+                    <h5 className="text-white font-semibold mb-2">Cheat Sheet Example</h5>
+                    <p className="text-gray-400 text-sm">Quick reference guide for pharmacology calculations...</p>
+                  </div>
+                  <div className="bg-slate-800 p-4 rounded">
+                    <h5 className="text-white font-semibold mb-2">Key Concepts</h5>
+                    <p className="text-gray-400 text-sm">Essential nursing principles and formulas...</p>
+                  </div>
                 </div>
-                <Link href="/register?exam=nclex&package=3-month">
-                  <Button className="w-full bg-blue-600 hover:bg-blue-700 text-white">
-                    Get 3 Months
-                  </Button>
-                </Link>
-              </CardContent>
-            </Card>
-
-            <Card className="bg-slate-800 border-slate-700 text-center">
-              <CardHeader className="pb-2">
-                <CardTitle className="text-lg text-white">6 Months</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="mb-4">
-                  <span className="text-3xl font-bold text-white">$129</span>
-                </div>
-                <Link href="/register?exam=nclex&package=6-month">
-                  <Button className="w-full bg-purple-600 hover:bg-purple-700 text-white">
-                    Get 6 Months
-                  </Button>
-                </Link>
-              </CardContent>
-            </Card>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-20 bg-gradient-to-r from-blue-600 to-purple-600">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
-            Ready to Pass Your NCLEX-RN?
-          </h2>
-          <p className="text-xl text-white/90 mb-8">
-            Join 50,000+ nurses who successfully passed with our program
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+      {/* Performance Tracking Section */}
+      <section className="py-20 bg-slate-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div className="bg-slate-700 rounded-xl p-8">
+              <div className="aspect-video bg-slate-800 rounded-lg flex items-center justify-center">
+                <div className="text-center">
+                  <BarChart3 className="h-16 w-16 text-teal-500 mx-auto mb-4" />
+                  <p className="text-gray-400">Performance Report Preview</p>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h3 className="text-lg text-teal-500 mb-2">Performance Tracking and Test Analysis</h3>
+              <h2 className="text-3xl font-bold text-white mb-6">
+                Estimate your likelihood of passing the NCLEX-RN® before you take the exam
+              </h2>
+              
+              <div className="space-y-6">
+                <div>
+                  <h4 className="text-xl font-semibold text-white mb-2">Precise Pass Predictions</h4>
+                  <p className="text-gray-400">
+                    Obtain precise pass predictions using our data analysis.
+                  </p>
+                </div>
+                <div>
+                  <h4 className="text-xl font-semibold text-white mb-2">Performance Comparison</h4>
+                  <p className="text-gray-400">
+                    See peer performance comparison.
+                  </p>
+                </div>
+                <div>
+                  <h4 className="text-xl font-semibold text-white mb-2">Monitor Your Strengths</h4>
+                  <p className="text-gray-400">
+                    Monitor your strengths and pinpoint areas of weakness.
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-8">
+                <Link href="/register?exam=nclex">
+                  <Button size="lg" className="bg-teal-600 hover:bg-teal-700 text-white">
+                    Start Studying Now
+                  </Button>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Video Explanations Section */}
+      <section className="py-20 bg-slate-900">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h3 className="text-lg text-teal-500 mb-2">Master NCLEX with Confidence</h3>
+            <h2 className="text-3xl font-bold text-white mb-4">
+              Detailed Video Explanations for Every NCLEX Question
+            </h2>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            <Card className="bg-slate-800 border-slate-700">
+              <CardContent className="p-6">
+                <div className="w-12 h-12 bg-teal-600 rounded-lg flex items-center justify-center mb-4">
+                  <Play className="h-6 w-6 text-white" />
+                </div>
+                <h3 className="text-xl font-semibold text-white mb-2">Step-by-Step Guidance</h3>
+                <p className="text-gray-400">
+                  Each question comes with a clear, concise video explanation from experienced tutors, ensuring you understand every concept thoroughly.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-slate-800 border-slate-700">
+              <CardContent className="p-6">
+                <div className="w-12 h-12 bg-teal-600 rounded-lg flex items-center justify-center mb-4">
+                  <Sparkles className="h-6 w-6 text-white" />
+                </div>
+                <h3 className="text-xl font-semibold text-white mb-2">Visual Learning Advantage</h3>
+                <p className="text-gray-400">
+                  Our video explanations enhance retention by breaking down complex topics into easy-to-understand visuals and step-by-step solutions.
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+
+          <div className="text-center mt-12">
             <Link href="/register?exam=nclex">
-              <Button size="lg" className="bg-white text-blue-600 hover:bg-gray-100">
-                Start Free Trial
-                <Brain className="ml-2 h-5 w-5" />
-              </Button>
-            </Link>
-            <Link href="/packages">
-              <Button size="lg" variant="outline" className="text-white border-white hover:bg-white hover:text-blue-600">
-                View All Features
+              <Button size="lg" className="bg-teal-600 hover:bg-teal-700 text-white">
+                Start Studying Now
+                <ChevronRight className="ml-2 h-5 w-5" />
               </Button>
             </Link>
           </div>
