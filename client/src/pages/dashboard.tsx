@@ -44,9 +44,14 @@ export default function Dashboard() {
             <h1 className="text-4xl font-bold text-brand-navy mb-4">
               My Learning <span className="text-brand-coral">Dashboard</span>
             </h1>
-            <p className="text-xl text-gray-600">
+            <p className="text-xl text-gray-600 mb-8">
               Track your progress and continue your nursing education journey
             </p>
+            <img 
+              src="/images/study-progress.svg" 
+              alt="Study Progress" 
+              className="mx-auto h-48 w-auto"
+            />
           </div>
         </div>
       </section>
@@ -108,6 +113,45 @@ export default function Dashboard() {
                   <Award className="h-6 w-6 text-yellow-600" />
                 </div>
               </div>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Achievement Section */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+          <Card className="border-2 border-yellow-400 bg-yellow-50">
+            <CardContent className="p-6 text-center">
+              <img 
+                src="/images/achievement-badge.svg" 
+                alt="Achievement Badge" 
+                className="h-32 w-auto mx-auto mb-4"
+              />
+              <h3 className="text-lg font-bold text-brand-navy">Master Achiever</h3>
+              <p className="text-sm text-gray-600 mt-2">Complete 5 practice tests</p>
+            </CardContent>
+          </Card>
+          
+          <Card className="border-2 border-orange-400 bg-orange-50">
+            <CardContent className="p-6 text-center">
+              <img 
+                src="/images/study-streak.svg" 
+                alt="Study Streak" 
+                className="h-32 w-auto mx-auto mb-4"
+              />
+              <h3 className="text-lg font-bold text-brand-navy">Study Streak</h3>
+              <p className="text-sm text-gray-600 mt-2">7 days of consistent learning!</p>
+            </CardContent>
+          </Card>
+          
+          <Card className="border-2 border-green-400 bg-green-50">
+            <CardContent className="p-6 text-center">
+              <img 
+                src="/images/quiz-success.svg" 
+                alt="Quiz Success" 
+                className="h-32 w-auto mx-auto mb-4"
+              />
+              <h3 className="text-lg font-bold text-brand-navy">Quiz Master</h3>
+              <p className="text-sm text-gray-600 mt-2">Score 90%+ on 3 quizzes</p>
             </CardContent>
           </Card>
         </div>
@@ -180,7 +224,10 @@ export default function Dashboard() {
                 <Link href="/practice-topics" className="block">
                   <Card className="bg-white border-gray-200 hover:border-brand-teal transition-colors cursor-pointer shadow-md">
                     <CardHeader>
-                      <CardTitle className="text-lg text-brand-navy">ATI TEAS 7 Mathematics</CardTitle>
+                      <div className="flex items-center gap-3 mb-2">
+                        <img src="/images/math-icon.svg" alt="Math" className="h-10 w-10" />
+                        <CardTitle className="text-lg text-brand-navy">ATI TEAS 7 Mathematics</CardTitle>
+                      </div>
                     </CardHeader>
                     <CardContent>
                       <p className="text-gray-600 text-sm mb-2">10 comprehensive practice tests covering all math concepts</p>

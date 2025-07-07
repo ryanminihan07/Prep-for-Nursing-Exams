@@ -45,6 +45,14 @@ export default function Login() {
     <div className="min-h-screen bg-brand-gray py-12">
       <div className="container mx-auto px-4">
         <div className="max-w-md mx-auto">
+          {/* Login Illustration */}
+          <div className="mb-8 text-center">
+            <img 
+              src="/images/login-illustration.svg" 
+              alt="Secure Login" 
+              className="mx-auto h-64 w-auto mb-8"
+            />
+          </div>
           {/* Header */}
           <div className="text-center mb-8">
             <Link href="/">

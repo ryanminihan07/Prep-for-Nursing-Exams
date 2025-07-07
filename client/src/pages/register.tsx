@@ -121,6 +121,13 @@ export default function Register() {
   return (
     <div className="min-h-screen bg-brand-gray py-12">
       <div className="container mx-auto px-4 max-w-md">
+        <div className="mb-8 text-center">
+          <img 
+            src="/images/register-welcome.svg" 
+            alt="Welcome to Nursing Exam Prep" 
+            className="mx-auto h-64 w-auto mb-4"
+          />
+        </div>
         <Card className="shadow-lg border-gray-200">
           <CardHeader className="text-center">
             <CardTitle className="text-2xl font-bold text-brand-navy">Create an Account</CardTitle>

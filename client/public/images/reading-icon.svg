@@ -1,0 +1,36 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="readingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FF6B6B;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FF8E8E;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background Circle -->
+  <circle cx="50" cy="50" r="45" fill="url(#readingGrad)"/>
+  
+  <!-- Open Book -->
+  <g transform="translate(50, 50)">
+    <!-- Left Page -->
+    <path d="M-20 -15 Q-25 -15 -25 -10 L-25 20 Q-25 25 -20 25 L0 25 L0 -15 Z" 
+          fill="#ffffff" stroke="#ffffff" stroke-width="1"/>
+    
+    <!-- Right Page -->
+    <path d="M20 -15 Q25 -15 25 -10 L25 20 Q25 25 20 25 L0 25 L0 -15 Z" 
+          fill="#ffffff" stroke="#ffffff" stroke-width="1"/>
+    
+    <!-- Book Spine -->
+    <rect x="-2" y="-15" width="4" height="40" fill="#E8EDF5"/>
+    
+    <!-- Text Lines -->
+    <rect x="-18" y="-8" width="12" height="2" fill="#2C7BE5"/>
+    <rect x="-18" y="-3" width="10" height="2" fill="#2C7BE5"/>
+    <rect x="-18" y="2" width="14" height="2" fill="#2C7BE5"/>
+    <rect x="-18" y="7" width="8" height="2" fill="#2C7BE5"/>
+    
+    <rect x="6" y="-8" width="12" height="2" fill="#2C7BE5"/>
+    <rect x="6" y="-3" width="10" height="2" fill="#2C7BE5"/>
+    <rect x="6" y="2" width="14" height="2" fill="#2C7BE5"/>
+    <rect x="6" y="7" width="8" height="2" fill="#2C7BE5"/>
+  </g>
+</svg>

@@ -14,6 +14,22 @@ interface PracticeTopic {
   available: boolean;
 }
 
+const topicIcons: { [key: string]: string } = {
+  "ati-teas-7-math-practice-1": "/images/math-icon.svg",
+  "ati-teas-7-math-practice-2": "/images/math-icon.svg",
+  "ati-teas-7-math-practice-3": "/images/math-icon.svg",
+  "ati-teas-7-math-practice-4": "/images/math-icon.svg",
+  "ati-teas-7-math-practice-5": "/images/math-icon.svg",
+  "ati-teas-7-math-practice-6": "/images/math-icon.svg",
+  "ati-teas-7-math-practice-7": "/images/math-icon.svg",
+  "ati-teas-7-math-practice-8": "/images/math-icon.svg",
+  "ati-teas-7-math-practice-9": "/images/math-icon.svg",
+  "ati-teas-7-math-practice-10": "/images/math-icon.svg",
+  "science": "/images/science-icon.svg",
+  "reading": "/images/reading-icon.svg",
+  "english": "/images/english-icon.svg"
+};
+
 const practiceTopics: PracticeTopic[] = [
   {
     id: "ati-teas-7-math-practice-1",
@@ -143,9 +159,16 @@ export default function PracticeTopics() {
                     {topic.questionCount} questions
                   </Badge>
                 </div>
-                <CardTitle className="text-xl text-white">
-                  {topic.title}
-                </CardTitle>
+                <div className="flex items-center gap-3 mt-4">
+                  <img 
+                    src={topicIcons[topic.id] || "/images/math-icon.svg"} 
+                    alt={topic.title} 
+                    className="h-12 w-12"
+                  />
+                  <CardTitle className="text-xl text-white">
+                    {topic.title}
+                  </CardTitle>
+                </div>
               </CardHeader>
               <CardContent>
                 <p className="text-gray-400 mb-4 text-sm">
