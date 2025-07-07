@@ -59,7 +59,7 @@ export default function TeasTestPrep() {
       icon: Calculator,
       title: "Mathematics",
       description: "Master arithmetic, algebra, measurements, and data interpretation",
-      questions: "500+",
+      questions: "29",
       color: "bg-red-600"
     },
     {
@@ -256,16 +256,103 @@ export default function TeasTestPrep() {
                       <Badge variant="outline" className="text-teal-400 border-teal-400">
                         {subject.questions} Practice Questions
                       </Badge>
-                      <Link href="/register?exam=teas-hesi">
-                        <Button variant="link" className="text-teal-400 hover:text-teal-300">
-                          Start Practicing →
-                        </Button>
-                      </Link>
+                      {subject.title === "Mathematics" ? (
+                        <Link href="/practice-topics">
+                          <Button variant="link" className="text-teal-400 hover:text-teal-300">
+                            Start Practicing →
+                          </Button>
+                        </Link>
+                      ) : (
+                        <Link href="/register?exam=teas-hesi">
+                          <Button variant="link" className="text-teal-400 hover:text-teal-300">
+                            Start Practicing →
+                          </Button>
+                        </Link>
+                      )}
                     </div>
                   </div>
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Mathematics Practice Section */}
+      <section id="mathematics" className="py-20 bg-slate-900 border-t border-slate-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
+              ATI TEAS 7 Mathematics Practice Tests
+            </h2>
+            <p className="text-xl text-gray-400 max-w-3xl mx-auto">
+              Master TEAS mathematics with our comprehensive practice tests covering all key topics
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+            <div className="bg-slate-800 rounded-xl p-6 hover:bg-slate-700 transition-colors">
+              <div className="w-12 h-12 bg-red-600 rounded-lg flex items-center justify-center mb-4">
+                <Calculator className="h-6 w-6 text-white" />
+              </div>
+              <h3 className="text-lg font-semibold text-white mb-2">Numbers & Operations</h3>
+              <p className="text-gray-400 text-sm mb-4">Master basic arithmetic, fractions, decimals, and percentages</p>
+              <div className="flex items-center justify-between">
+                <Badge variant="outline" className="text-teal-400 border-teal-400">
+                  5 Questions
+                </Badge>
+                <Link href="/practice/ati-teas-7-math-practice-1">
+                  <Button variant="link" className="text-teal-400 hover:text-teal-300 p-0">
+                    Practice Now →
+                  </Button>
+                </Link>
+              </div>
+            </div>
+
+            <div className="bg-slate-800 rounded-xl p-6 hover:bg-slate-700 transition-colors">
+              <div className="w-12 h-12 bg-red-600 rounded-lg flex items-center justify-center mb-4">
+                <Calculator className="h-6 w-6 text-white" />
+              </div>
+              <h3 className="text-lg font-semibold text-white mb-2">Algebra & Functions</h3>
+              <p className="text-gray-400 text-sm mb-4">Practice solving equations, inequalities, and functions</p>
+              <div className="flex items-center justify-between">
+                <Badge variant="outline" className="text-teal-400 border-teal-400">
+                  5 Questions
+                </Badge>
+                <Link href="/practice/ati-teas-7-math-practice-2">
+                  <Button variant="link" className="text-teal-400 hover:text-teal-300 p-0">
+                    Practice Now →
+                  </Button>
+                </Link>
+              </div>
+            </div>
+
+            <div className="bg-slate-800 rounded-xl p-6 hover:bg-slate-700 transition-colors">
+              <div className="w-12 h-12 bg-red-600 rounded-lg flex items-center justify-center mb-4">
+                <Calculator className="h-6 w-6 text-white" />
+              </div>
+              <h3 className="text-lg font-semibold text-white mb-2">Geometry & Measurement</h3>
+              <p className="text-gray-400 text-sm mb-4">Work with shapes, areas, volumes, and unit conversions</p>
+              <div className="flex items-center justify-between">
+                <Badge variant="outline" className="text-teal-400 border-teal-400">
+                  3 Questions
+                </Badge>
+                <Link href="/practice/ati-teas-7-math-practice-3">
+                  <Button variant="link" className="text-teal-400 hover:text-teal-300 p-0">
+                    Practice Now →
+                  </Button>
+                </Link>
+              </div>
+            </div>
+          </div>
+
+          <div className="text-center">
+            <Link href="/practice-topics">
+              <Button size="lg" className="bg-teal-600 hover:bg-teal-700 text-white">
+                View All Mathematics Practice Tests
+                <Calculator className="ml-2 h-5 w-5" />
+              </Button>
+            </Link>
           </div>
         </div>
       </section>
