@@ -21,6 +21,7 @@ import AdminQuizzes from "@/pages/admin-quizzes";
 import NotFound from "@/pages/not-found";
 import TeasTestPrep from "@/pages/teas-test-prep";
 import NgnNclexRn from "@/pages/ngn-nclex-rn";
+import HesiA2TestPrep from "@/pages/hesi-a2-test-prep";
 import HesiTestPrep from "@/pages/hesi-test-prep";
 
 import Checkout from "@/pages/checkout";
@@ -93,6 +94,7 @@ function Router() {
           <Route path="/teas-test-prep" component={TeasTestPrep} />
           <Route path="/ngn-nclex-rn" component={NgnNclexRn} />
           <Route path="/hesi-test-prep" component={HesiTestPrep} />
+          <Route path="/hesi-a2-test-prep" component={HesiA2TestPrep} />
 
           <Route path="/checkout" component={Checkout} />
           <Route path="/subscribe" component={Subscribe} />

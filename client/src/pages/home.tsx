@@ -26,6 +26,11 @@ import {
   Phone
 } from "lucide-react";
 import type { Course } from "@shared/schema";
+import nursingHeroSvg from "@/assets/images/nursing-hero.svg";
+import dashboardMockupSvg from "@/assets/images/dashboard-mockup.svg";
+import examTypesSvg from "@/assets/images/exam-types.svg";
+import studyFeaturesSvg from "@/assets/images/study-features.svg";
+import performanceChartSvg from "@/assets/images/performance-chart.svg";
 
 export default function Home() {
   const { data: courses = [], isLoading } = useQuery<Course[]>({
