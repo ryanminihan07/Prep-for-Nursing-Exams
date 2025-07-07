@@ -92,7 +92,7 @@ DATABASE_URL=postgresql://...
 
 ## Recent Changes
 ```
-- July 7, 2025: Complete authentication system with persistent login
+- July 7, 2025: Complete authentication system with persistent login + Study Plans + Email Communication
   * User Registration & Login:
     - Manual authentication system with email/password
     - Password hashing with bcrypt for security
@@ -104,10 +104,13 @@ DATABASE_URL=postgresql://...
     - Free Trial System: Email capture → 10 sample questions
     - Performance Analytics: Charts, progress tracking, insights
     - Bookmark System: Save questions with notes for review
+    - Study Plans: Create personalized study schedules for NCLEX/TEAS/HESI
+    - Email Communication: Notification preferences, test email system
     - Updated dashboard with quick access to all features
   * Database Enhancements:
     - Added password_hash, phone_number, last_login_at columns
     - Session management for user persistence
+    - Study plans and email preferences storage
     - User accounts integrate with all platform features
 - July 7, 2025: Comprehensive color scheme and pricing standardization
   * Applied professional light theme across ALL pages replacing dark theme

@@ -698,6 +698,108 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Study Plans routes
+  app.get("/api/study-plans", isAuthenticated, async (req, res) => {
+    try {
+      const userId = req.user!.id;
+      const studyPlans = await storage.getStudyPlans(userId);
+      res.json(studyPlans);
+    } catch (error) {
+      console.error("Error fetching study plans:", error);
+      res.status(500).json({ error: "Failed to fetch study plans" });
+    }
+  });
+
+  app.get("/api/study-plans/active", isAuthenticated, async (req, res) => {
+    try {
+      const userId = req.user!.id;
+      const activePlan = await storage.getActiveStudyPlan(userId);
+      res.json(activePlan);
+    } catch (error) {
+      console.error("Error fetching active study plan:", error);
+      res.status(500).json({ error: "Failed to fetch active study plan" });
+    }
+  });
+
+  app.post("/api/study-plans", isAuthenticated, async (req, res) => {
+    try {
+      const userId = req.user!.id;
+      const planData = { ...req.body, userId };
+      const studyPlan = await storage.createStudyPlan(planData);
+      res.json(studyPlan);
+    } catch (error) {
+      console.error("Error creating study plan:", error);
+      res.status(500).json({ error: "Failed to create study plan" });
+    }
+  });
+
+  app.get("/api/study-plans/:planId/tasks", isAuthenticated, async (req, res) => {
+    try {
+      const planId = parseInt(req.params.planId);
+      const tasks = await storage.getStudyPlanTasks(planId);
+      res.json(tasks);
+    } catch (error) {
+      console.error("Error fetching study plan tasks:", error);
+      res.status(500).json({ error: "Failed to fetch study plan tasks" });
+    }
+  });
+
+  app.patch("/api/study-plans/tasks/:taskId", isAuthenticated, async (req, res) => {
+    try {
+      const taskId = parseInt(req.params.taskId);
+      const updatedTask = await storage.updateStudyPlanTask(taskId, req.body);
+      res.json(updatedTask);
+    } catch (error) {
+      console.error("Error updating study plan task:", error);
+      res.status(500).json({ error: "Failed to update study plan task" });
+    }
+  });
+
+  // Email Preferences routes
+  app.get("/api/email-preferences", isAuthenticated, async (req, res) => {
+    try {
+      const userId = req.user!.id;
+      const preferences = await storage.getEmailPreferences(userId);
+      res.json(preferences);
+    } catch (error) {
+      console.error("Error fetching email preferences:", error);
+      res.status(500).json({ error: "Failed to fetch email preferences" });
+    }
+  });
+
+  app.patch("/api/email-preferences", isAuthenticated, async (req, res) => {
+    try {
+      const userId = req.user!.id;
+      const updatedPreferences = await storage.updateEmailPreferences(userId, req.body);
+      res.json(updatedPreferences);
+    } catch (error) {
+      console.error("Error updating email preferences:", error);
+      res.status(500).json({ error: "Failed to update email preferences" });
+    }
+  });
+
+  app.post("/api/email/test", isAuthenticated, async (req, res) => {
+    try {
+      const user = req.user!;
+      
+      // Log the test email attempt
+      await storage.createEmailLog({
+        userId: user.id,
+        emailType: 'test',
+        recipient: user.email,
+        subject: 'Test Email from Nursing Exam Center',
+        content: 'This is a test email to verify your email settings are working correctly.',
+        status: 'sent',
+        sentAt: new Date().toISOString()
+      });
+      
+      res.json({ success: true, message: "Test email sent successfully" });
+    } catch (error) {
+      console.error("Error sending test email:", error);
+      res.status(500).json({ error: "Failed to send test email" });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }

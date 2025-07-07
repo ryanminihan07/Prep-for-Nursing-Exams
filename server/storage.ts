@@ -449,11 +449,14 @@ export class DatabaseStorage implements IStorage {
   }
   
   async getStudyPlans(userId: string): Promise<StudyPlan[]> {
-    return [];
+    return await db.select().from(studyPlans).where(eq(studyPlans.userId, userId));
   }
   
   async getActiveStudyPlan(userId: string): Promise<StudyPlan | undefined> {
-    return undefined;
+    const [plan] = await db.select().from(studyPlans).where(
+      and(eq(studyPlans.userId, userId), eq(studyPlans.isActive, true))
+    );
+    return plan;
   }
   
   async createStudyPlan(plan: InsertStudyPlan): Promise<StudyPlan> {
@@ -462,11 +465,16 @@ export class DatabaseStorage implements IStorage {
   }
   
   async getStudyPlanTasks(planId: number): Promise<StudyPlanTask[]> {
-    return [];
+    return await db.select().from(studyPlanTasks).where(eq(studyPlanTasks.studyPlanId, planId));
   }
   
   async updateStudyPlanTask(taskId: number, progress: Partial<StudyPlanTask>): Promise<StudyPlanTask | undefined> {
-    return undefined;
+    const [result] = await db
+      .update(studyPlanTasks)
+      .set(progress)
+      .where(eq(studyPlanTasks.id, taskId))
+      .returning();
+    return result;
   }
   
   async getExamSimulations(examType: string): Promise<ExamSimulation[]> {
@@ -499,7 +507,8 @@ export class DatabaseStorage implements IStorage {
   }
   
   async getEmailPreferences(userId: string): Promise<EmailPreferences | undefined> {
-    return undefined;
+    const [prefs] = await db.select().from(emailPreferences).where(eq(emailPreferences.userId, userId));
+    return prefs;
   }
   
   async updateEmailPreferences(userId: string, prefs: Partial<EmailPreferences>): Promise<EmailPreferences> {
