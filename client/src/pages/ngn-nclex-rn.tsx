@@ -23,7 +23,7 @@ import {
   LineChart,
   Zap
 } from "lucide-react";
-import nclexHeroSvg from "@/assets/images/nclex-hero.svg";
+const nclexHeroSvg = "/images/nclex-hero.svg";
 
 export default function NgnNclexRn() {
   const features = [

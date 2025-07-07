@@ -16,7 +16,7 @@ import {
   FileText,
   Video
 } from "lucide-react";
-import teasHeroSvg from "@/assets/images/teas-hero.svg";
+const teasHeroSvg = "/images/teas-hero.svg";
 
 export default function TeasTestPrep() {
   const plans = [
