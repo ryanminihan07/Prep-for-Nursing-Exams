@@ -6,12 +6,14 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { GraduationCap, ChevronDown, Menu } from "lucide-react";
+import { GraduationCap, ChevronDown, Menu, User, LogOut } from "lucide-react";
 import { useState } from "react";
+import { useAuth } from "@/hooks/useAuth";
 
 export default function HeaderNaxlex() {
   const [location] = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { user, logout, isAuthenticated } = useAuth();
 
   const isActive = (href: string) => {
     if (href === "/" && location === "/") return true;
@@ -90,42 +92,79 @@ export default function HeaderNaxlex() {
               </Link>
             </div>
 
-            {/* Right Side - Register & Login Buttons */}
+            {/* Right Side - Auth Section */}
             <div className="flex items-center space-x-3 ml-auto">
-              {/* Desktop Register Dropdown */}
-              <div className="hidden lg:block">
+              {isAuthenticated ? (
+                /* Authenticated User Menu */
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <Button 
-                      className="bg-transparent border-2 border-yellow-400 text-yellow-400 hover:bg-yellow-400 hover:text-slate-800 font-medium px-4 py-2 rounded-full flex items-center gap-1"
-                    >
-                      Register
+                    <Button className="bg-transparent border-2 border-teal-400 text-teal-400 hover:bg-teal-400 hover:text-slate-800 font-medium px-4 py-2 rounded-full flex items-center gap-2">
+                      <User className="h-4 w-4" />
+                      {user?.firstName}
                       <ChevronDown className="h-4 w-4" />
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent className="w-48">
                     <DropdownMenuItem asChild>
-                      <Link href="/register?exam=teas-hesi" className="w-full">
-                        TEAS/HESI A2
+                      <Link href="/dashboard" className="w-full">
+                        Dashboard
                       </Link>
                     </DropdownMenuItem>
                     <DropdownMenuItem asChild>
-                      <Link href="/register?exam=nclex" className="w-full">
-                        NCLEX
+                      <Link href="/performance" className="w-full">
+                        Performance
                       </Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
+                      <Link href="/bookmarks" className="w-full">
+                        Bookmarks
+                      </Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem onClick={logout} className="text-red-600">
+                      <LogOut className="h-4 w-4 mr-2" />
+                      Sign Out
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
-              </div>
+              ) : (
+                /* Unauthenticated User Buttons */
+                <>
+                  {/* Desktop Register Dropdown */}
+                  <div className="hidden lg:block">
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button 
+                          className="bg-transparent border-2 border-yellow-400 text-yellow-400 hover:bg-yellow-400 hover:text-slate-800 font-medium px-4 py-2 rounded-full flex items-center gap-1"
+                        >
+                          Register
+                          <ChevronDown className="h-4 w-4" />
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent className="w-48">
+                        <DropdownMenuItem asChild>
+                          <Link href="/register?exam=teas-hesi" className="w-full">
+                            TEAS/HESI A2
+                          </Link>
+                        </DropdownMenuItem>
+                        <DropdownMenuItem asChild>
+                          <Link href="/register?exam=nclex" className="w-full">
+                            NCLEX
+                          </Link>
+                        </DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  </div>
 
-              {/* Desktop Login Button */}
-              <div className="hidden lg:block">
-                <Button 
-                  className="bg-blue-500 hover:bg-blue-600 text-white font-medium px-6 py-2 rounded-full"
-                >
-                  <Link href="/login">Log In</Link>
-                </Button>
-              </div>
+                  {/* Desktop Login Button */}
+                  <div className="hidden lg:block">
+                    <Link href="/login">
+                      <Button className="bg-teal-600 hover:bg-teal-700 text-white px-4 py-2 rounded-full">
+                        Login
+                      </Button>
+                    </Link>
+                  </div>
+                </>
+              )}
 
               {/* Mobile menu button */}
               <div className="lg:hidden">

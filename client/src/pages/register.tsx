@@ -69,26 +69,42 @@ export default function Register() {
         throw new Error("No course selected for checkout");
       }
       
-      // Store user data for checkout
-      sessionStorage.setItem('user-registration', JSON.stringify({
-        name: formData.name,
+      // Submit registration
+      const registrationData = {
+        firstName: formData.name.split(' ')[0] || formData.name,
+        lastName: formData.name.split(' ')[1] || '',
         email: formData.email,
-        phone: `${formData.countryCode}${formData.phone}`,
-        joinMailingList: formData.joinMailingList
-      }));
+        phoneNumber: formData.countryCode + formData.phone,
+        password: formData.password,
+        joinMailingList: formData.joinMailingList,
+        courseId: courseData?.id,
+        captcha: formData.captcha
+      };
+
+      const response = await fetch("/api/auth/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(registrationData),
+      });
+
+      if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.message || "Registration failed");
+      }
+
+      const data = await response.json();
 
       // Store course data for checkout
       sessionStorage.setItem('checkout-course', JSON.stringify(courseData));
 
-      // Show success message like Naxlex and redirect to payment
       toast({
         title: "Account Created Successfully!",
-        description: "Please complete your payment to access the course.",
+        description: `Welcome ${data.user.firstName}! Redirecting to payment...`,
       });
 
       // Small delay then redirect to payment
       setTimeout(() => {
-        window.location.href = `/checkout-summary?course=${courseData.id}`;
+        window.location.href = `/checkout-summary?course=${courseData?.id}`;
       }, 1500);
       
     } catch (error: any) {

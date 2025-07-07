@@ -43,6 +43,7 @@ import FreeTrial from "@/pages/free-trial";
 import PracticeFreeTrial from "@/pages/practice-free-trial";
 import PerformanceTracking from "@/pages/performance-tracking";
 import Bookmarks from "@/pages/bookmarks";
+import Login from "@/pages/login";
 import AdminNav from "@/components/admin-nav";
 import AdminQuestions from "@/pages/admin-questions";
 import AdminUpload from "@/pages/admin-upload";
@@ -71,6 +72,7 @@ function Router() {
           <Route path="/practice-free-trial" component={PracticeFreeTrial} />
           <Route path="/performance" component={PerformanceTracking} />
           <Route path="/bookmarks" component={Bookmarks} />
+          <Route path="/login" component={Login} />
           <Route path="/admin" component={Admin} />
           <Route path="/admin/courses" component={AdminCourses} />
           <Route path="/admin/quizzes" component={AdminQuizzes} />
