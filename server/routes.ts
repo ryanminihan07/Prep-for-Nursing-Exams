@@ -524,6 +524,45 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Bookmark Routes
+  app.get("/api/bookmarks", async (req, res) => {
+    try {
+      // For now, allow unauthenticated access for testing
+      const userId = req.session?.userId || "test-user";
+      const bookmarks = await storage.getBookmarkedQuestions(userId);
+      res.json(bookmarks);
+    } catch (error: any) {
+      console.error("Fetch bookmarks error:", error);
+      res.status(500).json({ error: error.message });
+    }
+  });
+
+  app.post("/api/bookmarks/:questionId", async (req, res) => {
+    try {
+      const userId = req.session?.userId || "test-user";
+      const questionId = parseInt(req.params.questionId);
+      const { notes } = req.body;
+
+      const success = await storage.toggleBookmark(userId, questionId, notes);
+      res.json({ success });
+    } catch (error: any) {
+      console.error("Toggle bookmark error:", error);
+      res.status(500).json({ error: error.message });
+    }
+  });
+
+  app.get("/api/bookmarks/:questionId/status", async (req, res) => {
+    try {
+      const userId = req.session?.userId || "test-user";
+      const questionId = parseInt(req.params.questionId);
+      const isBookmarked = await storage.isQuestionBookmarked(userId, questionId);
+      res.json({ isBookmarked });
+    } catch (error: any) {
+      console.error("Check bookmark status error:", error);
+      res.status(500).json({ error: error.message });
+    }
+  });
+
   // Admin endpoint to upload questions
   app.post("/api/questions/upload", async (req: any, res) => {
     // Temporarily allow uploads for testing

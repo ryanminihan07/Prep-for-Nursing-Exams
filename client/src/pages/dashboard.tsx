@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import ProgressBar from "@/components/progress-bar";
-import { BookOpen, Clock, TrendingUp, Award, Flame, Calendar, ChevronRight, BarChart3, Target } from "lucide-react";
+import { BookOpen, Clock, TrendingUp, Award, Flame, Calendar, ChevronRight, BarChart3, Target, Bookmark } from "lucide-react";
 import type { Course, Enrollment, QuizAttempt } from "@shared/schema";
 
 interface DashboardStats {
@@ -150,18 +150,18 @@ export default function Dashboard() {
             </Card>
           </Link>
 
-          <Link href="/courses">
+          <Link href="/bookmarks">
             <Card className="hover:shadow-lg transition-shadow cursor-pointer border-gray-200">
               <CardHeader>
                 <div className="flex items-center justify-between">
-                  <CardTitle className="text-lg text-brand-navy">Study Plans</CardTitle>
-                  <Calendar className="h-5 w-5 text-brand-coral" />
+                  <CardTitle className="text-lg text-brand-navy">Bookmarked Questions</CardTitle>
+                  <Bookmark className="h-5 w-5 text-yellow-500" />
                 </div>
               </CardHeader>
               <CardContent>
-                <p className="text-sm text-gray-600 mb-3">Create custom study schedules</p>
-                <Button className="w-full bg-brand-coral hover:bg-brand-coral-alt text-white">
-                  Coming Soon
+                <p className="text-sm text-gray-600 mb-3">Review your saved questions</p>
+                <Button className="w-full bg-yellow-500 hover:bg-yellow-600 text-white">
+                  View Bookmarks
                   <ChevronRight className="h-4 w-4 ml-2" />
                 </Button>
               </CardContent>

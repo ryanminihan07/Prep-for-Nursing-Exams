@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
-import { CheckCircle, XCircle, ChevronLeft, ChevronRight } from "lucide-react";
+import { CheckCircle, XCircle, ChevronLeft, ChevronRight, Bookmark, BookmarkCheck } from "lucide-react";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { isUnauthorizedError } from "@/lib/authUtils";
@@ -28,6 +28,7 @@ export default function PracticeQuestions({ params }: PracticeQuestionsProps) {
   const topicId = params?.topicId || 'ati-teas-7-mathematics';
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [questionsWithProgress, setQuestionsWithProgress] = useState<QuestionWithProgress[]>([]);
+  const [bookmarkedQuestions, setBookmarkedQuestions] = useState<Set<number>>(new Set());
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
@@ -76,6 +77,33 @@ export default function PracticeQuestions({ params }: PracticeQuestionsProps) {
     },
   });
 
+  // Toggle bookmark mutation
+  const toggleBookmarkMutation = useMutation({
+    mutationFn: async ({ questionId, notes }: { questionId: number; notes?: string }) => {
+      const response = await apiRequest('POST', `/api/bookmarks/${questionId}`, { notes });
+      return response.json();
+    },
+    onSuccess: (data, variables) => {
+      setBookmarkedQuestions(prev => {
+        const newSet = new Set(prev);
+        if (newSet.has(variables.questionId)) {
+          newSet.delete(variables.questionId);
+          toast({
+            title: "Bookmark removed",
+            description: "Question removed from bookmarks",
+          });
+        } else {
+          newSet.add(variables.questionId);
+          toast({
+            title: "Bookmark added",
+            description: "Question saved to bookmarks",
+          });
+        }
+        return newSet;
+      });
+    },
+  });
+
   // Initialize questions with progress
   useEffect(() => {
     if (data?.questions) {
@@ -86,6 +114,19 @@ export default function PracticeQuestions({ params }: PracticeQuestionsProps) {
         isCorrect: undefined,
         showExplanation: false,
       })));
+      
+      // Check bookmark status for all questions
+      data.questions.forEach(async (q: Question) => {
+        try {
+          const response = await fetch(`/api/bookmarks/${q.id}/status`);
+          const { isBookmarked } = await response.json();
+          if (isBookmarked) {
+            setBookmarkedQuestions(prev => new Set([...prev, q.id]));
+          }
+        } catch (error) {
+          console.error('Failed to check bookmark status:', error);
+        }
+      });
     }
   }, [data]);
 
@@ -194,16 +235,33 @@ export default function PracticeQuestions({ params }: PracticeQuestionsProps) {
         {currentQuestion && (
           <Card className="bg-slate-800 border-slate-700 mb-6">
             <CardHeader>
-              <CardTitle className="text-xl text-white">
-                Question {currentQuestionIndex + 1}
-              </CardTitle>
-              <Badge className="w-fit" variant={
-                currentQuestion.difficulty === 'easy' ? 'default' :
-                currentQuestion.difficulty === 'medium' ? 'secondary' :
-                'destructive'
-              }>
-                {currentQuestion.difficulty}
-              </Badge>
+              <div className="flex items-start justify-between">
+                <div>
+                  <CardTitle className="text-xl text-white">
+                    Question {currentQuestionIndex + 1}
+                  </CardTitle>
+                  <Badge className="w-fit mt-2" variant={
+                    currentQuestion.difficulty === 'easy' ? 'default' :
+                    currentQuestion.difficulty === 'medium' ? 'secondary' :
+                    'destructive'
+                  }>
+                    {currentQuestion.difficulty}
+                  </Badge>
+                </div>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={() => toggleBookmarkMutation.mutate({ questionId: currentQuestion.id })}
+                  disabled={toggleBookmarkMutation.isPending}
+                  className="text-yellow-400 hover:text-yellow-300"
+                >
+                  {bookmarkedQuestions.has(currentQuestion.id) ? (
+                    <BookmarkCheck className="h-5 w-5 fill-current" />
+                  ) : (
+                    <Bookmark className="h-5 w-5" />
+                  )}
+                </Button>
+              </div>
             </CardHeader>
             <CardContent>
               <p className="text-lg text-white mb-6">{currentQuestion.questionText}</p>
