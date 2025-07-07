@@ -95,23 +95,23 @@ export default function Home() {
   ];
 
   return (
-    <div className="min-h-screen bg-slate-900">
-      {/* Hero Section - Naxlex Style */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-slate-900 via-teal-900/30 to-slate-900 px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+    <div className="min-h-screen bg-white">
+      {/* Hero Section - Professional Style */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-brand-gray via-white to-brand-gray px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
         <div className="max-w-7xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             {/* Left Content */}
             <div className="space-y-8 z-10">
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight">
-                <span className="text-white">NEC is your </span>
-                <span className="text-yellow-400">key</span>
-                <span className="text-white"> to</span>
+                <span className="text-brand-navy">NEC is your </span>
+                <span className="text-brand-coral">key</span>
+                <span className="text-brand-navy"> to</span>
                 <br />
-                <span className="text-yellow-400">mastering</span>
-                <span className="text-white"> nursing school content</span>
+                <span className="text-brand-coral">mastering</span>
+                <span className="text-brand-navy"> nursing school content</span>
               </h1>
               
-              <p className="text-xl text-gray-300">
+              <p className="text-xl text-gray-600">
                 Start with NEC to improve your scores
               </p>
 
@@ -119,21 +119,21 @@ export default function Home() {
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-4">
                 <Link href="/teas-test-prep">
                   <Button 
-                    className="w-full bg-teal-600 hover:bg-teal-700 text-white font-medium py-5 text-base rounded-lg transition-all transform hover:scale-105 shadow-lg"
+                    className="w-full bg-brand-coral hover:bg-brand-coral-alt text-white font-medium py-5 text-base rounded-lg transition-all transform hover:scale-105 shadow-lg"
                   >
                     ATI TEAS 7
                   </Button>
                 </Link>
                 <Link href="/ngn-nclex-rn">
                   <Button 
-                    className="w-full bg-teal-600 hover:bg-teal-700 text-white font-medium py-5 text-base rounded-lg transition-all transform hover:scale-105 shadow-lg"
+                    className="w-full bg-brand-coral hover:bg-brand-coral-alt text-white font-medium py-5 text-base rounded-lg transition-all transform hover:scale-105 shadow-lg"
                   >
                     NCLEX
                   </Button>
                 </Link>
                 <Link href="/hesi-test-prep">
                   <Button 
-                    className="w-full bg-teal-600 hover:bg-teal-700 text-white font-medium py-5 text-base rounded-lg transition-all transform hover:scale-105 shadow-lg"
+                    className="w-full bg-brand-coral hover:bg-brand-coral-alt text-white font-medium py-5 text-base rounded-lg transition-all transform hover:scale-105 shadow-lg"
                   >
                     HESI A2
                   </Button>
@@ -145,11 +145,11 @@ export default function Home() {
             <div className="relative lg:pl-12">
               <div className="relative z-10">
                 {/* Laptop Frame */}
-                <div className="bg-gray-900 rounded-t-2xl px-6 py-2 mx-auto w-full max-w-md">
+                <div className="bg-brand-navy rounded-t-2xl px-6 py-2 mx-auto w-full max-w-md">
                   <div className="flex space-x-2">
-                    <div className="w-3 h-3 bg-red-500 rounded-full"></div>
-                    <div className="w-3 h-3 bg-yellow-500 rounded-full"></div>
-                    <div className="w-3 h-3 bg-green-500 rounded-full"></div>
+                    <div className="w-3 h-3 bg-brand-red rounded-full"></div>
+                    <div className="w-3 h-3 bg-yellow-400 rounded-full"></div>
+                    <div className="w-3 h-3 bg-brand-green rounded-full"></div>
                   </div>
                 </div>
                 <div className="bg-white rounded-b-2xl shadow-2xl p-6 mx-auto w-full max-w-md">
@@ -157,12 +157,12 @@ export default function Home() {
                     {/* Mock Dashboard */}
                     <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
                       <div className="flex items-center space-x-3">
-                        <div className="w-12 h-12 bg-teal-600 rounded-lg flex items-center justify-center">
+                        <div className="w-12 h-12 bg-brand-teal rounded-lg flex items-center justify-center">
                           <Trophy className="h-6 w-6 text-white" />
                         </div>
                         <div>
                           <p className="text-sm font-medium text-gray-600">Current Score</p>
-                          <p className="text-2xl font-bold text-teal-600">85%</p>
+                          <p className="text-2xl font-bold text-brand-teal">85%</p>
                         </div>
                       </div>
                       <div className="text-right">
@@ -203,12 +203,12 @@ export default function Home() {
               
               {/* Phone Preview */}
               <div className="absolute -bottom-6 -right-4 w-32 transform rotate-12 hidden lg:block">
-                <div className="bg-gray-900 rounded-3xl p-2">
+                <div className="bg-brand-navy rounded-3xl p-2">
                   <div className="bg-white rounded-2xl p-3">
                     <div className="space-y-2">
                       <div className="w-full h-6 bg-gray-200 rounded"></div>
                       <div className="w-3/4 h-4 bg-gray-200 rounded"></div>
-                      <div className="w-full h-16 bg-teal-600 rounded-lg"></div>
+                      <div className="w-full h-16 bg-brand-teal rounded-lg"></div>
                       <div className="grid grid-cols-2 gap-1">
                         <div className="h-12 bg-gray-100 rounded"></div>
                         <div className="h-12 bg-gray-100 rounded"></div>
@@ -223,21 +223,21 @@ export default function Home() {
         
         {/* Background decoration */}
         <div className="absolute top-0 right-0 -z-10 opacity-20">
-          <div className="w-96 h-96 bg-teal-500 rounded-full blur-3xl"></div>
+          <div className="w-96 h-96 bg-brand-teal rounded-full blur-3xl"></div>
         </div>
         <div className="absolute bottom-0 left-0 -z-10 opacity-20">
-          <div className="w-96 h-96 bg-blue-500 rounded-full blur-3xl"></div>
+          <div className="w-96 h-96 bg-brand-blue rounded-full blur-3xl"></div>
         </div>
       </section>
 
       {/* Stats Section */}
-      <section className="py-16 bg-slate-800">
+      <section className="py-16 bg-brand-gray">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {stats.map((stat, index) => (
               <div key={index} className="text-center">
-                <div className="text-3xl font-bold text-yellow-400">{stat.number}</div>
-                <div className="text-sm font-medium text-gray-300 mt-1">{stat.label}</div>
+                <div className="text-3xl font-bold text-brand-coral">{stat.number}</div>
+                <div className="text-sm font-medium text-brand-navy mt-1">{stat.label}</div>
                 <div className="text-xs text-gray-500">{stat.sublabel}</div>
               </div>
             ))}
@@ -246,25 +246,25 @@ export default function Home() {
       </section>
 
       {/* Features Section */}
-      <section className="py-20 bg-slate-900">
+      <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
+            <h2 className="text-3xl sm:text-4xl font-bold text-brand-navy mb-4">
               Why Choose NEC for Your Exam Prep?
             </h2>
-            <p className="text-xl text-gray-400 max-w-3xl mx-auto">
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
               Our comprehensive platform provides everything you need to succeed in your nursing exams
             </p>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             {features.map((feature, index) => (
-              <div key={index} className="bg-slate-800 p-6 rounded-xl hover:bg-slate-700 transition-colors">
-                <div className="w-12 h-12 bg-teal-600 rounded-lg flex items-center justify-center mb-4">
+              <div key={index} className="bg-white border border-gray-200 p-6 rounded-xl hover:shadow-lg transition-shadow">
+                <div className="w-12 h-12 bg-brand-teal rounded-lg flex items-center justify-center mb-4">
                   <feature.icon className="h-6 w-6 text-white" />
                 </div>
-                <h3 className="text-lg font-semibold text-white mb-2">{feature.title}</h3>
-                <p className="text-gray-400 text-sm">{feature.description}</p>
+                <h3 className="text-lg font-semibold text-brand-navy mb-2">{feature.title}</h3>
+                <p className="text-gray-600 text-sm">{feature.description}</p>
               </div>
             ))}
           </div>
@@ -273,10 +273,10 @@ export default function Home() {
 
       {/* Featured Courses */}
       {featuredCourses.length > 0 && (
-        <section className="py-20 bg-slate-800">
+        <section className="py-20 bg-brand-gray">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12">
-              <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
+              <h2 className="text-3xl sm:text-4xl font-bold text-brand-navy mb-4">
                 Featured Courses
               </h2>
               <p className="text-xl text-gray-400">
@@ -303,20 +303,20 @@ export default function Home() {
       )}
 
       {/* Testimonials Section */}
-      <section className="py-20 bg-slate-900">
+      <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
+            <h2 className="text-3xl sm:text-4xl font-bold text-brand-navy mb-4">
               Success Stories from Our Students
             </h2>
-            <p className="text-xl text-gray-400">
+            <p className="text-xl text-gray-600">
               Join thousands who've achieved their nursing goals
             </p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
             {testimonials.map((testimonial, index) => (
-              <div key={index} className="bg-slate-800 p-6 rounded-xl">
+              <div key={index} className="bg-white border border-gray-200 p-6 rounded-xl shadow-sm">
                 <div className="flex items-center mb-4">
                   <div className="flex">
                     {[...Array(testimonial.rating)].map((_, i) => (
@@ -324,16 +324,16 @@ export default function Home() {
                     ))}
                   </div>
                   {testimonial.verified && (
-                    <Badge className="ml-auto bg-teal-600 text-white">Verified</Badge>
+                    <Badge className="ml-auto bg-brand-green text-white">Verified</Badge>
                   )}
                 </div>
-                <p className="text-gray-300 mb-4 italic">"{testimonial.content}"</p>
+                <p className="text-gray-700 mb-4 italic">"{testimonial.content}"</p>
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="font-semibold text-white">{testimonial.name}</p>
-                    <p className="text-sm text-gray-400">{testimonial.role}</p>
+                    <p className="font-semibold text-brand-navy">{testimonial.name}</p>
+                    <p className="text-sm text-gray-500">{testimonial.role}</p>
                   </div>
-                  <Badge variant="outline" className="text-teal-400 border-teal-400">
+                  <Badge variant="outline" className="text-brand-teal border-brand-teal">
                     {testimonial.exam}
                   </Badge>
                 </div>
@@ -344,34 +344,34 @@ export default function Home() {
       </section>
 
       {/* Pricing Section */}
-      <section className="py-20 bg-slate-800">
+      <section className="py-20 bg-brand-gray">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
+            <h2 className="text-3xl sm:text-4xl font-bold text-brand-navy mb-4">
               Simple Pricing, Complete Access
             </h2>
-            <p className="text-xl text-gray-400">
+            <p className="text-xl text-gray-600">
               Choose the plan that fits your timeline. Every plan includes full access to all exams.
             </p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
             {/* 1 Month Plan */}
-            <Card className="bg-slate-700 border-slate-600">
+            <Card className="bg-white border-gray-200">
               <CardHeader className="text-center">
-                <CardTitle className="text-2xl text-white">1 Month Access</CardTitle>
-                <Badge variant="outline" className="text-teal-400 border-teal-400 mt-2">
+                <CardTitle className="text-2xl text-brand-navy">1 Month Access</CardTitle>
+                <Badge variant="outline" className="text-brand-teal border-brand-teal mt-2">
                   30 Days
                 </Badge>
               </CardHeader>
               <CardContent className="text-center">
                 <div className="mb-6">
-                  <span className="text-4xl font-bold text-white">$39</span>
+                  <span className="text-4xl font-bold text-brand-navy">$39</span>
                   <span className="text-gray-500 line-through ml-2">$59</span>
                 </div>
-                <p className="text-gray-400 mb-6">Perfect for focused exam preparation</p>
+                <p className="text-gray-600 mb-6">Perfect for focused exam preparation</p>
                 <Link href="/register?package=1-month" className="block">
-                  <Button className="w-full bg-teal-600 hover:bg-teal-700 text-white">
+                  <Button className="w-full bg-brand-coral hover:bg-brand-coral-alt text-white">
                     Get 1 Month of Access
                   </Button>
                 </Link>
@@ -379,26 +379,26 @@ export default function Home() {
             </Card>
 
             {/* 3 Month Plan - Most Popular */}
-            <Card className="bg-slate-700 border-slate-600 relative ring-2 ring-yellow-400">
+            <Card className="bg-white border-brand-coral relative ring-2 ring-brand-coral shadow-lg">
               <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
-                <Badge className="bg-yellow-400 text-slate-900 px-4 py-1">
+                <Badge className="bg-brand-coral text-white px-4 py-1">
                   MOST POPULAR
                 </Badge>
               </div>
               <CardHeader className="text-center pt-8">
-                <CardTitle className="text-2xl text-white">3 Months Access</CardTitle>
-                <Badge variant="outline" className="text-teal-400 border-teal-400 mt-2">
+                <CardTitle className="text-2xl text-brand-navy">3 Months Access</CardTitle>
+                <Badge variant="outline" className="text-brand-teal border-brand-teal mt-2">
                   90 Days
                 </Badge>
               </CardHeader>
               <CardContent className="text-center">
                 <div className="mb-6">
-                  <span className="text-4xl font-bold text-white">$79</span>
+                  <span className="text-4xl font-bold text-brand-navy">$79</span>
                   <span className="text-gray-500 line-through ml-2">$129</span>
                 </div>
-                <p className="text-gray-400 mb-6">Most popular choice for comprehensive prep</p>
+                <p className="text-gray-600 mb-6">Most popular choice for comprehensive prep</p>
                 <Link href="/register?package=3-month" className="block">
-                  <Button className="w-full bg-blue-600 hover:bg-blue-700 text-white">
+                  <Button className="w-full bg-brand-blue hover:bg-blue-700 text-white">
                     Get 3 Months of Access
                   </Button>
                 </Link>
@@ -406,21 +406,21 @@ export default function Home() {
             </Card>
 
             {/* 6 Month Plan */}
-            <Card className="bg-slate-700 border-slate-600">
+            <Card className="bg-white border-gray-200">
               <CardHeader className="text-center">
-                <CardTitle className="text-2xl text-white">6 Months Access</CardTitle>
-                <Badge variant="outline" className="text-teal-400 border-teal-400 mt-2">
+                <CardTitle className="text-2xl text-brand-navy">6 Months Access</CardTitle>
+                <Badge variant="outline" className="text-brand-teal border-brand-teal mt-2">
                   180 Days
                 </Badge>
               </CardHeader>
               <CardContent className="text-center">
                 <div className="mb-6">
-                  <span className="text-4xl font-bold text-white">$129</span>
+                  <span className="text-4xl font-bold text-brand-navy">$129</span>
                   <span className="text-gray-500 line-through ml-2">$249</span>
                 </div>
-                <p className="text-gray-400 mb-6">Best value for nursing program students</p>
+                <p className="text-gray-600 mb-6">Best value for nursing program students</p>
                 <Link href="/register?package=6-month" className="block">
-                  <Button className="w-full bg-purple-600 hover:bg-purple-700 text-white">
+                  <Button className="w-full bg-brand-coral hover:bg-brand-coral-alt text-white">
                     Get 6 Months of Access
                   </Button>
                 </Link>
@@ -439,7 +439,7 @@ export default function Home() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 bg-gradient-to-r from-teal-600 to-blue-600">
+      <section className="py-20 bg-gradient-to-r from-brand-blue to-brand-teal">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
             Ready to Start Your Success Journey?
@@ -449,13 +449,13 @@ export default function Home() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/register">
-              <Button size="lg" className="bg-white text-teal-600 hover:bg-gray-100">
+              <Button size="lg" className="bg-white text-brand-blue hover:bg-gray-100">
                 Get Started Now
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
             </Link>
             <Link href="/packages">
-              <Button size="lg" variant="outline" className="text-white border-white hover:bg-white hover:text-teal-600">
+              <Button size="lg" variant="outline" className="text-white border-white hover:bg-white hover:text-brand-blue">
                 View Pricing
               </Button>
             </Link>

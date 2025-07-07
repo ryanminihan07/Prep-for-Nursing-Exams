@@ -83,37 +83,37 @@ export default function HesiTestPrep() {
   ];
 
   return (
-    <div className="min-h-screen bg-slate-900">
+    <div className="min-h-screen bg-white">
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-slate-900 to-slate-800 py-20">
+      <section className="relative overflow-hidden bg-gradient-to-b from-brand-gray to-white py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-brand-navy mb-6">
               Worried you won't pass your HESI A2 test?
             </h1>
-            <p className="text-xl text-gray-300 mb-8 max-w-3xl mx-auto">
+            <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
               What if you could pass your test in less time for less money AND take the guesswork out of deciding what to study?
             </p>
             
             <div className="flex flex-col items-center gap-4 mb-12">
               <div className="flex flex-col sm:flex-row gap-4">
-                <div className="flex items-center gap-2 text-gray-300">
-                  <CheckCircle className="h-5 w-5 text-teal-500" />
+                <div className="flex items-center gap-2 text-gray-600">
+                  <CheckCircle className="h-5 w-5 text-brand-teal" />
                   <span>Full length practice tests</span>
                 </div>
-                <div className="flex items-center gap-2 text-gray-300">
-                  <CheckCircle className="h-5 w-5 text-teal-500" />
+                <div className="flex items-center gap-2 text-gray-600">
+                  <CheckCircle className="h-5 w-5 text-brand-teal" />
                   <span>Detailed answer explanations</span>
                 </div>
-                <div className="flex items-center gap-2 text-gray-300">
-                  <CheckCircle className="h-5 w-5 text-teal-500" />
+                <div className="flex items-center gap-2 text-gray-600">
+                  <CheckCircle className="h-5 w-5 text-brand-teal" />
                   <span>All 7 HESI A2 subjects</span>
                 </div>
               </div>
             </div>
 
             <Link href="/register?exam=teas-hesi">
-              <Button size="lg" className="bg-teal-600 hover:bg-teal-700 text-white text-lg px-8 py-6">
+              <Button size="lg" className="bg-brand-coral hover:bg-brand-coral-alt text-white text-lg px-8 py-6">
                 Start Studying
                 <ChevronRight className="ml-2 h-5 w-5" />
               </Button>

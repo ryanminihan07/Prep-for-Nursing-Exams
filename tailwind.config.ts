@@ -61,6 +61,15 @@ export default {
           border: "var(--sidebar-border)",
           ring: "var(--sidebar-ring)",
         },
+        // Custom colors for nursing platform
+        'brand-blue': '#2C7BE5',
+        'brand-teal': '#00BFA6',
+        'brand-coral': '#FF6B6B',
+        'brand-coral-alt': '#FF7A59',
+        'brand-gray': '#F4F6F9',
+        'brand-navy': '#1B2A41',
+        'brand-green': '#28C76F',
+        'brand-red': '#EA5455',
       },
       keyframes: {
         "accordion-down": {

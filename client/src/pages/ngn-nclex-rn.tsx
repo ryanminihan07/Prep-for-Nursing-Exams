@@ -90,35 +90,35 @@ export default function NgnNclexRn() {
   ];
 
   return (
-    <div className="min-h-screen bg-slate-900">
+    <div className="min-h-screen bg-white">
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-slate-900 to-slate-800 py-20">
+      <section className="relative overflow-hidden bg-gradient-to-b from-brand-gray to-white py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-brand-navy mb-6">
               Qbank just like NCLEX-RN®
             </h1>
-            <h2 className="text-2xl text-gray-300 mb-8">
+            <h2 className="text-2xl text-gray-600 mb-8">
               The most similar questions to actual NCLEX exam.
             </h2>
             
             <div className="flex flex-col gap-2 mb-8 max-w-2xl mx-auto">
-              <div className="flex items-center gap-2 text-gray-300">
-                <CheckCircle className="h-5 w-5 text-teal-500" />
+              <div className="flex items-center gap-2 text-gray-600">
+                <CheckCircle className="h-5 w-5 text-brand-teal" />
                 <span>New questions added weekly. Start practicing now and ace your exam!</span>
               </div>
-              <div className="flex items-center gap-2 text-gray-300">
-                <CheckCircle className="h-5 w-5 text-teal-500" />
+              <div className="flex items-center gap-2 text-gray-600">
+                <CheckCircle className="h-5 w-5 text-brand-teal" />
                 <span>Free 14-day unlimited access on all resources.</span>
               </div>
-              <div className="flex items-center gap-2 text-gray-300">
-                <CheckCircle className="h-5 w-5 text-teal-500" />
+              <div className="flex items-center gap-2 text-gray-600">
+                <CheckCircle className="h-5 w-5 text-brand-teal" />
                 <span>Guaranteed pass on the NCLEX Exam.</span>
               </div>
             </div>
 
             <Link href="/register?exam=nclex">
-              <Button size="lg" className="bg-teal-600 hover:bg-teal-700 text-white text-lg px-8 py-6">
+              <Button size="lg" className="bg-brand-coral hover:bg-brand-coral-alt text-white text-lg px-8 py-6">
                 Get a Free trial for 14 days! Try now
                 <ChevronRight className="ml-2 h-5 w-5" />
               </Button>
@@ -127,11 +127,11 @@ export default function NgnNclexRn() {
 
           {/* Dashboard Preview */}
           <div className="mt-16 relative">
-            <div className="bg-slate-800 rounded-xl shadow-2xl p-4 border border-slate-700">
-              <div className="aspect-video bg-slate-700 rounded-lg flex items-center justify-center">
+            <div className="bg-white rounded-xl shadow-2xl p-4 border border-gray-200">
+              <div className="aspect-video bg-brand-gray rounded-lg flex items-center justify-center">
                 <div className="text-center">
-                  <BarChart3 className="h-16 w-16 text-teal-500 mx-auto mb-4" />
-                  <p className="text-gray-400">NCLEX-RN Dashboard Preview</p>
+                  <BarChart3 className="h-16 w-16 text-brand-teal mx-auto mb-4" />
+                  <p className="text-gray-600">NCLEX-RN Dashboard Preview</p>
                 </div>
               </div>
             </div>
