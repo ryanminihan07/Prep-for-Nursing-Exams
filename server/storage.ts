@@ -4,6 +4,8 @@ import {
   quizzes,
   enrollments,
   quizAttempts,
+  questions,
+  userQuestionProgress,
   type User,
   type UpsertUser,
   type Course,
@@ -14,9 +16,13 @@ import {
   type InsertEnrollment,
   type QuizAttempt,
   type InsertQuizAttempt,
+  type Question,
+  type InsertQuestion,
+  type UserQuestionProgress,
+  type InsertUserQuestionProgress,
 } from "@shared/schema";
 import { db } from "./db";
-import { eq } from "drizzle-orm";
+import { eq, and, sql } from "drizzle-orm";
 
 // Interface for storage operations
 export interface IStorage {
@@ -49,6 +55,17 @@ export interface IStorage {
   // Quiz Attempts
   getUserQuizAttempts(userId: string): Promise<(QuizAttempt & { quiz: Quiz })[]>;
   createQuizAttempt(attempt: InsertQuizAttempt): Promise<QuizAttempt>;
+  
+  // Questions
+  getQuestionsByTopic(topicId: string): Promise<Question[]>;
+  getQuestion(id: number): Promise<Question | undefined>;
+  createQuestion(question: InsertQuestion): Promise<Question>;
+  createManyQuestions(questions: InsertQuestion[]): Promise<Question[]>;
+  
+  // User Question Progress
+  getUserQuestionProgress(userId: string, questionId: number): Promise<UserQuestionProgress | undefined>;
+  saveUserQuestionProgress(progress: InsertUserQuestionProgress): Promise<UserQuestionProgress>;
+  getUserTopicProgress(userId: string, topicId: string): Promise<{ total: number; attempted: number; correct: number }>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -194,6 +211,101 @@ export class DatabaseStorage implements IStorage {
   async createQuizAttempt(insertQuizAttempt: InsertQuizAttempt): Promise<QuizAttempt> {
     const [quizAttempt] = await db.insert(quizAttempts).values(insertQuizAttempt).returning();
     return quizAttempt;
+  }
+
+  // Questions
+  async getQuestionsByTopic(topicId: string): Promise<Question[]> {
+    return await db
+      .select()
+      .from(questions)
+      .where(eq(questions.topicId, topicId))
+      .orderBy(questions.orderIndex);
+  }
+
+  async getQuestion(id: number): Promise<Question | undefined> {
+    const [question] = await db.select().from(questions).where(eq(questions.id, id));
+    return question;
+  }
+
+  async createQuestion(insertQuestion: InsertQuestion): Promise<Question> {
+    const [question] = await db
+      .insert(questions)
+      .values(insertQuestion)
+      .returning();
+    return question;
+  }
+
+  async createManyQuestions(insertQuestions: InsertQuestion[]): Promise<Question[]> {
+    if (insertQuestions.length === 0) return [];
+    const createdQuestions = await db
+      .insert(questions)
+      .values(insertQuestions)
+      .returning();
+    return createdQuestions;
+  }
+
+  // User Question Progress
+  async getUserQuestionProgress(userId: string, questionId: number): Promise<UserQuestionProgress | undefined> {
+    const [progress] = await db
+      .select()
+      .from(userQuestionProgress)
+      .where(
+        and(
+          eq(userQuestionProgress.userId, userId),
+          eq(userQuestionProgress.questionId, questionId)
+        )
+      );
+    return progress;
+  }
+
+  async saveUserQuestionProgress(progress: InsertUserQuestionProgress): Promise<UserQuestionProgress> {
+    // Check if progress already exists
+    const existing = await this.getUserQuestionProgress(progress.userId!, progress.questionId!);
+    
+    if (existing) {
+      // Update existing progress
+      const [updated] = await db
+        .update(userQuestionProgress)
+        .set({
+          selectedAnswer: progress.selectedAnswer,
+          isCorrect: progress.isCorrect,
+          viewedExplanation: progress.viewedExplanation,
+          attemptedAt: new Date(),
+        })
+        .where(eq(userQuestionProgress.id, existing.id))
+        .returning();
+      return updated;
+    } else {
+      // Create new progress
+      const [savedProgress] = await db
+        .insert(userQuestionProgress)
+        .values(progress)
+        .returning();
+      return savedProgress;
+    }
+  }
+
+  async getUserTopicProgress(userId: string, topicId: string): Promise<{ total: number; attempted: number; correct: number }> {
+    const topicQuestions = await db
+      .select()
+      .from(questions)
+      .where(eq(questions.topicId, topicId));
+    
+    const userProgress = await db
+      .select()
+      .from(userQuestionProgress)
+      .where(
+        and(
+          eq(userQuestionProgress.userId, userId),
+          sql`${userQuestionProgress.questionId} IN (${sql.join(topicQuestions.map(q => q.id), sql`, `)})`
+        )
+      );
+
+    return {
+      total: topicQuestions.length,
+      attempted: userProgress.length,
+      correct: userProgress.filter(p => p.isCorrect).length,
+    };
   }
 }
 

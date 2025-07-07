@@ -114,6 +114,41 @@ export default function Dashboard() {
           </Card>
         </div>
 
+        {/* Practice Questions Section */}
+        <div className="mb-8">
+          <Card className="bg-slate-800 border-slate-700">
+            <CardHeader>
+              <CardTitle className="text-2xl text-white">Practice Questions</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="grid md:grid-cols-3 gap-4">
+                <Link href="/practice/ati-teas-7-mathematics" className="block">
+                  <Card className="bg-slate-700 border-slate-600 hover:border-teal-500 transition-colors cursor-pointer">
+                    <CardHeader>
+                      <CardTitle className="text-lg text-white">ATI TEAS 7 Mathematics</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <p className="text-gray-400 text-sm mb-2">Practice your math skills with targeted questions</p>
+                      <Button className="w-full bg-teal-600 hover:bg-teal-700">
+                        Start Practice
+                      </Button>
+                    </CardContent>
+                  </Card>
+                </Link>
+                {/* Placeholder for more topics */}
+                <Card className="bg-slate-700 border-slate-600 opacity-50">
+                  <CardHeader>
+                    <CardTitle className="text-lg text-gray-500">More Topics Coming Soon</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-gray-500 text-sm">Additional practice topics will be added regularly</p>
+                  </CardContent>
+                </Card>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Current Courses */}
           <div className="lg:col-span-2">

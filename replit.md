@@ -92,6 +92,18 @@ DATABASE_URL=postgresql://...
 
 ## Recent Changes
 ```
+- July 7, 2025: Interactive practice questions system implemented
+  * Created database schema for questions, options, explanations, and user progress tracking
+  * Built REST API endpoints for question delivery and answer submission
+  * Implemented exact UX flow requested: question → options → answer selection → immediate feedback → correct answer → "Show explanation" link
+  * Created practice questions page with progress tracking and navigation
+  * Added practice section to user dashboard with ATI TEAS 7 Mathematics as first topic
+  * Ready for question content upload via admin API endpoint
+- July 7, 2025: Added comprehensive pricing to all pages
+  * Pricing tiers displayed on homepage, TEAS, NCLEX, and HESI pages
+  * 1-month ($39), 3-month ($79), 6-month ($129) packages
+  * One subscription model - all packages include full access to all exam content
+  * Registration flow updated to handle package selection from URL parameters
 - July 7, 2025: Complete Naxlex.com design implementation
   * Transformed entire site to match Naxlex's modern dark theme
   * Navigation: Dark navy header with centered items and yellow active states

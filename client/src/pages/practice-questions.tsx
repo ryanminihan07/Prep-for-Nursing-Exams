@@ -1,0 +1,311 @@
+import { useState, useEffect } from "react";
+import { useLocation, useParams } from "wouter";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Progress } from "@/components/ui/progress";
+import { Badge } from "@/components/ui/badge";
+import { CheckCircle, XCircle, ChevronLeft, ChevronRight } from "lucide-react";
+import { apiRequest } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
+import { isUnauthorizedError } from "@/lib/authUtils";
+import type { Question } from "@shared/schema";
+
+interface QuestionWithProgress extends Question {
+  userAnswer?: string;
+  isAnswered?: boolean;
+  isCorrect?: boolean;
+  showExplanation?: boolean;
+}
+
+export default function PracticeQuestions() {
+  const [, params] = useParams();
+  const topicId = params.topicId || 'ati-teas-7-mathematics';
+  const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
+  const [questionsWithProgress, setQuestionsWithProgress] = useState<QuestionWithProgress[]>([]);
+  const { toast } = useToast();
+  const queryClient = useQueryClient();
+
+  // Fetch questions and progress
+  const { data, isLoading, error } = useQuery({
+    queryKey: ['/api/questions', topicId],
+    queryFn: async () => {
+      const response = await apiRequest('GET', `/api/questions/${topicId}`);
+      return response.json();
+    },
+  });
+
+  // Submit answer mutation
+  const submitAnswerMutation = useMutation({
+    mutationFn: async ({ questionId, selectedAnswer }: { questionId: number; selectedAnswer: string }) => {
+      const response = await apiRequest('POST', `/api/questions/${questionId}/answer`, {
+        selectedAnswer,
+      });
+      return response.json();
+    },
+    onError: (error: Error) => {
+      if (isUnauthorizedError(error)) {
+        toast({
+          title: "Unauthorized",
+          description: "You are logged out. Logging in again...",
+          variant: "destructive",
+        });
+        setTimeout(() => {
+          window.location.href = "/api/login";
+        }, 500);
+      } else {
+        toast({
+          title: "Error",
+          description: "Failed to submit answer",
+          variant: "destructive",
+        });
+      }
+    },
+  });
+
+  // Mark explanation as viewed mutation
+  const markExplanationViewedMutation = useMutation({
+    mutationFn: async (questionId: number) => {
+      const response = await apiRequest('POST', `/api/questions/${questionId}/explanation-viewed`);
+      return response.json();
+    },
+  });
+
+  // Initialize questions with progress
+  useEffect(() => {
+    if (data?.questions) {
+      setQuestionsWithProgress(data.questions.map((q: Question) => ({
+        ...q,
+        userAnswer: undefined,
+        isAnswered: false,
+        isCorrect: undefined,
+        showExplanation: false,
+      })));
+    }
+  }, [data]);
+
+  const currentQuestion = questionsWithProgress[currentQuestionIndex];
+
+  const handleAnswerSelect = async (answer: string) => {
+    if (!currentQuestion || currentQuestion.isAnswered) return;
+
+    // Submit answer to server
+    const result = await submitAnswerMutation.mutateAsync({
+      questionId: currentQuestion.id,
+      selectedAnswer: answer,
+    });
+
+    // Update local state
+    const updatedQuestions = [...questionsWithProgress];
+    updatedQuestions[currentQuestionIndex] = {
+      ...currentQuestion,
+      userAnswer: answer,
+      isAnswered: true,
+      isCorrect: result.isCorrect,
+    };
+    setQuestionsWithProgress(updatedQuestions);
+  };
+
+  const handleShowExplanation = async () => {
+    if (!currentQuestion || currentQuestion.showExplanation) return;
+
+    // Mark explanation as viewed
+    await markExplanationViewedMutation.mutateAsync(currentQuestion.id);
+
+    // Update local state
+    const updatedQuestions = [...questionsWithProgress];
+    updatedQuestions[currentQuestionIndex] = {
+      ...currentQuestion,
+      showExplanation: true,
+    };
+    setQuestionsWithProgress(updatedQuestions);
+  };
+
+  const handleNextQuestion = () => {
+    if (currentQuestionIndex < questionsWithProgress.length - 1) {
+      setCurrentQuestionIndex(currentQuestionIndex + 1);
+    }
+  };
+
+  const handlePreviousQuestion = () => {
+    if (currentQuestionIndex > 0) {
+      setCurrentQuestionIndex(currentQuestionIndex - 1);
+    }
+  };
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-slate-900 flex items-center justify-center">
+        <div className="animate-spin w-8 h-8 border-4 border-teal-500 border-t-transparent rounded-full" />
+      </div>
+    );
+  }
+
+  if (error || !data?.questions || data.questions.length === 0) {
+    return (
+      <div className="min-h-screen bg-slate-900 p-4">
+        <div className="max-w-4xl mx-auto">
+          <Card className="bg-slate-800 border-slate-700">
+            <CardContent className="p-8 text-center">
+              <h2 className="text-2xl font-bold text-white mb-4">No Questions Available</h2>
+              <p className="text-gray-400 mb-6">
+                Questions for this topic haven't been uploaded yet. Please check back later.
+              </p>
+              <Button 
+                onClick={() => window.history.back()}
+                className="bg-teal-600 hover:bg-teal-700"
+              >
+                Go Back
+              </Button>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+    );
+  }
+
+  const progressPercentage = (data.progress.attempted / data.progress.total) * 100;
+
+  return (
+    <div className="min-h-screen bg-slate-900 p-4">
+      <div className="max-w-4xl mx-auto">
+        {/* Header */}
+        <div className="mb-6">
+          <h1 className="text-3xl font-bold text-white mb-2">ATI TEAS 7 Mathematics</h1>
+          <div className="flex items-center gap-4">
+            <Badge variant="outline" className="text-teal-400 border-teal-400">
+              Question {currentQuestionIndex + 1} of {questionsWithProgress.length}
+            </Badge>
+            <div className="flex-1">
+              <Progress value={progressPercentage} className="h-2" />
+              <p className="text-sm text-gray-400 mt-1">
+                {data.progress.correct} correct out of {data.progress.attempted} attempted
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Question Card */}
+        {currentQuestion && (
+          <Card className="bg-slate-800 border-slate-700 mb-6">
+            <CardHeader>
+              <CardTitle className="text-xl text-white">
+                Question {currentQuestionIndex + 1}
+              </CardTitle>
+              <Badge className="w-fit" variant={
+                currentQuestion.difficulty === 'easy' ? 'default' :
+                currentQuestion.difficulty === 'medium' ? 'secondary' :
+                'destructive'
+              }>
+                {currentQuestion.difficulty}
+              </Badge>
+            </CardHeader>
+            <CardContent>
+              <p className="text-lg text-white mb-6">{currentQuestion.questionText}</p>
+
+              {/* Options */}
+              <div className="space-y-3">
+                {(currentQuestion.options as any[]).map((option) => (
+                  <button
+                    key={option.id}
+                    onClick={() => handleAnswerSelect(option.id)}
+                    disabled={currentQuestion.isAnswered}
+                    className={`w-full text-left p-4 rounded-lg border transition-colors ${
+                      !currentQuestion.isAnswered
+                        ? 'border-slate-600 hover:border-teal-500 hover:bg-slate-700'
+                        : currentQuestion.userAnswer === option.id
+                        ? currentQuestion.isCorrect
+                          ? 'border-green-500 bg-green-500/20'
+                          : 'border-red-500 bg-red-500/20'
+                        : currentQuestion.correctAnswer === option.id
+                        ? 'border-green-500 bg-green-500/20'
+                        : 'border-slate-600'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="text-white">
+                        <span className="font-semibold mr-2">{option.id}.</span>
+                        {option.text}
+                      </span>
+                      {currentQuestion.isAnswered && (
+                        <>
+                          {currentQuestion.userAnswer === option.id && (
+                            currentQuestion.isCorrect ? (
+                              <CheckCircle className="h-5 w-5 text-green-500" />
+                            ) : (
+                              <XCircle className="h-5 w-5 text-red-500" />
+                            )
+                          )}
+                          {currentQuestion.correctAnswer === option.id && currentQuestion.userAnswer !== option.id && (
+                            <CheckCircle className="h-5 w-5 text-green-500" />
+                          )}
+                        </>
+                      )}
+                    </div>
+                  </button>
+                ))}
+              </div>
+
+              {/* Result and Explanation */}
+              {currentQuestion.isAnswered && (
+                <div className="mt-6 p-4 rounded-lg bg-slate-700">
+                  <div className="flex items-center gap-2 mb-3">
+                    {currentQuestion.isCorrect ? (
+                      <>
+                        <CheckCircle className="h-6 w-6 text-green-500" />
+                        <span className="text-green-500 font-semibold">Correct!</span>
+                      </>
+                    ) : (
+                      <>
+                        <XCircle className="h-6 w-6 text-red-500" />
+                        <span className="text-red-500 font-semibold">Incorrect</span>
+                      </>
+                    )}
+                  </div>
+                  <p className="text-white mb-3">
+                    The correct answer is: <strong>{currentQuestion.correctAnswer}</strong>
+                  </p>
+                  
+                  {!currentQuestion.showExplanation ? (
+                    <Button
+                      variant="link"
+                      onClick={handleShowExplanation}
+                      className="text-teal-400 hover:text-teal-300 p-0"
+                    >
+                      Show explanation
+                    </Button>
+                  ) : (
+                    <div className="mt-3 p-3 bg-slate-800 rounded">
+                      <p className="text-gray-300">{currentQuestion.explanation}</p>
+                    </div>
+                  )}
+                </div>
+              )}
+            </CardContent>
+          </Card>
+        )}
+
+        {/* Navigation */}
+        <div className="flex justify-between">
+          <Button
+            onClick={handlePreviousQuestion}
+            disabled={currentQuestionIndex === 0}
+            variant="outline"
+            className="text-white border-slate-600 hover:bg-slate-700"
+          >
+            <ChevronLeft className="mr-1 h-4 w-4" />
+            Previous
+          </Button>
+          <Button
+            onClick={handleNextQuestion}
+            disabled={currentQuestionIndex === questionsWithProgress.length - 1}
+            className="bg-teal-600 hover:bg-teal-700"
+          >
+            Next
+            <ChevronRight className="ml-1 h-4 w-4" />
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+}

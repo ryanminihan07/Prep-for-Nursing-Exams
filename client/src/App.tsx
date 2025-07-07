@@ -37,6 +37,7 @@ import Packages from "@/pages/packages";
 import PaymentSuccess from "@/pages/payment-success";
 import Register from "@/pages/register";
 import CheckoutSummary from "@/pages/checkout-summary";
+import PracticeQuestions from "@/pages/practice-questions";
 
 function Router() {
   // Track page views when routes change
@@ -52,6 +53,7 @@ function Router() {
           <Route path="/courses/:id" component={CourseDetail} />
           <Route path="/dashboard" component={Dashboard} />
           <Route path="/quiz/:id" component={Quiz} />
+          <Route path="/practice/:topicId" component={PracticeQuestions} />
           <Route path="/admin" component={Admin} />
           <Route path="/admin/courses" component={AdminCourses} />
           <Route path="/admin/quizzes" component={AdminQuizzes} />

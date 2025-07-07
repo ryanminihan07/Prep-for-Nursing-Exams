@@ -76,6 +76,32 @@ export const quizAttempts = pgTable("quiz_attempts", {
   completedAt: timestamp("completed_at").defaultNow(),
 });
 
+// Questions table for revision content
+export const questions = pgTable("questions", {
+  id: serial("id").primaryKey(),
+  topicId: text("topic_id").notNull(), // e.g., "ati-teas-7-mathematics"
+  topicName: text("topic_name").notNull(), // e.g., "ATI TEAS 7 Mathematics"
+  category: text("category").notNull(), // e.g., "Numbers and Operations", "Algebra", etc.
+  difficulty: text("difficulty").notNull(), // easy, medium, hard
+  questionText: text("question_text").notNull(),
+  options: jsonb("options").notNull(), // Array of {id: 'A', text: 'option text'}
+  correctAnswer: text("correct_answer").notNull(), // 'A', 'B', 'C', or 'D'
+  explanation: text("explanation").notNull(),
+  orderIndex: integer("order_index").notNull().default(0),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// User question progress tracking
+export const userQuestionProgress = pgTable("user_question_progress", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").references(() => users.id),
+  questionId: integer("question_id").references(() => questions.id),
+  selectedAnswer: text("selected_answer"),
+  isCorrect: boolean("is_correct"),
+  viewedExplanation: boolean("viewed_explanation").default(false),
+  attemptedAt: timestamp("attempted_at").defaultNow(),
+});
+
 // Insert schemas
 export const insertCourseSchema = createInsertSchema(courses).omit({
   id: true,
@@ -97,6 +123,16 @@ export const insertQuizAttemptSchema = createInsertSchema(quizAttempts).omit({
   completedAt: true,
 });
 
+export const insertQuestionSchema = createInsertSchema(questions).omit({
+  id: true,
+  createdAt: true,
+});
+
+export const insertUserQuestionProgressSchema = createInsertSchema(userQuestionProgress).omit({
+  id: true,
+  attemptedAt: true,
+});
+
 // Types
 export type UpsertUser = typeof users.$inferInsert;
 export type User = typeof users.$inferSelect;
@@ -108,3 +144,7 @@ export type Enrollment = typeof enrollments.$inferSelect;
 export type InsertEnrollment = z.infer<typeof insertEnrollmentSchema>;
 export type QuizAttempt = typeof quizAttempts.$inferSelect;
 export type InsertQuizAttempt = z.infer<typeof insertQuizAttemptSchema>;
+export type Question = typeof questions.$inferSelect;
+export type InsertQuestion = z.infer<typeof insertQuestionSchema>;
+export type UserQuestionProgress = typeof userQuestionProgress.$inferSelect;
+export type InsertUserQuestionProgress = z.infer<typeof insertUserQuestionProgressSchema>;

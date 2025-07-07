@@ -2,6 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import IntaSend from "intasend-node";
 import { storage } from "./storage";
+import { setupAuth, isAuthenticated } from "./replitAuth";
 
 import { insertCourseSchema, insertQuizSchema, insertEnrollmentSchema, insertQuizAttemptSchema } from "@shared/schema";
 
@@ -21,6 +22,9 @@ if (process.env.INTASEND_TOKEN && process.env.INTASEND_PUBLIC_KEY) {
 }
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Auth middleware
+  await setupAuth(app);
+
   // Courses
   app.get("/api/courses", async (req, res) => {
     try {
@@ -343,6 +347,105 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
 
 
+
+  // Questions endpoints
+  // Get questions by topic (protected - requires payment)
+  app.get("/api/questions/:topicId", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const topicId = req.params.topicId;
+      
+      // TODO: Check if user has active subscription
+      // For now, we'll allow all authenticated users
+      
+      const questions = await storage.getQuestionsByTopic(topicId);
+      const progress = await storage.getUserTopicProgress(userId, topicId);
+      
+      res.json({ questions, progress });
+    } catch (error) {
+      console.error("Error fetching questions:", error);
+      res.status(500).json({ message: "Failed to fetch questions" });
+    }
+  });
+
+  // Save user's answer to a question
+  app.post("/api/questions/:questionId/answer", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const questionId = parseInt(req.params.questionId);
+      const { selectedAnswer } = req.body;
+      
+      // Get the question to check if answer is correct
+      const question = await storage.getQuestion(questionId);
+      if (!question) {
+        return res.status(404).json({ message: "Question not found" });
+      }
+      
+      const isCorrect = selectedAnswer === question.correctAnswer;
+      
+      const progress = await storage.saveUserQuestionProgress({
+        userId,
+        questionId,
+        selectedAnswer,
+        isCorrect,
+        viewedExplanation: false,
+      });
+      
+      res.json({ 
+        progress, 
+        isCorrect, 
+        correctAnswer: question.correctAnswer 
+      });
+    } catch (error) {
+      console.error("Error saving answer:", error);
+      res.status(500).json({ message: "Failed to save answer" });
+    }
+  });
+
+  // Mark explanation as viewed
+  app.post("/api/questions/:questionId/explanation-viewed", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const questionId = parseInt(req.params.questionId);
+      
+      const existingProgress = await storage.getUserQuestionProgress(userId, questionId);
+      if (!existingProgress) {
+        return res.status(400).json({ message: "Answer the question first" });
+      }
+      
+      const progress = await storage.saveUserQuestionProgress({
+        userId,
+        questionId,
+        selectedAnswer: existingProgress.selectedAnswer,
+        isCorrect: existingProgress.isCorrect,
+        viewedExplanation: true,
+      });
+      
+      res.json({ progress });
+    } catch (error) {
+      console.error("Error updating explanation viewed:", error);
+      res.status(500).json({ message: "Failed to update progress" });
+    }
+  });
+
+  // Admin endpoint to upload questions
+  app.post("/api/questions/upload", isAuthenticated, async (req: any, res) => {
+    if (req.user.claims.sub !== 'admin' && req.user.role !== 'admin') {
+      return res.status(403).json({ message: "Forbidden" });
+    }
+    
+    try {
+      const { questions } = req.body;
+      const createdQuestions = await storage.createManyQuestions(questions);
+      res.json({ 
+        message: "Questions uploaded successfully", 
+        count: createdQuestions.length 
+      });
+    } catch (error) {
+      console.error("Error uploading questions:", error);
+      res.status(500).json({ message: "Failed to upload questions" });
+    }
+  });
 
   const httpServer = createServer(app);
   return httpServer;
