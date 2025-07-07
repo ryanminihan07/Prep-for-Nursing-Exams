@@ -1,0 +1,224 @@
+﻿Two workers are assigned to paint a house. If Worker X can finish the job in 4 hours alone and Worker Y can do it in 6 hours alone, how long would it take both to complete the task together?
+A. 2.4 hours
+B. 3 hours
+C. 4 hours
+D. 10 hours
+ANSWER: B
+FEEDBACK:
+* Rate of work for Worker X = 1/4 per hour
+* Rate of work for Worker Y = 1/6 per hour
+* Combined rate = 1/4 + 1/6 = 3/12 + 2/12 = 5/12
+* Time taken = 1 ÷ (5/12) = 12/5 = 2.4 hours
+
+What is 42% of 315?
+A. 132.3
+B. 155.6
+C. 105.8
+D. 176.4
+ANSWER: A
+FEEDBACK: 0.42×315=132.30.42 \times 315 = 132.30.42×315=132.3
+
+What is the median of this number set?
+-4, 7, 0, 2, -1
+A. -1
+B. 0
+C. 2
+D. 7
+ANSWER: B
+FEEDBACK: Sorted set: -4, -1, 0, 2, 7 The middle value is 0.
+
+The weight applied to a spring is directly proportional to its extension. If a 200-Newton force extends the spring by 0.08 meters, what force is required to stretch it by 0.12 meters?
+A. 300 N
+B. 350 N
+C. 250 N
+D. 400 N
+ANSWER: A
+FEEDBACK: Using direct proportion:
+F=k×SF = k \times SF=k×S 200=k×0.08⇒k=2500200 = k \times 0.08 \Rightarrow k = 2500200=k×0.08⇒k=2500 F=2500×0.12=300 NF = 2500 \times 0.12 = 300 \text{ N}F=2500×0.12=300 N
+
+A television costs $1,600, which is $400 less than three times the price of a laptop. What is the cost of the laptop?
+A. $533
+B. $700
+C. $600
+D. $800
+ANSWER: C
+FEEDBACK: Let x be the laptop’s price.
+3x−400=16003x - 400 = 16003x−400=1600 3x=20003x = 20003x=2000 x=600x = 600x=600
+
+Which algebraic expression represents the sum of four times a number and six times another number?
+A. 4x + 6y
+B. 4y + 6x
+C. 6x – 4y
+D. 4x – 6y
+ANSWER: A
+FEEDBACK: The sum of 4 times one number (x) and 6 times another number (y) is 4x + 6y.
+
+Altitude and atmospheric pressure are inversely proportional. Which of the following best describes their relationship?
+A. As altitude increases, pressure decreases.
+B. As altitude increases, pressure increases.
+C. As altitude decreases, pressure remains the same.
+D. As altitude decreases, pressure decreases.
+ANSWER: A
+FEEDBACK:In an inverse relationship, as one increases, the other decreases.
+
+A rectangular swimming pool is 20 meters long and 10 meters wide. Given that 1 hectare = 10,000 square meters, what is the pool’s area in hectares?
+A. 0.2 hectares
+B. 0.5 hectares
+C. 2 hectares
+D. 0.1 hectares
+ANSWER: D
+FEEDBACK:Area=20×10=200 m²\text{Area} = 20 \times 10 = 200 \text{ m²}Area=20×10=200 m² 200÷10,000=0.1 hectares200 \div 10,000 = 0.1 \text{ hectares}200÷10,000=0.1 hectares
+
+What is the least common denominator of the fractions 3/4, 5/6, and 7/8?
+A. 12
+B. 24
+C. 48
+D. 30
+ANSWER: C
+FEEDBACK:LCM of 4, 6, and 8 is 48.
+
+A data set consists of the following numbers: 3, 3, 4, 4, 4, 5, 5, 6, 6, 6, 6, 7, 7
+
+Which of the following best describes the distribution?
+A. Right-skewed
+B. Left-skewed
+C. Bimodal
+D. Normal
+ANSWER: D
+FEEDBACK: The mode is 6 (most frequent), the mean is calculated by summing all values and dividing by the count, and the median falls in the center. Since the values are evenly distributed, this dataset represents a normal distribution.
+
+If D=3RD = 3RD=3R, which of the following correctly describes the relationship?
+A. RRR is three times DDD.
+B. RRR is three more than DDD.
+C. DDD is three times RRR.
+D. DDD is three more than RRR.
+ANSWER: C
+FEEDBACK: The equation D=3RD = 3RD=3R states that for every unit of RRR, DDD increases by a factor of 3. Thus, DDD is three times the value of RRR.
+
+A recipe calls for ingredients in a 5:4 ratio. If 10 ounces of ingredient A are used, how much of ingredient B is required?
+A. 6 oz
+B. 8 oz
+C. 10 oz
+D. 12.5 oz
+ANSWER: B
+FEEDBACK: The proportion equation is:
+54=10x\frac{5}{4} = \frac{10}{x}45​=x10​
+Cross-multiplying:
+5x=405x = 405x=40Solving for xxx:
+x=8x = 8x=8
+Thus, 8 ounces of ingredient B are required.
+
+A car travels 450 miles using 18 gallons of fuel. What is the car’s fuel efficiency in miles per gallon?
+A. 20 mpg
+B. 22 mpg
+C. 25 mpg
+D. 27 mpg
+ANSWER: C
+FEEDBACK: The constant of proportionality is the distance per unit of fuel:
+450 miles÷18 gallons=25 mpg450 \text{ miles} \div 18 \text{ gallons} = 25 \text{ mpg}450 miles÷18 gallons=25 mpg
+So, the correct answer is 25 miles per gallon.
+
+Which of the following is the best estimate for the height of a standard school desk?
+A. 0.5 meters
+B. 1.2 meters
+C. 2.5 meters
+D. 3.0 meters
+ANSWER: B
+FEEDBACK: Standard school desks typically range from 0.7 to 1.2 meters in height. The best estimate here is 1.2 meters.
+
+Which of the following is the percentage equivalent of 3153\frac{1}{5}351​?
+A. 32%
+B. 320%
+C. 3.2%
+D. 325%
+ANSWER: D
+FEEDBACK: Convert the mixed number to an improper fraction:
+315=1653\frac{1}{5} = \frac{16}{5}351​=516​
+Convert to a percentage:
+165×100=325%\frac{16}{5} \times 100 = 325\%516​×100=325%
+
+Which of the following is the approximate metric equivalent of 20 inches?
+A. 50.8 cm
+B. 38.1 cm
+C. 30.5 cm
+D. 25.4 cm
+ANSWER: A
+FEEDBACK: Convert inches to centimeters using 1 inch = 2.54 cm:
+20×2.54=50.8 cm20 \times 2.54 = 50.8 \text{ cm}20×2.54=50.8 cm
+So, 50.8 cm is the correct answer.
+
+A company’s revenue increased from $45,000 to $54,000 in one year. What is the percentage increase?
+A. 15%
+B. 18%
+C. 20%
+D. 25%
+ANSWER: C
+FEEDBACK: The formula for percentage increase is:
+New−OldOld×100\frac{\text{New} - \text{Old}}{\text{Old}} \times 100OldNew−Old​×100 54,000−45,00045,000×100=20%\frac{54,000 - 45,000}{45,000} \times 100 = 20\%45,00054,000−45,000​×100=20%
+Thus, the percentage increase is 20%.
+
+A car is moving at a speed of 60 miles per hour. How many miles will it travel in 2.5 hours?
+A. 100 miles
+B. 120 miles
+C. 150 miles
+D. 180 miles
+ANSWER: C
+FEEDBACK: Using the formula Distance=Speed×Time\text{Distance} = \text{Speed} \times \text{Time}Distance=Speed×Time, we get:
+60×2.5=15060 \times 2.5 = 15060×2.5=150 miles.
+
+Which of the following expressions is equivalent to 5(x+2)−3(x−4)5(x + 2) - 3(x - 4)5(x+2)−3(x−4)?
+A. 2x+102x + 102x+10
+B. 2x+222x + 222x+22
+C. 8x−28x - 28x−2
+D. 5x−3x+25x - 3x + 25x−3x+2
+ANSWER: B
+FEEDBACK: Expanding the terms:5x+10−3x+12=2x+225x + 10 - 3x + 12 = 2x + 225x+10−3x+12=2x+22.
+
+A store increases the price of a shirt from $40 to $50. What is the percentage increase?
+A. 20%
+B. 25%
+C. 30%
+D. 40%
+ANSWER: B
+FEEDBACK: Percentage increase is calculated as:
+New Price−Old PriceOld Price×100\frac{\text{New Price} - \text{Old Price}}{\text{Old Price}} \times 100Old PriceNew Price−Old Price​×100
+=50−4040×100=1040×100=25%= \frac{50 - 40}{40} \times 100 = \frac{10}{40} \times 100 = 25\%=4050−40​×100=4010​×100=25%.
+
+A train travels 180 miles in 3 hours, then 240 miles in 4 hours. What is its average speed over the entire trip?
+A. 55 mph
+B. 60 mph
+C. 65 mph
+D. 70 mph
+ANSWER: B
+FEEDBACK: Average speed is total distance divided by total time:
+180+2403+4=4207=60\frac{180 + 240}{3 + 4} = \frac{420}{7} = 603+4180+240​=7420​=60 mph.
+
+The cost of producing a product is given by C(x)=5x2+3x+10C(x) = 5x^2 + 3x + 10C(x)=5x2+3x+10, where xxx is the number of units produced. What is the cost of producing 4 units?
+A. 102
+B. 96
+C. 82
+D. 78
+ANSWER: A
+FEEDBACK: Substituting x=4x = 4x=4:
+C(4)=5(4)2+3(4)+10=5(16)+12+10=80+12+10=102C(4) = 5(4)^2 + 3(4) + 10 = 5(16) + 12 + 10 = 80 + 12 + 10 = 102C(4)=5(4)2+3(4)+10=5(16)+12+10=80+12+10=102.
+
+A company’s revenue is modeled by the function R(x)=100x−x2R(x) = 100x - x^2R(x)=100x−x2, where xxx represents the number of items sold. How many items must be sold to maximize revenue?
+A. 25
+B. 50
+C. 100
+D. 200
+ANSWER: B
+FEEDBACK: The revenue function is a quadratic equation with a maximum at x=−b2ax = -\frac{b}{2a}x=−2ab​.
+Here, a=−1a = -1a=−1, b=100b = 100b=100:
+x=−1002(−1)=1002=50x = -\frac{100}{2(-1)} = \frac{100}{2} = 50x=−2(−1)100​=2100​=50.
+
+A right triangle has sides measuring 7 cm and 24 cm. What is the length of the hypotenuse?
+A. 22 cm
+B. 25 cm
+C. 30 cm
+D. 28 cm
+ANSWER: B
+FEEDBACK: Using the Pythagorean theorem:
+c2=a2+b2c^2 = a^2 + b^2c2=a2+b2,
+c2=72+242=49+576=625c^2 = 7^2 + 24^2 = 49 + 576 = 625c2=72+242=49+576=625,
+c=625=25c = \sqrt{625} = 25c=625​=25 cm.

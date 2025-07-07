@@ -122,15 +122,15 @@ export default function Dashboard() {
             </CardHeader>
             <CardContent>
               <div className="grid md:grid-cols-3 gap-4">
-                <Link href="/practice/ati-teas-7-mathematics" className="block">
+                <Link href="/practice-topics" className="block">
                   <Card className="bg-slate-700 border-slate-600 hover:border-teal-500 transition-colors cursor-pointer">
                     <CardHeader>
                       <CardTitle className="text-lg text-white">ATI TEAS 7 Mathematics</CardTitle>
                     </CardHeader>
                     <CardContent>
-                      <p className="text-gray-400 text-sm mb-2">Practice your math skills with targeted questions</p>
+                      <p className="text-gray-400 text-sm mb-2">10 comprehensive practice tests covering all math concepts</p>
                       <Button className="w-full bg-teal-600 hover:bg-teal-700">
-                        Start Practice
+                        View Practice Tests
                       </Button>
                     </CardContent>
                   </Card>

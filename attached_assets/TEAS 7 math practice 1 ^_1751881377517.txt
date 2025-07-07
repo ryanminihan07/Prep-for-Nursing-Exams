@@ -1,0 +1,347 @@
+﻿A customer at a café receives a bill for $36.80. They decide to leave a 15% tip. Which of the following is the estimated gratuity?
+ANSWER: D
+FEEDBACK:
+* To determine the tip, we calculate 15% of $36.80: 0.15×36.80=5.520.15 \times 36.80 = 5.520.15×36.80=5.52
+* The closest estimate in the answer choices is $5.50.
+* Common mistake: Some may mistakenly calculate 10% ($3.68) and double it to get 20% ($7.36), leading to an incorrect estimate.
+
+A clothing store applies a 20% discount on a jacket priced at $85. What is the sale price of the jacket?
+ANSWER: C 
+FEEDBACK:
+* First, calculate 20% of $85: 0.20×85=170.20 \times 85 = 170.20×85=17
+* Subtract the discount from the original price: 85−17=6885 - 17 = 6885−17=68
+* Common mistake: Some might subtract incorrectly or miscalculate 20% as $16 or $18.
+
+The scatter plot below shows the relationship between hours of study and final exam scores. Which of the following best describes the correlation?
+ANSWER: C
+FEEDBACK:
+* If study hours increase and test scores increase, the correlation is positive.
+* A negative correlation would mean more study leads to lower scores, which is unlikely.
+* Common mistake: If the data points are not perfectly aligned, some may incorrectly assume there is no correlation.
+
+A teacher earns $800 per week before deductions. The following taxes are deducted weekly: $80 for federal tax, $50 for state tax, and $70 for Social Security. What is the teacher’s total earnings after deductions for 3 weeks?
+ANSWER: A 
+FEEDBACK:
+* First, total weekly deductions: 80+50+70=20080 + 50 + 70 = 20080+50+70=200
+* Weekly net income: 800−200=600800 - 200 = 600800−200=600
+* Total for 3 weeks: 600×3=1,920600 \times 3 = 1,920600×3=1,920
+* Common mistake: Forgetting to subtract deductions or multiplying before deductions are removed.
+
+A recipe calls for 3.2 cups of sugar. If 1 cup equals approximately 240 mL, how many milliliters of sugar are needed?
+ANSWER: B 
+FEEDBACK:
+* Convert cups to milliliters: 3.2×240=7683.2 \times 240 = 7683.2×240=768
+* Common mistake: Using 250 mL instead of 240, leading to 800 mL.
+A bakery sells cookies at 3 for $2.50. How much would 15 cookies cost?
+ANSWER: B 
+FEEDBACK:
+* Find the cost per cookie group: 15÷3=5 (groups)15 \div 3 = 5 \text{ (groups)}15÷3=5 (groups)
+* Multiply by the cost per group: 5×2.50=12.505 \times 2.50 = 12.505×2.50=12.50
+* Common mistake: Using incorrect ratios, like assuming 15 cookies cost 3 times $2.50.
+
+A right triangle has one leg measuring 12 cm and a hypotenuse of 20 cm. What is the length of the other leg?
+ANSWER: B
+FEEDBACK:
+* Apply the Pythagorean theorem: a2+b2=c2a^2 + b^2 = c^2a2+b2=c2 122+b2=20212^2 + b^2 = 20^2122+b2=202 144+b2=400144 + b^2 = 400144+b2=400 b2=256b^2 = 256b2=256 b=16b = 16b=16
+* Common mistake: Swapping the hypotenuse and leg values, leading to incorrect calculations.
+Which of the following fractions is equivalent to 0.625?
+ANSWER: A 
+ FEEDBACK:
+* Convert 0.625 to a fraction: 0.625=62510000.625 = \frac{625}{1000}0.625=1000625​
+* Simplify: 625÷1251000÷125=58\frac{625 \div 125}{1000 \div 125} = \frac{5}{8}1000÷125625÷125​=85​
+* Common mistake: Incorrectly converting to 3/4 (which equals 0.75).
+
+A rectangular field has a length that is 4 more than twice its width. If the width is represented as xxx, which of the following expressions represents the length?
+ANSWER: B 
+FEEDBACK:
+* "Twice the width" means 2x2x2x.
+* "4 more" means 2x+42x + 42x+4.
+* Common mistake: Choosing 4x+24x + 24x+2 or 2x−42x - 42x−4.
+
+A person runs 4 miles in 30 minutes and then 2 miles in 15 minutes.
+
+What is their average pace in minutes per mile?
+ANSWER: C 
+FEEDBACK:
+* Total distance: 4+2=64 + 2 = 64+2=6
+* Total time: 30+15=4530 + 15 = 4530+15=45
+* Average pace: 45÷6=7.545 \div 6 = 7.545÷6=7.5
+* Common mistake: Finding average time instead of per-mile pace.
+
+Convert 72 inches to feet
+ANSWER: B 
+FEEDBACK:
+* Use the conversion factor: 72÷12=672 \div 12 = 672÷12=6
+* Common mistake: Using 10 inches per foot instead of 12.
+
+A box contains 120 pens. If 35% are blue, how many blue pens are in the box?
+ANSWER: A
+FEEDBACK:
+* Calculate 35% of 120: 0.35×120=420.35 \times 120 = 420.35×120=42
+* Common mistake: Rounding incorrectly or using 30% instead.
+
+If a package weighs 7.5 kg, what is its weight in pounds? (1 kg ≈ 2.2 lb)
+ANSWER: B 
+ FEEDBACK:
+* Convert using 1 kg = 2.2 lb: 7.5×2.2=16.57.5 \times 2.2 = 16.57.5×2.2=16.5
+* Common mistake: Using 2.0 or 2.5 instead of 2.2.
+
+A store has a buy-one-get-one 50% off sale. If one item costs $40, what is the total cost for two items?
+ANSWER: C
+FEEDBACK:
+* First item = $40
+* Second item at 50% off = $20
+* Total cost = $40 + $20 = $70
+* Common mistake: Assuming both items are half price.
+
+Solve for xxx: 5(x−3)=205(x - 3) = 205(x−3)=20.
+ANSWER: C 
+FEEDBACK:
+1. Expand: 5x−15=205x - 15 = 205x−15=20
+2. Solve: 5x=35,x=75x = 35, \quad x = 75x=35,x=7
+3. Common mistake: Forgetting to distribute 5 properly.
+
+4. A customer at a café receives a bill for $36.80. They decide to leave a 15% tip. Which of the following is the estimated gratuity?
+A. $5.00
+B. $4.25
+C. $6.00
+D. $5.50
+ANSWER: D
+FEEDBACK: To calculate the tip, find 15% of the total bill.
+* 15% of $36.80 = (0.15 × 36.80) = $5.52
+* The closest estimate is $5.50.
+
+A clothing store applies a 20% discount on a jacket priced at $85. What is the sale price of the jacket?
+A. $65
+B. $72
+C. $68
+D. $75
+ANSWER: B
+FEEDBACK: First, calculate the discount amount:
+* 20% of $85 = 0.20 × 85 = $17
+* Sale price = $85 - $17 = $68
+
+The scatter plot below shows the relationship between hours of study and final exam scores. Which of the following best describes the correlation?
+A. Negative
+B. No correlation
+C. Positive
+D. Both positive and negative
+ANSWER: C
+FEEDBACK: A positive correlation occurs when one variable increases as the other also increases. Since more hours of study tend to result in higher exam scores, the relationship is positive.
+
+A teacher earns $800 per week before deductions. The following taxes are deducted weekly: $80 for federal tax, $50 for state tax, and $70 for Social Security. What is the teacher’s total earnings after deductions for 3 weeks?
+A. $1,920
+B. $2,100
+C. $2,400
+D. $1,890
+ANSWER: A
+FEEDBACK: Calculate weekly deductions:
+   * Total tax = $80 + $50 + $70 = $200
+   * Weekly net income = $800 - $200 = $600
+   * Net earnings for 3 weeks = 600 × 3 = $1,920
+
+A recipe calls for 3.2 cups of sugar. If 1 cup equals approximately 240 mL, how many milliliters of sugar are needed?
+A. 750 mL
+B. 768 mL
+C. 832 mL
+D. 720 mL
+ANSWER: B
+FEEDBACK: Convert cups to milliliters using the given conversion:* 3.2 cups × 240 mL/cup = 768 mL
+
+A bakery sells cookies at 3 for $2.50. How much would 15 cookies cost?
+A. $10.00
+B. $12.50
+C. $13.75
+D. $15.00
+ANSWER: B
+FEEDBACK: Set up a proportion:
+* 3 cookies → $2.50
+* 15 cookies → (15 ÷ 3) × $2.50 = 5 × $2.50 = $12.50
+
+A right triangle has one leg measuring 12 cm and a hypotenuse of 20 cm. What is the length of the other leg?
+A. 14 cm
+B. 16 cm
+C. 18 cm
+D. 10 cm
+ANSWER: B
+FEEDBACK: Use the Pythagorean theorem:
+   * a2+b2=c2a^2 + b^2 = c^2a2+b2=c2
+   * 122+b2=20212^2 + b^2 = 20^2122+b2=202
+   * 144+b2=400144 + b^2 = 400144+b2=400
+   * b2=256b^2 = 256b2=256
+   * b=16b = 16b=16
+
+Which of the following fractions is equivalent to 0.625?
+A. 5/8
+B. 3/4
+C. 7/10
+D. 2/5
+ANSWER: A
+FEEDBACK: Convert 0.625 to a fraction:
+
+   * 0.625=625/10000.625 = 625/10000.625=625/1000
+   * Simplify: 625÷125=5625 ÷ 125 = 5625÷125=5, 1000÷125=81000 ÷ 125 = 81000÷125=8
+   * 5/85/85/8 is the correct answer.
+
+A rectangular field has a length that is 4 more than twice its width. If the width is represented as xxx, which of the following expressions represents the length?
+A. 2x−42x - 42x−4
+B. 4+2x4 + 2x4+2x
+C. 4x+24x + 24x+2
+D. x+4x + 4x+4
+ANSWER: B
+FEEDBACK: The length is described as "4 more than twice the width":
+   * Length=2x+4\text{Length} = 2x + 4Length=2x+4
+
+A person runs 4 miles in 30 minutes and then 2 miles in 15 minutes. What is their average pace in minutes per mile?
+A. 7.5 minutes
+B. 8 minutes
+C. 6 minutes
+D. 9 minutes
+ANSWER: C
+FEEDBACK: Find total distance and time:
+   * Total distance = 4 + 2 = 6 miles
+   * Total time = 30 + 15 = 45 minutes
+   * Average pace = 456=7.5\frac{45}{6} = 7.5645​=7.5 minutes/mile
+
+Convert 72 inches to feet.
+A. 5 ft
+B. 6 ft
+C. 7 ft
+D. 4 ft
+ANSWER: B
+FEEDBACK: Use the conversion 111 foot = 121212 inches:
+   * 727272 inches ÷ 121212 = 666 feet
+
+A box contains 120 pens. If 35% are blue, how many blue pens are in the box?
+A. 42
+B. 48
+C. 40
+D. 45
+ANSWER: A
+FEEDBACK: Find 35% of 120:
+   * 0.35×120=420.35 × 120 = 420.35×120=42
+
+If a package weighs 7.5 kg, what is its weight in pounds? (1 kg ≈ 2.2 lb)
+A. 15.5 lb
+B. 16.5 lb
+C. 17 lb
+D. 16 lb
+ANSWER: B
+FEEDBACK: Convert kg to lb:
+   * 7.5×2.2=16.57.5 × 2.2 = 16.57.5×2.2=16.5
+
+A store has a buy-one-get-one 50% off sale. If one item costs $40, what is the total cost for two items under this sale?
+A. $50
+B. $60
+C. $70
+D. $80
+ANSWER: C
+FEEDBACK: Calculate the price of two items:
+   * First item = $40
+   * Second item = 50% of $40 = $20
+   * Total = $40 + $20 = $70
+
+Solve for xxx: 5(x−3)=205(x - 3) = 205(x−3)=20.
+A. 5
+B. 7
+C. 6
+D. 8
+ANSWER: C
+FEEDBACK:
+   * Distribute: 5x−15=205x - 15 = 205x−15=20
+   * Add 15: 5x=355x = 355x=35
+   * Divide by 5: x=7x = 7x=7
+
+A smartphone originally costs $1,200. A store is offering a 25% discount. What is the final price after the discount?
+ANSWER:$900
+FEEDBACK:To calculate the discount:
+Discount=1200×0.25=300\text{Discount} = 1200 \times 0.25 = 300 Discount=1200×0.25=300
+Final price:
+1200−300=9001200 - 300 = 9001200−300=900
+Common Mistakes:
+   * Forgetting to subtract the discount from the original price.
+   * Calculating 25% of $900 instead of $1,200.
+
+A person deposits $5,000 into a savings account that earns 4% simple interest per year. How much interest will they earn in 3 years?
+ANSWER: C. $600
+FEEDBACK:Simple interest formula:
+I=P×r×tI = P \times r \times tI=P×r×t I=5000×0.04×3=600I = 5000 \times 0.04 \times 3 = 600I=5000×0.04×3=600
+Common Mistakes:
+   * Using the compound interest formula instead of simple interest.
+   * Misinterpreting 4% as 0.4 instead of 0.04.
+
+Question: A rectangular box has length = 8 cm, width = 5 cm, height = 10 cm. What is the volume?
+ANSWER:  C
+FEEDBACK:Formula for volume of a rectangular box:V=length×width×heightV = \text{length} \times \text{width} \times \text{height}V=length×width×height V=8×5×10=400 cm³V = 8 \times 5 \times 10 = 400 \text{ cm³}V=8×5×10=400 cm³ Common Mistakes:
+   * Using incorrect dimensions in the formula.
+   * Confusing surface area with volume.
+
+A car travels 360 miles on 12 gallons of fuel. What is its fuel efficiency?
+ANSWER  C
+FEEDBACK: Fuel efficiency formula:
+Miles drivenGallons used\frac{\text{Miles driven}}{\text{Gallons used}}Gallons usedMiles driven​ 36012=30 mpg\frac{360}{12} = 30 \text{ mpg}12360​=30 mpg
+Common Mistakes:
+   * Dividing 12 by 360 instead of the correct order.
+
+A recipe calls for 4 cups of flour to make 12 cookies. How much flour is needed to make 18 cookies?
+ANSWER: B
+FEEDBACK :Set up the proportion:
+412=x18\frac{4}{12} = \frac{x}{18}124​=18x​
+Cross multiply:
+4×18=12x4 \times 18 = 12x4×18=12x
+Solve for xxx:
+x=7212=6x = \frac{72}{12} = 6x=1272​=6
+Common Mistakes:
+   * Forgetting to cross-multiply properly.
+   * Using addition instead of proportion.
+
+A bag contains 5 red, 7 blue, and 8 green marbles. What is the probability of drawing a blue marble?
+ANSWER: B
+FEEDBACK:
+Total marbles:
+5+7+8=205 + 7 + 8 = 205+7+8=20
+Probability of blue:
+720\frac{7}{20}207​
+Common Mistakes:
+   * Incorrectly adding the total number of marbles.
+   * Using the ratio 7:20 instead of probability format 720\frac{7}{20}207​.
+
+A line passes through (2,3) and (6,7). What is the slope?
+ANSWER: A
+FEEDBACK: Slope formula: m=y2−y1x2−x1m = \frac{y_2 - y_1}{x_2 - x_1}m=x2​−x1​y2​−y1​​ m=7−36−2=44=1m = \frac{7 - 3}{6 - 2} = \frac{4}{4} = 1m=6−27−3​=44​=1
+Common Mistakes:
+   * Swapping xxx and yyy values.
+   * Forgetting to subtract in the right order.
+
+A circular garden has a diameter of 14 meters. What is its area?
+ANSWER: C
+FEEDBACK:
+Formula:
+A=πr2A = \pi r^2A=πr2
+Radius:
+142=7\frac{14}{2} = 7214​=7 A=3.14×72=3.14×49=153.86A = 3.14 \times 7^2 = 3.14 \times 49 = 153.86A=3.14×72=3.14×49=153.86
+Common Mistakes:
+   * Using diameter instead of radius in the formula.
+   * Forgetting to square the radius.
+
+A train leaves at 8:15 AM and arrives 5 hours 45 minutes later. What time does it arrive?
+ANSWER: C 
+FEEDBACK : Adding 5 hours to 8:15 AM:
+8:15+5:00=1:15 PM 8:15 + 5:00 = 1:15 \text{ PM}8:15+5:00=1:15 PM
+Adding 45 minutes:
+1:15+45=2:00 PM 1:15 + 45 = 2:00 \text{ PM}1:15+45=2:00 PM
+Common Mistakes:
+   * Forgetting to account for the AM to PM transition.
+   * Miscalculating the minutes separately from the hours.
+
+Solve for xxx:
+3(x+4)=213(x + 4) = 213(x+4)=21
+ANSWER: A
+FEEDBACK : Distribute :3x+12=213x + 12 = 213x+12=21
+Subtract 12:
+3x=93x = 93x=9
+Divide by 3:
+x=3x = 3x=3
+Common Mistakes:
+   * Forgetting to distribute 3 properly.
+   * Skipping steps and making arithmetic errors.

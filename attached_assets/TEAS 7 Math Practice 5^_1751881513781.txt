@@ -1,0 +1,392 @@
+﻿A tank holds 4.2 liters of juice. How many milliliters does it contain?
+A. 420 mL
+B. 4,200 mL
+C. 42,000 mL
+D. 420,000 mL
+ANSWER: B
+FEEDBACK: To convert liters to milliliters, use 1 L = 1,000 mL.
+4.2L×1,000=4,2004.2 L \times 1,000 = 4,2004.2L×1,000=4,200 mL.
+Thus, the correct answer is 4,200 mL.
+
+Eight classmates order a large sandwich. Three of them eat 3/8 of it together. The rest share the remaining sandwich equally. What fraction of the sandwich does each of the other five classmates receive?
+A. 1/10
+B. 5/8
+C. 1/5
+D. 3/10
+Answer: D
+Feedback:Total sandwich = 1 Portion eaten by three classmates: 3/83/83/8
+Remaining sandwich:
+1−3/8=5/81 - 3/8 = 5/81−3/8=5/8
+The remaining five classmates divide 5/8 equally:
+(5/8)÷5=5/40=1/8(5/8) \div 5 = 5/40 = 1/8(5/8)÷5=5/40=1/8.
+Thus, each of the five classmates gets 1/8 of the sandwich.
+
+Emma has $150. She spends 60% on shopping. She invests the remaining amount and earns a 30% profit. How much money does she have now?
+A. $42.00
+B. $78.00
+C. $84.50
+D. $90.00
+ANSWER: D
+FEEDBACK: First, find how much Emma spends:
+60%×150=0.60×150=9060\% \times 150 = 0.60 \times 150 = 9060%×150=0.60×150=90.
+Remaining money:
+150−90=60150 - 90 = 60150−90=60.
+Profit earned from investment:
+30%×60=0.30×60=1830\% \times 60 = 0.30 \times 60 = 1830%×60=0.30×60=18.
+Total money now:
+60+18=7860 + 18 = 7860+18=78.
+Thus, Emma has $78.00.
+
+The length of a rectangle is 3 units greater than its width. Which expression would correctly represent the perimeter of the rectangle?
+A. 2W + 2(W + 3)
+B. 2W + 3
+C. 2(W + 3)
+D. 2(W + W + 3)
+ANSWER: A
+FEEDBACK:The perimeter of a rectangle is given by P = 2(length + width). Since the length is W + 3, we substitute:
+P = 2(W + 3 + W) = 2W + 2(W + 3).
+Thus, the correct expression is 2W + 2(W + 3).
+
+A homeowner has hired two people to mow his lawn. If person A can mow the lawn in 2 hours and person B in 3 hours, how long would it take for both to mow together?
+A. 1.8 hours
+B. 2.5 hours
+C. 1.2 hours
+D. 3.0 hours
+ANSWER: C
+FEEDBACK:Work done per hour by A = 1/2 Work done per hour by B = 1/3
+Total work per hour = (1/2 + 1/3) = 3/6 + 2/6 = 5/6
+Time required = 1 ÷ (5/6) = 6/5 = 1.2 hours.
+
+A recipe calls for 2.5 teaspoons of vanilla. If 1 teaspoon ≈ 4.93 mL, what is the amount in mL?
+A. 14.79 mL
+B. 9.86 mL
+C. 12.325 mL
+D. 11.15 mL
+ANSWER: C
+FEEDBACK:
+To convert teaspoons to mL, multiply by 4.93:
+2.5 × 4.93 = 12.325 mL.
+Thus, the correct answer is 12.325 mL.
+
+Which of the following is the approximate metric equivalent of 7 inches?
+A. 19.1 cm
+B. 15.3 cm
+C. 10.2 cm
+D. 17.8 cm
+ANSWER: D
+FEEDBACK: To convert inches to cm, use 1 inch = 2.54 cm: 7 × 2.54 = 17.78 cm.
+Thus, the best approximation is 17.8 cm.
+
+Which country had the greatest change in healthcare spending per capita from 2013 to 2015?
+A. Eritrea
+B. Tanzania
+C. Kenya
+D. Sudan
+ANSWER: A
+FEEDBACK: Based on data from 2013 to 2015, Eritrea showed the largest percentage change in healthcare spending per capita.
+
+How many students are enrolled in the respiratory care program? (Total students = 800, percentage = 19%)
+A. 142
+B. 152
+C. 162
+D. 172
+ANSWER: B
+FEEDBACK:To find the number of students: 800 × 19% = 800 × 0.19 = 152.
+Thus, the correct answer is 152 students.
+
+What is 31% of 426?
+A. 135.26
+B. 132.06
+C. 129.46
+D. 140.76
+ANSWER: B
+FEEDBACK:
+To find 31% of 426:
+426 × 0.31 = 132.06.
+Thus, the correct answer is 132.06.
+
+Elevation and temperature are negatively correlated. Which statement is true?
+A. As elevation increases, temperature increases.
+B. As elevation decreases, temperature decreases.
+C. As elevation increases, temperature decreases.
+D. Elevation and temperature have no correlation.
+ANSWER: C
+FEEDBACK:A negative correlation means that when one variable increases, the other decreases. Since temperature drops with higher elevation, the correct statement is "As elevation increases, temperature decreases."
+
+The table shows the literacy rates of five African countries in 2020 and 2023. Based on this information, which country had the greatest percentage increase in literacy rate?
+A. Burundi
+B. Zambia
+C. Ethiopia
+D. Uganda
+ANSWER: C
+FEEDBACK:To determine the greatest percentage increase, subtract the literacy rate in 2020 from the literacy rate in 2023 for each country and compare.
+For example, if Ethiopia’s literacy rate increased from 55% to 65%, the increase is 10%, which might be the highest among the listed countries.
+
+A university has 1,200 students enrolled in four science programs. The pie chart shows that 22% of students are in the Biology program. How many students are enrolled in Biology?
+A. 144
+B. 264
+C. 312
+D. 360
+ANSWER: B
+FEEDBACK:To find the number of students in Biology:
+1,200 × 22% = 1,200 × 0.22 = 264 students.
+Thus, the correct answer is 264 students.
+
+What is 45% of 560?
+A. 240
+B. 252
+C. 270
+D. 280
+ANSWER: B
+FEEDBACK: Convert 45% to a decimal: 45% = 0.45
+Then multiply by 560: 0.45 × 560 = 252
+Thus, the correct answer is 252.
+
+The relationship between pressure and volume of a gas is inversely proportional. Which statement best describes this relationship?
+A. As pressure increases, volume increases.
+B. As pressure increases, volume decreases.
+C. As volume increases, pressure remains the same.
+D. Pressure and volume are not related.
+ANSWER: B
+FEEDBACK: In an inverse relationship, when one variable increases, the other decreases.Since pressure and volume are inversely proportional, as pressure increases, volume decreases.
+
+Which of the following is the median of this data set?
+7, -1, 4, 10, 3
+A. 4
+B. 3
+C. 7
+D. 5
+ANSWER: A
+FEEDBACK:Arrange the numbers in ascending order: -1, 3, 4, 7, 10
+The median is the middle number, which is 4.
+
+A family buys a new TV for $720, which is $80 more than three times what their neighbor paid for a used TV. How much did the neighbor pay?
+A. $200
+ B. $240
+C. $220
+D. $280
+ANSWER: C
+FEEDBACK: Let x be the amount the neighbor paid.The equation is:3x + 80 = 720
+
+Solving for x:
+3x = 640
+x = 640 ÷ 3 = 220
+Thus, the neighbor paid $220.
+
+The cost of a product is directly proportional to its weight. If a 5 kg bag of rice costs $18, what is the cost of an 8 kg bag?
+A. $28.80
+B. $25.00
+C. $30.00
+D. $32.00
+ANSWER: A
+FEEDBACK:Since the cost is directly proportional to the weight, we use a proportion:
+(Cost per kg) = 18 ÷ 5 = 3.6
+For 8 kg: 8 × 3.6 = 28.80
+Thus, the correct answer is $28.80.
+
+A garden is 12 meters long and 9 meters wide. What is its area in hectares?
+A. 0.108 hectares
+B. 1.08 hectares
+C. 10.8 hectares
+D. 0.012 hectares
+ANSWER: A
+FEEDBACK:Area of a rectangle = length × width 12 × 9 = 108 m²
+Convert to hectares:108 ÷ 10,000 = 0.108 hectares
+
+A jacket is on sale for 40% off its original price. A customer has a 10% coupon for additional savings. If the customer pays $54 for the jacket, what was the original price?
+A. $75
+B. $80
+C. $90
+D. $100
+ANSWER: C
+FEEDBACK:Let the original price be P.Sale price after 40% discount: 0.6P
+Additional 10% off: 0.9 × 0.6P = 0.54P
+Since the customer paid $54:
+0.54P = 54
+P = 54 ÷ 0.54 = 100
+
+A candy machine contains red, green, yellow, and blue candies. If 15% are red, 20% are green, 25% are yellow, and the rest are blue, how many more blue candies are there than red candies in a machine of 200 candies?
+A. 40
+B. 30
+C. 50
+D. 60
+ANSWER: A
+FEEDBACK:Total blue candies = 100% - (15% + 20% + 25%) = 40%
+Number of blue candies = 40% × 200 = 80
+Number of red candies = 15% × 200 = 30
+Difference = 80 - 30 = 40
+
+What is the independent variable in the equation below?
+
+g(x)=5x+12g(x) = 5x + 12g(x)=5x+12
+A. g
+B. 12
+C. x
+D. 5
+ANSWER: C
+FEEDBACK:The independent variable is the one that is changed to determine the value of the function.Since x determines g(x), the independent variable is x.
+
+What is the least common denominator of these fractions?
+34,56,78\frac{3}{4}, \frac{5}{6}, \frac{7}{8}43​,65​,87​
+A. 12
+B. 24
+C. 48
+D. 16
+ANSWER: C
+FEEDBACK:Find the least common multiple (LCM) of 4, 6, and 8:
+Prime factors:
+* 4 = 2²
+* 6 = 2 × 3
+* 8 = 2³
+LCM = 2³ × 3 = 48
+
+A storage unit measures 15 ft × 10 ft × 8 ft. How many whole boxes of size 3 ft × 2 ft × 2 ft can fit inside?
+A. 150
+B. 100
+C. 200
+D. 120
+ANSWER: B
+FEEDBACK: Volume of storage unit: 15 × 10 × 8 = 1,200 ft³
+Volume of one box:
+3 × 2 × 2 = 12 ft³
+Number of boxes:
+1,200 ÷ 12 = 100 boxes
+
+What is the value of 6+2×(3+4)÷26 + 2 \times (3 + 4) \div 26+2×(3+4)÷2?
+A. 10
+B. 13
+C. 14
+D. 15
+ANSWER: C
+FEEDBACK: Using the order of operations (PEMDAS/BODMAS), we first solve inside the parentheses:
+3+4=73 + 4 = 73+4=7.
+Then, multiplication and division from left to right:
+2×7=142 \times 7 = 142×7=14,
+14÷2=714 \div 2 = 714÷2=7.
+Finally, addition:
+6+7=146 + 7 = 146+7=14.
+Thus, the correct answer is 14.
+
+Which type of graph is best for comparing categories of data?
+A. Line graph
+B. Pie chart
+C. Bar graph
+D. Histogram
+ANSWER: C
+FEEDBACK: A bar graph is the best choice for comparing different categories, as it visually represents data with rectangular bars. A line graph is best for trends over time, a pie chart is good for showing proportions, and a histogram represents frequency distributions.
+(DIAGRAM)
+
+Which is the greatest number?
+A. 34\frac{3}{4}43​
+B. 0.65
+C. 70%
+D. 58\frac{5}{8}85​
+ANSWER: A
+FEEDBACK: Converting all numbers to decimals:
+34=0.75\frac{3}{4} = 0.7543​=0.75, 0.65 stays as is, 70% = 0.70, and 58=0.625\frac{5}{8} = 0.62585​=0.625.
+Since 0.75 is the largest, the correct answer is 34\frac{3}{4}43​.
+
+What does it mean if a data set is bimodal?
+A. It has two different means.
+B. It has two peaks in its distribution.
+C. It has two medians.
+D. It has only two data points.
+ANSWER: B
+FEEDBACK: A bimodal distribution occurs when there are two modes (peaks) in a data set. This means the data is clustered around two different values rather than just one.(DIAGRAM)
+
+A teacher asked students which days they wake up after 8 a.m. Which graph best represents this data?
+A. Histogram
+B. Pie chart
+C. Bar graph
+D. Scatter plot
+ANSWER: C
+FEEDBACK:(DIAGRAM)
+
+A bar graph is the best choice for displaying categorical data, like days of the week.
+* Histograms are for continuous data.
+* Pie charts show proportions.
+* Scatter plots display relationships between two numerical variables.
+Thus, a bar graph is the correct choice.
+
+Which of the following values is the greatest?
+A. 4.25
+B. 103\frac{10}{3}310​
+C. 4.4
+D. 92\frac{9}{2}29​
+ANSWER: D
+FEEDBACK: Converting all values to decimals:
+   * 103=3.3333...\frac{10}{3} = 3.3333...310​=3.3333...
+   * 92=4.5\frac{9}{2} = 4.529​=4.5
+   * 4.25 stays as is
+   * 4.4 stays as is
+Since 4.5 is the largest, the correct answer is 92\frac{9}{2}29​.
+(DIAGRAM)
+  
+
+Which of the following is the best description for the data set below?
+1,1,2,2,2,2,3,3,7,7,8,8,8,8,9,91, 1, 2, 2, 2, 2, 3, 3, 7, 7, 8, 8, 8, 8, 9, 91,1,2,2,2,2,3,3,7,7,8,8,8,8,9,9
+A. Uniform
+B. Right-skewed
+C. Bimodal
+D. Left-skewed
+ANSWER: C
+FEEDBACK: The mode (most frequent value) in this dataset is 2 and 8, meaning it has two peaks.
+      * A bimodal distribution has two modes, so the correct answer is C.
+
+In a study of baby weights over time, what type of variable is the baby’s weight?
+A. Independent
+B. Control
+C. Dependent
+D. Constant
+ANSWER: C
+FEEDBACK:
+      * The dependent variable is what we measure.
+      * Since weight changes over time, it depends on time, making it the dependent variable.
+      * The independent variable here is time.
+
+Which of the following is the best estimate of a doorway’s width?
+A. 0.5 m
+B. 1.0 m
+C. 10.0 m
+D. 3.0 m
+ANSWER: B
+FEEDBACK: Standard interior doors are typically 0.7–0.9 meters wide, so 1.0 meters is 
+A vehicle travels 386.4 miles on 14 gallons of gas. What is the constant proportionality (miles per gallon)?
+ A. 372.4
+B. 13.8
+C. 27.6
+D. 5,409.6
+ANSWER: C
+FEEDBACK:
+Using the formula:Miles per gallon=Total milesTotal gallons=386.414=27.6\text{Miles per gallon} = \frac{\text{Total miles}}{\text{Total gallons}} = \frac{386.4}{14} = 27.6Miles per gallon=Total gallonsTotal miles​=14386.4​=27.6
+Thus, the correct answer is 27.6.
+
+A friend has a yogurt-to-topping ratio of 4:3. If they have 4.5 oz of toppings, how much yogurt do they have?
+A. 6 oz
+B. 5.5 oz
+C. 3 oz
+D. 3.5 oz
+ANSWER: A
+FEEDBACK:Setting up the proportion:
+YogurtToppings=43\frac{\text{Yogurt}}{\text{Toppings}} = \frac{4}{3}ToppingsYogurt​=34​
+Solving for yogurt:
+43=x4.5⇒x=4×4.53=6\frac{4}{3} = \frac{x}{4.5} \Rightarrow x = \frac{4 \times 4.5}{3} = 634​=4.5x​⇒x=34×4.5​=6
+Thus, the correct answer is 6 oz.
+
+If D=2RD = 2RD=2R, what does this equation represent?
+A. DDD is twice as much as RRR.
+B. RRR is twice as much as DDD.
+C. RRR is two more than DDD.
+D. DDD is two more than RRR.
+ANSWER: A
+FEEDBACK:The equation D=2RD = 2RD=2R means that distance is always twice the speed. This is a direct proportionality, meaning D is two times R.
+
+What is the decimal form of 87.5%?
+A. 875
+B. 8,750
+C. 0.875
+D. 8.75
+ANSWER: C
+FEEDBACK:To convert a percentage to decimal:
+87.5%=87.5100=0.87587.5\% = \frac{87.5}{100} = 0.87587.5%=10087.5​=0.875
+Thus, the correct answer is 0.875.
