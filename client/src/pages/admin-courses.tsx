@@ -9,7 +9,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest, queryClient } from "@/lib/queryClient";
@@ -53,10 +53,7 @@ export default function AdminCourses() {
         modules: data.modules || [],
         features: data.features || [],
       };
-      return await apiRequest("/api/admin/courses", {
-        method: "POST",
-        body: JSON.stringify(courseData),
-      });
+      return await apiRequest("POST", "/api/admin/courses", courseData);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/courses"] });
@@ -77,10 +74,7 @@ export default function AdminCourses() {
 
   const updateCourseMutation = useMutation({
     mutationFn: async ({ id, data }: { id: number; data: Partial<CourseFormData> }) => {
-      return await apiRequest(`/api/admin/courses/${id}`, {
-        method: "PUT",
-        body: JSON.stringify(data),
-      });
+      return await apiRequest("PUT", `/api/admin/courses/${id}`, data);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/courses"] });
@@ -101,9 +95,7 @@ export default function AdminCourses() {
 
   const deleteCourseMutation = useMutation({
     mutationFn: async (id: number) => {
-      return await apiRequest(`/api/admin/courses/${id}`, {
-        method: "DELETE",
-      });
+      return await apiRequest("DELETE", `/api/admin/courses/${id}`);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/courses"] });
@@ -217,6 +209,9 @@ export default function AdminCourses() {
               <DialogTitle>
                 {editingCourse ? "Edit Course" : "Create New Course"}
               </DialogTitle>
+              <DialogDescription>
+                {editingCourse ? "Update course information and settings." : "Add a new course to the platform with all required details."}
+              </DialogDescription>
             </DialogHeader>
             
             <Form {...form}>

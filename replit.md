@@ -92,6 +92,11 @@ DATABASE_URL=postgresql://...
 
 ## Recent Changes
 ```
+- July 7, 2025: Fixed critical API request parameter errors and accessibility warnings
+  * Fixed apiRequest function calls with incorrect parameter order causing fetch errors
+  * Added missing DialogDescription components to resolve accessibility warnings
+  * Corrected all API calls in admin courses, admin quizzes, and other components
+  * Application now functions without runtime errors
 - July 7, 2025: Complete authentication system with persistent login + Study Plans + Email Communication
   * User Registration & Login:
     - Manual authentication system with email/password

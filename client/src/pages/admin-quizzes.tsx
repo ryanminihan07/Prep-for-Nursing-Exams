@@ -9,7 +9,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest, queryClient } from "@/lib/queryClient";
@@ -61,10 +61,7 @@ export default function AdminQuizzes() {
         questions: parsedQuestions,
       };
 
-      return await apiRequest("/api/admin/quizzes", {
-        method: "POST",
-        body: JSON.stringify(quizData),
-      });
+      return await apiRequest("POST", "/api/admin/quizzes", quizData);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/admin/quizzes"] });
@@ -95,10 +92,7 @@ export default function AdminQuizzes() {
         }
       }
 
-      return await apiRequest(`/api/admin/quizzes/${id}`, {
-        method: "PUT",
-        body: JSON.stringify(processedData),
-      });
+      return await apiRequest("PUT", `/api/admin/quizzes/${id}`, processedData);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/admin/quizzes"] });
@@ -120,9 +114,7 @@ export default function AdminQuizzes() {
 
   const deleteQuizMutation = useMutation({
     mutationFn: async (id: number) => {
-      return await apiRequest(`/api/admin/quizzes/${id}`, {
-        method: "DELETE",
-      });
+      return await apiRequest("DELETE", `/api/admin/quizzes/${id}`);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/admin/quizzes"] });
@@ -251,6 +243,9 @@ export default function AdminQuizzes() {
               <DialogTitle>
                 {editingQuiz ? "Edit Quiz" : "Create New Quiz"}
               </DialogTitle>
+              <DialogDescription>
+                {editingQuiz ? "Update quiz information and questions." : "Create a new practice quiz with questions and settings."}
+              </DialogDescription>
             </DialogHeader>
             
             <Form {...form}>
