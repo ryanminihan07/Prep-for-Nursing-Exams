@@ -39,6 +39,11 @@ import Register from "@/pages/register";
 import CheckoutSummary from "@/pages/checkout-summary";
 import PracticeQuestions from "@/pages/practice-questions";
 import PracticeTopics from "@/pages/practice-topics";
+import AdminNav from "@/components/admin-nav";
+import AdminQuestions from "@/pages/admin-questions";
+import AdminUpload from "@/pages/admin-upload";
+import AdminUsers from "@/pages/admin-users";
+import AdminAnalytics from "@/pages/admin-analytics";
 
 function Router() {
   // Track page views when routes change
@@ -59,6 +64,11 @@ function Router() {
           <Route path="/admin" component={Admin} />
           <Route path="/admin/courses" component={AdminCourses} />
           <Route path="/admin/quizzes" component={AdminQuizzes} />
+          <Route path="/admin/questions" component={AdminQuestions} />
+          <Route path="/admin/upload" component={AdminUpload} />
+          <Route path="/admin/users" component={AdminUsers} />
+          <Route path="/admin/analytics" component={AdminAnalytics} />
+          <Route path="/admin/enrollments" component={AdminUsers} />
           <Route path="/about" component={About} />
           <Route path="/contact" component={Contact} />
           <Route path="/teas-test-prep" component={TeasTestPrep} />
@@ -103,6 +113,7 @@ function App() {
       <TooltipProvider>
         <Toaster />
         <Router />
+        <AdminNav />
       </TooltipProvider>
     </QueryClientProvider>
   );
