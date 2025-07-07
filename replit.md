@@ -92,6 +92,12 @@ DATABASE_URL=postgresql://...
 
 ## Recent Changes
 ```
+- July 7, 2025: Successfully populated admin Course Management panel with website courses
+  * Added complete admin course creation API endpoint (/api/admin/courses)
+  * Created comprehensive course data matching website offerings (TEAS, NCLEX-RN, NCLEX-PN, HESI A2, Nursing Fundamentals)
+  * Successfully populated database with 5 professional courses including all required instructor details
+  * Fixed course schema validation to include all required fields (instructorTitle, instructorBio, instructorImage)
+  * Admin Course Management panel now displays all available courses with edit/delete functionality
 - July 7, 2025: Fixed critical API request parameter errors and accessibility warnings
   * Fixed apiRequest function calls with incorrect parameter order causing fetch errors
   * Added missing DialogDescription components to resolve accessibility warnings
