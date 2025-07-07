@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useLocation, useParams } from "wouter";
+import { useLocation } from "wouter";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -18,9 +18,14 @@ interface QuestionWithProgress extends Question {
   showExplanation?: boolean;
 }
 
-export default function PracticeQuestions() {
-  const [, params] = useParams();
-  const topicId = params.topicId || 'ati-teas-7-mathematics';
+interface PracticeQuestionsProps {
+  params: {
+    topicId: string;
+  };
+}
+
+export default function PracticeQuestions({ params }: PracticeQuestionsProps) {
+  const topicId = params?.topicId || 'ati-teas-7-mathematics';
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [questionsWithProgress, setQuestionsWithProgress] = useState<QuestionWithProgress[]>([]);
   const { toast } = useToast();
