@@ -410,7 +410,7 @@ export default function Home() {
               </CardHeader>
               <CardContent className="text-center">
                 <div className="mb-6">
-                  <span className="text-4xl font-bold text-brand-navy">$1</span>
+                  <span className="text-4xl font-bold text-brand-navy">$0.1</span>
                   <span className="text-gray-500 line-through ml-2">$129</span>
                 </div>
                 <p className="text-gray-600 mb-6">Most popular choice for comprehensive prep</p>
