@@ -251,7 +251,6 @@ export default function Home() {
           <div className="w-96 h-96 bg-brand-blue rounded-full blur-3xl"></div>
         </div>
       </section>
-
       {/* Stats Section */}
       <section className="py-16 bg-brand-gray">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -266,7 +265,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* Features Section */}
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -292,7 +290,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* Featured Courses */}
       {featuredCourses.length > 0 && (
         <section className="py-20 bg-brand-gray">
@@ -323,7 +320,6 @@ export default function Home() {
           </div>
         </section>
       )}
-
       {/* Testimonials Section */}
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -364,7 +360,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* Pricing Section */}
       <section className="py-20 bg-brand-gray">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -415,7 +410,7 @@ export default function Home() {
               </CardHeader>
               <CardContent className="text-center">
                 <div className="mb-6">
-                  <span className="text-4xl font-bold text-brand-navy">$79</span>
+                  <span className="text-4xl font-bold text-brand-navy">$1</span>
                   <span className="text-gray-500 line-through ml-2">$129</span>
                 </div>
                 <p className="text-gray-600 mb-6">Most popular choice for comprehensive prep</p>
@@ -459,7 +454,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* CTA Section */}
       <section className="py-20 bg-gradient-to-r from-brand-blue to-brand-teal">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
