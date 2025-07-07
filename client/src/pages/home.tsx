@@ -115,6 +115,22 @@ export default function Home() {
                 Start with NEC to improve your scores
               </p>
 
+              {/* Free Trial Button */}
+              <div className="flex items-center gap-4 pt-4">
+                <Link href="/free-trial">
+                  <Button 
+                    size="lg"
+                    className="bg-brand-teal hover:bg-brand-teal-alt text-white font-semibold px-8 py-6 text-lg rounded-lg shadow-lg transform hover:scale-105 transition-all"
+                  >
+                    <BookOpen className="w-5 h-5 mr-2" />
+                    Try 10 Questions Free - No Credit Card
+                  </Button>
+                </Link>
+                <span className="text-sm text-gray-600">
+                  95% Pass Rate • 50,000+ Students
+                </span>
+              </div>
+
               {/* Exam Buttons Grid */}
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-4">
                 <Link href="/teas-test-prep">

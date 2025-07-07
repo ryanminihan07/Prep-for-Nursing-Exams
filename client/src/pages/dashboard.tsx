@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import ProgressBar from "@/components/progress-bar";
-import { BookOpen, Clock, TrendingUp, Award, Flame, Calendar } from "lucide-react";
+import { BookOpen, Clock, TrendingUp, Award, Flame, Calendar, ChevronRight, BarChart3, Target } from "lucide-react";
 import type { Course, Enrollment, QuizAttempt } from "@shared/schema";
 
 interface DashboardStats {
@@ -112,29 +112,101 @@ export default function Dashboard() {
           </Card>
         </div>
 
+        {/* Quick Actions */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+          <Link href="/performance">
+            <Card className="hover:shadow-lg transition-shadow cursor-pointer border-gray-200">
+              <CardHeader>
+                <div className="flex items-center justify-between">
+                  <CardTitle className="text-lg text-brand-navy">Performance Analytics</CardTitle>
+                  <BarChart3 className="h-5 w-5 text-brand-blue" />
+                </div>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-gray-600 mb-3">View detailed insights into your progress</p>
+                <Button className="w-full bg-brand-blue hover:bg-brand-blue-alt text-white">
+                  View Analytics
+                  <ChevronRight className="h-4 w-4 ml-2" />
+                </Button>
+              </CardContent>
+            </Card>
+          </Link>
+
+          <Link href="/practice-topics">
+            <Card className="hover:shadow-lg transition-shadow cursor-pointer border-gray-200">
+              <CardHeader>
+                <div className="flex items-center justify-between">
+                  <CardTitle className="text-lg text-brand-navy">Practice Questions</CardTitle>
+                  <Target className="h-5 w-5 text-brand-teal" />
+                </div>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-gray-600 mb-3">Access thousands of practice questions</p>
+                <Button className="w-full bg-brand-teal hover:bg-brand-teal-alt text-white">
+                  Start Practicing
+                  <ChevronRight className="h-4 w-4 ml-2" />
+                </Button>
+              </CardContent>
+            </Card>
+          </Link>
+
+          <Link href="/courses">
+            <Card className="hover:shadow-lg transition-shadow cursor-pointer border-gray-200">
+              <CardHeader>
+                <div className="flex items-center justify-between">
+                  <CardTitle className="text-lg text-brand-navy">Study Plans</CardTitle>
+                  <Calendar className="h-5 w-5 text-brand-coral" />
+                </div>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-gray-600 mb-3">Create custom study schedules</p>
+                <Button className="w-full bg-brand-coral hover:bg-brand-coral-alt text-white">
+                  Coming Soon
+                  <ChevronRight className="h-4 w-4 ml-2" />
+                </Button>
+              </CardContent>
+            </Card>
+          </Link>
+        </div>
+
         {/* Practice Questions Section */}
         <div className="mb-8">
-          <Card className="bg-slate-800 border-slate-700">
+          <Card className="bg-brand-gray border-gray-200 shadow-lg">
             <CardHeader>
-              <CardTitle className="text-2xl text-white">Practice Questions</CardTitle>
+              <CardTitle className="text-2xl text-brand-navy">Practice Questions</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="grid md:grid-cols-3 gap-4">
                 <Link href="/practice-topics" className="block">
-                  <Card className="bg-slate-700 border-slate-600 hover:border-teal-500 transition-colors cursor-pointer">
+                  <Card className="bg-white border-gray-200 hover:border-brand-teal transition-colors cursor-pointer shadow-md">
                     <CardHeader>
-                      <CardTitle className="text-lg text-white">ATI TEAS 7 Mathematics</CardTitle>
+                      <CardTitle className="text-lg text-brand-navy">ATI TEAS 7 Mathematics</CardTitle>
                     </CardHeader>
                     <CardContent>
-                      <p className="text-gray-400 text-sm mb-2">10 comprehensive practice tests covering all math concepts</p>
-                      <Button className="w-full bg-teal-600 hover:bg-teal-700">
+                      <p className="text-gray-600 text-sm mb-2">10 comprehensive practice tests covering all math concepts</p>
+                      <Button className="w-full bg-brand-teal hover:bg-brand-teal-alt text-white">
                         View Practice Tests
                       </Button>
                     </CardContent>
                   </Card>
                 </Link>
+                
+                <Link href="/free-trial" className="block">
+                  <Card className="bg-white border-gray-200 hover:border-brand-coral transition-colors cursor-pointer shadow-md">
+                    <CardHeader>
+                      <CardTitle className="text-lg text-brand-navy">Free Trial Questions</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <p className="text-gray-600 text-sm mb-2">Try 10 sample questions - No credit card required</p>
+                      <Button className="w-full bg-brand-coral hover:bg-brand-coral-alt text-white">
+                        Start Free Trial
+                      </Button>
+                    </CardContent>
+                  </Card>
+                </Link>
+                
                 {/* Placeholder for more topics */}
-                <Card className="bg-slate-700 border-slate-600 opacity-50">
+                <Card className="bg-gray-100 border-gray-200">
                   <CardHeader>
                     <CardTitle className="text-lg text-gray-500">More Topics Coming Soon</CardTitle>
                   </CardHeader>

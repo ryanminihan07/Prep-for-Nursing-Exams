@@ -39,6 +39,9 @@ import Register from "@/pages/register";
 import CheckoutSummary from "@/pages/checkout-summary";
 import PracticeQuestions from "@/pages/practice-questions";
 import PracticeTopics from "@/pages/practice-topics";
+import FreeTrial from "@/pages/free-trial";
+import PracticeFreeTrial from "@/pages/practice-free-trial";
+import PerformanceTracking from "@/pages/performance-tracking";
 import AdminNav from "@/components/admin-nav";
 import AdminQuestions from "@/pages/admin-questions";
 import AdminUpload from "@/pages/admin-upload";
@@ -63,6 +66,9 @@ function Router() {
           <Route path="/quiz/:id" component={Quiz} />
           <Route path="/practice-topics" component={PracticeTopics} />
           <Route path="/practice/:topicId" component={PracticeQuestions} />
+          <Route path="/free-trial" component={FreeTrial} />
+          <Route path="/practice-free-trial" component={PracticeFreeTrial} />
+          <Route path="/performance" component={PerformanceTracking} />
           <Route path="/admin" component={Admin} />
           <Route path="/admin/courses" component={AdminCourses} />
           <Route path="/admin/quizzes" component={AdminQuizzes} />

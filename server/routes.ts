@@ -2,6 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import IntaSend from "intasend-node";
 import { storage } from "./storage";
+import { freeTrialStorage } from "./freeTrialStorage";
 import { setupAuth, isAuthenticated } from "./replitAuth";
 
 import { insertCourseSchema, insertQuizSchema, insertEnrollmentSchema, insertQuizAttemptSchema } from "@shared/schema";
@@ -376,6 +377,60 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
 
 
+
+  // Free Trial routes
+  app.post('/api/free-trial', async (req, res) => {
+    try {
+      const { email, name, examInterest } = req.body;
+      
+      // Check if email already used
+      const existing = await freeTrialStorage.getFreeTrialAccess(email);
+      if (existing) {
+        return res.status(400).json({ message: "This email has already been used for free trial" });
+      }
+      
+      // Create free trial access
+      const access = await freeTrialStorage.createFreeTrialAccess({
+        email,
+        name,
+        examInterest,
+        questionsViewed: 0,
+        convertedToUser: false
+      });
+      
+      res.json({ success: true, access });
+    } catch (error) {
+      console.error("Free trial creation error:", error);
+      res.status(500).json({ message: "Failed to start free trial" });
+    }
+  });
+  
+  app.get('/api/free-trial/questions', async (req, res) => {
+    try {
+      // Get a sample of 10 questions from different categories
+      const questions = await freeTrialStorage.getFreeSampleQuestions();
+      res.json(questions);
+    } catch (error) {
+      console.error("Error fetching free trial questions:", error);
+      res.status(500).json({ message: "Failed to load questions" });
+    }
+  });
+  
+  app.post('/api/free-trial/progress', async (req, res) => {
+    try {
+      const { email, questionId, answer, isCorrect } = req.body;
+      
+      // Update questions viewed count
+      await freeTrialStorage.updateFreeTrialAccess(email, {
+        questionsViewed: req.body.questionsViewed || 1
+      });
+      
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error tracking progress:", error);
+      res.status(500).json({ message: "Failed to track progress" });
+    }
+  });
 
   // Questions endpoints
   // Get questions by topic (temporarily bypass auth for testing)

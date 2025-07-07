@@ -78,6 +78,16 @@ export default function HeaderNaxlex() {
                   HESI A2
                 </span>
               </Link>
+
+              <Link href="/free-trial">
+                <span className={`font-medium transition-colors cursor-pointer ${
+                  isActive("/free-trial") 
+                    ? "text-yellow-400 border-b-2 border-yellow-400 pb-1" 
+                    : "text-white hover:text-yellow-400"
+                } bg-yellow-400/10 px-3 py-1 rounded-full`}>
+                  Free Trial
+                </span>
+              </Link>
             </div>
 
             {/* Right Side - Register & Login Buttons */}

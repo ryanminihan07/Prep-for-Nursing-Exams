@@ -92,6 +92,22 @@ DATABASE_URL=postgresql://...
 
 ## Recent Changes
 ```
+- July 7, 2025: Implementing missing features from competitor analysis
+  * Free Trial System:
+    - Created /free-trial page with email capture and exam interest selection
+    - Built practice experience with 10 sample questions
+    - Added prominent "Try 10 Questions Free" button on homepage
+    - Integrated free trial link in navigation header
+    - Created backend API routes for free trial access tracking
+  * Performance Tracking:
+    - Built comprehensive analytics dashboard at /performance
+    - Shows overall score, improvement trends, study time, accuracy rate
+    - Visual charts for weekly progress and category performance
+    - Identifies strengths and areas for improvement
+  * Started implementing additional features:
+    - Bookmark functionality for questions (in progress)
+    - Study plans and schedules (planned)
+    - Email communication system (planned)
 - July 7, 2025: Comprehensive color scheme and pricing standardization
   * Applied professional light theme across ALL pages replacing dark theme
   * Primary: Blue (#2C7BE5) - Trust, logic, intelligence

@@ -6,6 +6,18 @@ import {
   quizAttempts,
   questions,
   userQuestionProgress,
+  bookmarkedQuestions,
+  studyPlans,
+  studyPlanTasks,
+  examSimulations,
+  examAttempts,
+  studyMaterials,
+  emailPreferences,
+  emailLogs,
+  supportTickets,
+  supportMessages,
+  testimonials,
+  freeTrialAccess,
   type User,
   type UpsertUser,
   type Course,
@@ -20,6 +32,30 @@ import {
   type InsertQuestion,
   type UserQuestionProgress,
   type InsertUserQuestionProgress,
+  type BookmarkedQuestion,
+  type InsertBookmarkedQuestion,
+  type StudyPlan,
+  type InsertStudyPlan,
+  type StudyPlanTask,
+  type InsertStudyPlanTask,
+  type ExamSimulation,
+  type InsertExamSimulation,
+  type ExamAttempt,
+  type InsertExamAttempt,
+  type StudyMaterial,
+  type InsertStudyMaterial,
+  type EmailPreferences,
+  type InsertEmailPreferences,
+  type EmailLog,
+  type InsertEmailLog,
+  type SupportTicket,
+  type InsertSupportTicket,
+  type SupportMessage,
+  type InsertSupportMessage,
+  type Testimonial,
+  type InsertTestimonial,
+  type FreeTrialAccess,
+  type InsertFreeTrialAccess,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, and, sql } from "drizzle-orm";
@@ -66,6 +102,50 @@ export interface IStorage {
   getUserQuestionProgress(userId: string, questionId: number): Promise<UserQuestionProgress | undefined>;
   saveUserQuestionProgress(progress: InsertUserQuestionProgress): Promise<UserQuestionProgress>;
   getUserTopicProgress(userId: string, topicId: string): Promise<{ total: number; attempted: number; correct: number }>;
+  
+  // Bookmarks
+  getBookmarkedQuestions(userId: string): Promise<(BookmarkedQuestion & { question: Question })[]>;
+  toggleBookmark(userId: string, questionId: number, notes?: string): Promise<boolean>;
+  isQuestionBookmarked(userId: string, questionId: number): Promise<boolean>;
+  
+  // Study Plans
+  getStudyPlans(userId: string): Promise<StudyPlan[]>;
+  getActiveStudyPlan(userId: string): Promise<StudyPlan | undefined>;
+  createStudyPlan(plan: InsertStudyPlan): Promise<StudyPlan>;
+  getStudyPlanTasks(planId: number): Promise<StudyPlanTask[]>;
+  updateStudyPlanTask(taskId: number, progress: Partial<StudyPlanTask>): Promise<StudyPlanTask | undefined>;
+  
+  // Exam Simulations
+  getExamSimulations(examType: string): Promise<ExamSimulation[]>;
+  getExamSimulation(id: number): Promise<ExamSimulation | undefined>;
+  createExamAttempt(attempt: InsertExamAttempt): Promise<ExamAttempt>;
+  getExamAttempts(userId: string): Promise<(ExamAttempt & { simulation: ExamSimulation })[]>;
+  updateExamAttempt(id: number, data: Partial<ExamAttempt>): Promise<ExamAttempt | undefined>;
+  
+  // Study Materials
+  getStudyMaterials(topicId: string): Promise<StudyMaterial[]>;
+  getStudyMaterial(id: number): Promise<StudyMaterial | undefined>;
+  
+  // Email Preferences
+  getEmailPreferences(userId: string): Promise<EmailPreferences | undefined>;
+  updateEmailPreferences(userId: string, prefs: Partial<EmailPreferences>): Promise<EmailPreferences>;
+  createEmailLog(log: InsertEmailLog): Promise<EmailLog>;
+  
+  // Support
+  createSupportTicket(ticket: InsertSupportTicket): Promise<SupportTicket>;
+  getSupportTickets(userId: string): Promise<SupportTicket[]>;
+  getSupportTicket(id: number): Promise<SupportTicket | undefined>;
+  addSupportMessage(message: InsertSupportMessage): Promise<SupportMessage>;
+  getSupportMessages(ticketId: number): Promise<SupportMessage[]>;
+  
+  // Testimonials
+  getTestimonials(examType?: string): Promise<Testimonial[]>;
+  createTestimonial(testimonial: InsertTestimonial): Promise<Testimonial>;
+  
+  // Free Trial
+  createFreeTrialAccess(access: InsertFreeTrialAccess): Promise<FreeTrialAccess>;
+  getFreeTrialAccess(email: string): Promise<FreeTrialAccess | undefined>;
+  updateFreeTrialAccess(email: string, data: Partial<FreeTrialAccess>): Promise<FreeTrialAccess | undefined>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -174,8 +254,7 @@ export class DatabaseStorage implements IStorage {
     const [enrollment] = await db
       .select()
       .from(enrollments)
-      .where(eq(enrollments.userId, userId))
-      .where(eq(enrollments.courseId, courseId));
+      .where(and(eq(enrollments.userId, userId), eq(enrollments.courseId, courseId)));
     
     return enrollment;
   }
@@ -306,6 +385,155 @@ export class DatabaseStorage implements IStorage {
       attempted: userProgress.length,
       correct: userProgress.filter(p => p.isCorrect).length,
     };
+  }
+
+  // Free Trial implementation
+  async createFreeTrialAccess(access: InsertFreeTrialAccess): Promise<FreeTrialAccess> {
+    const [result] = await db.insert(freeTrialAccess).values(access).returning();
+    return result;
+  }
+
+  async getFreeTrialAccess(email: string): Promise<FreeTrialAccess | undefined> {
+    const [result] = await db.select().from(freeTrialAccess).where(eq(freeTrialAccess.email, email));
+    return result;
+  }
+
+  async updateFreeTrialAccess(email: string, data: Partial<FreeTrialAccess>): Promise<FreeTrialAccess | undefined> {
+    const [result] = await db.update(freeTrialAccess)
+      .set(data)
+      .where(eq(freeTrialAccess.email, email))
+      .returning();
+    return result;
+  }
+  
+  // Helper method to get sample questions for free trial
+  async getFreeSampleQuestions(): Promise<Question[]> {
+    // Get 10 random questions from various categories
+    const allQuestions = await db.select().from(questions);
+    
+    // Shuffle and take first 10
+    const shuffled = allQuestions.sort(() => 0.5 - Math.random());
+    return shuffled.slice(0, 10);
+  }
+
+  // Stub implementations for other methods (to fix LSP errors temporarily)
+  async getBookmarkedQuestions(userId: string): Promise<(BookmarkedQuestion & { question: Question })[]> {
+    return [];
+  }
+  
+  async toggleBookmark(userId: string, questionId: number, notes?: string): Promise<boolean> {
+    return false;
+  }
+  
+  async isQuestionBookmarked(userId: string, questionId: number): Promise<boolean> {
+    return false;
+  }
+  
+  async getStudyPlans(userId: string): Promise<StudyPlan[]> {
+    return [];
+  }
+  
+  async getActiveStudyPlan(userId: string): Promise<StudyPlan | undefined> {
+    return undefined;
+  }
+  
+  async createStudyPlan(plan: InsertStudyPlan): Promise<StudyPlan> {
+    const [result] = await db.insert(studyPlans).values(plan).returning();
+    return result;
+  }
+  
+  async getStudyPlanTasks(planId: number): Promise<StudyPlanTask[]> {
+    return [];
+  }
+  
+  async updateStudyPlanTask(taskId: number, progress: Partial<StudyPlanTask>): Promise<StudyPlanTask | undefined> {
+    return undefined;
+  }
+  
+  async getExamSimulations(examType: string): Promise<ExamSimulation[]> {
+    return [];
+  }
+  
+  async getExamSimulation(id: number): Promise<ExamSimulation | undefined> {
+    return undefined;
+  }
+  
+  async createExamAttempt(attempt: InsertExamAttempt): Promise<ExamAttempt> {
+    const [result] = await db.insert(examAttempts).values(attempt).returning();
+    return result;
+  }
+  
+  async getExamAttempts(userId: string): Promise<(ExamAttempt & { simulation: ExamSimulation })[]> {
+    return [];
+  }
+  
+  async updateExamAttempt(id: number, data: Partial<ExamAttempt>): Promise<ExamAttempt | undefined> {
+    return undefined;
+  }
+  
+  async getStudyMaterials(topicId: string): Promise<StudyMaterial[]> {
+    return [];
+  }
+  
+  async getStudyMaterial(id: number): Promise<StudyMaterial | undefined> {
+    return undefined;
+  }
+  
+  async getEmailPreferences(userId: string): Promise<EmailPreferences | undefined> {
+    return undefined;
+  }
+  
+  async updateEmailPreferences(userId: string, prefs: Partial<EmailPreferences>): Promise<EmailPreferences> {
+    const [existing] = await db.select().from(emailPreferences).where(eq(emailPreferences.userId, userId));
+    
+    if (existing) {
+      const [result] = await db.update(emailPreferences)
+        .set(prefs)
+        .where(eq(emailPreferences.userId, userId))
+        .returning();
+      return result;
+    } else {
+      const [result] = await db.insert(emailPreferences)
+        .values({ userId, ...prefs })
+        .returning();
+      return result;
+    }
+  }
+  
+  async createEmailLog(log: InsertEmailLog): Promise<EmailLog> {
+    const [result] = await db.insert(emailLogs).values(log).returning();
+    return result;
+  }
+  
+  async createSupportTicket(ticket: InsertSupportTicket): Promise<SupportTicket> {
+    const [result] = await db.insert(supportTickets).values(ticket).returning();
+    return result;
+  }
+  
+  async getSupportTickets(userId: string): Promise<SupportTicket[]> {
+    return [];
+  }
+  
+  async getSupportTicket(id: number): Promise<SupportTicket | undefined> {
+    return undefined;
+  }
+  
+  async addSupportMessage(message: InsertSupportMessage): Promise<SupportMessage> {
+    const [result] = await db.insert(supportMessages).values(message).returning();
+    return result;
+  }
+  
+  async getSupportMessages(ticketId: number): Promise<SupportMessage[]> {
+    return [];
+  }
+  
+  async getTestimonials(examType?: string): Promise<Testimonial[]> {
+    return [];
+  }
+  
+  async createTestimonial(testimonial: InsertTestimonial): Promise<Testimonial> {
+    const [result] = await db.insert(testimonials).values(testimonial).returning();
+    return result;
   }
 }
 

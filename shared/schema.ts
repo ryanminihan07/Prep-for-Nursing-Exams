@@ -100,6 +100,144 @@ export const userQuestionProgress = pgTable("user_question_progress", {
   isCorrect: boolean("is_correct"),
   viewedExplanation: boolean("viewed_explanation").default(false),
   attemptedAt: timestamp("attempted_at").defaultNow(),
+  timeSpent: integer("time_spent"), // in seconds
+});
+
+// Bookmarked questions for review
+export const bookmarkedQuestions = pgTable("bookmarked_questions", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").references(() => users.id),
+  questionId: integer("question_id").references(() => questions.id),
+  bookmarkedAt: timestamp("bookmarked_at").defaultNow(),
+  notes: text("notes"),
+});
+
+// Study plans
+export const studyPlans = pgTable("study_plans", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").references(() => users.id),
+  title: text("title").notNull(),
+  examType: text("exam_type").notNull(), // NCLEX, TEAS, HESI
+  duration: integer("duration").notNull(), // 7, 14, 30 days
+  startDate: timestamp("start_date").notNull(),
+  endDate: timestamp("end_date").notNull(),
+  createdAt: timestamp("created_at").defaultNow(),
+  isActive: boolean("is_active").default(true),
+});
+
+// Study plan tasks
+export const studyPlanTasks = pgTable("study_plan_tasks", {
+  id: serial("id").primaryKey(),
+  studyPlanId: integer("study_plan_id").references(() => studyPlans.id),
+  day: integer("day").notNull(),
+  topicId: text("topic_id").notNull(),
+  taskType: text("task_type").notNull(), // 'practice', 'review', 'exam'
+  targetQuestions: integer("target_questions").notNull(),
+  completedQuestions: integer("completed_questions").default(0),
+  isCompleted: boolean("is_completed").default(false),
+  completedAt: timestamp("completed_at"),
+});
+
+// Full exam simulations
+export const examSimulations = pgTable("exam_simulations", {
+  id: serial("id").primaryKey(),
+  title: text("title").notNull(),
+  examType: text("exam_type").notNull(),
+  questionIds: jsonb("question_ids").notNull(), // JSON array of question IDs
+  timeLimit: integer("time_limit").notNull(), // in minutes
+  passingScore: integer("passing_score").notNull(),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// User exam attempts
+export const examAttempts = pgTable("exam_attempts", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").references(() => users.id),
+  examSimulationId: integer("exam_simulation_id").references(() => examSimulations.id),
+  startedAt: timestamp("started_at").defaultNow(),
+  completedAt: timestamp("completed_at"),
+  score: integer("score"),
+  isPassed: boolean("is_passed"),
+  isTimed: boolean("is_timed").default(true),
+  answers: jsonb("answers"), // JSON object of questionId: answer
+});
+
+// Study guides/materials
+export const studyMaterials = pgTable("study_materials", {
+  id: serial("id").primaryKey(),
+  title: text("title").notNull(),
+  topicId: text("topic_id").notNull(),
+  content: text("content").notNull(),
+  fileUrl: text("file_url"), // For downloadable PDFs
+  type: text("type").notNull(), // 'guide', 'notes', 'cheatsheet'
+  examType: text("exam_type").notNull(),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// Email preferences and logs
+export const emailPreferences = pgTable("email_preferences", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").references(() => users.id),
+  weeklyProgress: boolean("weekly_progress").default(true),
+  quizSummaries: boolean("quiz_summaries").default(true),
+  studyReminders: boolean("study_reminders").default(true),
+  marketingEmails: boolean("marketing_emails").default(false),
+});
+
+export const emailLogs = pgTable("email_logs", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").references(() => users.id),
+  emailType: text("email_type").notNull(),
+  subject: text("subject").notNull(),
+  sentAt: timestamp("sent_at").defaultNow(),
+  status: text("status").notNull(), // 'sent', 'failed', 'pending'
+});
+
+// Support tickets
+export const supportTickets = pgTable("support_tickets", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").references(() => users.id),
+  subject: text("subject").notNull(),
+  message: text("message").notNull(),
+  status: text("status").default("open"), // 'open', 'in_progress', 'closed'
+  priority: text("priority").default("normal"), // 'low', 'normal', 'high'
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// Support ticket messages
+export const supportMessages = pgTable("support_messages", {
+  id: serial("id").primaryKey(),
+  ticketId: integer("ticket_id").references(() => supportTickets.id),
+  userId: varchar("user_id").references(() => users.id), // null for system/admin messages
+  message: text("message").notNull(),
+  isAdminReply: boolean("is_admin_reply").default(false),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// Testimonials
+export const testimonials = pgTable("testimonials", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").references(() => users.id),
+  name: text("name").notNull(),
+  role: text("role").notNull(), // "NCLEX Student", "TEAS Passer", etc.
+  content: text("content").notNull(),
+  rating: integer("rating").notNull(), // 1-5
+  examType: text("exam_type").notNull(),
+  isApproved: boolean("is_approved").default(false),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// Free trial access tracking
+export const freeTrialAccess = pgTable("free_trial_access", {
+  id: serial("id").primaryKey(),
+  email: text("email").notNull().unique(),
+  name: text("name"),
+  examInterest: text("exam_interest"), // NCLEX, TEAS, HESI
+  accessedAt: timestamp("accessed_at").defaultNow(),
+  questionsViewed: integer("questions_viewed").default(0),
+  convertedToUser: boolean("converted_to_user").default(false),
 });
 
 // Insert schemas
@@ -133,6 +271,68 @@ export const insertUserQuestionProgressSchema = createInsertSchema(userQuestionP
   attemptedAt: true,
 });
 
+export const insertBookmarkedQuestionSchema = createInsertSchema(bookmarkedQuestions).omit({
+  id: true,
+  bookmarkedAt: true,
+});
+
+export const insertStudyPlanSchema = createInsertSchema(studyPlans).omit({
+  id: true,
+  createdAt: true,
+});
+
+export const insertStudyPlanTaskSchema = createInsertSchema(studyPlanTasks).omit({
+  id: true,
+  completedAt: true,
+});
+
+export const insertExamSimulationSchema = createInsertSchema(examSimulations).omit({
+  id: true,
+  createdAt: true,
+});
+
+export const insertExamAttemptSchema = createInsertSchema(examAttempts).omit({
+  id: true,
+  startedAt: true,
+  completedAt: true,
+});
+
+export const insertStudyMaterialSchema = createInsertSchema(studyMaterials).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export const insertEmailPreferencesSchema = createInsertSchema(emailPreferences).omit({
+  id: true,
+});
+
+export const insertEmailLogSchema = createInsertSchema(emailLogs).omit({
+  id: true,
+  sentAt: true,
+});
+
+export const insertSupportTicketSchema = createInsertSchema(supportTickets).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export const insertSupportMessageSchema = createInsertSchema(supportMessages).omit({
+  id: true,
+  createdAt: true,
+});
+
+export const insertTestimonialSchema = createInsertSchema(testimonials).omit({
+  id: true,
+  createdAt: true,
+});
+
+export const insertFreeTrialAccessSchema = createInsertSchema(freeTrialAccess).omit({
+  id: true,
+  accessedAt: true,
+});
+
 // Types
 export type UpsertUser = typeof users.$inferInsert;
 export type User = typeof users.$inferSelect;
@@ -148,3 +348,27 @@ export type Question = typeof questions.$inferSelect;
 export type InsertQuestion = z.infer<typeof insertQuestionSchema>;
 export type UserQuestionProgress = typeof userQuestionProgress.$inferSelect;
 export type InsertUserQuestionProgress = z.infer<typeof insertUserQuestionProgressSchema>;
+export type BookmarkedQuestion = typeof bookmarkedQuestions.$inferSelect;
+export type InsertBookmarkedQuestion = z.infer<typeof insertBookmarkedQuestionSchema>;
+export type StudyPlan = typeof studyPlans.$inferSelect;
+export type InsertStudyPlan = z.infer<typeof insertStudyPlanSchema>;
+export type StudyPlanTask = typeof studyPlanTasks.$inferSelect;
+export type InsertStudyPlanTask = z.infer<typeof insertStudyPlanTaskSchema>;
+export type ExamSimulation = typeof examSimulations.$inferSelect;
+export type InsertExamSimulation = z.infer<typeof insertExamSimulationSchema>;
+export type ExamAttempt = typeof examAttempts.$inferSelect;
+export type InsertExamAttempt = z.infer<typeof insertExamAttemptSchema>;
+export type StudyMaterial = typeof studyMaterials.$inferSelect;
+export type InsertStudyMaterial = z.infer<typeof insertStudyMaterialSchema>;
+export type EmailPreferences = typeof emailPreferences.$inferSelect;
+export type InsertEmailPreferences = z.infer<typeof insertEmailPreferencesSchema>;
+export type EmailLog = typeof emailLogs.$inferSelect;
+export type InsertEmailLog = z.infer<typeof insertEmailLogSchema>;
+export type SupportTicket = typeof supportTickets.$inferSelect;
+export type InsertSupportTicket = z.infer<typeof insertSupportTicketSchema>;
+export type SupportMessage = typeof supportMessages.$inferSelect;
+export type InsertSupportMessage = z.infer<typeof insertSupportMessageSchema>;
+export type Testimonial = typeof testimonials.$inferSelect;
+export type InsertTestimonial = z.infer<typeof insertTestimonialSchema>;
+export type FreeTrialAccess = typeof freeTrialAccess.$inferSelect;
+export type InsertFreeTrialAccess = z.infer<typeof insertFreeTrialAccessSchema>;
