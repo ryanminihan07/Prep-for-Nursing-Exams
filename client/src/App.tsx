@@ -44,6 +44,7 @@ import PracticeFreeTrial from "@/pages/practice-free-trial";
 import PerformanceTracking from "@/pages/performance-tracking";
 import Bookmarks from "@/pages/bookmarks";
 import Login from "@/pages/login";
+import { AuthProvider } from "@/components/AuthProvider";
 import AdminNav from "@/components/admin-nav";
 import AdminQuestions from "@/pages/admin-questions";
 import AdminUpload from "@/pages/admin-upload";
