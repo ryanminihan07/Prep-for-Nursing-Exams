@@ -48,7 +48,7 @@ export default function Login() {
           {/* Login Illustration */}
           <div className="mb-8 text-center">
             <img 
-              src="/images/login-illustration.svg" 
+              src="/login-illustration.svg" 
               alt="Secure Login" 
               className="mx-auto h-64 w-auto mb-8"
             />

@@ -1,0 +1,143 @@
+<svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="teasGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#00BFA6;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#009688;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="600" height="400" fill="#F4F6F9"/>
+  
+  <!-- TEAS Logo Background -->
+  <circle cx="300" cy="100" r="60" fill="url(#teasGradient)" opacity="0.1"/>
+  <text x="300" y="115" fill="#00BFA6" font-family="Arial, sans-serif" font-size="32" font-weight="bold" text-anchor="middle">TEAS 7</text>
+  
+  <!-- Study Materials -->
+  <g transform="translate(100, 180)">
+    <!-- Math Book -->
+    <rect x="0" y="0" width="80" height="100" rx="5" fill="#00BFA6"/>
+    <rect x="10" y="10" width="60" height="80" rx="3" fill="#ffffff"/>
+    <text x="40" y="30" fill="#00BFA6" font-family="Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">MATH</text>
+    
+    <!-- Math Equations -->
+    <g transform="translate(15, 35)">
+      <text x="0" y="0" fill="#00BFA6" font-family="Arial, sans-serif" font-size="8">x² + 5x = 24</text>
+      <text x="0" y="12" fill="#009688" font-family="Arial, sans-serif" font-size="8">√25 = 5</text>
+      <text x="0" y="24" fill="#00BFA6" font-family="Arial, sans-serif" font-size="8">π ≈ 3.14</text>
+      <text x="0" y="36" fill="#009688" font-family="Arial, sans-serif" font-size="8">45% = 0.45</text>
+    </g>
+    
+    <!-- Science Book -->
+    <rect x="100" y="0" width="80" height="100" rx="5" fill="#2C7BE5"/>
+    <rect x="110" y="10" width="60" height="80" rx="3" fill="#ffffff"/>
+    <text x="140" y="30" fill="#2C7BE5" font-family="Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">SCIENCE</text>
+    
+    <!-- Science Elements -->
+    <g transform="translate(115, 35)">
+      <circle cx="10" cy="5" r="3" fill="#2C7BE5"/>
+      <text x="20" y="8" fill="#2C7BE5" font-family="Arial, sans-serif" font-size="6">H₂O</text>
+      <circle cx="10" cy="18" r="3" fill="#1E5BB8"/>
+      <text x="20" y="21" fill="#1E5BB8" font-family="Arial, sans-serif" font-size="6">CO₂</text>
+      <circle cx="10" cy="31" r="3" fill="#2C7BE5"/>
+      <text x="20" y="34" fill="#2C7BE5" font-family="Arial, sans-serif" font-size="6">NaCl</text>
+      <text x="0" y="48" fill="#1E5BB8" font-family="Arial, sans-serif" font-size="8">Mitosis</text>
+    </g>
+    
+    <!-- Reading Book -->
+    <rect x="200" y="0" width="80" height="100" rx="5" fill="#FF6B6B"/>
+    <rect x="210" y="10" width="60" height="80" rx="3" fill="#ffffff"/>
+    <text x="240" y="30" fill="#FF6B6B" font-family="Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="middle">READING</text>
+    
+    <!-- Reading Lines -->
+    <g transform="translate(215, 35)">
+      <rect x="0" y="0" width="50" height="2" fill="#FF6B6B"/>
+      <rect x="0" y="6" width="45" height="2" fill="#E53E3E"/>
+      <rect x="0" y="12" width="50" height="2" fill="#FF6B6B"/>
+      <rect x="0" y="18" width="40" height="2" fill="#E53E3E"/>
+      <rect x="0" y="24" width="48" height="2" fill="#FF6B6B"/>
+      <rect x="0" y="30" width="35" height="2" fill="#E53E3E"/>
+      <rect x="0" y="36" width="50" height="2" fill="#FF6B6B"/>
+      <rect x="0" y="42" width="42" height="2" fill="#E53E3E"/>
+    </g>
+    
+    <!-- English Book -->
+    <rect x="300" y="0" width="80" height="100" rx="5" fill="#9B59B6"/>
+    <rect x="310" y="10" width="60" height="80" rx="3" fill="#ffffff"/>
+    <text x="340" y="30" fill="#9B59B6" font-family="Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="middle">ENGLISH</text>
+    
+    <!-- Grammar Elements -->
+    <g transform="translate(315, 35)">
+      <text x="0" y="0" fill="#9B59B6" font-family="Arial, sans-serif" font-size="8">Grammar</text>
+      <text x="0" y="12" fill="#8E44AD" font-family="Arial, sans-serif" font-size="8">Spelling</text>
+      <text x="0" y="24" fill="#9B59B6" font-family="Arial, sans-serif" font-size="8">Punctuation</text>
+      <text x="0" y="36" fill="#8E44AD" font-family="Arial, sans-serif" font-size="8">Vocabulary</text>
+      <text x="0" y="48" fill="#9B59B6" font-family="Arial, sans-serif" font-size="8">Mechanics</text>
+    </g>
+  </g>
+  
+  <!-- Student Figure -->
+  <g transform="translate(50, 300)">
+    <!-- Head -->
+    <circle cx="25" cy="25" r="15" fill="#FDB5A6"/>
+    <!-- Hair -->
+    <path d="M15 20 Q25 10 35 20 Q25 5 15 20" fill="#8B4513"/>
+    <!-- Body -->
+    <rect x="15" y="40" width="20" height="35" rx="10" fill="#00BFA6"/>
+    <!-- Arms -->
+    <rect x="5" y="45" width="10" height="20" rx="5" fill="#FDB5A6"/>
+    <rect x="35" y="45" width="10" height="20" rx="5" fill="#FDB5A6"/>
+    <!-- Pencil in hand -->
+    <rect x="37" y="50" width="2" height="15" fill="#F39C12"/>
+    <rect x="36" y="47" width="4" height="3" fill="#E74C3C"/>
+  </g>
+  
+  <!-- Success Elements -->
+  <g transform="translate(450, 250)">
+    <!-- Trophy -->
+    <path d="M25 20 L25 5 Q25 0 30 0 L40 0 Q45 0 45 5 L45 20 Q45 30 35 30 Q25 30 25 20" fill="#F39C12"/>
+    <rect x="30" y="30" width="10" height="15" fill="#E67E22"/>
+    <rect x="25" y="45" width="20" height="5" fill="#E67E22"/>
+    <circle cx="35" cy="15" r="5" fill="#F1C40F"/>
+    <text x="35" y="18" fill="#E67E22" font-family="Arial, sans-serif" font-size="8" text-anchor="middle">A+</text>
+    
+    <!-- Stars -->
+    <g transform="translate(10, 10)">
+      <path d="M5 0 L6 3 L10 3 L7 5 L8 9 L5 7 L2 9 L3 5 L0 3 L4 3 Z" fill="#F1C40F"/>
+    </g>
+    <g transform="translate(55, 15)">
+      <path d="M5 0 L6 3 L10 3 L7 5 L8 9 L5 7 L2 9 L3 5 L0 3 L4 3 Z" fill="#F1C40F"/>
+    </g>
+    <g transform="translate(30, 60)">
+      <path d="M5 0 L6 3 L10 3 L7 5 L8 9 L5 7 L2 9 L3 5 L0 3 L4 3 Z" fill="#F1C40F"/>
+    </g>
+  </g>
+  
+  <!-- Progress Indicators -->
+  <g transform="translate(200, 320)">
+    <text x="0" y="0" fill="#1B2A41" font-family="Arial, sans-serif" font-size="14" font-weight="bold">Your TEAS 7 Success Path</text>
+    
+    <!-- Progress Steps -->
+    <g transform="translate(0, 20)">
+      <circle cx="0" cy="10" r="8" fill="#00BFA6"/>
+      <text x="15" y="15" fill="#1B2A41" font-family="Arial, sans-serif" font-size="10">Master Math Concepts</text>
+      <path d="M0 10 L8 18" stroke="#ffffff" stroke-width="2"/>
+      <path d="M8 18 L-8 2" stroke="#ffffff" stroke-width="2"/>
+      
+      <circle cx="150" cy="10" r="8" fill="#2C7BE5"/>
+      <text x="165" y="15" fill="#1B2A41" font-family="Arial, sans-serif" font-size="10">Excel in Science</text>
+      <path d="M150 10 L158 18" stroke="#ffffff" stroke-width="2"/>
+      <path d="M158 18 L142 2" stroke="#ffffff" stroke-width="2"/>
+      
+      <circle cx="300" cy="10" r="8" fill="#FF6B6B"/>
+      <text x="315" y="15" fill="#1B2A41" font-family="Arial, sans-serif" font-size="10">Ace Reading & English</text>
+      <path d="M300 10 L308 18" stroke="#ffffff" stroke-width="2"/>
+      <path d="M308 18 L292 2" stroke="#ffffff" stroke-width="2"/>
+    </g>
+  </g>
+  
+  <!-- Decorative Elements -->
+  <circle cx="550" cy="50" r="20" fill="#00BFA6" opacity="0.2"/>
+  <circle cx="50" cy="150" r="15" fill="#2C7BE5" opacity="0.2"/>
+  <circle cx="500" cy="350" r="25" fill="#FF6B6B" opacity="0.2"/>
+</svg>

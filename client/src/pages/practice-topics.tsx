@@ -15,19 +15,19 @@ interface PracticeTopic {
 }
 
 const topicIcons: { [key: string]: string } = {
-  "ati-teas-7-math-practice-1": "/images/math-icon.svg",
-  "ati-teas-7-math-practice-2": "/images/math-icon.svg",
-  "ati-teas-7-math-practice-3": "/images/math-icon.svg",
-  "ati-teas-7-math-practice-4": "/images/math-icon.svg",
-  "ati-teas-7-math-practice-5": "/images/math-icon.svg",
-  "ati-teas-7-math-practice-6": "/images/math-icon.svg",
-  "ati-teas-7-math-practice-7": "/images/math-icon.svg",
-  "ati-teas-7-math-practice-8": "/images/math-icon.svg",
-  "ati-teas-7-math-practice-9": "/images/math-icon.svg",
-  "ati-teas-7-math-practice-10": "/images/math-icon.svg",
-  "science": "/images/science-icon.svg",
-  "reading": "/images/reading-icon.svg",
-  "english": "/images/english-icon.svg"
+  "ati-teas-7-math-practice-1": "/math-icon.svg",
+  "ati-teas-7-math-practice-2": "/math-icon.svg",
+  "ati-teas-7-math-practice-3": "/math-icon.svg",
+  "ati-teas-7-math-practice-4": "/math-icon.svg",
+  "ati-teas-7-math-practice-5": "/math-icon.svg",
+  "ati-teas-7-math-practice-6": "/math-icon.svg",
+  "ati-teas-7-math-practice-7": "/math-icon.svg",
+  "ati-teas-7-math-practice-8": "/math-icon.svg",
+  "ati-teas-7-math-practice-9": "/math-icon.svg",
+  "ati-teas-7-math-practice-10": "/math-icon.svg",
+  "science": "/science-icon.svg",
+  "reading": "/reading-icon.svg",
+  "english": "/english-icon.svg"
 };
 
 const practiceTopics: PracticeTopic[] = [

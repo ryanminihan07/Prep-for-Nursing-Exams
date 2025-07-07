@@ -16,7 +16,7 @@ import {
   FileText,
   Video
 } from "lucide-react";
-const hesiHeroSvg = "/images/hesi-hero.svg";
+const hesiHeroSvg = "/hesi-hero.svg";
 
 export default function HesiA2TestPrep() {
   const plans = [

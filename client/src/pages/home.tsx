@@ -27,11 +27,11 @@ import {
 } from "lucide-react";
 import type { Course } from "@shared/schema";
 // Using public directory paths for images
-const nursingHeroSvg = "/images/nursing-hero.svg";
-const dashboardMockupSvg = "/images/dashboard-mockup.svg";
-const examTypesSvg = "/images/exam-types.svg";
-const studyFeaturesSvg = "/images/study-features.svg";
-const performanceChartSvg = "/images/performance-chart.svg";
+const nursingHeroSvg = "/nursing-hero.svg";
+const dashboardMockupSvg = "/dashboard-mockup.svg";
+const examTypesSvg = "/exam-types.svg";
+const studyFeaturesSvg = "/study-features.svg";
+const performanceChartSvg = "/performance-chart.svg";
 
 export default function Home() {
   const { data: courses = [], isLoading } = useQuery<Course[]>({

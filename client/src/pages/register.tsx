@@ -123,7 +123,7 @@ export default function Register() {
       <div className="container mx-auto px-4 max-w-md">
         <div className="mb-8 text-center">
           <img 
-            src="/images/register-welcome.svg" 
+            src="/register-welcome.svg" 
             alt="Welcome to Nursing Exam Prep" 
             className="mx-auto h-64 w-auto mb-4"
           />
