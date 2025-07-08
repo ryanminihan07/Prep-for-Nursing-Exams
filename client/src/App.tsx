@@ -52,6 +52,7 @@ import Login from "@/pages/login";
 import { AuthProvider } from "@/components/AuthProvider";
 import AdminNav from "@/components/admin-nav";
 import AdminQuestions from "@/pages/admin-questions";
+import AdminCourseQuestions from "@/pages/admin-course-questions";
 import AdminUpload from "@/pages/admin-upload";
 import AdminUsers from "@/pages/admin-users";
 import AdminAnalytics from "@/pages/admin-analytics";
@@ -85,6 +86,7 @@ function Router() {
           <Route path="/admin/courses" component={AdminCourses} />
           <Route path="/admin/quizzes" component={AdminQuizzes} />
           <Route path="/admin/questions" component={AdminQuestions} />
+          <Route path="/admin/course-questions" component={AdminCourseQuestions} />
           <Route path="/admin/upload" component={AdminUpload} />
           <Route path="/admin/users" component={AdminUsers} />
           <Route path="/admin/analytics" component={AdminAnalytics} />

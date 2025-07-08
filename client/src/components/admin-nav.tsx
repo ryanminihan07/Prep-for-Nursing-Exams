@@ -14,7 +14,8 @@ import {
   Eye,
   ChevronDown,
   ChevronUp,
-  Shield
+  Shield,
+  FileText
 } from "lucide-react";
 
 export default function AdminNav() {
@@ -26,8 +27,9 @@ export default function AdminNav() {
       title: "Content Management",
       items: [
         { name: "Courses", path: "/admin/courses", icon: BookOpen, description: "Manage course content" },
-        { name: "Quiz Management", path: "/admin/quizzes", icon: HelpCircle, description: "Create and edit quizzes" },
-        { name: "Question Bank", path: "/admin/questions", icon: Database, description: "Question database" },
+        { name: "Course Questions", path: "/admin/course-questions", icon: HelpCircle, description: "Add questions to specific courses" },
+        { name: "Quiz Management", path: "/admin/quizzes", icon: Database, description: "Create and edit quizzes" },
+        { name: "Question Bank", path: "/admin/questions", icon: FileText, description: "View all questions" },
         { name: "Upload Questions", path: "/admin/upload", icon: Upload, description: "Bulk upload questions" }
       ]
     },

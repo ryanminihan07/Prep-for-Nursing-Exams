@@ -285,14 +285,14 @@ export default function AdminQuizzes() {
                     render={({ field }) => (
                       <FormItem>
                         <FormLabel>Associated Course (Optional)</FormLabel>
-                        <Select onValueChange={(value) => field.onChange(value ? Number(value) : null)} value={field.value?.toString() || ""}>
+                        <Select onValueChange={(value) => field.onChange(value === "none" ? null : Number(value))} value={field.value?.toString() || "none"}>
                           <FormControl>
                             <SelectTrigger>
                               <SelectValue placeholder="Select course" />
                             </SelectTrigger>
                           </FormControl>
                           <SelectContent>
-                            <SelectItem value="">No Course</SelectItem>
+                            <SelectItem value="none">No Course</SelectItem>
                             {courses.map((course) => (
                               <SelectItem key={course.id} value={course.id.toString()}>
                                 {course.title}

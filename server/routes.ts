@@ -7,7 +7,9 @@ import { storage } from "./storage";
 import { freeTrialStorage } from "./freeTrialStorage";
 import { setupAuth, isAuthenticated } from "./replitAuth";
 
-import { insertCourseSchema, insertQuizSchema, insertEnrollmentSchema, insertQuizAttemptSchema } from "@shared/schema";
+import { insertCourseSchema, insertQuizSchema, insertEnrollmentSchema, insertQuizAttemptSchema, insertQuestionSchema, questions } from "@shared/schema";
+import { db } from "./db";
+import { eq } from "drizzle-orm";
 
 // IntaSend configuration
 let intasend: IntaSend | null = null;
@@ -347,6 +349,46 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(quizzes);
     } catch (error) {
       res.status(500).json({ error: "Failed to fetch quizzes" });
+    }
+  });
+
+  app.get("/api/questions", async (req, res) => {
+    try {
+      const allQuestions = await db.select().from(questions);
+      res.json(allQuestions);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch questions" });
+    }
+  });
+
+  app.put("/api/questions/:id", async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const questionData = insertQuestionSchema.partial().parse(req.body);
+      const [question] = await db
+        .update(questions)
+        .set(questionData)
+        .where(eq(questions.id, id))
+        .returning();
+      if (!question) {
+        return res.status(404).json({ error: "Question not found" });
+      }
+      res.json(question);
+    } catch (error) {
+      res.status(400).json({ error: "Invalid question data" });
+    }
+  });
+
+  app.delete("/api/questions/:id", async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const result = await db.delete(questions).where(eq(questions.id, id));
+      if ((result.rowCount ?? 0) === 0) {
+        return res.status(404).json({ error: "Question not found" });
+      }
+      res.json({ success: true });
+    } catch (error) {
+      res.status(500).json({ error: "Failed to delete question" });
     }
   });
 
