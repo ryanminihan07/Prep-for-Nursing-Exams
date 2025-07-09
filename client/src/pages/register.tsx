@@ -97,6 +97,9 @@ export default function Register() {
       // Store course data for checkout
       sessionStorage.setItem('checkout-course', JSON.stringify(courseData));
       sessionStorage.setItem('user-registration', JSON.stringify(registrationData));
+      
+      console.log('Stored registration data:', registrationData);
+      console.log('Stored course data:', courseData);
 
       toast({
         title: "Account Created Successfully!",

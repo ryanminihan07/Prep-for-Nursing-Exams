@@ -21,13 +21,26 @@ export default function EmbeddedPayment() {
     const userData = sessionStorage.getItem('user-registration');
     const courseData = sessionStorage.getItem('checkout-course');
     
+    console.log('Session data:', { userData, courseData });
+    
     if (!userData || !courseData) {
+      console.log('Missing session data, redirecting to home');
       setLocation('/');
       return;
     }
 
-    setUserDetails(JSON.parse(userData));
-    setCourseDetails(JSON.parse(courseData));
+    try {
+      const parsedUserData = JSON.parse(userData);
+      const parsedCourseData = JSON.parse(courseData);
+      
+      console.log('Parsed data:', { parsedUserData, parsedCourseData });
+      
+      setUserDetails(parsedUserData);
+      setCourseDetails(parsedCourseData);
+    } catch (error) {
+      console.error('Error parsing session data:', error);
+      setLocation('/');
+    }
   }, [setLocation]);
 
   const handleMakePayment = async () => {
@@ -38,27 +51,35 @@ export default function EmbeddedPayment() {
         throw new Error("Missing checkout data");
       }
 
+      console.log('Creating payment with:', { userDetails, courseDetails });
+
       // Create IntaSend payment request
+      const paymentRequest = {
+        amount: courseDetails.price,
+        currency: 'USD',
+        courseId: courseDetails.id,
+        email: userDetails.email,
+        first_name: userDetails.firstName || userDetails.name?.split(' ')[0] || userDetails.name,
+        last_name: userDetails.lastName || userDetails.name?.split(' ').slice(1).join(' ') || '',
+        phone_number: userDetails.phoneNumber || userDetails.phone
+      };
+
+      console.log('Payment request data:', paymentRequest);
+
       const response = await fetch('/api/intasend/payment-request', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          amount: courseDetails.price,
-          currency: 'USD',
-          courseId: courseDetails.id,
-          email: userDetails.email,
-          first_name: userDetails.firstName || userDetails.name.split(' ')[0] || userDetails.name,
-          last_name: userDetails.lastName || userDetails.name.split(' ').slice(1).join(' ') || '',
-          phone_number: userDetails.phoneNumber || userDetails.phone
-        })
+        body: JSON.stringify(paymentRequest)
       });
 
       if (response.ok) {
         const data = await response.json();
+        console.log('Payment response:', data);
         setPaymentData(data);
         setShowPaymentForm(true);
       } else {
         const errorData = await response.json();
+        console.error('Payment error response:', errorData);
         throw new Error(errorData.error || 'Payment request failed');
       }
     } catch (error: any) {
@@ -139,7 +160,9 @@ export default function EmbeddedPayment() {
                 className="w-full h-full border-0"
                 title="IntaSend Payment"
                 allow="payment *"
-                sandbox="allow-scripts allow-same-origin allow-forms allow-top-navigation allow-popups"
+                sandbox="allow-scripts allow-same-origin allow-forms allow-top-navigation allow-popups allow-presentation"
+                onLoad={() => console.log('Payment iframe loaded')}
+                onError={() => console.error('Payment iframe error')}
               />
             </div>
           </div>
