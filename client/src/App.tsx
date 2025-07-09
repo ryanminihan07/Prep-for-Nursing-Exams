@@ -28,6 +28,7 @@ import Checkout from "@/pages/checkout";
 import Subscribe from "@/pages/subscribe";
 import MultiPayment from "@/pages/multi-payment";
 import PaymentOptions from "@/pages/payment-options";
+import EmbeddedPayment from "@/pages/embedded-payment";
 import TestImage from "@/components/TestImage";
 import ImageTest from "@/pages/image-test";
 import Blog from "@/pages/blog";
@@ -106,6 +107,7 @@ function Router() {
           <Route path="/subscribe" component={Subscribe} />
           <Route path="/payment" component={MultiPayment} />
           <Route path="/payment-options" component={PaymentOptions} />
+          <Route path="/embedded-payment" component={EmbeddedPayment} />
           <Route path="/blog" component={Blog} />
           <Route path="/blog/:slug" component={BlogPost} />
           <Route path="/privacy-policy" component={PrivacyPolicy} />
