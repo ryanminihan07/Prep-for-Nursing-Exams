@@ -1,16 +1,19 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import { useLocation } from "wouter";
-import { CreditCard, Smartphone, Apple, ArrowRight } from "lucide-react";
+import { CreditCard, Smartphone, Apple, ArrowRight, CheckCircle } from "lucide-react";
 
 export default function PaymentOptions() {
   const [, setLocation] = useLocation();
   const [userDetails, setUserDetails] = useState<any>(null);
   const [courseDetails, setCourseDetails] = useState<any>(null);
   const [loading, setLoading] = useState(false);
+  const [showEmbeddedCheckout, setShowEmbeddedCheckout] = useState(false);
+  const [paymentData, setPaymentData] = useState<any>(null);
+  const iframeRef = useRef<HTMLIFrameElement>(null);
   const { toast } = useToast();
 
   useEffect(() => {
@@ -52,10 +55,11 @@ export default function PaymentOptions() {
 
       if (response.ok) {
         const data = await response.json();
-        // Redirect to IntaSend payment page
-        window.location.href = data.payment_url;
+        setPaymentData(data);
+        setShowEmbeddedCheckout(true);
       } else {
-        throw new Error('Payment request failed');
+        const errorData = await response.json();
+        throw new Error(errorData.error || 'Payment request failed');
       }
     } catch (error: any) {
       console.error('Payment error:', error);
@@ -69,12 +73,98 @@ export default function PaymentOptions() {
     }
   };
 
+  // Listen for payment completion messages
+  useEffect(() => {
+    const handleMessage = (event: MessageEvent) => {
+      if (event.origin !== 'https://payment.intasend.com') return;
+      
+      if (event.data.type === 'payment_success') {
+        toast({
+          title: "Payment Successful!",
+          description: "Your enrollment has been confirmed.",
+        });
+        // Redirect to success page
+        setTimeout(() => {
+          setLocation('/payment-success?courseId=' + courseDetails?.id);
+        }, 1000);
+      } else if (event.data.type === 'payment_error') {
+        toast({
+          title: "Payment Failed",
+          description: event.data.message || "Please try again.",
+          variant: "destructive",
+        });
+        setShowEmbeddedCheckout(false);
+      }
+    };
+
+    window.addEventListener('message', handleMessage);
+    return () => window.removeEventListener('message', handleMessage);
+  }, [courseDetails, setLocation, toast]);
+
 
 
   if (!userDetails || !courseDetails) {
     return (
       <div className="min-h-screen bg-brand-gray flex items-center justify-center">
         <div className="animate-spin w-8 h-8 border-4 border-brand-coral border-t-transparent rounded-full"></div>
+      </div>
+    );
+  }
+
+  // Show embedded checkout
+  if (showEmbeddedCheckout && paymentData) {
+    return (
+      <div className="min-h-screen bg-brand-gray py-12">
+        <div className="container mx-auto px-4 max-w-4xl">
+          <div className="text-center mb-8">
+            <h1 className="text-3xl font-bold text-brand-navy mb-4">Complete Your Payment</h1>
+            <p className="text-gray-600">Secure checkout for {courseDetails.title}</p>
+          </div>
+
+          <div className="bg-white rounded-lg shadow-lg p-6 mb-6">
+            <div className="flex items-center justify-between mb-4">
+              <div>
+                <h3 className="font-semibold text-brand-navy">{courseDetails.title}</h3>
+                <p className="text-gray-600">Student: {userDetails.name}</p>
+              </div>
+              <div className="text-right">
+                <p className="text-2xl font-bold text-brand-navy">${courseDetails.price}</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-white rounded-lg shadow-lg overflow-hidden">
+            <div className="p-4 bg-brand-teal text-white">
+              <h3 className="font-semibold flex items-center">
+                <CreditCard className="mr-2" />
+                Secure Payment
+              </h3>
+            </div>
+            <div className="h-96">
+              <iframe
+                ref={iframeRef}
+                src={paymentData.payment_url}
+                className="w-full h-full border-0"
+                title="IntaSend Payment"
+                allow="payment *"
+                sandbox="allow-scripts allow-same-origin allow-forms allow-top-navigation allow-popups"
+              />
+            </div>
+          </div>
+
+          <div className="mt-6 text-center">
+            <Button
+              onClick={() => setShowEmbeddedCheckout(false)}
+              variant="outline"
+              className="mr-4"
+            >
+              Back to Payment Options
+            </Button>
+            <p className="text-sm text-gray-600 mt-2">
+              🔒 Your payment is secured with industry-standard encryption
+            </p>
+          </div>
+        </div>
       </div>
     );
   }

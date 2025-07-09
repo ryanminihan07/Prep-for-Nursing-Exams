@@ -468,7 +468,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json({ 
         payment_url: response.url,
         payment_id: response.id,
-        checkout_id: response.checkout_id
+        checkout_id: response.checkout_id,
+        signature: response.signature
       });
     } catch (error: any) {
       console.error("Error creating IntaSend payment:", error);
