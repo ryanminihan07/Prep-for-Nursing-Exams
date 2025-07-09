@@ -387,7 +387,7 @@ export default function Home() {
                   <span className="text-gray-500 line-through ml-2">$59</span>
                 </div>
                 <p className="text-gray-600 mb-6">Perfect for focused exam preparation</p>
-                <Link href="/stripe-checkout?package=1-month" className="block">
+                <Link href="/register?package=1-month" className="block">
                   <Button className="w-full bg-brand-coral hover:bg-brand-coral-alt text-white">
                     Get 1 Month of Access
                   </Button>
@@ -414,7 +414,7 @@ export default function Home() {
                   <span className="text-gray-500 line-through ml-2">$129</span>
                 </div>
                 <p className="text-gray-600 mb-6">Most popular choice for comprehensive prep</p>
-                <Link href="/stripe-checkout?package=3-month" className="block">
+                <Link href="/register?package=3-month" className="block">
                   <Button className="w-full bg-brand-blue hover:bg-blue-700 text-white">
                     Get 3 Months of Access
                   </Button>
@@ -436,7 +436,7 @@ export default function Home() {
                   <span className="text-gray-500 line-through ml-2">$249</span>
                 </div>
                 <p className="text-gray-600 mb-6">Best value for nursing program students</p>
-                <Link href="/stripe-checkout?package=6-month" className="block">
+                <Link href="/register?package=6-month" className="block">
                   <Button className="w-full bg-brand-coral hover:bg-brand-coral-alt text-white">
                     Get 6 Months of Access
                   </Button>

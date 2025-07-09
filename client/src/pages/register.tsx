@@ -96,15 +96,16 @@ export default function Register() {
 
       // Store course data for checkout
       sessionStorage.setItem('checkout-course', JSON.stringify(courseData));
+      sessionStorage.setItem('user-registration', JSON.stringify(registrationData));
 
       toast({
         title: "Account Created Successfully!",
         description: `Welcome ${data.user.firstName}! Redirecting to payment...`,
       });
 
-      // Small delay then redirect to payment
+      // Small delay then redirect to payment options
       setTimeout(() => {
-        window.location.href = `/checkout-summary?course=${courseData?.id}`;
+        window.location.href = `/payment-options`;
       }, 1500);
       
     } catch (error: any) {

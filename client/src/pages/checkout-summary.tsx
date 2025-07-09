@@ -51,9 +51,9 @@ export default function CheckoutSummary() {
           currency: 'USD',
           courseId: courseDetails.id,
           email: userDetails.email,
-          first_name: userDetails.name.split(' ')[0] || userDetails.name,
-          last_name: userDetails.name.split(' ').slice(1).join(' ') || '',
-          phone_number: userDetails.phone
+          first_name: userDetails.firstName || userDetails.name.split(' ')[0] || userDetails.name,
+          last_name: userDetails.lastName || userDetails.name.split(' ').slice(1).join(' ') || '',
+          phone_number: userDetails.phoneNumber || userDetails.phone
         })
       });
 
@@ -62,7 +62,8 @@ export default function CheckoutSummary() {
         // Redirect to IntaSend payment page
         window.location.href = data.payment_url;
       } else {
-        throw new Error('Payment request failed');
+        const errorData = await response.json();
+        throw new Error(errorData.error || 'Payment request failed');
       }
     } catch (error: any) {
       console.error('Payment error:', error);

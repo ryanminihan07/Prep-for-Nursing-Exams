@@ -1,174 +1,202 @@
-import { useState, useEffect } from 'react';
-import { useLocation } from 'wouter';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { ChevronLeft, CreditCard, Shield, CheckCircle, Clock } from 'lucide-react';
-import { trackPaymentSuccess } from '@/lib/analytics';
+import { useState, useEffect } from "react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { useToast } from "@/hooks/use-toast";
+import { useLocation } from "wouter";
+import { CreditCard, Smartphone, Apple, DollarSign, ArrowRight } from "lucide-react";
 
 export default function PaymentOptions() {
-  const [, navigate] = useLocation();
-  const [courseId, setCourseId] = useState<string>('');
-  const [courseName, setCourseName] = useState<string>('');
+  const [, setLocation] = useLocation();
+  const [userDetails, setUserDetails] = useState<any>(null);
+  const [courseDetails, setCourseDetails] = useState<any>(null);
+  const [loading, setLoading] = useState(false);
+  const { toast } = useToast();
 
   useEffect(() => {
-    const courseData = sessionStorage.getItem('mpesa-course') || sessionStorage.getItem('checkout-course');
-    if (courseData) {
-      const { id, name } = JSON.parse(courseData);
-      setCourseId(id);
-      setCourseName(name);
+    // Get user registration and course data
+    const userData = sessionStorage.getItem('user-registration');
+    const courseData = sessionStorage.getItem('checkout-course');
+    
+    if (!userData || !courseData) {
+      setLocation('/courses');
+      return;
     }
-  }, []);
 
-  const coursePrice = 39; // $39 USD
+    setUserDetails(JSON.parse(userData));
+    setCourseDetails(JSON.parse(courseData));
+  }, [setLocation]);
 
-  const handlePaymentSuccess = (paymentData: any) => {
-    console.log("Payment successful:", paymentData);
+  const handleIntaSendPayment = async () => {
+    setLoading(true);
     
-    // Track successful payment
-    trackPaymentSuccess(courseId, coursePrice, 'USD');
-    
-    // Navigate to success page
-    navigate('/dashboard?enrolled=true');
+    try {
+      if (!userDetails || !courseDetails) {
+        throw new Error("Missing checkout data");
+      }
+
+      // Create IntaSend payment request
+      const response = await fetch('/api/intasend/payment-request', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          amount: courseDetails.price,
+          currency: 'USD',
+          courseId: courseDetails.id,
+          email: userDetails.email,
+          first_name: userDetails.firstName || userDetails.name.split(' ')[0] || userDetails.name,
+          last_name: userDetails.lastName || userDetails.name.split(' ').slice(1).join(' ') || '',
+          phone_number: userDetails.phoneNumber || userDetails.phone
+        })
+      });
+
+      if (response.ok) {
+        const data = await response.json();
+        // Redirect to IntaSend payment page
+        window.location.href = data.payment_url;
+      } else {
+        throw new Error('Payment request failed');
+      }
+    } catch (error: any) {
+      console.error('Payment error:', error);
+      toast({
+        title: "Payment Error",
+        description: error.message,
+        variant: "destructive",
+      });
+    } finally {
+      setLoading(false);
+    }
   };
 
-  const handlePaymentError = (error: any) => {
-    console.error("Payment failed:", error);
+  const handleStripePayment = () => {
+    if (!courseDetails) return;
+    
+    // Redirect to Stripe checkout with course details
+    const packageType = courseDetails.id;
+    setLocation(`/stripe-checkout?package=${packageType}`);
   };
+
+  if (!userDetails || !courseDetails) {
+    return (
+      <div className="min-h-screen bg-brand-gray flex items-center justify-center">
+        <div className="animate-spin w-8 h-8 border-4 border-brand-coral border-t-transparent rounded-full"></div>
+      </div>
+    );
+  }
 
   return (
-    <div className="min-h-screen bg-gray-50 py-8">
-      <div className="container mx-auto px-4 max-w-2xl">
-        {/* Header */}
-        <div className="mb-8">
-          <Button 
-            variant="ghost" 
-            onClick={() => navigate('/courses')}
-            className="mb-4"
-          >
-            <ChevronLeft className="h-4 w-4 mr-2" />
-            Back to Courses
-          </Button>
-          
-          <div className="text-center">
-            <h1 className="text-3xl font-bold text-gray-900 mb-2">Secure Payment</h1>
-            <p className="text-gray-600">Complete your enrollment with secure card payment</p>
-          </div>
+    <div className="min-h-screen bg-brand-gray py-12">
+      <div className="container mx-auto px-4 max-w-4xl">
+        <div className="text-center mb-8">
+          <h1 className="text-3xl font-bold text-brand-navy mb-4">Choose Your Payment Method</h1>
+          <p className="text-gray-600">Select how you'd like to complete your purchase</p>
         </div>
 
-        {/* Course Summary */}
+        {/* Order Summary */}
         <Card className="mb-8">
-          <CardContent className="pt-6">
-            <div className="flex justify-between items-start mb-4">
+          <CardHeader>
+            <CardTitle className="text-xl text-brand-navy">Order Summary</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="flex justify-between items-center mb-4">
               <div>
-                <h3 className="font-semibold text-lg">{courseName}</h3>
-                <p className="text-gray-600">30-day access to all course materials</p>
+                <h3 className="font-semibold text-brand-navy">{courseDetails.title}</h3>
+                <p className="text-gray-600">Full access to all nursing exam content</p>
               </div>
-              <Badge variant="secondary">Premium</Badge>
+              <div className="text-right">
+                <p className="text-2xl font-bold text-brand-navy">${courseDetails.price}</p>
+              </div>
             </div>
-            
             <div className="border-t pt-4">
-              <div className="flex justify-between items-center text-lg font-semibold">
-                <span>Total</span>
-                <span>USD ${coursePrice}</span>
+              <div className="flex justify-between text-sm text-gray-600">
+                <span>Student: {userDetails.name}</span>
+                <span>Email: {userDetails.email}</span>
               </div>
             </div>
           </CardContent>
         </Card>
 
-        {/* Payment Method Selection */}
-        <div className="space-y-6">
-          <div className="w-full max-w-md mx-auto">
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <CreditCard className="h-5 w-5 text-green-600" />
-                  Pay with IntaSend
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="bg-gray-50 p-3 rounded-lg mb-4">
-                  <div className="flex justify-between items-center">
-                    <span className="font-medium">Amount:</span>
-                    <span className="text-lg font-bold">USD ${coursePrice}</span>
+        {/* Payment Options */}
+        <div className="grid md:grid-cols-2 gap-6">
+          {/* IntaSend - Primary Option */}
+          <Card className="border-2 border-brand-teal relative">
+            <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
+              <Badge className="bg-brand-teal text-white">RECOMMENDED</Badge>
+            </div>
+            <CardHeader className="pt-8">
+              <CardTitle className="flex items-center text-brand-navy">
+                <CreditCard className="h-6 w-6 mr-3 text-brand-teal" />
+                IntaSend Payment
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-4">
+                <p className="text-gray-600">Secure payment processing with multiple options</p>
+                <div className="space-y-2">
+                  <div className="flex items-center text-sm text-gray-700">
+                    <CreditCard className="h-4 w-4 mr-2 text-brand-teal" />
+                    Credit & Debit Cards
                   </div>
-                  <div className="text-sm text-gray-600 mt-1">{courseName}</div>
-                </div>
-                
-                <div className="space-y-3">
-                  <Button 
-                    className="w-full bg-blue-600 hover:bg-blue-700"
-                    onClick={() => {
-                      // Redirect to registration flow with course data
-                      window.location.href = `/register?courseId=${courseId}&courseTitle=${encodeURIComponent(courseName)}&coursePrice=${coursePrice}`;
-                    }}
-                  >
-                    Register & Pay - ${coursePrice}
-                  </Button>
-                  <div className="bg-blue-50 p-3 rounded-lg border border-blue-200">
-                    <p className="text-blue-800 text-sm text-center">
-                      <strong>Simple Process:</strong> Register → Pay securely → Access immediately
-                    </p>
+                  <div className="flex items-center text-sm text-gray-700">
+                    <Apple className="h-4 w-4 mr-2 text-brand-teal" />
+                    Apple Pay & Google Pay
+                  </div>
+                  <div className="flex items-center text-sm text-gray-700">
+                    <Smartphone className="h-4 w-4 mr-2 text-brand-teal" />
+                    Mobile Money
                   </div>
                 </div>
-              </CardContent>
-            </Card>
-          </div>
+                <Button 
+                  onClick={handleIntaSendPayment}
+                  disabled={loading}
+                  className="w-full bg-brand-teal hover:bg-brand-teal-alt text-white"
+                >
+                  {loading ? "Processing..." : `Pay $${courseDetails.price} with IntaSend`}
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Stripe - Alternative Option */}
+          <Card className="border-gray-200">
+            <CardHeader>
+              <CardTitle className="flex items-center text-brand-navy">
+                <DollarSign className="h-6 w-6 mr-3 text-brand-coral" />
+                Stripe Payment
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-4">
+                <p className="text-gray-600">Alternative secure payment option</p>
+                <div className="space-y-2">
+                  <div className="flex items-center text-sm text-gray-700">
+                    <CreditCard className="h-4 w-4 mr-2 text-brand-coral" />
+                    Credit & Debit Cards
+                  </div>
+                  <div className="flex items-center text-sm text-gray-700">
+                    <Apple className="h-4 w-4 mr-2 text-brand-coral" />
+                    Apple Pay & Google Pay
+                  </div>
+                </div>
+                <Button 
+                  onClick={handleStripePayment}
+                  variant="outline"
+                  className="w-full border-brand-coral text-brand-coral hover:bg-brand-coral hover:text-white"
+                >
+                  Pay $${courseDetails.price} with Stripe
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
         </div>
 
-        {/* Payment Security Info */}
-        <Card className="mt-8">
-          <CardContent className="pt-6">
-            <h3 className="font-semibold mb-4 flex items-center gap-2">
-              <Shield className="h-5 w-5 text-green-600" />
-              Secure Payment
-            </h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-gray-600">
-              <div>
-                <h4 className="font-medium text-gray-900 mb-2">Payment Security</h4>
-                <ul className="space-y-2">
-                  <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-500" />
-                    <span>256-bit SSL encryption</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-500" />
-                    <span>PCI DSS compliant</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-500" />
-                    <span>3D Secure authentication</span>
-                  </li>
-                </ul>
-              </div>
-              <div>
-                <h4 className="font-medium text-gray-900 mb-2">Accepted Cards</h4>
-                <ul className="space-y-2">
-                  <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-500" />
-                    <span>Visa, Mastercard, Amex</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-500" />
-                    <span>Discover, JCB</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <Clock className="h-4 w-4 text-blue-500" />
-                    <span>Instant access after payment</span>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Support */}
-        <div className="text-center mt-8">
-          <p className="text-gray-600">
-            Need help with IntaSend payment integration? Contact us at{" "}
-            <a href="mailto:support@prepfornursingexams.com" className="text-blue-600 hover:underline">
-              support@prepfornursingexams.com
-            </a>
+        {/* Security Notice */}
+        <div className="mt-8 text-center">
+          <p className="text-sm text-gray-600">
+            🔒 Your payment is secured with industry-standard encryption
           </p>
         </div>
       </div>
