@@ -4,7 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import { useLocation } from "wouter";
-import { CreditCard, Smartphone, Apple, DollarSign, ArrowRight } from "lucide-react";
+import { CreditCard, Smartphone, Apple, ArrowRight } from "lucide-react";
 
 export default function PaymentOptions() {
   const [, setLocation] = useLocation();
@@ -69,13 +69,7 @@ export default function PaymentOptions() {
     }
   };
 
-  const handleStripePayment = () => {
-    if (!courseDetails) return;
-    
-    // Redirect to Stripe checkout with course details
-    const packageType = courseDetails.id;
-    setLocation(`/stripe-checkout?package=${packageType}`);
-  };
+
 
   if (!userDetails || !courseDetails) {
     return (
@@ -89,8 +83,8 @@ export default function PaymentOptions() {
     <div className="min-h-screen bg-brand-gray py-12">
       <div className="container mx-auto px-4 max-w-4xl">
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-brand-navy mb-4">Choose Your Payment Method</h1>
-          <p className="text-gray-600">Select how you'd like to complete your purchase</p>
+          <h1 className="text-3xl font-bold text-brand-navy mb-4">Complete Your Purchase</h1>
+          <p className="text-gray-600">Secure payment processing for your nursing exam prep</p>
         </div>
 
         {/* Order Summary */}
@@ -118,21 +112,18 @@ export default function PaymentOptions() {
         </Card>
 
         {/* Payment Options */}
-        <div className="grid md:grid-cols-2 gap-6">
-          {/* IntaSend - Primary Option */}
-          <Card className="border-2 border-brand-teal relative">
-            <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
-              <Badge className="bg-brand-teal text-white">RECOMMENDED</Badge>
-            </div>
-            <CardHeader className="pt-8">
-              <CardTitle className="flex items-center text-brand-navy">
+        <div className="max-w-md mx-auto">
+          {/* IntaSend - Only Option */}
+          <Card className="border-2 border-brand-teal">
+            <CardHeader>
+              <CardTitle className="flex items-center text-brand-navy text-center justify-center">
                 <CreditCard className="h-6 w-6 mr-3 text-brand-teal" />
-                IntaSend Payment
+                Secure Payment
               </CardTitle>
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
-                <p className="text-gray-600">Secure payment processing with multiple options</p>
+                <p className="text-gray-600 text-center">Complete your purchase with secure payment processing</p>
                 <div className="space-y-2">
                   <div className="flex items-center text-sm text-gray-700">
                     <CreditCard className="h-4 w-4 mr-2 text-brand-teal" />
@@ -152,40 +143,7 @@ export default function PaymentOptions() {
                   disabled={loading}
                   className="w-full bg-brand-teal hover:bg-brand-teal-alt text-white"
                 >
-                  {loading ? "Processing..." : `Pay $${courseDetails.price} with IntaSend`}
-                  <ArrowRight className="ml-2 h-4 w-4" />
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Stripe - Alternative Option */}
-          <Card className="border-gray-200">
-            <CardHeader>
-              <CardTitle className="flex items-center text-brand-navy">
-                <DollarSign className="h-6 w-6 mr-3 text-brand-coral" />
-                Stripe Payment
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
-                <p className="text-gray-600">Alternative secure payment option</p>
-                <div className="space-y-2">
-                  <div className="flex items-center text-sm text-gray-700">
-                    <CreditCard className="h-4 w-4 mr-2 text-brand-coral" />
-                    Credit & Debit Cards
-                  </div>
-                  <div className="flex items-center text-sm text-gray-700">
-                    <Apple className="h-4 w-4 mr-2 text-brand-coral" />
-                    Apple Pay & Google Pay
-                  </div>
-                </div>
-                <Button 
-                  onClick={handleStripePayment}
-                  variant="outline"
-                  className="w-full border-brand-coral text-brand-coral hover:bg-brand-coral hover:text-white"
-                >
-                  Pay $${courseDetails.price} with Stripe
+                  {loading ? "Processing..." : `Pay $${courseDetails.price}`}
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
               </div>

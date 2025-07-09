@@ -10,7 +10,7 @@ import { setupAuth, isAuthenticated } from "./replitAuth";
 import { insertCourseSchema, insertQuizSchema, insertEnrollmentSchema, insertQuizAttemptSchema, insertQuestionSchema, questions } from "@shared/schema";
 import { db } from "./db";
 import { eq } from "drizzle-orm";
-import Stripe from "stripe";
+
 
 // IntaSend configuration
 let intasend: IntaSend | null = null;
@@ -27,18 +27,7 @@ if (process.env.INTASEND_TOKEN && process.env.INTASEND_PUBLIC_KEY) {
   }
 }
 
-// Stripe configuration
-let stripe: Stripe | null = null;
-if (process.env.STRIPE_SECRET_KEY) {
-  try {
-    stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
-      apiVersion: "2023-10-16",
-    });
-    console.log('Stripe initialized successfully');
-  } catch (error) {
-    console.error('Stripe initialization error:', error);
-  }
-}
+
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Serve static files from client/public directory
@@ -443,40 +432,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Stripe Payment Routes
-  app.post("/api/create-payment-intent", async (req, res) => {
-    try {
-      if (!stripe) {
-        return res.status(500).json({ error: "Stripe not configured. Please add STRIPE_SECRET_KEY environment variable." });
-      }
-
-      const { amount, currency = "usd", packageData } = req.body;
-      
-      if (!amount || amount <= 0) {
-        return res.status(400).json({ error: "Invalid amount" });
-      }
-
-      // Create payment intent
-      const paymentIntent = await stripe.paymentIntents.create({
-        amount: Math.round(amount * 100), // Convert to cents
-        currency: currency,
-        metadata: {
-          packageType: packageData?.packageType || '',
-          packageDuration: packageData?.packageDuration || '',
-        },
-      });
-
-      res.json({ 
-        clientSecret: paymentIntent.client_secret,
-        paymentIntentId: paymentIntent.id
-      });
-    } catch (error: any) {
-      console.error("Error creating Stripe payment intent:", error);
-      res.status(500).json({ error: "Failed to create payment intent" });
-    }
-  });
-
-  // IntaSend Payment Routes (keeping as fallback)
+  // IntaSend Payment Routes
   app.post("/api/intasend/payment-request", async (req, res) => {
     try {
       if (!intasend) {

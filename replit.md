@@ -92,15 +92,15 @@ DATABASE_URL=postgresql://...
 
 ## Recent Changes
 ```
-- July 9, 2025: IntaSend set as primary payment processor with Stripe fallback
-  * Updated payment flow to prioritize IntaSend over Stripe
-  * Homepage package buttons now redirect to registration → payment options
-  * Created new payment options page with IntaSend as "RECOMMENDED" option
+- July 9, 2025: IntaSend as sole payment processor - Stripe removed
+  * Removed all Stripe integration code and dependencies
+  * IntaSend now the only payment method with streamlined checkout
+  * Homepage package buttons → registration → single payment page
+  * Payment page redesigned with centered IntaSend option
   * Fixed pricing display error (3-month plan now shows $79 instead of $0.1)
-  * Registration flow now stores user data for payment processing
-  * IntaSend integration tested and working with live payment URLs
-  * Stripe remains available as alternative payment method
-  * Both payment systems fully functional with proper error handling
+  * Registration flow stores user data for IntaSend payment processing
+  * IntaSend integration fully tested and working with live payment URLs
+  * Simplified payment flow improves user experience and reduces confusion
 - July 7, 2025: Successfully populated admin Course Management panel with website courses
   * Added complete admin course creation API endpoint (/api/admin/courses)
   * Created comprehensive course data matching website offerings (TEAS, NCLEX-RN, NCLEX-PN, HESI A2, Nursing Fundamentals)
