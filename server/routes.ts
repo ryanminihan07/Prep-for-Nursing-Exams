@@ -461,7 +461,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       console.log('Creating IntaSend payment with data:', paymentData);
       
       const collection = intasend.collection();
-      const response = await collection.charge(paymentData);
+      const response = await collection.checkout(paymentData);
       
       console.log('IntaSend response:', response);
       

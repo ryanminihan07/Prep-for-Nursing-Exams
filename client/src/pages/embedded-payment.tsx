@@ -129,47 +129,22 @@ export default function EmbeddedPayment() {
     );
   }
 
-  // Show embedded payment form
+  // Handle direct payment redirect (IntaSend doesn't allow iframe embedding)
   if (showPaymentForm && paymentData) {
+    // Redirect to IntaSend payment page
+    window.location.href = paymentData.payment_url;
     return (
       <div className="min-h-screen bg-brand-gray py-8">
-        <div className="container mx-auto px-4 max-w-4xl">
-          <div className="mb-6">
-            <Button
-              onClick={() => setShowPaymentForm(false)}
-              variant="ghost"
-              className="mb-4"
-            >
-              <ArrowLeft className="mr-2 h-4 w-4" />
-              Back to Payment Details
-            </Button>
-            <h1 className="text-2xl font-bold text-brand-navy">Complete Your Payment</h1>
-            <p className="text-gray-600">Secure checkout for {courseDetails.title}</p>
-          </div>
-
-          <div className="bg-white rounded-lg shadow-lg overflow-hidden">
-            <div className="p-4 bg-brand-teal text-white">
-              <h3 className="font-semibold flex items-center">
-                <Lock className="mr-2 h-5 w-5" />
-                Secure Payment Gateway
-              </h3>
-            </div>
-            <div className="h-96">
-              <iframe
-                src={paymentData.payment_url}
-                className="w-full h-full border-0"
-                title="IntaSend Payment"
-                allow="payment *"
-                sandbox="allow-scripts allow-same-origin allow-forms allow-top-navigation allow-popups allow-presentation"
-                onLoad={() => console.log('Payment iframe loaded')}
-                onError={() => console.error('Payment iframe error')}
-              />
-            </div>
-          </div>
-
-          <div className="mt-4 text-center">
-            <p className="text-sm text-gray-600">
-              🔒 Your payment is secured with industry-standard encryption
+        <div className="container mx-auto px-4 max-w-2xl">
+          <div className="text-center">
+            <div className="animate-spin w-8 h-8 border-4 border-brand-coral border-t-transparent rounded-full mx-auto mb-4"></div>
+            <h1 className="text-2xl font-bold text-brand-navy mb-2">Redirecting to Payment...</h1>
+            <p className="text-gray-600">You will be redirected to our secure payment gateway.</p>
+            <p className="text-sm text-gray-500 mt-4">
+              If you're not redirected automatically, 
+              <a href={paymentData.payment_url} className="text-brand-teal hover:underline ml-1">
+                click here
+              </a>
             </p>
           </div>
         </div>
@@ -247,6 +222,8 @@ export default function EmbeddedPayment() {
               >
                 {loading ? "Processing..." : "Click Here to Make Payment"}
               </Button>
+              
+
 
               {/* Package Update Option - Similar to Naxlex */}
               <div className="text-center">
