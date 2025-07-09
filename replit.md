@@ -92,16 +92,15 @@ DATABASE_URL=postgresql://...
 
 ## Recent Changes
 ```
-- July 9, 2025: Naxlex-style embedded payment system implemented
-  * Replicated Naxlex's professional payment page design and flow
-  * Added "one-time payment" notice and security messaging like Naxlex
-  * Package selection shows pricing and includes comprehensive feature list
-  * Payment button opens embedded IntaSend checkout within website
-  * Added terms acceptance and refund policy warnings
-  * Package update option allows customers to change selection
-  * Clean, professional layout matching competitor standards
-  * Registration flow redirects to embedded payment page
-  * IntaSend integration tested with live payment URL generation
+- July 9, 2025: Professional payment system with direct IntaSend integration
+  * Fixed iframe embedding issue - IntaSend doesn't allow iframe embedding
+  * Implemented direct payment redirect matching industry standards
+  * Professional "Redirecting to Payment..." page with loading animation
+  * Naxlex-style payment details page with security messaging
+  * Clean payment flow: Homepage → Registration → Payment Details → IntaSend
+  * Added fallback manual link if automatic redirect fails
+  * Payment URLs generating successfully with live IntaSend integration
+  * Customers complete payment on IntaSend's secure page then return to site
 - July 7, 2025: Successfully populated admin Course Management panel with website courses
   * Added complete admin course creation API endpoint (/api/admin/courses)
   * Created comprehensive course data matching website offerings (TEAS, NCLEX-RN, NCLEX-PN, HESI A2, Nursing Fundamentals)

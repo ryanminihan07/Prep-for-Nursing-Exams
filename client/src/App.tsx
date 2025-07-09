@@ -30,6 +30,7 @@ import MultiPayment from "@/pages/multi-payment";
 import PaymentOptions from "@/pages/payment-options";
 import EmbeddedPayment from "@/pages/embedded-payment";
 import TestPayment from "@/pages/test-payment";
+import PaymentSuccess from "@/pages/payment-success";
 import TestImage from "@/components/TestImage";
 import ImageTest from "@/pages/image-test";
 import Blog from "@/pages/blog";
@@ -39,7 +40,6 @@ import TermsOfService from "@/pages/terms-of-service";
 import LearningProgress from "@/pages/learning-progress";
 import TestBanks from "@/pages/test-banks";
 import Packages from "@/pages/packages";
-import PaymentSuccess from "@/pages/payment-success";
 import Register from "@/pages/register";
 import CheckoutSummary from "@/pages/checkout-summary";
 import PracticeQuestions from "@/pages/practice-questions";
@@ -110,6 +110,7 @@ function Router() {
           <Route path="/payment-options" component={PaymentOptions} />
           <Route path="/embedded-payment" component={EmbeddedPayment} />
           <Route path="/test-payment" component={TestPayment} />
+          <Route path="/payment-success" component={PaymentSuccess} />
           <Route path="/blog" component={Blog} />
           <Route path="/blog/:slug" component={BlogPost} />
           <Route path="/privacy-policy" component={PrivacyPolicy} />
