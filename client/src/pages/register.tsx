@@ -106,9 +106,9 @@ export default function Register() {
         description: `Welcome ${data.user.firstName}! Redirecting to payment...`,
       });
 
-      // Small delay then redirect to embedded payment
+      // Small delay then redirect to inline payment (stays on our website)
       setTimeout(() => {
-        window.location.href = `/embedded-payment`;
+        window.location.href = `/inline-payment`;
       }, 1500);
       
     } catch (error: any) {

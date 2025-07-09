@@ -30,6 +30,8 @@ import HesiTestPrep from "@/pages/hesi-test-prep";
 import MultiPayment from "@/pages/multi-payment";
 import PaymentOptions from "@/pages/payment-options";
 import EmbeddedPayment from "@/pages/embedded-payment";
+import IntaSendInlinePayment from "@/pages/intasend-inline-payment";
+import TestInlinePayment from "@/pages/test-inline-payment";
 import TestPayment from "@/pages/test-payment";
 import PaymentSuccess from "@/pages/payment-success";
 import TestImage from "@/components/TestImage";
@@ -110,6 +112,8 @@ function Router() {
           <Route path="/payment" component={MultiPayment} />
           <Route path="/payment-options" component={PaymentOptions} />
           <Route path="/embedded-payment" component={EmbeddedPayment} />
+          <Route path="/inline-payment" component={IntaSendInlinePayment} />
+          <Route path="/test-inline-payment" component={TestInlinePayment} />
           <Route path="/test-payment" component={TestPayment} />
           <Route path="/payment-success" component={PaymentSuccess} />
           <Route path="/blog" component={Blog} />
