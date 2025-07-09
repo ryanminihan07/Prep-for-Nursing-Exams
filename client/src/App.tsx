@@ -54,6 +54,7 @@ import AdminNav from "@/components/admin-nav";
 import AdminQuestions from "@/pages/admin-questions";
 import AdminCourseQuestions from "@/pages/admin-course-questions";
 import AdminUpload from "@/pages/admin-upload";
+import StripeCheckout from "@/pages/stripe-checkout";
 import AdminUsers from "@/pages/admin-users";
 import AdminAnalytics from "@/pages/admin-analytics";
 import AdminLogin from "@/pages/admin-login";
@@ -101,6 +102,7 @@ function Router() {
           <Route path="/hesi-a2-test-prep" component={HesiA2TestPrep} />
 
           <Route path="/checkout" component={Checkout} />
+          <Route path="/stripe-checkout" component={StripeCheckout} />
           <Route path="/subscribe" component={Subscribe} />
           <Route path="/payment" component={MultiPayment} />
           <Route path="/payment-options" component={PaymentOptions} />
