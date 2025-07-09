@@ -445,27 +445,24 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ error: "Invalid amount" });
       }
 
-      // Create checkout request using the correct IntaSend SDK format
-      const checkoutData = {
+      // Create payment request using IntaSend collection method
+      const paymentData = {
         amount: amount,
         currency: currency,
-        customer: {
-          first_name: first_name || "Student",
-          last_name: last_name || "User",
-          email: email,
-          country: "KE" // IntaSend requires a country code
-        },
-        host: `${req.protocol}://${req.get('host')}`,
-        redirect_url: `${req.protocol}://${req.get('host')}/payment-success?courseId=${courseId}`,
+        method: "M-PESA",
         api_ref: `course_${courseId}_${Date.now()}`, // Unique reference
-        comment: `Course payment for ${courseId}`,
-        card_tarrif: "BUSINESS-PAYS",
-        mobile_tarrif: "BUSINESS-PAYS"
+        email: email,
+        phone_number: phone_number,
+        name: `${first_name || "Student"} ${last_name || "User"}`,
+        narrative: `Course payment for ${courseId}`,
+        redirect_url: `${req.protocol}://${req.get('host')}/payment-success?courseId=${courseId}`,
+        webhook_url: `${req.protocol}://${req.get('host')}/api/intasend/webhook`
       };
 
-      console.log('Creating IntaSend checkout with data:', checkoutData);
+      console.log('Creating IntaSend payment with data:', paymentData);
       
-      const response = await intasend.checkout.create(checkoutData);
+      const collection = intasend.collection();
+      const response = await collection.charge(paymentData);
       
       console.log('IntaSend response:', response);
       

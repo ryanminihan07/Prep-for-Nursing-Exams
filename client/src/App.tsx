@@ -24,8 +24,9 @@ import NgnNclexRn from "@/pages/ngn-nclex-rn";
 import HesiA2TestPrep from "@/pages/hesi-a2-test-prep";
 import HesiTestPrep from "@/pages/hesi-test-prep";
 
-import Checkout from "@/pages/checkout";
-import Subscribe from "@/pages/subscribe";
+// Removed Stripe-based imports - using IntaSend instead
+// import Checkout from "@/pages/checkout";
+// import Subscribe from "@/pages/subscribe";
 import MultiPayment from "@/pages/multi-payment";
 import PaymentOptions from "@/pages/payment-options";
 import EmbeddedPayment from "@/pages/embedded-payment";
@@ -103,9 +104,9 @@ function Router() {
           <Route path="/hesi-test-prep" component={HesiTestPrep} />
           <Route path="/hesi-a2-test-prep" component={HesiA2TestPrep} />
 
-          <Route path="/checkout" component={Checkout} />
-
-          <Route path="/subscribe" component={Subscribe} />
+          {/* Removed Stripe-based routes - using IntaSend instead */}
+          {/* <Route path="/checkout" component={Checkout} />
+          <Route path="/subscribe" component={Subscribe} /> */}
           <Route path="/payment" component={MultiPayment} />
           <Route path="/payment-options" component={PaymentOptions} />
           <Route path="/embedded-payment" component={EmbeddedPayment} />

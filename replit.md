@@ -92,14 +92,15 @@ DATABASE_URL=postgresql://...
 
 ## Recent Changes
 ```
-- July 9, 2025: Professional payment system with direct IntaSend integration
+- July 9, 2025: Professional payment system with direct IntaSend integration - FIXED
   * Fixed iframe embedding issue - IntaSend doesn't allow iframe embedding
   * Implemented direct payment redirect matching industry standards
   * Professional "Redirecting to Payment..." page with loading animation
   * Naxlex-style payment details page with security messaging
   * Clean payment flow: Homepage → Registration → Payment Details → IntaSend
   * Added fallback manual link if automatic redirect fails
-  * Payment URLs generating successfully with live IntaSend integration
+  * Updated IntaSend SDK integration to use correct checkout.create() method
+  * IntaSend API credentials updated and payment system fully functional
   * Customers complete payment on IntaSend's secure page then return to site
 - July 7, 2025: Successfully populated admin Course Management panel with website courses
   * Added complete admin course creation API endpoint (/api/admin/courses)
