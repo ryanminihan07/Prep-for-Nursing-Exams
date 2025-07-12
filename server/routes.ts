@@ -797,6 +797,27 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Bulk questions upload endpoint (alias for upload)
+  app.post("/api/questions/bulk", async (req: any, res) => {
+    try {
+      const { questions } = req.body;
+      
+      if (!questions || !Array.isArray(questions)) {
+        return res.status(400).json({ message: "Invalid questions data. Expected an array." });
+      }
+      
+      const createdQuestions = await storage.createManyQuestions(questions);
+      res.status(201).json({ 
+        message: "Questions uploaded successfully", 
+        count: createdQuestions.length,
+        questions: createdQuestions
+      });
+    } catch (error) {
+      console.error("Error bulk uploading questions:", error);
+      res.status(500).json({ message: "Failed to upload questions", error: error.message });
+    }
+  });
+
   // Study Plans routes
   app.get("/api/study-plans", isAuthenticated, async (req, res) => {
     try {

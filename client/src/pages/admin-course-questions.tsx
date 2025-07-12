@@ -371,21 +371,23 @@ Explanation: Using the ABC priority framework, maintaining airway patency is alw
         ],
       }));
 
-      await apiRequest("POST", "/api/questions/bulk", { questions: questionsToCreate });
+      const response = await apiRequest("POST", "/api/questions/bulk", { questions: questionsToCreate });
       
       queryClient.invalidateQueries({ queryKey: ["/api/questions"] });
       setIsCreateDialogOpen(false);
       setUploadedFile(null);
       setParsedQuestions([]);
+      setUploadMethod('manual');
       
       toast({
         title: "Success",
         description: `Successfully uploaded ${parsedQuestions.length} questions`,
       });
-    } catch (error) {
+    } catch (error: any) {
+      console.error("Bulk upload error:", error);
       toast({
-        title: "Error",
-        description: "Failed to upload questions. Please try again.",
+        title: "Upload Failed",
+        description: error.message || "Failed to upload questions. Check your file format and try again.",
         variant: "destructive",
       });
     }
