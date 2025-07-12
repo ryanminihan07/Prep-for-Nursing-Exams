@@ -395,7 +395,7 @@ Explanation: Using the ABC priority framework, maintaining airway patency is alw
 
   const courseQuestions = selectedCourse ? questions.filter(q => {
     const courseTopicPrefixes = {
-      "ATI TEAS 7 Test Preparation": ["teas-"],
+      "ATI TEAS 7 Test Preparation": ["teas-", "ati-teas-"],
       "NCLEX-RN Comprehensive Review": ["nclex-"],
       "HESI A2 Entrance Exam Prep": ["hesi-"],
       "NCLEX-PN Preparation Course": ["nclex-"],
