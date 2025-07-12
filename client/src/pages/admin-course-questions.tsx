@@ -37,6 +37,8 @@ type QuestionFormData = z.infer<typeof questionFormSchema>;
 
 export default function AdminCourseQuestions() {
   const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);
+  const [selectedSubject, setSelectedSubject] = useState<string | null>(null);
+  const [selectedPractice, setSelectedPractice] = useState<string | null>(null);
   const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false);
   const [editingQuestion, setEditingQuestion] = useState<Question | null>(null);
   const [uploadedFile, setUploadedFile] = useState<File | null>(null);
@@ -405,6 +407,33 @@ Explanation: Using the ABC priority framework, maintaining airway patency is alw
     return prefixes.some(prefix => q.topicId.startsWith(prefix));
   }) : [];
 
+  // Extract subjects and practice sessions from questions
+  const subjects = selectedCourse ? Array.from(new Set(
+    courseQuestions.map(q => {
+      // Extract subject from topic ID (e.g., "ati-teas-7-math-practice-1" -> "math")
+      const match = q.topicId.match(/ati-teas-7-(\w+)-practice-\d+/);
+      return match ? match[1] : 'unknown';
+    })
+  )).sort() : [];
+
+  const practiceSessionsForSubject = selectedSubject ? Array.from(new Set(
+    courseQuestions
+      .filter(q => q.topicId.includes(`-${selectedSubject}-practice-`))
+      .map(q => {
+        const match = q.topicId.match(/practice-(\d+)/);
+        return match ? `Practice ${match[1]}` : 'Unknown';
+      })
+  )).sort((a, b) => {
+    const aNum = parseInt(a.split(' ')[1]);
+    const bNum = parseInt(b.split(' ')[1]);
+    return aNum - bNum;
+  }) : [];
+
+  const questionsForPractice = selectedPractice ? courseQuestions.filter(q => 
+    q.topicId.includes(`-${selectedSubject}-practice-${selectedPractice.split(' ')[1]}`)
+  ) : [];
+
+  // Course Selection View
   if (!selectedCourse) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-blue-50 via-teal-50 to-purple-50">
@@ -444,20 +473,122 @@ Explanation: Using the ABC priority framework, maintaining airway patency is alw
     );
   }
 
-  return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-teal-50 to-purple-50">
-      <div className="container mx-auto px-4 py-8">
-        <div className="mb-8 flex items-center justify-between">
-          <div>
+  // Subject Selection View
+  if (!selectedSubject) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-teal-50 to-purple-50">
+        <div className="container mx-auto px-4 py-8">
+          <div className="mb-8">
             <Button variant="ghost" className="mb-4" onClick={() => setSelectedCourse(null)}>
               <ArrowLeft className="h-4 w-4 mr-2" />
               Back to Course Selection
             </Button>
             <h1 className="text-3xl font-bold text-brand-navy mb-2">
-              Questions for {selectedCourse.title}
+              {selectedCourse.title} - Subjects
+            </h1>
+            <p className="text-brand-navy opacity-75">Select a subject to view practice sessions</p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {subjects.map((subject) => (
+              <Card key={subject} className="hover:shadow-lg transition-shadow cursor-pointer bg-white border-gray-200" onClick={() => setSelectedSubject(subject)}>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <BookOpen className="h-5 w-5 text-brand-blue" />
+                    {subject.charAt(0).toUpperCase() + subject.slice(1)}
+                  </CardTitle>
+                  <CardDescription>
+                    {Array.from(new Set(
+                      courseQuestions
+                        .filter(q => q.topicId.includes(`-${subject}-practice-`))
+                        .map(q => {
+                          const match = q.topicId.match(/practice-(\d+)/);
+                          return match ? match[1] : null;
+                        })
+                        .filter(Boolean)
+                    )).length} practice sessions available
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="flex items-center justify-between">
+                    <Badge variant="outline">{subject}</Badge>
+                    <span className="text-sm text-brand-navy opacity-60">
+                      {courseQuestions.filter(q => q.topicId.includes(`-${subject}-practice-`)).length} questions
+                    </span>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // Practice Sessions View
+  if (!selectedPractice) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-teal-50 to-purple-50">
+        <div className="container mx-auto px-4 py-8">
+          <div className="mb-8">
+            <Button variant="ghost" className="mb-4" onClick={() => setSelectedSubject(null)}>
+              <ArrowLeft className="h-4 w-4 mr-2" />
+              Back to Subject Selection
+            </Button>
+            <h1 className="text-3xl font-bold text-brand-navy mb-2">
+              {selectedCourse.title} - {selectedSubject.charAt(0).toUpperCase() + selectedSubject.slice(1)} Practice Sessions
+            </h1>
+            <p className="text-brand-navy opacity-75">Select a practice session to manage questions</p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {practiceSessionsForSubject.map((practice) => {
+              const practiceQuestions = courseQuestions.filter(q => 
+                q.topicId.includes(`-${selectedSubject}-practice-${practice.split(' ')[1]}`)
+              );
+              return (
+                <Card key={practice} className="hover:shadow-lg transition-shadow cursor-pointer bg-white border-gray-200" onClick={() => setSelectedPractice(practice)}>
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <BookOpen className="h-5 w-5 text-brand-blue" />
+                      {practice}
+                    </CardTitle>
+                    <CardDescription>
+                      {practiceQuestions.length} questions
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="flex items-center justify-between">
+                      <Badge variant="outline">{selectedSubject}</Badge>
+                      <span className="text-sm text-brand-navy opacity-60">
+                        {practiceQuestions.length}/10 questions
+                      </span>
+                    </div>
+                  </CardContent>
+                </Card>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // Questions Management View
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-teal-50 to-purple-50">
+      <div className="container mx-auto px-4 py-8">
+        <div className="mb-8 flex items-center justify-between">
+          <div>
+            <Button variant="ghost" className="mb-4" onClick={() => setSelectedPractice(null)}>
+              <ArrowLeft className="h-4 w-4 mr-2" />
+              Back to Practice Sessions
+            </Button>
+            <h1 className="text-3xl font-bold text-brand-navy mb-2">
+              {selectedCourse.title} - {selectedSubject.charAt(0).toUpperCase() + selectedSubject.slice(1)} - {selectedPractice}
             </h1>
             <p className="text-brand-navy opacity-75">
-              {courseQuestions.length} questions available
+              {questionsForPractice.length} questions in this practice session
             </p>
           </div>
         
@@ -821,10 +952,10 @@ Explanation: Using the ABC priority framework, maintaining airway patency is alw
               <div key={i} className="h-32 bg-gray-200 rounded-lg"></div>
             ))}
           </div>
-        ) : courseQuestions.length === 0 ? (
+        ) : questionsForPractice.length === 0 ? (
           <Card>
             <CardContent className="text-center py-12">
-              <p className="text-gray-500 mb-4">No questions found for this course</p>
+              <p className="text-gray-500 mb-4">No questions found for this practice session</p>
               <Button onClick={() => setIsCreateDialogOpen(true)}>
                 <Plus className="h-4 w-4 mr-2" />
                 Add Your First Question
@@ -832,7 +963,7 @@ Explanation: Using the ABC priority framework, maintaining airway patency is alw
             </CardContent>
           </Card>
         ) : (
-          courseQuestions.map((question) => (
+          questionsForPractice.map((question) => (
             <Card key={question.id}>
               <CardHeader>
                 <div className="flex items-center justify-between">
