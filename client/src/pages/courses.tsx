@@ -41,7 +41,7 @@ export default function Courses() {
   }
 
   return (
-    <div className="bg-white min-h-screen">
+    <div className="min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="text-center mb-12">
           <h1 className="text-4xl font-bold text-neutral-dark mb-4">Nursing Courses</h1>
@@ -49,7 +49,7 @@ export default function Courses() {
         </div>
 
         {/* Search and Filter */}
-        <div className="bg-gray-50 rounded-lg p-6 mb-8">
+        <div className="card-gradient-blue rounded-lg p-6 mb-8 shadow-sm">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
             <div className="col-span-2">
               <Input

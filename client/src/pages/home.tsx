@@ -177,27 +177,27 @@ export default function Home() {
                 <div className="bg-white rounded-b-2xl shadow-2xl p-6 mx-auto w-full max-w-md">
                   <div className="space-y-4">
                     {/* Mock Dashboard */}
-                    <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                    <div className="flex items-center justify-between p-4 card-gradient-blue rounded-lg">
                       <div className="flex items-center space-x-3">
                         <div className="w-12 h-12 bg-brand-teal rounded-lg flex items-center justify-center">
                           <Trophy className="h-6 w-6 text-white" />
                         </div>
                         <div>
-                          <p className="text-sm font-medium text-gray-600">Current Score</p>
+                          <p className="text-sm font-medium text-brand-navy">Current Score</p>
                           <p className="text-2xl font-bold text-brand-teal">85%</p>
                         </div>
                       </div>
                       <div className="text-right">
-                        <p className="text-xs text-gray-500">Progress</p>
-                        <div className="w-20 h-2 bg-gray-200 rounded-full mt-1">
+                        <p className="text-xs text-teal-600">Progress</p>
+                        <div className="w-20 h-2 bg-teal-200 rounded-full mt-1">
                           <div className="w-4/5 h-full bg-teal-600 rounded-full"></div>
                         </div>
                       </div>
                     </div>
                     
                     {/* Mock Chart */}
-                    <div className="bg-gray-50 rounded-lg p-4">
-                      <p className="text-sm font-medium text-gray-700 mb-3">Performance Analytics</p>
+                    <div className="card-gradient-teal rounded-lg p-4">
+                      <p className="text-sm font-medium text-brand-navy mb-3">Performance Analytics</p>
                       <div className="flex items-end space-x-2 justify-between">
                         <div className="w-8 h-20 bg-teal-500 rounded"></div>
                         <div className="w-8 h-24 bg-teal-600 rounded"></div>
@@ -211,11 +211,11 @@ export default function Home() {
                     {/* Mock Stats */}
                     <div className="grid grid-cols-2 gap-3">
                       <div className="bg-blue-50 p-3 rounded-lg">
-                        <p className="text-xs text-gray-600">Questions Solved</p>
+                        <p className="text-xs text-blue-700">Questions Solved</p>
                         <p className="text-xl font-bold text-blue-600">1,234</p>
                       </div>
                       <div className="bg-green-50 p-3 rounded-lg">
-                        <p className="text-xs text-gray-600">Study Hours</p>
+                        <p className="text-xs text-green-700">Study Hours</p>
                         <p className="text-xl font-bold text-green-600">124h</p>
                       </div>
                     </div>
@@ -228,12 +228,12 @@ export default function Home() {
                 <div className="bg-brand-navy rounded-3xl p-2">
                   <div className="bg-white rounded-2xl p-3">
                     <div className="space-y-2">
-                      <div className="w-full h-6 bg-gray-200 rounded"></div>
-                      <div className="w-3/4 h-4 bg-gray-200 rounded"></div>
+                      <div className="w-full h-6 bg-purple-200 rounded"></div>
+                      <div className="w-3/4 h-4 bg-purple-200 rounded"></div>
                       <div className="w-full h-16 bg-brand-teal rounded-lg"></div>
                       <div className="grid grid-cols-2 gap-1">
-                        <div className="h-12 bg-gray-100 rounded"></div>
-                        <div className="h-12 bg-gray-100 rounded"></div>
+                        <div className="h-12 bg-blue-100 rounded"></div>
+                        <div className="h-12 bg-teal-100 rounded"></div>
                       </div>
                     </div>
                   </div>
@@ -252,14 +252,14 @@ export default function Home() {
         </div>
       </section>
       {/* Stats Section */}
-      <section className="py-16 bg-brand-gray">
+      <section className="py-16 section-gradient-1">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {stats.map((stat, index) => (
               <div key={index} className="text-center">
                 <div className="text-3xl font-bold text-brand-coral">{stat.number}</div>
                 <div className="text-sm font-medium text-brand-navy mt-1">{stat.label}</div>
-                <div className="text-xs text-gray-500">{stat.sublabel}</div>
+                <div className="text-xs text-brand-navy opacity-60">{stat.sublabel}</div>
               </div>
             ))}
           </div>
@@ -272,19 +272,19 @@ export default function Home() {
             <h2 className="text-3xl sm:text-4xl font-bold text-brand-navy mb-4">
               Why Choose NEC for Your Exam Prep?
             </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+            <p className="text-xl text-brand-navy opacity-80 max-w-3xl mx-auto">
               Our comprehensive platform provides everything you need to succeed in your nursing exams
             </p>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             {features.map((feature, index) => (
-              <div key={index} className="bg-white border border-gray-200 p-6 rounded-xl hover:shadow-lg transition-shadow">
+              <div key={index} className="card-gradient-purple p-6 rounded-xl hover:shadow-lg transition-shadow">
                 <div className="w-12 h-12 bg-brand-teal rounded-lg flex items-center justify-center mb-4">
                   <feature.icon className="h-6 w-6 text-white" />
                 </div>
                 <h3 className="text-lg font-semibold text-brand-navy mb-2">{feature.title}</h3>
-                <p className="text-gray-600 text-sm">{feature.description}</p>
+                <p className="text-brand-navy opacity-75 text-sm">{feature.description}</p>
               </div>
             ))}
           </div>
@@ -292,13 +292,13 @@ export default function Home() {
       </section>
       {/* Featured Courses */}
       {featuredCourses.length > 0 && (
-        <section className="py-20 bg-brand-gray">
+        <section className="py-20 section-gradient-2">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12">
               <h2 className="text-3xl sm:text-4xl font-bold text-brand-navy mb-4">
                 Featured Courses
               </h2>
-              <p className="text-xl text-gray-400">
+              <p className="text-xl text-brand-navy opacity-70">
                 Start your journey with our most popular courses
               </p>
             </div>

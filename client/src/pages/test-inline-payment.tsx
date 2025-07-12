@@ -122,9 +122,9 @@ export default function TestInlinePayment() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 py-12">
+    <div className="min-h-screen py-12">
       <div className="container mx-auto px-4 max-w-2xl">
-        <Card>
+        <Card className="shadow-xl border-0 overflow-hidden card-gradient-purple">
           <CardHeader>
             <CardTitle className="text-center">Test Inline Payment System</CardTitle>
           </CardHeader>
@@ -154,7 +154,7 @@ export default function TestInlinePayment() {
 
             <div className="border-t pt-6">
               <h3 className="font-semibold mb-3">Test Payment Details</h3>
-              <div className="bg-gray-50 p-4 rounded-lg space-y-2">
+              <div className="card-gradient-blue p-4 rounded-lg space-y-2">
                 <div className="flex justify-between">
                   <span>Amount:</span>
                   <span className="font-medium">$1.00 USD</span>

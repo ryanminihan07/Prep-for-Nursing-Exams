@@ -123,7 +123,7 @@ export default function EmbeddedPayment() {
 
   if (!userDetails || !courseDetails) {
     return (
-      <div className="min-h-screen bg-brand-gray flex items-center justify-center">
+      <div className="min-h-screen flex items-center justify-center">
         <div className="animate-spin w-8 h-8 border-4 border-brand-coral border-t-transparent rounded-full"></div>
       </div>
     );
@@ -134,7 +134,7 @@ export default function EmbeddedPayment() {
     // Redirect to IntaSend payment page
     window.location.href = paymentData.payment_url;
     return (
-      <div className="min-h-screen bg-brand-gray py-8">
+      <div className="min-h-screen py-8">
         <div className="container mx-auto px-4 max-w-2xl">
           <div className="text-center">
             <div className="animate-spin w-8 h-8 border-4 border-brand-coral border-t-transparent rounded-full mx-auto mb-4"></div>

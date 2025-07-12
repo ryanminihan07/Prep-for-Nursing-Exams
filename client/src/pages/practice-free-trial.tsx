@@ -116,7 +116,7 @@ export default function PracticeFreeTrial() {
     const scorePercentage = Math.round((correctAnswers / questions.length) * 100);
     
     return (
-      <div className="min-h-screen bg-brand-gray py-12">
+      <div className="min-h-screen py-12">
         <div className="container mx-auto px-4 max-w-2xl">
           <Card className="shadow-lg border-gray-200">
             <CardHeader className="text-center">
