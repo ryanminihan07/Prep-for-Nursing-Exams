@@ -170,7 +170,7 @@ export default function AdminCourses() {
       <div className="container mx-auto px-4 py-8">
         <div className="animate-pulse space-y-4">
           {[...Array(3)].map((_, i) => (
-            <div key={i} className="h-32 bg-gray-200 rounded-lg"></div>
+            <div key={i} className="h-32 bg-blue-100 rounded-lg"></div>
           ))}
         </div>
       </div>
@@ -187,8 +187,8 @@ export default function AdminCourses() {
               Back to Admin
             </Button>
           </Link>
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">Course Management</h1>
-          <p className="text-gray-600">Create and manage NCLEX preparation courses</p>
+          <h1 className="text-3xl font-bold text-brand-navy mb-2">Course Management</h1>
+          <p className="text-brand-navy opacity-75">Create and manage NCLEX preparation courses</p>
         </div>
         
         <Dialog open={isCreateDialogOpen || !!editingCourse} onOpenChange={(open) => {
@@ -204,7 +204,7 @@ export default function AdminCourses() {
               Add New Course
             </Button>
           </DialogTrigger>
-          <DialogContent className="max-w-2xl max-h-[80vh] overflow-y-auto">
+          <DialogContent className="max-w-2xl max-h-[80vh] overflow-y-auto bg-white shadow-2xl border-0">
             <DialogHeader>
               <DialogTitle>
                 {editingCourse ? "Edit Course" : "Create New Course"}
@@ -377,7 +377,7 @@ export default function AdminCourses() {
                   )}
                 />
 
-                <div className="flex justify-end space-x-2 pt-4">
+                <div className="flex justify-end space-x-2 pt-6 border-t border-gray-200">
                   <Button 
                     type="button" 
                     variant="outline" 
@@ -392,6 +392,7 @@ export default function AdminCourses() {
                   <Button 
                     type="submit" 
                     disabled={createCourseMutation.isPending || updateCourseMutation.isPending}
+                    className="bg-brand-blue hover:bg-brand-blue/90"
                   >
                     {editingCourse ? "Update Course" : "Create Course"}
                   </Button>
@@ -404,7 +405,7 @@ export default function AdminCourses() {
 
       <div className="grid gap-6">
         {courses.map((course) => (
-          <Card key={course.id} className="hover:shadow-lg transition-shadow">
+          <Card key={course.id} className="hover:shadow-lg transition-shadow bg-white border-gray-200">
             <CardHeader>
               <div className="flex items-start justify-between">
                 <div className="flex-1">
@@ -437,8 +438,8 @@ export default function AdminCourses() {
               </div>
             </CardHeader>
             <CardContent>
-              <p className="text-gray-600 text-sm mb-4">{course.description}</p>
-              <div className="flex items-center justify-between text-sm text-gray-500">
+              <p className="text-brand-navy opacity-75 text-sm mb-4">{course.description}</p>
+              <div className="flex items-center justify-between text-sm text-brand-navy opacity-70">
                 <span>Instructor: {course.instructorName}</span>
                 <span>Rating: {course.rating}/5 ⭐</span>
                 <span>Students: {course.studentCount}</span>
@@ -448,9 +449,9 @@ export default function AdminCourses() {
         ))}
 
         {courses.length === 0 && (
-          <Card>
+          <Card className="bg-white border-gray-200">
             <CardContent className="text-center py-12">
-              <p className="text-gray-500 mb-4">No courses found</p>
+              <p className="text-brand-navy opacity-60 mb-4">No courses found</p>
               <Button onClick={() => setIsCreateDialogOpen(true)}>
                 <Plus className="h-4 w-4 mr-2" />
                 Create Your First Course
