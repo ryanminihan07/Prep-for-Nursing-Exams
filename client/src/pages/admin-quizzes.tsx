@@ -204,7 +204,7 @@ export default function AdminQuizzes() {
       <div className="container mx-auto px-4 py-8">
         <div className="animate-pulse space-y-4">
           {[...Array(3)].map((_, i) => (
-            <div key={i} className="h-32 bg-gray-200 rounded-lg"></div>
+            <div key={i} className="h-32 bg-teal-100 rounded-lg"></div>
           ))}
         </div>
       </div>
@@ -221,8 +221,8 @@ export default function AdminQuizzes() {
               Back to Admin
             </Button>
           </Link>
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">Quiz Management</h1>
-          <p className="text-gray-600">Upload and manage practice tests and exams</p>
+          <h1 className="text-3xl font-bold text-brand-navy mb-2">Quiz Management</h1>
+          <p className="text-brand-navy opacity-75">Upload and manage practice tests and exams</p>
         </div>
         
         <Dialog open={isCreateDialogOpen || !!editingQuiz} onOpenChange={(open) => {
@@ -238,7 +238,7 @@ export default function AdminQuizzes() {
               Add New Quiz
             </Button>
           </DialogTrigger>
-          <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto">
+          <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto bg-white shadow-2xl border-0">
             <DialogHeader>
               <DialogTitle>
                 {editingQuiz ? "Edit Quiz" : "Create New Quiz"}
@@ -378,7 +378,7 @@ export default function AdminQuizzes() {
                         />
                       </FormControl>
                       <FormMessage />
-                      <div className="text-xs text-gray-500 mt-2">
+                      <div className="text-xs text-brand-navy opacity-60 mt-2">
                         <Button
                           type="button"
                           variant="link"
@@ -392,7 +392,7 @@ export default function AdminQuizzes() {
                   )}
                 />
 
-                <div className="flex justify-end space-x-2 pt-4">
+                <div className="flex justify-end space-x-2 pt-6 border-t border-gray-200">
                   <Button 
                     type="button" 
                     variant="outline" 
@@ -407,6 +407,7 @@ export default function AdminQuizzes() {
                   <Button 
                     type="submit" 
                     disabled={createQuizMutation.isPending || updateQuizMutation.isPending}
+                    className="bg-brand-teal hover:bg-brand-teal/90"
                   >
                     {editingQuiz ? "Update Quiz" : "Create Quiz"}
                   </Button>
@@ -419,7 +420,7 @@ export default function AdminQuizzes() {
 
       <div className="grid gap-6">
         {quizzes.map((quiz) => (
-          <Card key={quiz.id} className="hover:shadow-lg transition-shadow">
+          <Card key={quiz.id} className="hover:shadow-lg transition-shadow bg-white border-gray-200">
             <CardHeader>
               <div className="flex items-start justify-between">
                 <div className="flex-1">
@@ -462,10 +463,10 @@ export default function AdminQuizzes() {
         ))}
 
         {quizzes.length === 0 && (
-          <Card>
+          <Card className="bg-white border-gray-200">
             <CardContent className="text-center py-12">
-              <FileText className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-              <p className="text-gray-500 mb-4">No quizzes found</p>
+              <FileText className="h-12 w-12 text-brand-teal opacity-60 mx-auto mb-4" />
+              <p className="text-brand-navy opacity-60 mb-4">No quizzes found</p>
               <Button onClick={() => setIsCreateDialogOpen(true)}>
                 <Plus className="h-4 w-4 mr-2" />
                 Create Your First Quiz
@@ -476,15 +477,15 @@ export default function AdminQuizzes() {
       </div>
 
       <div className="mt-12">
-        <Card>
+        <Card className="bg-white border-gray-200">
           <CardHeader>
-            <CardTitle>Quiz Upload Instructions</CardTitle>
+            <CardTitle className="text-brand-navy">Quiz Upload Instructions</CardTitle>
             <CardDescription>How to format your quiz questions</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="text-sm space-y-2">
-              <p><strong>Required JSON Structure:</strong></p>
-              <ul className="list-disc list-inside space-y-1 text-gray-600">
+              <p><strong className="text-brand-navy">Required JSON Structure:</strong></p>
+              <ul className="list-disc list-inside space-y-1 text-brand-navy opacity-75">
                 <li>Each question must have: id, question, options array, correctAnswer, rationale</li>
                 <li>Each option must have: id, text, explanation</li>
                 <li>correctAnswer should match one of the option ids</li>
