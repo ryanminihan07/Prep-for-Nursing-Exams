@@ -410,9 +410,15 @@ Explanation: Using the ABC priority framework, maintaining airway patency is alw
   // Extract subjects and practice sessions from questions
   const subjects = selectedCourse ? Array.from(new Set(
     courseQuestions.map(q => {
-      // Extract subject from topic ID (e.g., "ati-teas-7-math-practice-1" -> "math")
-      const match = q.topicId.match(/ati-teas-7-(\w+)-practice-\d+/);
-      return match ? match[1] : 'unknown';
+      if (selectedCourse.title === "HESI A2 Entrance Exam Prep") {
+        // HESI A2 subjects: anatomy, biology, mathematics, grammar, reading, vocabulary
+        const match = q.topicId.match(/hesi-a2-(\w+)-practice-\d+/);
+        return match ? match[1] : 'unknown';
+      } else {
+        // TEAS subjects: math, etc.
+        const match = q.topicId.match(/ati-teas-7-(\w+)-practice-\d+/);
+        return match ? match[1] : 'unknown';
+      }
     })
   )).sort() : [];
 
@@ -432,6 +438,20 @@ Explanation: Using the ABC priority framework, maintaining airway patency is alw
   const questionsForPractice = selectedPractice ? courseQuestions.filter(q => 
     q.topicId.includes(`-${selectedSubject}-practice-${selectedPractice.split(' ')[1]}`)
   ) : [];
+
+  // Subject display names
+  const getSubjectDisplayName = (subject: string) => {
+    const displayNames: Record<string, string> = {
+      'math': 'Mathematics',
+      'anatomy': 'Anatomy and Physiology',
+      'biology': 'Biology',
+      'mathematics': 'Mathematics',
+      'grammar': 'Grammar',
+      'reading': 'Reading Comprehension',
+      'vocabulary': 'Vocabulary'
+    };
+    return displayNames[subject] || subject.charAt(0).toUpperCase() + subject.slice(1);
+  };
 
   // Course Selection View
   if (!selectedCourse) {
@@ -495,7 +515,7 @@ Explanation: Using the ABC priority framework, maintaining airway patency is alw
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <BookOpen className="h-5 w-5 text-brand-blue" />
-                    {subject.charAt(0).toUpperCase() + subject.slice(1)}
+                    {getSubjectDisplayName(subject)}
                   </CardTitle>
                   <CardDescription>
                     {Array.from(new Set(
@@ -536,7 +556,7 @@ Explanation: Using the ABC priority framework, maintaining airway patency is alw
               Back to Subject Selection
             </Button>
             <h1 className="text-3xl font-bold text-brand-navy mb-2">
-              {selectedCourse.title} - {selectedSubject.charAt(0).toUpperCase() + selectedSubject.slice(1)} Practice Sessions
+              {selectedCourse.title} - {getSubjectDisplayName(selectedSubject)} Practice Sessions
             </h1>
             <p className="text-brand-navy opacity-75">Select a practice session to manage questions</p>
           </div>
@@ -585,7 +605,7 @@ Explanation: Using the ABC priority framework, maintaining airway patency is alw
               Back to Practice Sessions
             </Button>
             <h1 className="text-3xl font-bold text-brand-navy mb-2">
-              {selectedCourse.title} - {selectedSubject.charAt(0).toUpperCase() + selectedSubject.slice(1)} - {selectedPractice}
+              {selectedCourse.title} - {getSubjectDisplayName(selectedSubject)} - {selectedPractice}
             </h1>
             <p className="text-brand-navy opacity-75">
               {questionsForPractice.length} questions in this practice session
