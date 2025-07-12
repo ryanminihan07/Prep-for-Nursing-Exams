@@ -472,23 +472,23 @@ Explanation: Using the ABC priority framework, maintaining airway patency is alw
               Add Question
             </Button>
           </DialogTrigger>
-          <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+          <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto bg-gradient-to-br from-blue-50 via-teal-50 to-purple-50 shadow-2xl border-0">
             <DialogHeader>
-              <DialogTitle>
+              <DialogTitle className="text-brand-navy">
                 {editingQuestion ? "Edit Question" : "Add New Question"}
               </DialogTitle>
-              <DialogDescription>
+              <DialogDescription className="text-brand-navy opacity-75">
                 {editingQuestion ? "Update question details and options." : "Create a new question for this course."}
               </DialogDescription>
             </DialogHeader>
             
             <Tabs value={uploadMethod} onValueChange={(value) => setUploadMethod(value as 'manual' | 'bulk')}>
-              <TabsList className="grid w-full grid-cols-2">
-                <TabsTrigger value="manual">Manual Entry</TabsTrigger>
-                <TabsTrigger value="bulk">Bulk Upload</TabsTrigger>
+              <TabsList className="grid w-full grid-cols-2 bg-white/80 backdrop-blur-sm">
+                <TabsTrigger value="manual" className="text-brand-navy">Manual Entry</TabsTrigger>
+                <TabsTrigger value="bulk" className="text-brand-navy">Bulk Upload</TabsTrigger>
               </TabsList>
               
-              <TabsContent value="manual">
+              <TabsContent value="manual" className="bg-white/80 backdrop-blur-sm rounded-lg p-6 mt-4">
                 <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
                 <div className="grid grid-cols-2 gap-4">
@@ -707,7 +707,7 @@ Explanation: Using the ABC priority framework, maintaining airway patency is alw
             </Form>
           </TabsContent>
           
-          <TabsContent value="bulk">
+          <TabsContent value="bulk" className="bg-white/80 backdrop-blur-sm rounded-lg p-6 mt-4">
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div>

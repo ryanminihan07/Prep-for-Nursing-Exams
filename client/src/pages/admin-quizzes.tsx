@@ -399,12 +399,12 @@ Rationale: Using the ABC priority framework, maintaining airway patency is alway
               Add New Quiz
             </Button>
           </DialogTrigger>
-          <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto bg-white shadow-2xl border-0">
+          <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto bg-gradient-to-br from-blue-50 via-teal-50 to-purple-50 shadow-2xl border-0">
             <DialogHeader>
-              <DialogTitle>
+              <DialogTitle className="text-brand-navy">
                 {editingQuiz ? "Edit Quiz" : "Create New Quiz"}
               </DialogTitle>
-              <DialogDescription>
+              <DialogDescription className="text-brand-navy opacity-75">
                 {editingQuiz ? "Update quiz information and questions." : "Create a new practice quiz with questions and settings."}
               </DialogDescription>
             </DialogHeader>
