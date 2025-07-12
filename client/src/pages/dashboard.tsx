@@ -3,6 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import ProgressBar from "@/components/progress-bar";
 import { BookOpen, Clock, TrendingUp, Award, Flame, Calendar, ChevronRight, BarChart3, Target, Bookmark, Mail, Star } from "lucide-react";
+import { Link } from "wouter";
 import type { Course, Enrollment, QuizAttempt } from "@shared/schema";
 
 interface DashboardStats {
