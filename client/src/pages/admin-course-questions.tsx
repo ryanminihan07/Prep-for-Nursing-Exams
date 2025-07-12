@@ -11,9 +11,10 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest, queryClient } from "@/lib/queryClient";
-import { Plus, Edit, Trash2, ArrowLeft, BookOpen } from "lucide-react";
+import { Plus, Edit, Trash2, ArrowLeft, BookOpen, Upload, Download, FileText } from "lucide-react";
 import { Link } from "wouter";
 import type { Course, Question, InsertQuestion } from "@shared/schema";
 
@@ -38,6 +39,9 @@ export default function AdminCourseQuestions() {
   const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);
   const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false);
   const [editingQuestion, setEditingQuestion] = useState<Question | null>(null);
+  const [uploadedFile, setUploadedFile] = useState<File | null>(null);
+  const [parsedQuestions, setParsedQuestions] = useState<any[]>([]);
+  const [uploadMethod, setUploadMethod] = useState<'manual' | 'bulk'>('manual');
   const { toast } = useToast();
 
   const { data: courses = [] } = useQuery<Course[]>({
@@ -183,6 +187,210 @@ export default function AdminCourseQuestions() {
     }
   };
 
+  // File upload and parsing functions
+  const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    setUploadedFile(file);
+    
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const content = e.target?.result as string;
+      try {
+        parseFileContent(content, file.type);
+      } catch (error) {
+        toast({
+          title: "Error",
+          description: "Failed to parse the uploaded file. Please check the format.",
+          variant: "destructive",
+        });
+      }
+    };
+    reader.readAsText(file);
+  };
+
+  const parseFileContent = (content: string, fileType: string) => {
+    let questions: any[] = [];
+    
+    if (fileType === 'application/json' || content.trim().startsWith('{') || content.trim().startsWith('[')) {
+      questions = JSON.parse(content);
+    } else if (fileType === 'text/csv' || content.includes(',')) {
+      questions = parseCSV(content);
+    } else {
+      questions = parseTextFormat(content);
+    }
+    
+    setParsedQuestions(questions);
+    
+    toast({
+      title: "Success",
+      description: `Parsed ${questions.length} questions from file`,
+    });
+  };
+
+  const parseCSV = (content: string) => {
+    const lines = content.split('\n').filter(line => line.trim());
+    const headers = lines[0].split(',').map(h => h.trim());
+    
+    return lines.slice(1).map((line, index) => {
+      const values = line.split(',').map(v => v.trim().replace(/^"|"$/g, ''));
+      return {
+        topicId: selectedCourse?.title.toLowerCase().replace(/\s+/g, '-') || 'general',
+        topicName: selectedCourse?.title || 'General',
+        category: selectedCourse?.category || 'nursing',
+        difficulty: 'medium',
+        questionText: values[0] || '',
+        optionA: values[1] || '',
+        optionB: values[2] || '',
+        optionC: values[3] || '',
+        optionD: values[4] || '',
+        correctAnswer: values[5]?.toLowerCase() || 'a',
+        explanation: values[6] || 'No explanation provided',
+        orderIndex: index
+      };
+    });
+  };
+
+  const parseTextFormat = (content: string) => {
+    const sections = content.split(/\n\s*\n/).filter(section => section.trim());
+    
+    return sections.map((section, index) => {
+      const lines = section.split('\n').filter(line => line.trim());
+      const questionText = lines[0];
+      
+      const options = ['', '', '', ''];
+      const optionLines = lines.slice(1).filter(line => /^[A-D][\.\)]/.test(line.trim()));
+      
+      optionLines.forEach(line => {
+        const match = line.match(/^([A-D])[\.\)]\s*(.+)$/);
+        if (match) {
+          const optionIndex = match[1].charCodeAt(0) - 'A'.charCodeAt(0);
+          options[optionIndex] = match[2].trim();
+        }
+      });
+      
+      const correctLine = lines.find(line => line.toLowerCase().includes('correct') || line.toLowerCase().includes('answer'));
+      const correctAnswer = correctLine ? correctLine.match(/[A-D]/i)?.[0]?.toLowerCase() : 'a';
+      
+      return {
+        topicId: selectedCourse?.title.toLowerCase().replace(/\s+/g, '-') || 'general',
+        topicName: selectedCourse?.title || 'General',
+        category: selectedCourse?.category || 'nursing',
+        difficulty: 'medium',
+        questionText: questionText,
+        optionA: options[0],
+        optionB: options[1],
+        optionC: options[2],
+        optionD: options[3],
+        correctAnswer: correctAnswer,
+        explanation: 'Please add detailed explanation',
+        orderIndex: index
+      };
+    });
+  };
+
+  const downloadTemplate = (format: 'csv' | 'json' | 'txt') => {
+    let content = '';
+    let filename = '';
+    let mimeType = '';
+    
+    if (format === 'csv') {
+      content = 'Question,Option A,Option B,Option C,Option D,Correct Answer,Explanation\n';
+      content += '"What is the normal range for adult heart rate?","40-60 bpm","60-100 bpm","100-120 bpm","120-140 bpm","b","The normal resting heart rate for adults is 60-100 beats per minute."\n';
+      content += '"Which nursing intervention is priority for a patient with pneumonia?","Monitor vital signs","Encourage fluid intake","Maintain airway patency","Administer antibiotics","c","Using the ABC priority framework, maintaining airway patency is always the first priority."';
+      filename = 'questions_template.csv';
+      mimeType = 'text/csv';
+    } else if (format === 'json') {
+      const sampleData = [
+        {
+          topicId: "sample-topic",
+          topicName: "Sample Topic",
+          category: "nursing",
+          difficulty: "medium",
+          questionText: "What is the normal range for adult heart rate?",
+          optionA: "40-60 bpm",
+          optionB: "60-100 bpm",
+          optionC: "100-120 bpm",
+          optionD: "120-140 bpm",
+          correctAnswer: "b",
+          explanation: "The normal resting heart rate for adults is 60-100 beats per minute.",
+          orderIndex: 0
+        }
+      ];
+      content = JSON.stringify(sampleData, null, 2);
+      filename = 'questions_template.json';
+      mimeType = 'application/json';
+    } else if (format === 'txt') {
+      content = `What is the normal range for adult heart rate?
+A. 40-60 bpm
+B. 60-100 bpm
+C. 100-120 bpm
+D. 120-140 bpm
+Correct Answer: B
+Explanation: The normal resting heart rate for adults is 60-100 beats per minute.
+
+Which nursing intervention is priority for a patient with pneumonia?
+A. Monitor vital signs
+B. Encourage fluid intake
+C. Maintain airway patency
+D. Administer antibiotics
+Correct Answer: C
+Explanation: Using the ABC priority framework, maintaining airway patency is always the first priority.`;
+      filename = 'questions_template.txt';
+      mimeType = 'text/plain';
+    }
+    
+    const blob = new Blob([content], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const bulkCreateQuestions = async () => {
+    if (parsedQuestions.length === 0) {
+      toast({
+        title: "Error",
+        description: "No questions to upload. Please upload a file first.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    try {
+      const questionsToCreate = parsedQuestions.map(q => ({
+        ...q,
+        options: [
+          { id: "a", text: q.optionA },
+          { id: "b", text: q.optionB },
+          { id: "c", text: q.optionC },
+          { id: "d", text: q.optionD },
+        ],
+      }));
+
+      await apiRequest("POST", "/api/questions/bulk", { questions: questionsToCreate });
+      
+      queryClient.invalidateQueries({ queryKey: ["/api/questions"] });
+      setIsCreateDialogOpen(false);
+      setUploadedFile(null);
+      setParsedQuestions([]);
+      
+      toast({
+        title: "Success",
+        description: `Successfully uploaded ${parsedQuestions.length} questions`,
+      });
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "Failed to upload questions. Please try again.",
+        variant: "destructive",
+      });
+    }
+  };
+
   const courseQuestions = selectedCourse ? questions.filter(q => {
     const courseTopicPrefixes = {
       "ATI TEAS 7 Test Preparation": ["teas-"],
@@ -197,58 +405,61 @@ export default function AdminCourseQuestions() {
 
   if (!selectedCourse) {
     return (
-      <div className="container mx-auto px-4 py-8">
-        <div className="mb-8">
-          <Link href="/admin">
-            <Button variant="ghost" className="mb-4">
-              <ArrowLeft className="h-4 w-4 mr-2" />
-              Back to Admin
-            </Button>
-          </Link>
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">Course Questions Management</h1>
-          <p className="text-gray-600">Select a course to manage its questions</p>
-        </div>
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-teal-50 to-purple-50">
+        <div className="container mx-auto px-4 py-8">
+          <div className="mb-8">
+            <Link href="/admin">
+              <Button variant="ghost" className="mb-4">
+                <ArrowLeft className="h-4 w-4 mr-2" />
+                Back to Admin
+              </Button>
+            </Link>
+            <h1 className="text-3xl font-bold text-brand-navy mb-2">Course Questions Management</h1>
+            <p className="text-brand-navy opacity-75">Select a course to manage its questions</p>
+          </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {courses.map((course) => (
-            <Card key={course.id} className="hover:shadow-lg transition-shadow cursor-pointer" onClick={() => setSelectedCourse(course)}>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <BookOpen className="h-5 w-5 text-blue-600" />
-                  {course.title}
-                </CardTitle>
-                <CardDescription>{course.shortDescription}</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="flex items-center justify-between">
-                  <Badge variant="outline">{course.category}</Badge>
-                  <span className="text-sm text-gray-500">{course.level}</span>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {courses.map((course) => (
+              <Card key={course.id} className="hover:shadow-lg transition-shadow cursor-pointer bg-white border-gray-200" onClick={() => setSelectedCourse(course)}>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <BookOpen className="h-5 w-5 text-brand-blue" />
+                    {course.title}
+                  </CardTitle>
+                  <CardDescription>{course.shortDescription}</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="flex items-center justify-between">
+                    <Badge variant="outline">{course.category}</Badge>
+                    <span className="text-sm text-brand-navy opacity-60">{course.level}</span>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="container mx-auto px-4 py-8">
-      <div className="mb-8 flex items-center justify-between">
-        <div>
-          <Button variant="ghost" className="mb-4" onClick={() => setSelectedCourse(null)}>
-            <ArrowLeft className="h-4 w-4 mr-2" />
-            Back to Course Selection
-          </Button>
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">
-            Questions for {selectedCourse.title}
-          </h1>
-          <p className="text-gray-600">
-            {courseQuestions.length} questions available
-          </p>
-        </div>
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-teal-50 to-purple-50">
+      <div className="container mx-auto px-4 py-8">
+        <div className="mb-8 flex items-center justify-between">
+          <div>
+            <Button variant="ghost" className="mb-4" onClick={() => setSelectedCourse(null)}>
+              <ArrowLeft className="h-4 w-4 mr-2" />
+              Back to Course Selection
+            </Button>
+            <h1 className="text-3xl font-bold text-brand-navy mb-2">
+              Questions for {selectedCourse.title}
+            </h1>
+            <p className="text-brand-navy opacity-75">
+              {courseQuestions.length} questions available
+            </p>
+          </div>
         
-        <Dialog open={isCreateDialogOpen || !!editingQuestion} onOpenChange={(open) => {
+          <Dialog open={isCreateDialogOpen || !!editingQuestion} onOpenChange={(open) => {
           if (!open) {
             setIsCreateDialogOpen(false);
             setEditingQuestion(null);
@@ -271,7 +482,14 @@ export default function AdminCourseQuestions() {
               </DialogDescription>
             </DialogHeader>
             
-            <Form {...form}>
+            <Tabs value={uploadMethod} onValueChange={(value) => setUploadMethod(value as 'manual' | 'bulk')}>
+              <TabsList className="grid w-full grid-cols-2">
+                <TabsTrigger value="manual">Manual Entry</TabsTrigger>
+                <TabsTrigger value="bulk">Bulk Upload</TabsTrigger>
+              </TabsList>
+              
+              <TabsContent value="manual">
+                <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
                 <div className="grid grid-cols-2 gap-4">
                   <FormField
@@ -487,6 +705,109 @@ export default function AdminCourseQuestions() {
                 </div>
               </form>
             </Form>
+          </TabsContent>
+          
+          <TabsContent value="bulk">
+            <div className="space-y-4">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-sm font-medium">Upload Questions File</p>
+                  <p className="text-xs text-brand-navy opacity-60">
+                    Supported formats: JSON, CSV, TXT
+                  </p>
+                </div>
+                <div className="flex gap-2">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={() => downloadTemplate('csv')}
+                  >
+                    <Download className="h-4 w-4 mr-1" />
+                    CSV
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={() => downloadTemplate('json')}
+                  >
+                    <Download className="h-4 w-4 mr-1" />
+                    JSON
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={() => downloadTemplate('txt')}
+                  >
+                    <Download className="h-4 w-4 mr-1" />
+                    TXT
+                  </Button>
+                </div>
+              </div>
+              
+              <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center">
+                <Upload className="h-12 w-12 text-gray-400 mx-auto mb-4" />
+                <div className="space-y-2">
+                  <p className="text-sm font-medium">Choose a file or drag and drop</p>
+                  <p className="text-xs text-gray-500">JSON, CSV, or TXT files accepted</p>
+                </div>
+                <input
+                  type="file"
+                  accept=".json,.csv,.txt"
+                  onChange={handleFileUpload}
+                  className="hidden"
+                  id="file-upload"
+                />
+                <label
+                  htmlFor="file-upload"
+                  className="inline-block mt-4 px-4 py-2 bg-brand-teal text-white rounded-md cursor-pointer hover:bg-brand-teal/90 transition-colors"
+                >
+                  Select File
+                </label>
+              </div>
+              
+              {uploadedFile && (
+                <div className="bg-green-50 border border-green-200 rounded-lg p-4">
+                  <div className="flex items-center gap-2">
+                    <FileText className="h-4 w-4 text-green-600" />
+                    <span className="text-sm font-medium text-green-800">
+                      {uploadedFile.name}
+                    </span>
+                  </div>
+                  {parsedQuestions.length > 0 && (
+                    <p className="text-sm text-green-700 mt-1">
+                      Successfully parsed {parsedQuestions.length} questions
+                    </p>
+                  )}
+                </div>
+              )}
+              
+              <div className="flex justify-end space-x-2 pt-4">
+                <Button 
+                  type="button" 
+                  variant="outline" 
+                  onClick={() => {
+                    setIsCreateDialogOpen(false);
+                    setUploadedFile(null);
+                    setParsedQuestions([]);
+                  }}
+                >
+                  Cancel
+                </Button>
+                <Button 
+                  type="button" 
+                  onClick={bulkCreateQuestions}
+                  disabled={parsedQuestions.length === 0}
+                  className="bg-brand-teal hover:bg-brand-teal/90"
+                >
+                  Upload {parsedQuestions.length} Questions
+                </Button>
+              </div>
+            </div>
+          </TabsContent>
+        </Tabs>
           </DialogContent>
         </Dialog>
       </div>
@@ -548,6 +869,7 @@ export default function AdminCourseQuestions() {
             </Card>
           ))
         )}
+      </div>
       </div>
     </div>
   );
