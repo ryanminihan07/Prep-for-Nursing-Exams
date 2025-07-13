@@ -1015,12 +1015,16 @@ Explanation: Using the ABC priority framework, maintaining airway patency is alw
               </CardHeader>
               <CardContent>
                 <div className="space-y-2">
-                  {(question.options as any[]).map((option) => (
-                    <div key={option.id} className={`p-2 rounded ${option.id === question.correctAnswer ? 'bg-green-100 border border-green-300' : 'bg-gray-50'}`}>
-                      <span className="font-medium">{option.id.toUpperCase()}.</span> {option.text}
-                      {option.id === question.correctAnswer && <span className="text-green-600 ml-2">✓ Correct</span>}
-                    </div>
-                  ))}
+                  {(question.options as any[]).map((option, index) => {
+                    const optionId = String.fromCharCode(65 + index); // A, B, C, D
+                    const optionText = typeof option === 'string' ? option : option.text;
+                    return (
+                      <div key={index} className={`p-2 rounded ${optionId === question.correctAnswer ? 'bg-green-100 border border-green-300' : 'bg-gray-50'}`}>
+                        <span className="font-medium">{optionId}.</span> {optionText}
+                        {optionId === question.correctAnswer && <span className="text-green-600 ml-2">✓ Correct</span>}
+                      </div>
+                    );
+                  })}
                 </div>
                 <div className="mt-4 p-3 bg-blue-50 rounded">
                   <p className="text-sm"><strong>Explanation:</strong> {question.explanation}</p>
