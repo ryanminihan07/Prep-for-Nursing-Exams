@@ -404,7 +404,14 @@ Explanation: Using the ABC priority framework, maintaining airway patency is alw
       "Nursing Fundamentals Bootcamp": ["fundamentals-", "nursing-"]
     };
     const prefixes = courseTopicPrefixes[selectedCourse.title as keyof typeof courseTopicPrefixes] || [];
-    return prefixes.some(prefix => q.topicId.startsWith(prefix));
+    const match = prefixes.some(prefix => q.topicId.startsWith(prefix));
+    
+    // Debug logging
+    if (selectedCourse.title === "ATI TEAS 7 Test Preparation") {
+      console.log(`Question topicId: ${q.topicId}, matches: ${match}`);
+    }
+    
+    return match;
   }) : [];
 
   // Extract subjects and practice sessions from questions
@@ -420,7 +427,7 @@ Explanation: Using the ABC priority framework, maintaining airway patency is alw
         return match ? match[1] : 'unknown';
       }
     })
-  )).sort() : [];
+  )).filter(subject => subject !== 'unknown').sort() : [];
 
   const practiceSessionsForSubject = selectedSubject ? Array.from(new Set(
     courseQuestions
