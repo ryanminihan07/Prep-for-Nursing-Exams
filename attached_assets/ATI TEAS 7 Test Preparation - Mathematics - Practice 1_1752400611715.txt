@@ -1,0 +1,443 @@
+﻿1. The hypotenuse (side C) of a triangle is 25 inches long. Which of the following pairs of measurements could be the correct lengths of the other two sides of the triangle? (Note: A² + B² = C²)
+A. 7 inches, 24 inches
+B. 9 inches, 12 inches
+C. 10 inches, 15 inches
+D. 8 inches, 20 inches
+ANSWER: A
+FEEDBACK: Using the Pythagorean theorem (A² + B² = C²), we check which pair satisfies the equation when C = 25 inches. The correct combination is A = 7 inches and B = 24 inches because:
+7² + 24² = 49 + 576 = 625 = 25².
+
+
+
+
+
+
+2. What is the area of a square that measures 4.2m on each side?
+A. 8.4m²
+B. 16.8m²
+C. 17.64m²
+D. 12.5m²
+ANSWER: C
+FEEDBACK: The area of a square is found using the formula:
+Area = side × side = 4.2 × 4.2 = 17.64m².
+
+
+
+
+
+
+3. Which of the following is 5/6 divided by 2/3?
+A. 15/12
+B. 5/4
+C. 10/9
+D. 2/5
+ANSWER: B
+FEEDBACK: When dividing fractions, we multiply the first fraction by the reciprocal of the second fraction:
+(5/6) ÷ (2/3) = (5/6) × (3/2) = (5×3) / (6×2) = 15/12 = 5/4.
+
+
+
+
+
+
+4. Which of the following options correctly orders the numbers below from least to greatest?
+-214.52, 195.47, -312.48, -189.34
+A. -312.48, -214.52, -189.34, 195.47
+B. -189.34, -214.52, -312.48, 195.47
+C. -312.48, -189.34, -214.52, 195.47
+D. -214.52, -312.48, -189.34, 195.47
+ANSWER: A
+FEEDBACK: Ordering from smallest to largest:
+-312.48, -214.52, -189.34, 195.47.
+
+
+
+
+
+
+5. Which of the following values is the greatest?
+A. 7/3
+B. 2.75
+C. 3.25
+D. 15/6
+ANSWER: C
+FEEDBACK: Converting all numbers to decimals:
+7/3 = 2.33, 2.75 = 2.75, 3.25 = 3.25, 15/6 = 2.5. The largest value is 3.25.
+
+
+
+
+
+
+
+
+6. The length of a rectangle is 9 inches, and the area is 54 in². What is the width of the rectangle?
+A. 6 in
+B. 45 in
+C. 12 in
+D. 60 in
+ANSWER: A
+FEEDBACK: Using the area formula:
+Area = Length × Width → 54 = 9 × W → W = 54 ÷ 9 = 6 inches.
+
+
+
+
+
+
+
+
+7. A furniture rental company charges a $50 initial fee plus $7 per chair (c) and $4 per table (t). Which equation represents the total cost (T)?
+A. 7t + 4c + 50 = T
+B. 7c + 4t + 50 = T
+C. 7c + 4t - 50 = T
+D. 7t + 4c - 50 = T
+ANSWER: B
+FEEDBACK: The total cost consists of the initial fee ($50), $7 per chair (c), and $4 per table (t):
+T = 7c + 4t + 50.
+
+
+
+
+
+
+8. A group of five people shares a pizza. One person eats 40% of the pizza, and the rest share the remaining pizza equally. What portion of the pizza does each of the four remaining people receive?
+A. 15%
+B. 25%
+C. 10%
+D. 20%
+ANSWER: C
+FEEDBACK: The total pizza is 100%. One person eats 40%, leaving 60% to be shared by four people:
+60% ÷ 4 = 15%.
+
+
+
+
+
+
+9. Solve for x:
+5x - 7 - 3x = 21
+A. 12
+B. 14
+C. 10
+D. 16
+ANSWER: A
+FEEDBACK: Combining like terms:
+5x - 3x - 7 = 21 → 2x - 7 = 21 → 2x = 28 → x = 14.
+
+
+
+
+
+
+10. A university reports that 65% of graduates work in business, 10% work in government, and 8% work in education. The rest work in other fields. What percentage of graduates work in other fields?
+A. 17%
+B. 23%
+C. 27%
+D. 15%
+ANSWER: A
+FEEDBACK: The total must sum to 100%:
+65% + 10% + 8% + x = 100% → x = 100 - 83 = 17%.
+
+
+
+
+
+
+
+
+11. A warehouse ships products, and the total weight of shipped items (W) cannot exceed 5,000 kg. Which inequality represents this constraint?
+A. W > 5,000
+B. W < 5,000
+C. W ≤ 5,000
+D. W ≥ 5,000
+ANSWER: C
+FEEDBACK: Since the total weight cannot exceed 5,000 kg, it must be less than or equal to 5,000 kg: W ≤ 5,000.
+
+
+
+
+
+
+
+
+12. A farmer needs 60 pounds of seed to plant 1 acre. If the farmer has 1,800 pounds of seed, how many acres can he plant?
+A. 20 acres
+B. 30 acres
+C. 50 acres
+D. 40 acres
+ANSWER: D
+FEEDBACK: Using the ratio:
+1 acre = 60 pounds
+1,800 pounds ÷ 60 = 30 acres.
+
+
+
+
+
+
+13. Which of the following numbers is the greatest?
+3/2, 1.55, 7/5, 1.48
+A. 1.55
+B. 3/2
+C. 7/5
+D. 1.48
+ANSWER: A
+FEEDBACK: Converting fractions to decimals:
+3/2 = 1.5, 7/5 = 1.4. The greatest value is 1.55.
+
+
+
+
+
+
+
+
+14. A lab scale weighs 3 pounds, 5 ounces. What is the weight in ounces?
+A. 38 oz
+B. 41 oz
+C. 48 oz
+D. 53 oz
+ANSWER: D
+FEEDBACK:
+1 pound = 16 ounces
+3 pounds = 3 × 16 = 48 ounces
+Total weight: 48 + 5 = 53 ounces
+
+
+
+
+
+
+
+
+15. A family plans to drive 3,000 miles. The car gets 25 miles per gallon, and gas costs $1.66 per gallon. What is the estimated cost of gasoline?
+A. $125.40
+B. $149.60
+C. $174.80
+D. $199.20 
+ANSWER: D
+FEEDBACK:
+The car consumes 1 gallon per 25 miles, so:
+300025=120 gallons\frac{3000}{25} = 120 \text{ gallons}253000​=120 gallons
+Cost of 120 gallons:
+120×1.66=199.20120 \times 1.66 = 199.20120×1.66=199.20
+
+
+
+
+
+
+16. 0.0025 of all factory products are defective. What percentage does this represent?
+A. 0.25% 
+B. 2.5%
+C. 25%
+D. 250%
+ANSWER: A
+FEEDBACK:0.0025×100=0.25%0.0025 \times 100 = 0.25\%0.0025×100=0.25%
+
+
+
+
+
+
+
+
+17. Factors affecting car insurance include age, model, and mileage. What is the dependent variable?
+A. Age of driver
+B. Insurance premium 
+C. Model of the car
+D. Mileage driven
+ANSWER:B
+FEEDBACK:
+The dependent variable changes based on other factors. The insurance premium depends on the car’s age, model, and mileage.
+
+
+
+
+
+
+18. An athlete runs 6 miles in 51 minutes. How far in 90 minutes?
+A. 8.2 miles
+B. 9.4 miles
+C. 10 miles
+D. 10.6 miles 
+ANSWER: D
+FEEDBACK:
+Speed: 6 miles51 min=x miles90 min\frac{6 \text{ miles}}{51 \text{ min}} = \frac{x \text{ miles}}{90 \text{ min}}51 min6 miles​=90 minx miles​ Solve for xxx: x=6×9051=10.6x = \frac{6 \times 90}{51} = 10.6x=516×90​=10.6
+
+
+
+
+
+
+19. If the trend continues, what is the best estimate for the average price of a home in 2016?
+A. $155,000
+B. $120,000
+C. $125,000
+D. $140,000 
+ANSWER: D
+FEEDBACK: By analyzing the trend, home prices have been increasing over the years. The trend suggests that by 2016, the price will be around $140,000.
+
+
+
+
+
+
+20. What is the mean of the following numbers?
+30,29,28,30,24,12,26,33,25,2330, 29, 28, 30, 24, 12, 26, 33, 25, 2330,29,28,30,24,12,26,33,25,23
+A. 30
+B. 21
+C. 27
+D. 26 
+ANSWER:D
+FEEDBACK:
+Mean = Sum of values ÷ Number of values
+30+29+28+30+24+12+26+33+25+2310=26010=26\frac{30+29+28+30+24+12+26+33+25+23}{10} = \frac{260}{10} = 261030+29+28+30+24+12+26+33+25+23​=10260​=26
+
+
+
+
+
+
+21. 400 mg is equal to how many grams?
+A. 4 g
+B. 0.4 g 
+C. 400,000 g
+D. 0.00004 g
+ANSWER:
+FEEDBACK:
+1 gram = 1000 mg
+4001000=0.4 g\frac{400}{1000} = 0.4 \text{ g}1000400​=0.4 g
+
+
+
+
+22. A bakery sold 41 blueberry, 27 banana nut, and 20 black muffins. What is the estimated total?
+   A. 70
+   B. 90 
+   C. 80
+   D. 100
+ANSWER: B
+FEEDBACK:
+Total muffins = 41 + 27 + 20 = 88
+Rounded estimate: 90 muffins
+
+
+
+
+
+
+23. Solve for xxx in the equation:
+7x−6=3x−267x - 6 = 3x - 267x−6=3x−26
+   A. -5 
+   B. 6
+   C. 5
+   D. -8
+ANSWER: A
+FEEDBACK:
+   1. Add 6 to both sides: 7x=3x−207x = 3x - 207x=3x−20
+   2. Subtract 3x from both sides: 4x=−204x = -204x=−20
+   3. Divide by 4: x=−5x = -5x=−5
+
+
+
+
+
+
+24. Convert 2342 \frac{3}{4}243​ yards to inches.
+   A. 33 inches
+   B. 11 inches
+   C. 75 inches
+   D. 99 inches 
+ANSWER: D
+FEEDBACK:
+1 yard = 36 inches
+234 yards=114×36=99 inches2 \frac{3}{4} \text{ yards} = \frac{11}{4} \times 36 = 99 \text{ inches}243​ yards=411​×36=99 inches
+
+
+
+
+
+
+25. A square garden has an area of 13 square feet. What is the best decimal approximation for the side length?
+   A. 4.5 feet
+   B. 6.5 feet
+   C. 3.6 feet 
+   D. 2.6 feet
+ANSWER: C
+Explanation:
+To find the side length:
+13≈3.6\sqrt{13} \approx 3.613​≈3.6
+
+
+
+
+
+
+26. Pat deposits $600 at 6% simple interest for 5 years. How much interest will be earned?
+   A. $360
+   B. $180 
+   C. $95
+   D. $36
+ANSWER: B
+FEEDBACK:
+Simple Interest formula:
+I=P×r×tI = P \times r \times tI=P×r×t I=600×0.06×5=180I = 600 \times 0.06 \times 5 = 180I=600×0.06×5=180
+
+
+
+
+
+
+27. A teacher surveys students on which days they wake up after 8 a.m. What is the best way to display the data?
+   A. Pie graph
+   B. Bar graph 
+   C. Histogram
+   D. Scatterplot
+ANSWER: B
+FEEDBACK:
+A bar graph is best for categorical data like days of the week.
+
+
+
+
+
+
+28. What is the relationship between days and dollars in a given dataset?
+   A. Positive correlation
+   B. Negative correlation
+   C. Inverse correlation
+   D. No correlation 
+ANSWER: D
+FEEDBACK:The values increase and decrease unpredictably, meaning no clear correlation exists.
+
+
+
+
+
+
+29. A survey asked 500 teenagers about their favorite TV sport. Which dataset matches the pie chart?
+   A. Basketball: 120, Football: 190, Hockey: 90, Soccer: 80, Other: 20 
+   B. Basketball: 120, Football: 190, Hockey: 80, Soccer: 90, Other: 20
+   C. Basketball: 190, Football: 120, Hockey: 90, Soccer: 80, Other: 20
+   D. Basketball: 240, Football: 380, Hockey: 160, Soccer: 180, Other: 40
+ANSWER: A
+FEEDBACK:
+By breaking 500 into percentage values, option A matches the pie chart proportions.
+
+
+
+
+
+
+30. A pudding recipe for 50 people requires 4 cups of sugar. If each bag contains 6 cups, how many bags are needed for 300 people?
+   A. 8 bags
+   B. 13 bags
+   C. 4 bags 
+   D. 24 bags
+ANSWER: C
+FEEDBACK: For 300 people:
+6×4=24 cups6 \times 4 = 24 \text{ cups}6×4=24 cups
+Since 1 bag = 6 cups:
+246=4 bags\frac{24}{6} = 4 \text{ bags}624​=4 bags
