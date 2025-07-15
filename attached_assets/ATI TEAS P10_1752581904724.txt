@@ -1,0 +1,165 @@
+﻿1.  A customer at a café receives a bill for $36.80. They decide to leave a 15% tip. Which of the following is the estimated gratuity?
+A. $5.00
+B. $4.25
+C. $6.00
+D. $5.50
+ANSWER: D
+FEEDBACK: To calculate the tip, find 15% of the total bill.
+* 15% of $36.80 = (0.15 × 36.80) = $5.52
+* The closest estimate is $5.50.
+
+
+2. A clothing store applies a 20% discount on a jacket priced at $85. What is the sale price of the jacket?
+A. $65
+B. $72
+C. $68
+D. $75
+ANSWER: B
+FEEDBACK: First, calculate the discount amount:
+*  20% of $85 = 0.20 × 85 = $17
+* Sale price = $85 - $17 = $68
+
+
+3. The scatter plot below shows the relationship between hours of study and final exam scores. Which of the following best describes the correlation?
+A. Negative
+B. No correlation
+C. Positive
+D. Both positive and negative
+ANSWER: C
+FEEDBACK: A positive correlation occurs when one variable increases as the other also increases. Since more hours of study tend to result in higher exam scores, the relationship is positive.
+
+
+4. A teacher earns $800 per week before deductions. The following taxes are deducted weekly: $80 for federal tax, $50 for state tax, and $70 for Social Security. What is the teacher’s total earnings after deductions for 3 weeks?
+A. $1,920
+B. $2,100
+C. $2,400
+D. $1,890
+ANSWER: A
+FEEDBACK: Calculate weekly deductions:
+*    Total tax = $80 + $50 + $70 = $200
+*    Weekly net income = $800 - $200 = $600
+*    Net earnings for 3 weeks = 600 × 3 = $1,920
+
+
+5. A recipe calls for 3.2 cups of sugar. If 1 cup equals approximately 240 mL, how many milliliters of sugar are needed?
+A. 750 mL
+B. 768 mL
+C. 832 mL
+D. 720 mL
+ANSWER: B
+FEEDBACK: Convert cups to milliliters using the given conversion:* 3.2 cups × 240 mL/cup = 768 mL
+
+
+6. A bakery sells cookies at 3 for $2.50. How much would 15 cookies cost?
+A. $10.00
+B. $12.50
+C. $13.75
+D. $15.00
+ANSWER: B
+FEEDBACK: Set up a proportion:
+* 3 cookies → $2.50
+* 15 cookies → (15 ÷ 3) × $2.50 = 5 × $2.50 = $12.50
+
+
+7. A right triangle has one leg measuring 12 cm and a hypotenuse of 20 cm. What is the length of the other leg?
+A. 14 cm
+B. 16 cm
+C. 18 cm
+D. 10 cm
+ANSWER: B
+FEEDBACK: Use the Pythagorean theorem:
+*    a2+b2=c2a^2 + b^2 = c^2a2+b2=c2
+*    122+b2=20212^2 + b^2 = 20^2122+b2=202
+*    144+b2=400144 + b^2 = 400144+b2=400
+*    b2=256b^2 = 256b2=256
+*    b=16b = 16b=16
+
+
+8. Which of the following fractions is equivalent to 0.625?
+A. 5/8
+B. 3/4
+C. 7/10
+D. 2/5
+ANSWER: A
+FEEDBACK: Convert 0.625 to a fraction:
+
+
+*     0.625=625/10000.625 = 625/10000.625=625/1000
+*     Simplify: 625÷125=5625 ÷ 125 = 5625÷125=5, 1000÷125=81000 ÷ 125 = 81000÷125=8
+*     5/85/85/8 is the correct answer.
+
+
+9. A rectangular field has a length that is 4 more than twice its width. If the width is represented as xxx, which of the following expressions represents the length?
+A. 2x−42x - 42x−4
+B. 4+2x4 + 2x4+2x
+C. 4x+24x + 24x+2
+D. x+4x + 4x+4
+ANSWER: B
+FEEDBACK: The length is described as "4 more than twice the width":
+*     Length=2x+4\text{Length} = 2x + 4Length=2x+4
+
+
+10. A person runs 4 miles in 30 minutes and then 2 miles in 15 minutes. What is their average pace in minutes per mile?
+A. 7.5 minutes
+B. 8 minutes
+C. 6 minutes
+D. 9 minutes
+ANSWER: C
+FEEDBACK: Find total distance and time:
+*    Total distance = 4 + 2 = 6 miles
+*     Total time = 30 + 15 = 45 minutes
+*    Average pace = 456=7.5\frac{45}{6} = 7.5645​=7.5 minutes/mile
+
+
+11. Convert 72 inches to feet.
+A. 5 ft
+B. 6 ft
+C. 7 ft
+D. 4 ft
+ANSWER: B
+FEEDBACK: Use the conversion 111 foot = 121212 inches:
+*    727272 inches ÷ 121212 = 666 feet
+
+
+12. A box contains 120 pens. If 35% are blue, how many blue pens are in the box?
+A. 42
+B. 48
+C. 40
+D. 45
+ANSWER: A
+FEEDBACK: Find 35% of 120:
+*    0.35×120=420.35 × 120 = 420.35×120=42
+
+
+13. If a package weighs 7.5 kg, what is its weight in pounds? (1 kg ≈ 2.2 lb)
+A. 15.5 lb
+B. 16.5 lb
+C. 17 lb
+D. 16 lb
+ANSWER: B
+FEEDBACK: Convert kg to lb:
+*     7.5×2.2=16.57.5 × 2.2 = 16.57.5×2.2=16.5
+
+
+14. A store has a buy-one-get-one 50% off sale. If one item costs $40, what is the total cost for two items under this sale?
+A. $50
+B. $60
+C. $70
+D. $80
+ANSWER: C
+FEEDBACK: Calculate the price of two items:
+*     First item = $40
+*     Second item = 50% of $40 = $20
+*     Total = $40 + $20 = $70
+
+
+15. Solve for xxx: 5(x−3)=205(x - 3) = 205(x−3)=20.
+A. 5
+B. 7
+C. 6
+D. 8
+ANSWER: C
+FEEDBACK:
+*     Distribute: 5x−15=205x - 15 = 205x−15=20
+*    Add 15: 5x=355x = 355x=35
+*     Divide by 5: x=7x = 7x=7
