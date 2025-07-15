@@ -1,0 +1,465 @@
+﻿1. A bakery uses 5/8 cup of sugar for every 2 1/4 cups of flour. If the baker uses 4 1/2 cups of flour, how much sugar is needed?
+A. 1 1/4 cups
+B. 1 1/2 cups
+C. 1 3/8 cups
+D. 1 5/8 cups
+ANSWER: C
+FEEDBACK: Set up a proportion:
+58 cup sugar÷214 cups flour=x÷412 cups flour\frac{5}{8} \text{ cup sugar} \div 2\frac{1}{4} \text{ cups flour} = x \div 4\frac{1}{2} \text{ cups flour}85​ cup sugar÷241​ cups flour=x÷421​ cups flour
+Solving for xxx, we find that the amount of sugar needed is 1 3/8 cups.
+
+
+2. Which of the following is the smallest number?
+-3/7, -0.6, -2/5, -5/9
+A. -0.6
+B. -5/9
+C. -3/7
+D. -2/5
+ANSWER: A
+FEEDBACK: Convert all numbers to decimals and compare:
+−3/7≈−0.428,−0.6=−0.6,−2/5=−0.4,−5/9≈−0.556-3/7 \approx -0.428, \quad -0.6 = -0.6, \quad -2/5 = -0.4, \quad -5/9 \approx -0.556−3/7≈−0.428,−0.6=−0.6,−2/5=−0.4,−5/9≈−0.556
+The smallest number is -0.6.
+
+
+3. A store sells three brands of batteries:
+
+
+* Brand A: 12-pack for $9
+* Brand B: 24-pack for $16
+* Brand C: 36-pack for $22
+
+
+Which brand provides the lowest cost per battery?
+A. Brand A
+B. Brand B
+C. Brand C
+D. All are the same
+ANSWER: C
+FEEDBACK: Calculate the unit price for each:
+912=0.75,1624=0.67,2236=0.61\frac{9}{12} = 0.75, \quad \frac{16}{24} = 0.67, \quad \frac{22}{36} = 0.61129​=0.75,2416​=0.67,3622​=0.61
+The lowest cost per battery is Brand C.
+
+
+4. A taxi fare depends on the distance traveled and a fixed base fee. Which is the dependent variable?
+A. Distance traveled
+B. Base fee
+C. Taxi fare
+D. Type of car used
+ANSWER: C
+FEEDBACK: The dependent variable is the taxi fare since it changes based on the distance and base fee.
+
+
+5. A patient must drink 2.5 liters of water per day. How many milliliters of water is this?
+A. 2,500 mL
+B. 250 mL
+C. 25,000 mL
+D. 25 mL
+ANSWER: A
+FEEDBACK: Convert liters to milliliters:
+2.5×1000=2500 mL2.5 \times 1000 = 2500 \text{ mL}2.5×1000=2500 mL
+
+
+6. A bag contains 4 red, 7 blue, and 5 yellow marbles. What is the probability of drawing a blue marble?
+A. 7/16
+B. 7/18
+C. 4/16
+D. 5/16
+ANSWER: B
+FEEDBACK: Total marbles = 4+7+5=184+7+5 = 184+7+5=18. Probability of blue = 7/18.
+
+
+7. A blueprint uses a scale of 1 inch = 3 feet. If a room is 7 inches long on the blueprint, how long is the actual room?
+A. 10 feet
+B. 14 feet
+C. 18 feet
+D. 21 feet
+ANSWER: D
+FEEDBACK: Multiply the blueprint length by the scale:
+7×3=21 feet7 \times 3 = 21 \text{ feet}7×3=21 feet
+
+
+8. Which of the following is the largest number?
+-3/8, -0.4, -1/3, -5/9
+A. -3/8
+B. -0.4
+C. -1/3
+D. -5/9
+ANSWER: C
+FEEDBACK: Convert all numbers to decimals:
+−3/8≈−0.375,−0.4,−1/3≈−0.333,−5/9≈−0.556-3/8 \approx -0.375, \quad -0.4, \quad -1/3 \approx -0.333, \quad -5/9 \approx -0.556−3/8≈−0.375,−0.4,−1/3≈−0.333,−5/9≈−0.556
+The largest is -1/3.
+
+
+9. A grocery store sells apples in three different bundles:
+* Bundle A: 5 apples for $3
+* Bundle B: 8 apples for $4.50
+* Bundle C: 12 apples for $7
+
+
+Which is the best deal per apple?
+A. Bundle A
+B. Bundle B
+C. Bundle C
+D. All are the same
+ANSWER: B
+FEEDBACK: Calculate cost per apple:
+35=0.60,4.508=0.56,712=0.58\frac{3}{5} = 0.60, \quad \frac{4.50}{8} = 0.56, \quad \frac{7}{12} = 0.5853​=0.60,84.50​=0.56,127​=0.58
+The best deal is Bundle B.
+
+
+10. A car’s gas tank holds 50 liters of fuel. How many gallons is this? (1 gallon ≈ 3.785 liters)
+A. 10.2 gallons
+B. 11.5 gallons
+C. 12.8 gallons
+D. 13.3 gallons
+ANSWER: B
+FEEDBACK: Convert liters to gallons:
+503.785≈11.5 gallons\frac{50}{3.785} \approx 11.5 \text{ gallons}3.78550​≈11.5 gallons
+
+
+11. A company's revenue depends on the number of products sold and the price per product. Which is the dependent variable?
+A. Revenue
+B. Number of products sold
+C. Price per product
+D. Type of product
+ANSWER: A
+FEEDBACK: Revenue changes based on the number of products sold and the price per product.
+
+
+12. A deck of 52 playing cards contains 13 hearts. What is the probability of drawing a heart?
+A. 1/4
+B. 1/3
+C. 1/2
+D. 1/5
+ANSWER: A
+FEEDBACK: Probability =1352=14\frac{13}{52} = \frac{1}{4}5213​=41​
+
+
+13. A right triangle has legs of 9 feet and 12 feet. What is the length of the hypotenuse?
+A. 15 feet
+B. 14 feet
+C. 12.5 feet
+D. 16 feet
+ANSWER: A
+FEEDBACK: Use the Pythagorean theorem:
+c2=92+122=81+144=225c^2 = 9^2 + 12^2 = 81 + 144 = 225c2=92+122=81+144=225 c=225=15c = \sqrt{225} = 15c=225​=15
+
+
+14. Find the median of this data set:
+8, 3, 10, 6, 4
+A. 4
+B. 6
+C. 8
+D. 5
+ANSWER: B
+FEEDBACK: Arrange in order: 3, 4, 6, 8, 10 The middle number is 6.
+
+
+
+
+15. A store increased the price of a jacket from $80 to $100. What was the percent increase?
+A. 20%
+B. 25%
+C. 30%
+D. 15%
+ANSWER: B
+FEEDBACK:
+Percent increase=100−8080×100=2080×100=25%\text{Percent increase} = \frac{100 - 80}{80} \times 100 = \frac{20}{80} \times 100 = 25\%Percent increase=80100−80​×100=8020​×100=25%
+
+
+16. Solve for xxx:
+3x+5=203x + 5 = 203x+5=20
+A. x=3x = 3x=3
+B. x=5x = 5x=5
+C. x=7x = 7x=7
+D. x=8x = 8x=8
+ANSWER: C
+FEEDBACK: Subtract 5 from both sides:
+3x=153x = 153x=15
+Divide by 3:
+x=5x = 5x=5
+
+
+17. Convert 125.6% into decimal form.
+A. 1.256
+B. 12.56
+C. 0.1256
+D. 1256
+ANSWER: A 
+FEEDBACK: To convert a percentage to a decimal, divide by 100:
+125.6÷100=1.256125.6 \div 100 = 1.256125.6÷100=1.256
+Thus, 125.6% = 1.256.
+
+
+18. A container holds 3 1/2 liters of milk, which fills 5/8 of its total capacity. What is the full capacity of the container?
+A. 4 liters
+B. 5 1/4 liters
+C. 3 9/10 liters
+D. 4 2/5 liters
+ANSWER: D 
+FEEDBACK: Convert 3 1/2 to an improper fraction: 7/2. Let x be the full capacity:
+72=58x\frac{7}{2} = \frac{5}{8}x27​=85​x
+Solving for x:
+x=72×85=5610=425x = \frac{7}{2} \times \frac{8}{5} = \frac{56}{10} = 4 \frac{2}{5}x=27​×58​=1056​=452​
+Thus, the full capacity is 4 2/5 liters.
+
+
+19. A store sells apples, bananas, grapes, and oranges. There are 30 apples, twice as many bananas as apples, half as many grapes as bananas, and three times as many oranges as grapes. How many more bananas are there than oranges?
+A. 60
+B. 30
+C. 45
+D. 15
+ANSWER: C 
+FEEDBACK:
+* Apples: 30
+* Bananas: 2 × 30 = 60
+* Grapes: 60 ÷ 2 = 30
+* Oranges: 3 × 30 = 90
+* Difference: 60 - 90 = 45
+Thus, there are 45 more oranges than bananas.
+
+
+
+
+20. Which of the following is the best approximation of 5 times the positive square root of 30?
+A. 27.4
+B. 28.5
+C. 26.2
+D. 29.7
+ANSWER: A 
+FEEDBACK: The square root of 30 is approximately 5.477. Multiplying by 5:
+5×5.477=27.3855 \times 5.477 = 27.3855×5.477=27.385
+The closest option is 27.4.
+
+
+21. Which of the following values is the smallest?
+A. 3/5
+B. 1.25
+C. 2/3
+D. 0.58
+ANSWER: D 
+FEEDBACK: Convert fractions to decimals:
+* 3/5 = 0.6
+* 1.25 = 1.25
+* 2/3 ≈ 0.6667
+* 0.58 (already a decimal)
+Since 0.58 is the smallest value, it is the correct answer.
+
+
+22. Solve for B in the equation: P = B + 3K
+A. B = P - 3K
+B. B = P + 3K
+C. B = 3K - P
+D. B = 3K/P
+ANSWER: A 
+FEEDBACK: Isolate B by subtracting 3K from both sides:
+P−3K=BP - 3K = BP−3K=B
+Thus, the correct expression for B is P - 3K.
+
+
+23. How many centimeters are there in 4.8 meters?
+A. 48 cm
+B. 480 cm
+C. 4800 cm
+D. 4.8 cm
+ANSWER: B 
+FEEDBACK: Since 1 meter = 100 centimeters, multiply:
+4.8×100=4804.8 \times 100 = 4804.8×100=480
+Thus, 4.8 meters = 480 cm.
+
+
+24. A company’s stock price was $75.80 on Monday. On Tuesday, it increased by $2.40. On Wednesday, it dropped by $1.65. On Thursday, it increased by $3.10. What was the final price on Thursday?
+A. $78.55
+B. $79.65
+C. $80.50
+D. $81.20
+ANSWER: B 
+FEEDBACK:
+* Tuesday: $75.80 + $2.40 = $78.20
+* Wednesday: $78.20 - $1.65 = $76.55
+* Thursday: $76.55 + $3.10 = $79.65
+Thus, the final stock price is $79.65.
+
+
+25. A circular garden has an area of 314 square feet. What is its circumference (use π = 3.14)?
+A. 50.2 ft
+B. 62.8 ft
+C. 70.1 ft
+D. 80.3 ft
+ANSWER: B 
+FEEDBACK:
+* Area formula: A=πr2A = \pi r^2A=πr2
+* Solve for r: 314=3.14r2314 = 3.14 r^2314=3.14r2 r2=100⇒r=10r^2 = 100 \Rightarrow r = 10r2=100⇒r=10
+* Circumference formula: C=2πrC = 2\pi rC=2πr C=2×3.14×10=62.8C = 2 \times 3.14 \times 10 = 62.8C=2×3.14×10=62.8
+Thus, the circumference is 62.8 ft.
+
+
+26. A shop sells apples in bags of different weights. One bag contains 3.2 kg of apples, while another contains 1.8 kg. If a customer buys 4 of the heavier bags and 3 of the lighter ones, how many kilograms of apples do they have in total?
+A. 14.8 kg
+ B. 15.2 kg
+ C. 16.4 kg
+ D. 17.6 kg
+ ANSWER: C 
+ FEEDBACK: (DIAGRAM)
+  
+(4×3.2)+(3×1.8)=12.8+5.4=16.4(4 \times 3.2) + (3 \times 1.8) = 12.8 + 5.4 = 16.4(4×3.2)+(3×1.8)=12.8+5.4=16.4
+Thus, the total weight is 16.4 kg.
+
+
+27. A car travels at a speed of 80 km/h for 3.5 hours. How far does it travel?
+A. 260 km
+B. 280 km
+C. 300 km
+D. 320 km
+ANSWER: B
+FEEDBACK:(DIAGRAM)
+  
+Distance=Speed×Time=80×3.5=280 km\text{Distance} = \text{Speed} \times \text{Time} = 80 \times 3.5 = 280 \text{ km}Distance=Speed×Time=80×3.5=280 km
+Thus, the total distance is 280 km.
+
+
+28. Which of the following best describes the distribution of the following dataset?
+Data: 2, 3, 5, 7, 9, 12, 15, 18, 18, 18, 20, 22, 25, 30
+A. Right-skewed
+B. Left-skewed
+C. Bimodal
+D. Normal
+ANSWER: D
+FEEDBACK: (DIAGRAM)  
+The mode is 18 (most frequent value), the median falls in the center, and the mean is close to the median. Since the values are evenly spread without strong skewness, this dataset follows a normal distribution.
+
+
+29. A cone has a base radius of 6 cm and a height of 10 cm. What is its volume? (Use π = 3.14)
+A. 314 cm³
+B. 376.8 cm³
+C. 452.2 cm³
+D. 628 cm³
+ANSWER: C 
+FEEDBACK: (DIAGRAM)
+  
+The volume of a cone is given by:
+V=13πr2hV = \frac{1}{3} \pi r^2 hV=31​πr2h
+Substituting the values:
+V=13×3.14×(62)×10V = \frac{1}{3} \times 3.14 \times (6^2) \times 10V=31​×3.14×(62)×10 V=13×3.14×36×10=452.2V = \frac{1}{3} \times 3.14 \times 36 \times 10 = 452.2V=31​×3.14×36×10=452.2
+Thus, the volume is 452.2 cm³.
+
+
+30. If 40% of a number is 72, what is the number?
+A. 144
+B. 180
+C. 200
+D. 220
+ANSWER: B 
+FEEDBACK: Let the number be x.
+0.4x=720.4x = 720.4x=72 x=720.4=180x = \frac{72}{0.4} = 180x=0.472​=180
+
+
+31. A factory produces 1,250 bottles of juice per day. How many bottles will be produced in 4 weeks (assuming 7 days per week)?
+A. 30,000
+B. 32,500
+C. 35,000
+D. 37,500
+ANSWER: C
+FEEDBACK:(DIAGRAM)
+   
+Total bottles=1,250×(4×7)=1,250×28=35,000\text{Total bottles} = 1,250 \times (4 \times 7) = 1,250 \times 28 = 35,000Total bottles=1,250×(4×7)=1,250×28=35,000
+Thus, the factory produces 35,000 bottles in 4 weeks.
+
+
+32. A company distributes pens in boxes of 24. If they need 4,800 pens, how many full boxes are required?
+A. 150
+B. 175
+C. 200
+D. 225
+ANSWER: C
+FEEDBACK:Number of boxes=4,80024=200\text{Number of boxes} = \frac{4,800}{24} = 200Number of boxes=244,800​=200
+Thus, 200 boxes are needed.
+
+
+33. The temperature in a city was -5°C in the morning and 12°C in the afternoon. What was the temperature change?
+A. 7°C
+B. 12°C
+C. 15°C
+D. 17°C
+ANSWER: D
+FEEDBACK:(DIAGRAM)
+  
+The temperature change is calculated as:
+Final Temperature−Initial Temperature=12−(−5)=12+5=17°C\text{Final Temperature} - \text{Initial Temperature} = 12 - (-5) = 12 + 5 = 17°CFinal Temperature−Initial Temperature=12−(−5)=12+5=17°C
+Thus, the change is 17°C.
+
+
+34. A rectangular swimming pool is 25 meters long and 10 meters wide. What is its perimeter?
+A. 50 m
+B. 60 m
+C. 70 m
+D. 80 m
+ANSWER: D
+FEEDBACK: The perimeter of a rectangle is given by:
+P=2(l+w)P = 2(l + w)P=2(l+w) P=2(25+10)=2(35)=80 mP = 2(25 + 10) = 2(35) = 80 \text{ m}P=2(25+10)=2(35)=80 m
+Thus, the perimeter is 80 meters.
+
+
+35. If a car consumes 8 liters of fuel per 100 km, how much fuel is needed to travel 450 km?
+A. 32 liters
+B. 36 liters
+C. 40 liters
+D. 42 liters
+ANSWER: B 
+FEEDBACK:Fuel needed=8100×450=36 liters\text{Fuel needed} = \frac{8}{100} \times 450 = 36 \text{ liters}Fuel needed=1008​×450=36 liters
+Thus, 36 liters are required.
+
+
+36. Which of the following best describes the dataset?
+Data: 3, 5, 8, 8, 12, 15, 15, 15, 18, 20, 22
+A. Right-skewed
+B. Left-skewed
+C. Bimodal
+D. Normal
+ANSWER: C
+FEEDBACK:(DIAGRAM)
+  
+37. A bimodal distribution has two peaks. The dataset has two frequent values (8 and 15) occurring more than others, making it bimodal.
+
+
+A right-angled triangle has one leg of 9 cm and another of 12 cm. What is the length of the hypotenuse?
+A. 12 cm
+B. 13 cm
+C. 15 cm
+D. 18 cm
+ANSWER: C
+FEEDBACK: Using the Pythagorean theorem:
+c2=a2+b2c^2 = a^2 + b^2c2=a2+b2 c2=92+122=81+144=225c^2 = 9^2 + 12^2 = 81 + 144 = 225c2=92+122=81+144=225 c=225=15c = \sqrt{225} = 15c=225​=15
+Thus, the hypotenuse is 15 cm.
+
+
+38. A shopkeeper buys a chair for $75 and sells it for $90. What is the percentage profit?
+A. 15%
+B. 18%
+C. 20%
+D. 25%
+ANSWER: D 
+FEEDBACK:
+Profit=90−75=15\text{Profit} = 90 - 75 = 15 Profit=90−75=15 Profit Percentage=(1575×100)=25%\text{Profit Percentage} = \left(\frac{15}{75} \times 100\right) = 25\%Profit Percentage=(7515​×100)=25%
+Thus, the profit percentage is 25%.
+
+
+39. A cylindrical water tank has a radius of 4 meters and a height of 10 meters. What is its volume? (Use π = 3.14)
+A. 502.4 m³
+B. 628 m³
+C. 754 m³
+D. 1,256 m³
+ANSWER: A 
+FEEDBACK:  The volume of a cylinder is:
+V=πr2hV = \pi r^2 hV=πr2h V=3.14×(42)×10V = 3.14 \times (4^2) \times 10V=3.14×(42)×10 V=3.14×16×10=502.4V = 3.14 \times 16 \times 10 = 502.4V=3.14×16×10=502.4
+Thus, the volume is 502.4 m³.
+
+
+40. A book originally costs $50 but is on sale for 20% off. What is the discounted price?
+A. $35
+B. $38
+C. $40
+D. $42
+ANSWER: C
+FEEDBACK: Discount=50×20100=10\text{Discount} = 50 \times \frac{20}{100} = 10 Discount=50×10020​=10 Discounted Price=50−10=40\text{Discounted Price} = 50 - 10 = 40 Discounted Price=50−10=40
+Thus, the final price is $40.
