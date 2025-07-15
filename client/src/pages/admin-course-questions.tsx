@@ -588,7 +588,7 @@ Explanation: Using the ABC priority framework, maintaining airway patency is alw
                     <div className="flex items-center justify-between">
                       <Badge variant="outline">{selectedSubject}</Badge>
                       <span className="text-sm text-brand-navy opacity-60">
-                        {practiceQuestions.length}/10 questions
+                        {practiceQuestions.length} questions
                       </span>
                     </div>
                   </CardContent>
