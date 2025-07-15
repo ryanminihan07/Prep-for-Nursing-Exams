@@ -1,0 +1,279 @@
+﻿1. A customer at a restaurant receives a bill of $54.20 and wants to leave an 18% tip. What is the estimated gratuity?
+A. $9.80
+B. $10.00
+C. $8.00
+D. $9.00
+ANSWER: A
+FEEDBACK: The tip is 18% of the bill, so we calculate:
+54.20×0.18=9.75654.20 \times 0.18 = 9.75654.20×0.18=9.756, which rounds to approximately $9.80.
+
+
+2. A scatter plot displays the relationship between study time and final exam scores. As study time increases, exam scores also increase. What type of correlation does the graph show?
+A. Negative
+B. No correlation
+C. Positive
+D. Inverse
+ANSWER: C
+FEEDBACK: A positive correlation means that as one variable increases, the other also increases. Since more study time results in higher scores, the data shows a positive correlation.
+
+
+3. A circle has a diameter of 20 inches. What is the circumference of the circle in terms of π\piπ?
+A. 20π20\pi20π inches
+B. 10π10\pi10π inches
+C. 40π40\pi40π inches
+D. 30π30\pi30π inches
+ANSWER: A
+FEEDBACK: The formula for circumference is C=πdC = \pi dC=πd. Substituting d=20d = 20d=20, we get 20π20\pi20π inches.
+
+
+4. A container holds 2.5 liters of liquid. How many milliliters does it hold?
+A. 2,500 mL
+B. 250 mL
+C. 25 mL
+D. 25,000 mL
+ANSWER: A
+FEEDBACK: Since 1 liter = 1,000 mL, we multiply:
+2.5×1,000=2,5002.5 \times 1,000 = 2,5002.5×1,000=2,500 mL.
+
+
+5. A classroom has 20 students, with 12 boys and 8 girls. What is the ratio of boys to the total number of students?
+A. 3:5
+B. 12:8
+C. 12:20
+D. 8:12
+ANSWER: C
+FEEDBACK: The ratio of boys to total students is 12:20, which simplifies to 3:5.
+
+
+6. A laptop originally priced at $1,200 is on sale for 30% off. What is the sale price?
+A. $840
+B. $1,000
+C. $900
+D. $720
+ANSWER: A
+ FEEDBACK:Discount Amount = 1,200×0.30=3601,200 \times 0.30 = 3601,200×0.30=360
+Sale Price = 1,200−360=8401,200 - 360 = 8401,200−360=840.
+
+
+7. Which of the following is the largest value?
+A. 25%25\%25%
+B. 0.260.260.26
+C. 14\frac{1}{4}41​
+D. 0.230.230.23
+ANSWER: B
+FEEDBACK: Converting all values to decimals:
+* 25%=0.2525\% = 0.2525%=0.25
+* 14=0.25\frac{1}{4} = 0.2541​=0.25
+* 0.260.260.26 remains the same
+* 0.230.230.23 remains the same
+Thus, 0.26 is the greatest.
+
+
+8. Solve for xxx:
+3(x+4)=2x+123(x + 4) = 2x + 123(x+4)=2x+12
+A. 6
+B. 4
+C. 2
+D. 0
+ANSWER: C
+FEEDBACK: Expanding the equation:
+3x+12=2x+123x + 12 = 2x + 123x+12=2x+12
+Subtract 2x2x2x from both sides:
+x+12=12x + 12 = 12x+12=12
+Subtract 12 from both sides:
+x=2x = 2x=2.
+
+
+9. A right triangle has one leg of 9 cm and a hypotenuse of 15 cm. What is the length of the other leg?
+A. 12 cm
+B. 10 cm
+C. 11 cm
+D. 14 cm
+ANSWER: A
+FEEDBACK: Using the Pythagorean theorem:
+a2+b2=c2a^2 + b^2 = c^2a2+b2=c2
+92+b2=1529^2 + b^2 = 15^292+b2=152
+81+b2=22581 + b^2 = 22581+b2=225
+b2=144b^2 = 144b2=144
+b=12b = 12b=12.
+
+
+10. A laptop originally costs $1,200. It is on sale for 20% off. What is the sale price of the laptop?
+A. $240
+B. $960
+C. $1,080
+D. $1,000
+ANSWER: B
+FEEDBACK:To find the sale price, first determine the discount amount:
+20%×1200=0.20×1200=24020\% \times 1200 = 0.20 \times 1200 = 24020%×1200=0.20×1200=240
+Now subtract the discount from the original price:
+1200−240=9601200 - 240 = 9601200−240=960
+Thus, the sale price of the laptop is $960.
+
+
+11. A tank holds 2,500 milliliters of water. How many liters is this?
+A. 25 L
+B. 2.5 L
+C. 250 L
+D. 0.25 L
+ANSWER: B
+FEEDBACK:To convert milliliters to liters, recall that 1,000 mL = 1 L.
+So, 2,500 mL ÷ 1,000 = 2.5 L.
+Thus, the correct answer is 2.5 L.
+
+
+12. A scatter plot shows the relationship between the number of hours a student studies and their exam score. If students who study more tend to have higher scores, which type of correlation does the data show?
+A. Positive
+B. Negative
+C. No correlation
+D. Both positive and negative
+ANSWER: A
+FEEDBACK:
+In a positive correlation, as one variable increases, the other variable also increases. Since more study hours lead to higher scores, the correlation is positive.
+
+
+13. A circle has a radius of 5 inches. What is its circumference in terms of π?
+A. 5π inches
+B. 10π inches
+C. 25π inches
+D. 50π inches
+ANSWER: B
+FEEDBACK:The formula for circumference is:
+C=2πrC = 2πrC=2πr
+Substituting r=5r = 5r=5:
+C=2π(5)=10πC = 2π(5) = 10πC=2π(5)=10π inches
+Thus, the correct answer is 10π inches.
+
+
+14. The test scores of five students are 82, 88, 85, 90, and 85. What is the mode of the data set?
+A. 82
+B. 85
+C. 88
+D. 90
+ANSWER: B
+FEEDBACK:
+The mode is the number that appears most frequently. Since 85 appears twice, it is the mode.
+
+
+15. How many inches are in 4 feet?
+A. 24 inches
+B. 36 inches
+C. 48 inches
+D. 60 inches
+ANSWER: C
+FEEDBACK:
+Since 1 foot = 12 inches, multiplying by 4 gives:
+4×12=484 \times 12 = 484×12=48 inches.
+Thus, the correct answer is 48 inches.
+
+
+16. A recipe calls for 3 cups of flour for every 2 cups of sugar. If a baker wants to use 9 cups of flour, how many cups of sugar should they use?
+A. 3
+B. 4
+C. 5
+D. 6
+ANSWER: D
+FEEDBACK:
+The ratio is 3:2 (flour to sugar).
+Setting up the proportion:
+32=9x\frac{3}{2} = \frac{9}{x}23​=x9​
+Cross multiplying:
+3x=183x = 183x=18
+x=6x = 6x=6
+Thus, the baker should use 6 cups of sugar.
+
+
+17. Solve for x in the equation:
+3x+5=203x + 5 = 203x+5=20
+A. 5
+B. 6
+C. 7
+D. 8
+ANSWER: A
+FEEDBACK:
+First, isolate xxx:
+3x=20−53x = 20 - 53x=20−5
+3x=153x = 153x=15
+x=153=5x = \frac{15}{3} = 5x=315​=5
+Thus, the value of x is 5.
+
+
+18. A right triangle has legs of 6 cm and 8 cm. What is the length of the hypotenuse?
+A. 10 cm
+B. 12 cm
+C. 14 cm
+D. 16 cm
+ANSWER: A
+FEEDBACK:Using the Pythagorean Theorem:
+a2+b2=c2a^2 + b^2 = c^2a2+b2=c2
+62+82=c26^2 + 8^2 = c^262+82=c2
+36+64=c236 + 64 = c^236+64=c2
+100=c2100 = c^2100=c2
+c=100=10c = \sqrt{100} = 10c=100​=10
+Thus, the hypotenuse is 10 cm.
+
+
+19. Which of the following values is the largest?
+A. 1/4
+B. 0.26
+C. 24%
+D. 0.19
+ANSWER: B
+FEEDBACK:Converting all values to decimals:
+   -1/4=0.251/4 = 0.251/4=0.25
+   -0.26=0.260.26 = 0.260.26=0.26
+   -24%=0.2424\% = 0.2424%=0.24
+   -0.19=0.190.19 = 0.190.19=0.19
+Comparing the values, 0.26 is the greatest.
+
+
+20. A bottle contains 3.75 liters of water. How many milliliters is this?
+A. 37.5 mL
+B. 375 mL
+C. 3,750 mL
+D. 37,500 mL
+ANSWER: C
+FEEDBACK:To convert liters to milliliters, use 1 L = 1,000 mL.
+3.75L×1,000=3,7503.75 L \times 1,000 = 3,7503.75L×1,000=3,750 mL.
+Thus, the correct answer is 3,750 mL.
+
+
+21. Seven friends share a cake. Two of them eat 1/3 of the cake. The rest divide the remaining cake equally. What fraction does each of the other five friends receive?
+A. 1/5
+B. 2/15
+C. 1/6
+D. 2/9
+ANSWER: B
+FEEDBACK:The total cake is 1, and two friends eat 1/3 of it. The remaining cake is:
+1−1/3=2/31 - 1/3 = 2/31−1/3=2/3.
+Now, five friends share 2/3 equally:
+(2/3)÷5=2/15(2/3) \div 5 = 2/15(2/3)÷5=2/15.
+Thus, each of the five friends receives 2/15 of the cake.
+
+
+22. Noah has $120. He spends 65% of it on groceries. He invests the remaining amount and earns a 50% profit. How much money does he have now?
+A. $42.00
+B. $60.00
+C. $63.00
+D. $78.00
+ANSWER: D
+FEEDBACK:First, calculate Noah's spending:
+65%×120=0.65×120=7865\% \times 120 = 0.65 \times 120 = 7865%×120=0.65×120=78.
+Remaining money:
+120−78=42120 - 78 = 42120−78=42.
+Profit earned from investment:
+50%×42=0.50×42=2150\% \times 42 = 0.50 \times 42 = 2150%×42=0.50×42=21.
+Total amount now:
+42+21=6342 + 21 = 6342+21=63.
+Thus, Noah has $63.00.
+
+
+23. A family receives a restaurant bill of $75.40 and decides to leave an 18% tip. What is the tip amount?
+A. $11.31
+B. $13.57
+C. $9.85
+D. $15.20
+ANSWER: A
+FEEDBACK:The tip is 18% of $75.40:
+18%×75.40=0.18×75.40=13.5718\% \times 75.40 = 0.18 \times 75.40 = 13.5718%×75.40=0.18×75.40=13.57.
+Thus, the correct answer is $13.57.
