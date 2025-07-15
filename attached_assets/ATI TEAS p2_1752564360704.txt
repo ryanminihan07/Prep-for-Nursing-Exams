@@ -1,0 +1,384 @@
+﻿1. A scatter plot displays the relationship between the number of hours a student spends studying and their exam scores. What type of correlation is most likely shown?
+A. Positive
+B. Negative
+C. No correlation
+D. Both positive and negative
+ANSWER: A
+FEEDBACK: (Diagram)a scatter plot showing a positive correlation.   A positive correlation means that as one variable increases, the other also increases. In this case, more study hours generally lead to higher exam scores.
+
+
+
+
+
+
+2. A circle has a circumference of 10π10\pi10π inches. What is the area of the circle in terms of π\piπ?
+A. 100π100\pi100π in²
+B. 25π25\pi25π in²
+C. 10π10\pi10π in²
+D. 50π50\pi50π in²
+ANSWER: B
+FEEDBACK: First, find the radius using the circumference formula C=2πrC = 2\pi rC=2πr. Then, use the area formula A=πr2A = \pi r^2A=πr2 to determine the area.
+(Diagram) showing the radius, circumference, and area formulas. 
+
+
+
+
+
+
+3. A nurse earns $1,120 per week before taxes. Each week, $95 is deducted for federal income tax, $55 for state tax, and $90 for Social Security. How much does the nurse take home in 6 weeks after taxes?
+A. $5,970.00
+B. $6,150.00
+C. $6,750.00
+D. $5,850.00
+ANSWER: A
+FEEDBACK: First, calculate the total weekly deductions and subtract them from the gross income to find the weekly net income. Multiply this by 6 to find the total earnings over 6 weeks.
+
+
+
+
+
+
+4. A water container holds 8,000 mL. How many liters can it hold?
+A. 800 L
+B. 80 L
+C. 8 L
+D. 0.8 L
+ANSWER: C
+FEEDBACK: (DIAGRAM)  
+To convert milliliters to liters, divide by 1,000 since 1 liter = 1,000 mL.
+
+
+5. A teacher recorded students' heights in inches and wanted to present the frequency of different height ranges. Which type of graph should be used?
+A. Pie chart
+B. Line graph
+C. Histogram
+D. Scatter plot
+ANSWER: C
+FEEDBACK: A histogram is best for displaying frequency distributions of numerical data grouped into ranges.(DIAGRAM)  
+
+
+6. Convert the fraction 5/6 into a percentage.
+A. 83.3%
+B. 0.833%
+C. 8.33%
+D. 833%
+
+
+ANSWER: A
+FEEDBACK: To convert a fraction to a percentage, multiply by 100. (5/6)×100=83.3%(5/6) \times 100 = 83.3\%(5/6)×100=83.3%.
+
+
+7. Based on a line graph showing a basketball team's average points per game over 20 seasons, which of the following statements is most likely true?
+A. The team's scoring increased every season.
+B. The team had its lowest-scoring season in year 5.
+C. The team's scoring fluctuated, with increases and decreases over time.
+D. None of the above.
+ANSWER: C
+FEEDBACK:(DIAGRAM)   Real-world data often fluctuates over time. A line graph helps visualize trends, including increases and decreases.
+
+
+8. A right triangle has one leg measuring 15 feet and a hypotenuse of 20 feet. What is the length of the other leg? (Round to the nearest tenth.)
+A. 25.5 feet
+B. 12.5 feet
+C. 10 feet
+D. 18 feet
+ANSWER: C
+Feedback: (DIAGRAM)   Use the Pythagorean theorem a2+b2=c2a^2 + b^2 = c^2a2+b2=c2 to solve for the missing leg.
+
+
+9. What is the correct decimal result of 2.5×0.62.5 \times 0.62.5×0.6?
+A. 15.00
+B. 1.50
+C. 0.150
+D. 0.015
+ANSWER: B
+FEEDBACK: Multiply the numbers directly and place the decimal correctly based on the number of decimal places in the original values.
+
+
+10. A survey of test scores shows a symmetric distribution centered around a peak. What shape does this distribution have?
+A. Uniform
+B. Skewed left
+C. Bell-shaped
+D. Bimodal
+ANSWER: C
+FEEDBACK: A bell-shaped curve (normal distribution) is symmetric, with most values concentrated around the mean.
+
+
+11. What is the median of the following data set?
+10, 15, 12, 20, 18, 25, 22, 30, 16
+A. 18
+B. 20
+C. 15
+D. 22
+ANSWER: B
+FEEDBACK: Arrange the numbers in ascending order and find the middle value.
+
+
+12. A cyclist rides 12 miles in 30 minutes, then slows down and rides the next 8 miles in 40 minutes. What is the average time per mile?
+A. 3.8 minutes
+B. 4.2 minutes
+C. 4.5 minutes
+D. 5 minutes
+ANSWER: C
+FEEDBACK: Divide total time by total distance to find the average time per mile.
+
+
+13. Convert 36 feet into yards.
+A. 9 yards
+B. 12 yards
+C. 18 yards
+D. 6 yards
+ANSWER: B
+FEEDBACK:Since 1 yard = 3 feet, divide by 3 to convert feet to yards.
+
+
+14. A student collects 40 marbles, 35 pebbles, 20 shells, and 10 beads. Which of the following charts accurately organizes the number of items?
+A. 1
+B. 2
+C. 3
+D. 4
+ANSWER: B
+FEEDBACK: To solve this question, we need to carefully examine the information provided and determine which chart correctly represents the number of each type of coin. The child has:
+-50 pennies
+-45 nickels
+-25 dimes
+-5 quarters
+A correctly organized chart should represent these values accurately, using the correct scale for each coin type. By comparing the given answer choices, we select the chart that correctly represents the data. Based on our analysis, Option B is the correct choice.The correct chart should represent the collected items accurately. We compare the given data with the available charts and choose the correct one.
+
+
+15. A group of 50 students consists of 28 girls and 22 boys. What is the ratio of boys to girls in the group?
+A. 22:28
+B. 11:14
+C. 14:11
+D. 28:22
+ANSWER: C
+FEEDBACK: The ratio of boys to girls is calculated by dividing the number of boys by the number of girls and simplifying. The simplest form of 22:28 is 11:14.
+
+
+16. A circular table has a diameter of 16 inches. What is the area of the table in terms of π?
+A. 32π in²
+B. 64π in²
+C. 16π in²
+D. 256π in²
+ANSWER: B
+FEEDBACK: The radius is half the diameter: r=16/2=8r = 16/2 = 8r=16/2=8. The area of a circle is πr2πr^2πr2, so 82π=64π8^2π = 64π82π=64π.
+
+
+17. Solve for x in the equation: 4(x - 5) = 20
+A. 10
+B. 5
+C. 15
+D. 8
+ANSWER: A
+FEEDBACK: Distribute 4: 4x−20=204x - 20 = 204x−20=20. Add 20 to both sides: 4x=404x = 404x=40. Divide by 4: x=10x = 10x=10.
+
+
+18. A jacket priced at $120 is on sale for 25% off. What is the estimated sale price of the jacket?
+A. $90
+B. $85
+C. $80
+D. $100
+ANSWER: A
+FEEDBACK: The discount is 0.25×120=300.25 \times 120 = 300.25×120=30, so the sale price is 120−30=90120 - 30 = 90120−30=90.
+
+
+19. If x represents the side length of a square, which of the following expressions represents its perimeter?
+A. 4 + x
+B. 4x
+C. x²
+D. x + 4
+ANSWER: B
+FEEDBACK: The perimeter of a square is 4×4 \times 4× side length, so the correct expression is 4x4x4x.
+
+
+20. A pack of 60 pens costs $180. How much would 10 pens cost?
+A. $30
+B. $25
+C. $40
+D. $35
+ANSWER: A
+FEEDBACK: The cost per pen is 180÷60=3180 \div 60 = 3180÷60=3. So, 10 pens cost 10×3=3010 \times 3 = 3010×3=30.
+
+
+21. Which of the following is the largest value?
+A. 85 ÷ 112
+B. 9/11
+C. 0.75
+D. 83%
+ANSWER: B
+FEEDBACK: Converting all values to decimals, 9/11 is approximately 0.818, which is the greatest.
+
+
+22. Which of the following is equivalent to 150 lb in kg? (1 kg = 2.2 lb)
+A. 75 kg
+B. 68.2 kg
+C. 62.5 kg
+D. 50 kg
+ANSWER: B
+FEEDBACK: Convert using 1502.2=68.2\frac{150}{2.2} = 68.22.2150​=68.2 kg.
+
+
+23. A recipe calls for 2 teaspoons of sugar. If 1 teaspoon is approximately 4.93 mL, what is the sugar amount in mL?
+A. 9.86 mL
+B. 10.2 mL
+C. 7.8 mL
+D. 12.4 mL
+ANSWER: A
+FEEDBACK: 2×4.93=9.862 \times 4.93 = 9.862×4.93=9.86 mL.
+
+
+24. A bar graph shows monthly rainfall for a city. If January had 1.5 inches, February had 2 inches, March had 3 inches, April had 4 inches, and May had 2.5 inches, what is the total rainfall for these months?
+A. 10 inches
+B. 11 inches
+C. 12 inches
+D. 13 inches
+ANSWER: B
+FEEDBACK: The sum is 1.5+2+3+4+2.5=111.5 + 2 + 3 + 4 + 2.5 = 111.5+2+3+4+2.5=11.
+
+
+25. Which of the following best estimates 825 + 6125?
+A. 7000
+B. 6950
+C. 7100
+D. 6900
+ANSWER: B
+FEEDBACK: The exact sum is 825 + 6125 = 6950.
+
+
+26. One gallon of disinfectant requires 15 oz of alcohol. How much alcohol is needed for 30 gallons?
+A. 450 oz
+B. 420 oz
+C. 400 oz
+D. 480 oz
+ANSWER: A
+FEEDBACK: 30×15=45030 \times 15 = 45030×15=450 oz.
+
+
+27. Which mathematical expression represents ‘ten more than twice a number’?
+A. 2x + 10
+B. 10 - 2x
+C. 10x - 2
+D. 2x - 10
+ANSWER: A
+FEEDBACK: Twice a number is 2x2x2x, and ten more than that is 2x+102x + 102x+10.
+
+
+28. If 6.4, 6.55, 6.48, and 6.499 are given, which is the greatest value?
+A. 6.4
+B. 6.499
+C. 6.55
+D. 6.48
+ANSWER: C
+FEEDBACK: Comparing the values, 6.55 is the largest.
+
+
+29. A cyclist’s energy expenditure increases as speed increases. Which of the following is the independent variable?
+A. Speed
+B. Energy Expended
+C. Distance Traveled
+D. Calories Burned
+ANSWER: A
+FEEDBACK: Speed affects the other variables, making it the independent variable.
+
+
+30. A survey records monthly temperatures in a city. Which graph would best represent this data?
+A. Pie Chart
+B. Line Graph
+C. Bar Graph
+D. Scatter Plot
+ANSWER: B
+FEEDBACK: A line graph effectively displays temperature trends over time.
+
+
+
+
+31. Solve for x: 5(2x - 1) = 20
+ A. 2
+B. 5
+C. 3
+D. 4
+ANSWER: D
+FEEDBACK: Distribute 5: 10x−5=2010x - 5 = 2010x−5=20. Add 5: 10x=2510x = 2510x=25. Divide by 10: x=4x = 4x=4.
+
+
+32. Multiply: 4.8 × 0.25
+A. 1.2
+B. 2.2
+C. 1.25
+D. 1.4
+ANSWER: A
+FEEDBACK: 4.8×0.25=1.24.8 \times 0.25 = 1.24.8×0.25=1.2.
+
+
+33. Which of the following represents a negative correlation between two variables?
+A. As a person's sleep duration increases, their fatigue level decreases.
+B. As the temperature increases, ice cream sales increase.
+C. As the number of study hours increases, test scores increase.
+D. As the speed of a car increases, the time required to reach a destination decreases.
+ANSWER: D
+FEEDBACK:
+-Positive correlation: When one variable increases, the other also increases (options A, B, and C).
+-Negative correlation: When one variable increases, the other decreases (option D).
+
+
+34. The weight of a container is 2/5 of the total cargo weight, which is 750 pounds. What is the total weight of the cargo?
+A. 1250 lb
+B. 1500 lb
+C. 1875 lb
+D. 3000 lb
+ANSWER: B
+FEEDBACK:
+-Let xxx be the total cargo weight.
+-Given that 25x=750\frac{2}{5} x = 75052​x=750, solving for xxx:
+x=750×52=1500x = 750 \times \frac{5}{2} = 1500x=750×25​=1500
+-Thus, the total cargo weight is 1500 lb.
+
+
+35. Convert 3.75 liters to milliliters.
+A. 375 mL
+B. 3750 mL
+C. 37.5 mL
+D. 0.375 mL
+ANSWER: B
+FEEDBACK:
+-1 L = 1000 mL, so multiplying:
+3.75×1000=37503.75 \times 1000 = 37503.75×1000=3750
+-Therefore, 3.75 L = 3750 mL.
+
+
+36. A group of friends orders a cake. Two of them eat 1/3 of the cake. The remaining friends equally share the rest. If there are 4 other friends, how much of the cake does each get?
+A. 1/6
+B. 1/4
+C. 1/5
+D. 1/3
+ANSWER: A
+FEEDBACK:
+-Remaining cake after 2 friends eat 1−13=231 - \frac{1}{3} = \frac{2}{3} 1−31​=32​.
+-4 other friends share 23\frac{2}{3}32​ equally:
+23÷4=212=16\frac{2}{3} \div 4 = \frac{2}{12} = \frac{1}{6}32​÷4=122​=61​
+-Each of the other four friends gets 1/61/61/6 of the cake.
+
+
+37. Sarah has $120. She spends 50% of it on shopping. She then invests the remaining and earns a 25% profit. How much money does she now have?
+A. $75
+B. $90
+C. $80
+D. $85
+ANSWER: B
+FEEDBACK:
+-Amount spent: 50% of $120 = $60.
+-Amount left: $120 - $60 = $60.
+-Profit earned: 25% of $60 = $15.
+-Total amount after profit: $60 + $15 = $75.
+
+
+38. A customer’s bill at a restaurant is $42.75. They want to leave a 20% tip. What is the estimated tip amount?
+A. $8.55
+B. $7.00
+C. $6.85
+D. $9.50
+ANSWER: A
+FEEDBACK:
+-20% of $42.75:
+0.20×42.75=8.550.20 \times 42.75 = 8.550.20×42.75=8.55
+-The estimated gratuity is $8.55.
