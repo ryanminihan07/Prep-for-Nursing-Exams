@@ -227,9 +227,9 @@ const practiceTopics: PracticeTopic[] = [
   {
     id: "ati-teas-7-english-practice-2",
     title: "TEAS 7 English Practice 2",
-    description: "Homophones, contractions, and plural forms",
-    questionCount: 2,
-    estimatedTime: "6 min",
+    description: "Suffixes, pronouns, citations, punctuation, and sentence structure",
+    questionCount: 21,
+    estimatedTime: "42 min",
     difficulty: "Medium",
     available: true
   },
