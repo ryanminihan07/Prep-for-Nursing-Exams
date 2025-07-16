@@ -1,0 +1,88 @@
+﻿1. Which of the following parts of the digestive system connects directly to the stomach?
+A. Jejunum
+B. Ileum
+C. Esophagus
+D. Duodenum
+ANSWER: C
+FEEDBACK: The esophagus is the muscular tube that connects the throat (pharynx) to the stomach. It transports food through peristaltic movements, whereas the jejunum and ileum are parts of the small intestine, and the duodenum receives food from the stomach.
+
+
+2. Which of the following elements is most likely to form an anion?
+A. Sodium (Na), atomic number 11
+B. Neon (Ne), atomic number 10
+C. Chlorine (Cl), atomic number 17
+D. Magnesium (Mg), atomic number 12
+ANSWER: C
+FEEDBACK: Chlorine (Cl) is a nonmetal with seven valence electrons and readily gains one electron to achieve a full outer shell, forming an anion (Cl⁻). Sodium and magnesium are metals that tend to lose electrons to form cations, while neon is a noble gas and does not readily form ions.
+
+
+3. Which of the following structures is primarily responsible for filtering waste from the blood?
+A. Alveoli
+B. Nephrons
+C. Liver lobules
+D. Pancreatic islets
+ANSWER: B
+FEEDBACK: Nephrons, found in the kidneys, are the functional units responsible for filtering waste, excess water, and electrolytes from the blood to form urine. Alveoli function in gas exchange, liver lobules process toxins, and pancreatic islets regulate blood sugar.
+
+
+4. In Mendelian genetics, what is the probability of two heterozygous (Gg) pea plants producing a homozygous recessive (gg) offspring?
+A. 0%
+B. 25%
+C. 50%
+D. 75%
+ANSWER: B
+FEEDBACK: A cross between two heterozygous (Gg) plants follows a Punnett square distribution: 25% GG, 50% Gg, and 25% gg. This means there is a 25% chance of producing a homozygous recessive (gg) offspring.
+
+
+5. Which blood vessel carries oxygenated blood from the lungs to the heart?
+A. Pulmonary artery
+B. Pulmonary vein
+C. Aorta
+D. Vena cava
+ANSWER: B
+FEEDBACK: The pulmonary vein carries oxygenated blood from the lungs to the left atrium of the heart. The pulmonary artery carries deoxygenated blood to the lungs, the aorta distributes oxygenated blood to the body, and the vena cava returns deoxygenated blood to the heart.
+
+
+6. Which of the following is an example of a hydrolysis reaction?
+A. Glucose and fructose combine to form sucrose.
+B. Water is removed to form a peptide bond between two amino acids.
+C. ATP is broken down into ADP and inorganic phosphate.
+D. Two monosaccharides link together to form a disaccharide.
+ANSWER: C
+FEEDBACK: Hydrolysis involves breaking chemical bonds by adding water. The breakdown of ATP into ADP and phosphate releases energy and involves the addition of a water molecule. The other options describe dehydration synthesis reactions.
+
+
+7. Which of the following best describes the function of helper T-cells in the immune system?
+A. Directly attacking infected cells
+B. Producing antibodies
+C. Activating other immune cells
+D. Engulfing pathogens
+ANSWER: C
+FEEDBACK:  Helper T-cells play a crucial role in the immune response by activating other immune cells, such as B-cells to produce antibodies and cytotoxic T-cells to kill infected cells. They do not directly attack pathogens or engulf them.
+
+
+8. Which of the following would most likely increase the solubility of a solid solute in a liquid solvent?
+A. Decreasing the temperature
+B. Stirring the solution
+C. Increasing the pressure
+D. Adding more solute
+ANSWER: B
+FEEDBACK: Stirring increases the rate at which solute particles dissolve by enhancing interactions between solute and solvent molecules. Increasing temperature can also enhance solubility, but increasing pressure typically affects gases more than solids.
+
+
+9. Which of the following best describes why carbon is essential to life?
+A. It is the most abundant element in the Earth's crust.
+B. It forms four covalent bonds, allowing for diverse molecular structures.
+C. It is the only element that can form organic molecules.
+D. It easily loses electrons, making it highly reactive.
+ANSWER: B
+FEEDBACK: Carbon's ability to form four covalent bonds enables the creation of complex molecules, such as proteins, lipids, carbohydrates, and nucleic acids. While essential for life, carbon is not the most abundant element in the Earth's crust.
+
+
+10. If a DNA strand has the sequence 5’ TACGGTACG 3’, what would be the sequence of the complementary mRNA strand?
+A. 3’ ATGCCATGC 5’
+B. 3’ UACGGAUGC 5’
+C. 3’ AUGCCUUGC 5’
+D. 3’ TAGCCTAGC 5’
+ANSWER: B
+FEEDBACK: In RNA transcription, adenine (A) pairs with uracil (U) instead of thymine (T), and cytosine (C) pairs with guanine (G). Thus, the complementary mRNA strand is 3’ UACGGAUGC 5’.

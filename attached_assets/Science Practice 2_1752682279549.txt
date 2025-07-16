@@ -1,0 +1,178 @@
+﻿1. ﻿Which of the following correctly describes the function of the salivary glands?
+A. They produce bile to aid in digestion.
+B. They secrete saliva, which contains enzymes to help break down food.
+C. They regulate the body's metabolism and hormone production.
+D. They absorb nutrients from digested food.
+ANSWER: B
+FEEDBACK: Salivary glands produce saliva, which contains enzymes like amylase that aid in the breakdown of carbohydrates. The major salivary glands include the parotid, sublingual, and submandibular glands.
+
+
+2. What is the primary role of the kidneys in maintaining homeostasis?
+A. Producing insulin to regulate blood sugar levels
+B. Filtering waste and excess fluids from the blood
+C. Breaking down food particles for digestion
+D. Transporting oxygen to different parts of the body
+ANSWER: B
+FEEDBACK: The kidneys help maintain homeostasis by filtering waste, excess fluids, and electrolytes from the blood, regulating blood pressure through renin production, and maintaining acid-base balance.
+
+
+3. Which unit of measurement is used to express the mass of an object?
+A. Meter (m)
+B. Kilogram (kg)
+C. Liter (L)
+D. Second (s)
+ANSWER: B
+FEEDBACK: The kilogram (kg) is the SI unit for mass, used to measure the amount of matter in an object.
+
+
+4. A scientist monitors the pH level of a river over several months. This data would be most useful in analyzing:
+A. The number of fish species in the river
+B. The effect of pollution on water quality
+C. The movement of water currents
+D. The speed at which water evaporates
+ANSWER: B
+FEEDBACK: Monitoring pH levels helps scientists assess the impact of pollution on water quality and aquatic life. Acidic or alkaline water conditions can indicate contamination.
+
+
+5. What is the molecular formula for carbon dioxide?
+A. H₂O
+B. CO₂
+C. O₂
+D. CH₄
+ANSWER: B
+FEEDBACK: The chemical formula for carbon dioxide is CO₂, meaning it consists of one carbon atom and two oxygen atoms.
+
+
+6. What is the largest internal organ in the human body?
+A. Brain
+B. Liver
+C. Stomach
+D. Lungs
+ANSWER: B
+FEEDBACK: The liver is the largest internal organ and plays essential roles in metabolism, detoxification, and digestion.
+
+
+7. Which of the following best describes the role of tendons?
+A. They connect bones to other bones.
+B. They attach muscles to bones.
+C. They produce synovial fluid in joints.
+D. They facilitate nerve signal transmission.
+ANSWER: B
+FEEDBACK: Tendons are strong connective tissues that attach muscles to bones, enabling movement.
+
+
+8. What type of RNA carries genetic instructions from DNA to the ribosome for protein synthesis?
+A. rRNA
+B. mRNA
+C. tRNA
+D. snRNA
+ANSWER: B
+FEEDBACK: Messenger RNA (mRNA) carries genetic information from the DNA in the nucleus to the ribosome, where proteins are synthesized.
+
+
+9. Which part of the brain is responsible for regulating involuntary breathing?
+A. Cerebrum
+B. Medulla oblongata
+C. Cerebellum
+D. Hippocampus
+ANSWER: B
+FEEDBACK: The medulla oblongata controls involuntary functions like breathing and heart rate, ensuring the body maintains oxygen and carbon dioxide balance.
+
+
+10. What is the term for the process by which ribosomes synthesize proteins from mRNA?
+A. Replication
+B. Transcription
+C. Translation
+D. Mutation
+ANSWER: C
+FEEDBACK: Translation is the process where ribosomes use the genetic code in mRNA to assemble amino acids into proteins.
+
+
+11. Which of the following is a function of the lymphatic system?
+A. Pumping oxygen-rich blood to tissues
+B. Filtering pathogens and toxins from the body
+C. Breaking down food in the stomach
+D. Producing insulin to regulate blood sugar
+ANSWER: B
+FEEDBACK: The lymphatic system plays a key role in immunity by filtering out harmful substances and returning excess fluid to the bloodstream.
+
+
+12. A scientist studying bacterial resistance notices that some bacteria survive antibiotic treatment by altering their DNA. What process most likely caused this change?
+A. Transcription
+B. Translation
+C. Mutation
+D. Osmosis
+ANSWER: C
+FEEDBACK: Mutation is a change in the DNA sequence, which can lead to antibiotic resistance in bacteria by altering protein functions.
+
+
+13. Which of the following best explains why the heart has four chambers?
+A. To separate oxygenated and deoxygenated blood for efficient circulation
+B. To store excess blood before it is pumped through the body
+C. To filter blood and remove toxins
+D. To create electrical signals for nerve function
+ANSWER: A
+FEEDBACK: The heart’s four chambers (two atria and two ventricles) separate oxygen-rich and oxygen-poor blood, ensuring efficient circulation.
+
+
+14. What is the primary function of platelets in the blood?
+A. Carrying oxygen to cells
+B. Fighting infections
+C. Clotting blood to prevent excessive bleeding
+D. Transporting hormones
+ANSWER: C
+FEEDBACK: Platelets help in blood clotting by forming plugs at injury sites, preventing excessive bleeding.
+
+
+15. A farmer applies a fertilizer high in nitrogen to a field. What is the most likely effect on the plants?
+A. Increased root growth but no effect on leaves
+B. Enhanced leaf and stem growth
+C. Reduced ability to photosynthesize
+D. Decreased uptake of water from the soil
+ANSWER: B
+FEEDBACK: Nitrogen is essential for producing chlorophyll and proteins, promoting healthy leaf and stem development.
+
+
+16. Which of the following best describes an example of homeostasis?
+A. A dog panting to cool down on a hot day
+B. A plant absorbing water through its roots
+C. A fish swimming to find food
+D. A person digesting a meal
+ANSWER: A
+FEEDBACK: Homeostasis is the body's ability to maintain stable internal conditions. Panting helps regulate body temperature by releasing heat.
+
+
+17. Which of these is an example of a renewable energy source?
+A. Natural gas
+B. Coal
+C. Solar power
+D. Nuclear energy
+ANSWER: C
+FEEDBACK: Solar power is renewable because it comes from the sun, which provides a continuous and sustainable energy source.
+
+
+18. What is the main function of mitochondria in a cell?
+A. Storing genetic information
+B. Producing energy (ATP) through cellular respiration
+C. Controlling the movement of substances in and out of the cell
+D. Synthesizing proteins
+ANSWER: B
+FEEDBACK: Mitochondria are the "powerhouses" of the cell, converting glucose into ATP through cellular respiration to provide energy.
+
+
+19. A researcher measures the pH of three different solutions: one has a pH of 3, another has a pH of 7, and the last has a pH of 10. Which statement is correct?
+A. The solution with pH 3 is acidic.
+B. The solution with pH 7 is strongly acidic.
+C. The solution with pH 10 is neutral.
+D. The solution with pH 3 is basic.
+ANSWER: A
+FEEDBACK: A pH of 3 is acidic, a pH of 7 is neutral, and a pH above 7 is basic or alkaline.
+
+
+20. What is the role of hemoglobin in red blood cells?
+A. To fight infections
+B. To transport oxygen throughout the body
+C. To help blood clot
+D. To regulate blood sugar levels
+ANSWER: B
+FEEDBACK: Hemoglobin binds to oxygen in the lungs and carries it through the bloodstream to tissues that need it for energy production.

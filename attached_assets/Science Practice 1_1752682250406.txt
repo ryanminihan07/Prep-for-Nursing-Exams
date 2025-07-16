@@ -1,0 +1,207 @@
+﻿1. ﻿Which of the following is an example of a negative feedback mechanism?
+A. Childbirth contractions intensifying until birth
+B. Blood clotting at an injury site
+C. Shivering to generate heat when body temperature drops
+D. Milk production increasing with frequent nursing
+ANSWER: C
+FEEDBACK: Negative feedback mechanisms work to restore balance by counteracting changes. Shivering generates heat to bring body temperature back to normal. Positive feedback mechanisms, like childbirth contractions and blood clotting, amplify changes.
+
+
+2. What organ plays the most significant role in maintaining blood glucose homeostasis?
+A. Kidney
+B. Pancreas
+C. Liver
+D. Heart
+ANSWER: B
+FEEDBACK: The pancreas regulates blood sugar levels by secreting insulin (to lower blood sugar) and glucagon (to raise blood sugar).
+
+
+3. Which part of the brain is primarily responsible for regulating homeostasis?
+A. Cerebrum
+B. Cerebellum
+C. Hypothalamus
+D. Medulla oblongata
+ANSWER: C
+FEEDBACK: The hypothalamus controls homeostatic functions like temperature regulation, hunger, thirst, and hormone release.
+
+
+4. Which type of muscle tissue is involuntary and striated?
+A. Skeletal
+B. Cardiac
+C. Smooth
+D. Connective
+ANSWER: B
+FEEDBACK: Cardiac muscle is found in the heart, is involuntary, and has a striated appearance. Skeletal muscle is voluntary and striated, while smooth muscle is involuntary but not striated.
+
+
+5. Where is the tibia in relation to the femur?
+A. Superior
+B. Inferior
+C. Lateral
+D. Posterior
+ANSWER: B
+FEEDBACK: The tibia (shin bone) is located below the femur in the leg, making it inferior to the femur.
+
+
+6. What is the primary function of lipids in biological systems?
+A. Carry oxygen in the blood
+B. Store energy and provide insulation
+C. Speed up chemical reactions
+D. Encode genetic information
+ANSWER: B
+FEEDBACK: Lipids serve as long-term energy storage, insulate the body, and make up cell membranes.
+
+
+7. What is the pH of pure water?
+A. 0
+B. 4
+C. 7
+D. 14
+ANSWER: C
+FEEDBACK: Pure water is neutral with a pH of 7. A pH below 7 is acidic, and a pH above 7 is basic.
+
+
+8. Which cellular organelle is responsible for producing ATP?
+A. Nucleus
+B. Ribosome
+C. Mitochondrion
+D. Golgi apparatus
+ANSWER: C
+FEEDBACK: The mitochondrion is known as the "powerhouse of the cell" because it produces ATP, the energy currency of the cell.
+
+
+9. Which molecule carries genetic information?
+A. Protein
+B. RNA
+C. Lipid
+D. Carbohydrate
+ANSWER: B
+FEEDBACK: RNA carries genetic instructions from DNA for protein synthesis.
+
+
+10. Which of the following is an example of a physical change?
+A. Rusting of iron
+B. Burning wood
+C. Freezing water into ice
+D. Digesting food
+ANSWER: C
+FEEDBACK: Freezing water is a phase change and does not alter the chemical composition of water, making it a physical change.
+
+
+11. Which type of bond involves the sharing of electrons between atoms?
+A. Ionic
+B. Hydrogen
+C. Covalent
+D. Metallic
+ANSWER: C
+FEEDBACK: Covalent bonds form when atoms share electrons, as seen in molecules like H₂O and CO₂.
+
+
+12. Identify the location where neurotransmitters are stored immediately prior to use.
+(Refer to the provided image of a neuron.)
+A. Axon terminal 
+B. Dendrites 
+C. Cell body 
+D. Synaptic cleft
+ANSWER: A. Axon terminal
+FEEDBACK: Neurotransmitters are stored in synaptic vesicles within the axon terminal. When a nerve impulse reaches the terminal, neurotransmitters are released into the synaptic cleft to communicate with the next neuron or muscle cell.
+
+
+13. Label the different layers of the skin, including the epidermis, dermis, and hypodermis.
+(Refer to the provided image of human skin.)
+A. Epidermis, Dermis, Hypodermis 
+B. Epidermis, Subdermis, Hypodermis 
+C. Hypodermis, Epidermis, Dermis 
+D. Dermis, Hypodermis, Epidermis
+ANSWER: A. Epidermis, Dermis, Hypodermis
+FEEDBACK: The epidermis is the outermost layer providing a barrier. The dermis is the middle layer containing connective tissues, nerves, and blood vessels. The hypodermis (subcutaneous tissue) contains fat and deeper blood vessels.
+
+
+14. Which of the following is responsible for carrying oxygenated blood away from the heart?
+A. Veins
+B. Arteries
+C. Capillaries
+D. Venules
+ANSWER: B
+FEEDBACK: Arteries are blood vessels that carry oxygen-rich blood away from the heart to the rest of the body. Veins, on the other hand, carry oxygen-poor blood back to the heart. Capillaries are the small blood vessels that connect arteries and veins, facilitating the exchange of oxygen, nutrients, and waste products.
+
+
+15. A scientist is testing how the mass of an object affects its acceleration when a constant force is applied. What is the independent variable in this experiment?
+A. The mass of the object
+B. The acceleration of the object
+C. The force applied to the object
+D. The gravitational pull acting on the object
+ANSWER: A
+FEEDBACK: In an experiment, the independent variable is the factor that is manipulated or changed. In this case, the scientist is changing the mass of the object to observe its effect on acceleration. The acceleration of the object is the dependent variable because it is the outcome being measured. The force applied is kept constant, and gravitational pull is not being tested.
+
+
+16. Which of the following organelles is responsible for breaking down cellular waste and recycling materials?
+A. Mitochondria
+B. Golgi apparatus
+C. Lysosome
+D. Ribosome
+ANSWER: C
+FEEDBACK: Lysosomes contain digestive enzymes that break down waste materials and cellular debris, acting as the cell's recycling center. Mitochondria produce ATP (energy) for the cell. The Golgi apparatus modifies and packages proteins for transport. Ribosomes are responsible for protein synthesis.
+
+
+17. Which of the following best describes a chemical property?
+A. The boiling point of water is 100°C
+B. Iron rusts when exposed to oxygen
+C. Gold is a good conductor of electricity
+D. Ice melts at 0°C
+ANSWER: B
+FEEDBACK: A chemical property describes how a substance interacts with other substances to form new compounds. Rusting is a chemical reaction between iron and oxygen, forming iron oxide. Boiling and melting points, as well as electrical conductivity, are physical properties because they do not involve the formation of new substances.
+
+
+18. Which type of bond involves the sharing of electron pairs between atoms?
+A. Ionic
+B. Covalent
+C. Metallic
+D. Hydrogen
+ANSWER: B
+FEEDBACK: Covalent bonds occur when two atoms share electrons to achieve stability, commonly seen in molecules like H₂O and CO₂. Ionic bonds involve the transfer of electrons between atoms, such as in NaCl. Metallic bonds occur between metal atoms and involve a "sea of electrons." Hydrogen bonds are weak interactions between a hydrogen atom and an electronegative atom, often seen in water molecules.
+
+
+19. If a patient has a heart rate of 50 beats per minute and experiences fatigue, what condition might they have?
+A. Tachycardia
+B. Bradycardia
+C. Hypertension
+D. Hypotension
+ANSWER: B
+FEEDBACK: Bradycardia is a condition where the heart rate is lower than normal, typically under 60 beats per minute, which can lead to fatigue and dizziness. Tachycardia is the opposite, where the heart beats too fast. Hypertension is high blood pressure, and hypotension is low blood pressure.
+
+
+20. Which of the following statements is TRUE about an ecosystem’s energy flow?
+A. Energy is completely recycled through the ecosystem
+B. Energy flows in multiple directions through an ecosystem
+C. Energy is transferred from producers to consumers to decomposers
+D. Energy in an ecosystem is created and destroyed
+ANSWER: C
+FEEDBACK: Energy flows through an ecosystem in a single direction: from producers (plants) to consumers (herbivores, carnivores) and finally to decomposers (fungi, bacteria). Unlike nutrients, energy is not recycled—it is lost as heat at each trophic level.
+
+
+21. Which of the following structures is primarily responsible for filtering waste from the blood?
+A. Liver
+B. Lungs
+C. Kidneys
+D. Spleen
+ANSWER: C
+FEEDBACK: The kidneys filter waste, excess water, and toxins from the blood, excreting them as urine. The liver helps detoxify chemicals and metabolize drugs, while the lungs expel carbon dioxide. The spleen is involved in immune function and blood cell recycling.
+
+
+22. Which of the following describes an endothermic reaction?
+A. Energy is released in the form of heat
+B. The reaction absorbs heat from its surroundings
+C. The reaction occurs without any energy change
+D. The temperature of the system decreases without external input
+ANSWER: B
+FEEDBACK: In an endothermic reaction, heat is absorbed from the surroundings, causing the environment to feel cooler. Examples include photosynthesis and melting ice. In contrast, exotherm
+
+
+23. Which of the following best describes a function of white blood cells?
+A. Transporting oxygen
+B. Clotting blood
+C. Fighting infections
+D. Carrying nutrients
+ANSWER: C
+FEEDBACK: White blood cells (leukocytes) are part of the immune system and help the body fight infections by attacking bacteria, viruses, and other pathogens. Red blood cells transport oxygen, platelets are responsible for clotting, and plasma carries nutrients and waste.

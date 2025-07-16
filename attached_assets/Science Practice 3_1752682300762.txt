@@ -1,0 +1,427 @@
+﻿1. ﻿Which of the following correctly identifies the two primary divisions of the nervous system?
+A. Autonomic nervous system and sensory nervous system
+B. Peripheral nervous system and autonomic nervous system
+C. Central nervous system and peripheral nervous system
+D. Somatic nervous system and central nervous system
+Answer: C
+Feedback: The nervous system is divided into the Central Nervous System (CNS), which includes the brain and spinal cord, and the Peripheral Nervous System (PNS), which connects the CNS to the rest of the body.
+
+
+2. What is the term for a straight-line measurement passing through the center of a spherical cell?
+ A. Circumference
+B. Diameter
+C. Radius
+D. Volume
+Answer: B
+Feedback: The diameter is the full length of a straight line passing through the center of a circle or sphere. In contrast, the radius is half this length.
+
+
+3. Which ion binds to troponin to initiate muscle contraction?
+ A. Sodium
+B. Potassium
+C. Calcium
+D. Magnesium
+Answer: C
+Feedback: Calcium ions interact with troponin, leading to muscle contraction by exposing binding sites on actin for myosin attachment.
+
+
+4. Which of the following microorganisms lacks metabolic processes and must replicate inside a host cell?
+A. Bacteria
+B. Protozoa
+C. Viruses
+D. Fungi
+Answer: C
+Feedback: Viruses cannot perform independent metabolism and rely on host cells to replicate by hijacking cellular machinery.
+
+
+5. An atom with 12 protons has which atomic number?
+A. 6
+B. 12
+C. 24
+D. 144
+Answer: B
+Feedback: The atomic number is determined by the number of protons in an atom’s nucleus. An element with 12 protons has an atomic number of 12, which corresponds to magnesium.
+
+
+6. Which immune cells are responsible for producing antibodies?
+A. Helper T-cells
+B. Cytotoxic T-cells
+C. Plasma B-cells
+D. Macrophages
+Answer: C
+Feedback: Plasma B-cells are differentiated B lymphocytes responsible for producing and releasing antibodies to combat pathogens.
+
+
+7. Which macromolecules contain both an amine and carboxyl group?
+A. Nucleic acids
+B. Proteins
+C. Lipids
+D. Polysaccharides
+Answer: B
+Feedback: Proteins are made up of amino acids, which contain both amine (-NH2) and carboxyl (-COOH) functional groups.
+
+
+8. Which viral enzyme enables RNA viruses to produce DNA inside a host cell?
+A. Ligase
+B. Reverse transcriptase
+C. RNA polymerase
+D. DNA helicase
+Answer: B
+Feedback: Reverse transcriptase allows RNA viruses, such as HIV, to convert their RNA into DNA for integration into the host genome.
+
+
+9. What is the primary function of centrosomes in animal cells?
+A. Transport of vesicles
+B. Microtubule organization
+C. Energy production
+D. DNA replication
+Answer: B
+Feedback: Centrosomes serve as microtubule-organizing centers, playing a critical role in cell division and structural organization.
+
+
+10. Which type of group is used as a comparison in an experiment?
+A. Experimental group
+B. Independent variable
+C. Control group
+D. Dependent variable
+Answer: C
+Feedback: A control group does not receive the independent variable, allowing researchers to compare results and determine the effect of the experimental condition.
+
+
+11. Which component determines a person's genetic sequence?
+A. Enzymes
+B. Genes
+C. Hormones
+D. Carbohydrates
+Answer: B
+Feedback: Genes consist of DNA sequences that code for proteins, determining an individual's genetic traits.
+
+
+12. What macromolecule primarily makes up the cytoskeleton?
+A. Lipids
+B. Proteins
+C. Carbohydrates
+D. Nucleic acids
+Answer: B
+Feedback: The cytoskeleton consists of structural proteins such as actin, tubulin, and intermediate filaments, providing shape and support.
+
+
+13. Which property of water explains its ability to dissolve polar substances?
+A. High heat capacity
+B. Polarity of water molecules
+C. Low density as a solid
+D. Surface tension
+Answer: B
+Feedback: Water’s polarity allows it to interact with and dissolve other polar molecules and ionic compounds, making it an excellent solvent.
+
+
+14. Which of the following conclusions is supported by the terminal velocity data?
+A. Terminal velocity is independent of mass.
+B. Heavier objects tend to fall faster.
+C. The greater the number of filters, the slower the fall.
+D. Air resistance does not affect terminal velocity.
+Answer: B
+Feedback: The data shows that as mass increases, terminal velocity also increases, demonstrating that heavier objects fall faster due to increased gravitational force overcoming air resistance.
+
+
+15. What is the function of sodium bicarbonate secreted by the pancreas?
+A. Breaks down carbohydrates
+B. Neutralizes stomach acid
+C. Stimulates stomach contractions
+D. Slows enzyme activity
+Answer: B
+Feedback: Sodium bicarbonate neutralizes acidic chyme entering the small intestine, preventing damage to the intestinal lining and optimizing pH for enzyme function.
+
+
+16. What imbalance leads to osteoporosis?
+A. Decreased osteoblast activity while osteoclast activity remains unchanged
+B. Increased osteocyte activity with reduced osteoclast function
+C. Equal levels of osteoclast and osteoblast activity
+D. Increased osteoblast activity with declining osteocyte function
+Answer: A
+Feedback: Osteoporosis results from reduced osteoblast activity (bone formation) while osteoclast activity (bone resorption) continues at normal levels, leading to bone loss.
+
+
+17. Which process describes the release of a mature egg from the ovary?
+A. Oogenesis
+B. Ovulation
+C. Fertilization
+D. Menstruation
+Answer: B
+Feedback: Ovulation is the process where a mature egg is released from an ovarian follicle, allowing for potential fertilization.
+
+
+18. Which of the following blood vessels supplies oxygen to the heart muscle?
+A. Coronary arteries
+B. Pulmonary veins
+C. Superior vena cava
+D. Carotid arteries
+Answer: A
+Feedback: The coronary arteries supply oxygenated blood to the heart muscle. A blockage in these arteries can lead to a myocardial infarction (heart attack) due to lack of oxygen.
+
+
+19. Which of the following structures is found in both prokaryotic and eukaryotic cells?
+A. Mitochondria
+B. Nucleus
+C. Cell membrane
+D. Golgi apparatus
+Answer: C
+Feedback: (Diagram)  
+
+
+All cells, whether prokaryotic (bacteria) or eukaryotic (animals/plants), have a cell membrane that controls what enters and exits the cell.
+
+
+20. In an experiment measuring osmosis, what is the dependent variable?
+A. Temperature
+B. Solution type
+C. Time elapsed
+D. Change in bag mass
+Answer: D
+Feedback:The dependent variable is what is measured—in this case, the change in bag mass due to water movement by osmosis.
+
+
+21. Through which structure does blood exit the glomerulus?
+A. Efferent arteriole
+B. Proximal tubule
+C. Loop of Henle
+D. Afferent arteriole
+Answer: A
+Feedback: (Diagram)  
+Blood exits the glomerulus via the efferent arteriole, which helps maintain glomerular pressure necessary for filtration.
+
+
+22. Which of the following genetic crosses will result in offspring with only smooth leaves (ff)?
+A. FF x FF
+B. Ff x Ff
+C. ff x ff
+D. Ff x ff
+Answer: C
+Feedback:(Diagram)  
+Only a cross between two homozygous recessive (ff) parents will produce offspring that all have smooth leaves.
+
+
+23. What is the complementary DNA strand for 3' ATGCCGTA 5'?
+A. 3' TACGGCAT 5'
+B. 5' TACGGCAT 3'
+C. 5' AUGCCGUA 3'
+D. 3' ATGCCGTA 5'
+Answer: B
+Feedback:(Diagram)  
+DNA follows base-pairing rules: A pairs with T, and C pairs with G. Thus, the complementary strand of 3' ATGCCGTA 5' is 5' TACGGCAT 3'.
+
+
+24. Which structure maintains the uterine lining during pregnancy?
+A. Placenta
+B. Corpus luteum
+C. Oviduct
+D. Follicle
+Answer: B
+Feedback: (Diagram)  
+The corpus luteum produces progesterone, which maintains the uterine lining for embryo implantation.
+
+
+25. What waste product is excreted in sweat due to protein breakdown?
+A. Urea
+B. Glucose
+C. Fatty acids
+D. Hemoglobin
+Answer: A
+Feedback:
+
+
+Urea is a nitrogenous waste product formed from protein metabolism and is excreted in sweat and urine.
+
+
+26. Where is antidiuretic hormone (ADH) synthesized?
+A. Pituitary gland
+B. Hypothalamus
+C. Adrenal gland
+D. Kidney
+Answer: B
+Feedback:
+The hypothalamus synthesizes ADH, which regulates water balance by controlling kidney reabsorption.
+
+
+27. Which type of transport moves water across a membrane in a hypertonic solution?
+A. Active transport
+B. Osmosis
+C. Facilitated diffusion
+D. Endocytosis
+Answer: B
+Feedback: Osmosis is the passive movement of water from an area of lower solute concentration to an area of higher solute concentration through a membrane.
+
+
+28. Why is it important to publish scientific findings?
+A. To prevent others from researching the same topic
+B. To make scientists famous
+C. To allow peer review and validation
+D. To ensure scientists get paid
+Answer: C
+Feedback:Publishing findings allows other scientists to review, replicate, and validate the research, ensuring accuracy and scientific progress.
+
+
+29. What modification should be made to the hypothesis on parasitic worms and immunity?
+A. Worms prevent immune system disorders
+B. Worms reduce autoimmune disease severity
+C. Worms cause stronger immune reactions
+D. Worms are the main cause of autoimmune diseases
+Answer: B
+Feedback:New research suggests that parasitic worms can reduce the severity of some autoimmune diseases, requiring a modification of the hypothesis.
+
+
+30. What is true about the pH scale?
+A. A pH of 3 is 10 times more acidic than a pH of 4
+B. A pH of 3 is 2 times more acidic than a pH of 4
+C. A pH of 3 is neutral
+D. A pH of 3 is 10 times more alkaline than a pH of 4
+Answer: A
+Feedback: (Diagram)  
+The pH scale is logarithmic, meaning each unit change equals a 10-fold difference in acidity or alkalinity.
+
+
+31. Which of the following subatomic particles has a negative charge?
+A. Proton
+B. Neutron
+C. Electron
+D. Positron
+ANSWER: C
+ FEEDBACK: Electrons are negatively charged subatomic particles found outside the nucleus in energy levels.
+* Choice A is incorrect because protons have a positive charge.
+* Choice B is incorrect because neutrons have no charge.
+* Choice D is incorrect because positrons are the antimatter equivalent of electrons and have a positive charge.
+
+
+32. Which of the following processes describes the movement of water across a semipermeable membrane?
+A. Diffusion
+B. Osmosis
+C. Active transport
+D. Endocytosis
+ANSWER: B
+FEEDBACK: Osmosis is the passive movement of water molecules across a semipermeable membrane from a region of lower solute concentration to higher solute concentration.
+
+
+* Choice A is incorrect because diffusion involves the movement of molecules other than water.
+* Choice C is incorrect because active transport requires energy to move molecules against a concentration gradient.
+* Choice D is incorrect because endocytosis involves engulfing material into a cell rather than water movement.
+
+
+33. Which of the following best describes the primary function of hemoglobin in red blood cells?
+A. Clotting blood
+B. Transporting oxygen
+C. Producing energy
+D. Breaking down waste
+ANSWER: B
+FEEDBACK: Hemoglobin is a protein in red blood cells that binds oxygen in the lungs and carries it to tissues throughout the body.
+* Choice A is incorrect because clotting is the function of platelets and clotting factors.
+* Choice C is incorrect because energy production occurs in mitochondria, not in hemoglobin.
+* Choice D is incorrect because waste breakdown is primarily done by the liver and kidneys.
+
+
+34. Which of the following best describes the role of ribosomes in a cell?
+A. DNA replication
+B. Protein synthesis
+C. Breaking down glucose
+D. Transporting lipids
+ANSWER: B
+FEEDBACK: Ribosomes are the cellular structures responsible for translating mRNA into proteins.
+* Choice A is incorrect because DNA replication occurs in the nucleus.
+* Choice C is incorrect because glucose breakdown occurs in the mitochondria.
+* Choice D is incorrect because lipid transport involves the endoplasmic reticulum and Golgi apparatus.
+
+
+35. Which of the following structures is responsible for pumping oxygenated blood to the body?
+A. Right atrium
+B. Right ventricle
+C. Left atrium
+D. Left ventricle
+ANSWER: D
+FEEDBACK: The left ventricle is the chamber of the heart responsible for pumping oxygenated blood into the aorta and throughout the body.
+* Choice A is incorrect because the right atrium receives deoxygenated blood from the body.
+*  Choice B is incorrect because the right ventricle pumps deoxygenated blood to the lungs.
+*  Choice C is incorrect because the left atrium receives oxygenated blood from the lungs but does not pump it to the body.
+
+
+36. Which of the following statements about bacteria and archaea is true?
+A. Archaea have a true nucleus, while bacteria do not.
+B. Archaea reproduce by spores, while bacteria reproduce by fission.
+C. Bacteria can perform photosynthesis, while archaea generally cannot.
+D. Bacterial and archaeal flagella are structurally identical.
+Answer: C
+Feedback: Some bacteria can perform photosynthesis, whereas archaea typically do not. Both groups lack a true nucleus, and their flagella differ structurally.
+
+
+37. During hemodialysis, how are waste products and excess fluids removed from the patient’s blood?
+A. Active transport
+B. Osmosis
+C. Diffusion
+D. Facilitated diffusion
+Answer: C
+Feedback: Diffusion allows waste products to move from the blood to the dialysis fluid, while osmosis (B) controls water balance, and active transport (A) requires energy.
+
+
+38. Additional Complex Question: Which statement best describes the role of enzymes in biochemical reactions?
+A. Enzymes are consumed in the reactions they catalyze.
+B. Enzymes decrease the activation energy required for reactions.
+C. Enzymes slow down reactions by stabilizing substrates.
+D. Enzymes function independently of temperature and pH.
+Answer: B
+Feedback: Enzymes speed up reactions by lowering activation energy. They are not consumed (A) and their activity depends on temperature and pH (D).
+
+
+39. A nurse is caring for a patient who has suffered a traumatic brain injury after falling from a height. The nurse knows that the severity of the injury depends on the speed at which the patient hits the ground. 
+
+
+Which of the following factors affects the terminal velocity of a falling object?
+A. The shape and surface area of the object.
+B. The mass and volume of the object.
+C. The acceleration and momentum of the object.
+D. The height and distance of the fall.
+Answer: A
+Feedback: The terminal velocity of a falling object is influenced by its shape and surface area, as these factors determine the air resistance it encounters. Mass and volume, acceleration, and height are not primary determinants of terminal velocity.
+
+
+40. What is the organelle that encapsulates the contents of the cell and plays a vital role in regulating the movement of substances in and out of the cell?
+A. Ribosome
+B. Nucleus
+C. Mitochondria
+D. Plasma membrane
+Answer: D
+Feedback: The plasma membrane regulates the movement of substances into and out of the cell. It acts as a selectively permeable barrier separating the internal and external environments of the cell.
+
+
+41. A patient who has been hospitalized for several weeks develops a urinary tract infection caused by bacteria that are normally present in the gut but have entered the urinary tract. What is the term for the beneficial microorganisms that naturally inhabit the human body and can sometimes cause opportunistic infections?
+A. Pathogenic bacteria
+B. Normal flora
+C. Virulent microorganisms
+D. Autoimmune bacteria
+Answer: B
+Feedback: Normal flora consists of microorganisms that naturally reside on and within the human body, providing protective and beneficial functions. However, if these bacteria enter areas where they are not normally found, such as the urinary tract, they can cause infections.
+
+
+42. A newborn baby is found to have a weakened immune system due to an underdeveloped gland in the mediastinum, leading to frequent infections. Which organ is essential for the development and maturation of T-lymphocytes in children?
+A. Thymus
+B. Adrenal gland
+C. Pituitary gland
+D. Spleen
+Answer: A
+Feedback: The thymus is crucial in early life for the development of T-lymphocytes, which play a vital role in adaptive immunity. Over time, the thymus shrinks, but in infancy and childhood, it is necessary for immune system function.
+
+
+43. A scientist is studying bacteria from different environments and finds that some of them can survive in extreme conditions, such as high temperatures or acidic environments.
+Which domain of microorganisms is known for surviving in extreme environments and is distinct from bacteria?
+A. Protozoa
+B. Archaea
+C. Fungi
+D. Viruses
+Answer: B
+Feedback: Archaea are single-celled microorganisms that can thrive in extreme conditions, such as hot springs and acidic lakes, and are distinct from bacteria due to differences in their cell membrane composition and genetic material.
+
+
+44. A patient suffering from kidney failure is receiving hemodialysis to remove toxins from the blood. Which process is responsible for the movement of waste products from the blood into the dialysis fluid during hemodialysis?
+A. Active transport
+B. Osmosis
+C. Diffusion
+D. Endocytosis
+Answer: C
+Feedback: Diffusion allows waste products to move from an area of higher concentration in the bloodstream to an area of lower concentration in the dialysis fluid, helping to cleanse the blood.

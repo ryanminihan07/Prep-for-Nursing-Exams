@@ -1,0 +1,167 @@
+﻿1. ﻿Which of the following cellular organelles is directly responsible for the synthesis of proteins?
+A. Golgi apparatus
+B. Lysosome
+C. Ribosome
+D. Peroxisome
+ANSWER: C
+FEEDBACK: Ribosomes are responsible for synthesizing proteins by translating messenger RNA (mRNA) into polypeptide chains. They can be found floating in the cytoplasm or attached to the rough endoplasmic reticulum.
+
+
+2. Which of the following blood components is responsible for transporting oxygen?
+A. Leukocytes
+B. Platelets
+C. Plasma
+D. Erythrocytes
+ANSWER: D
+FEEDBACK: Erythrocytes, or red blood cells, contain hemoglobin, a protein that binds oxygen and transports it to tissues throughout the body.
+
+
+3. Which of the following processes produces ATP in the absence of oxygen?
+A. Glycolysis
+B. Oxidative phosphorylation
+C. Krebs cycle
+D. Electron transport chain
+ANSWER: A
+FEEDBACK: Glycolysis is an anaerobic process that breaks down glucose into pyruvate, generating ATP without the need for oxygen.
+
+
+4. Which of the following elements is most abundant in the Earth's crust?
+A. Carbon
+B. Iron
+C. Oxygen
+D. Nitrogen
+ANSWER: C
+FEEDBACK: Oxygen is the most abundant element in Earth's crust, primarily found in the form of oxides such as silicon dioxide (SiO₂) and iron oxides.
+
+
+5. Which part of the brain is primarily responsible for regulating balance and coordination?
+A. Cerebrum
+B. Cerebellum
+C. Medulla oblongata
+D. Thalamus
+ANSWER: B
+FEEDBACK: The cerebellum is responsible for coordinating voluntary movements, balance, and posture. It receives sensory input from the inner ear, muscles, and joints.
+
+
+6. Which of the following best describes the function of insulin in the human body?
+A. Raises blood glucose levels
+B. Stimulates the breakdown of glycogen
+C. Facilitates the uptake of glucose into cells
+D. Inhibits the use of glucose for energy
+ANSWER: C
+FEEDBACK: Insulin is a hormone produced by the pancreas that helps regulate blood sugar by promoting glucose uptake into cells, thereby lowering blood glucose levels.
+
+
+7. Which type of rock is formed from the cooling and solidification of magma or lava?
+A. Sedimentary
+B. Metamorphic
+C. Igneous
+D. Fossiliferous
+ANSWER: C
+FEEDBACK: Igneous rocks form from the cooling and solidification of molten rock (magma or lava). Examples include granite and basalt.
+
+
+8. Which of the following types of muscle is involuntary and non-striated?
+A. Cardiac muscle
+B. Skeletal muscle
+C. Smooth muscle
+D. Striated muscle
+ANSWER: C
+FEEDBACK: Smooth muscle is found in the walls of internal organs, such as the intestines and blood vessels. It contracts involuntarily and lacks the striations seen in skeletal and cardiac muscle.
+
+
+9. Which of the following lung structures is the primary site of gas exchange?
+ A. Bronchi
+B. Alveoli
+C. Trachea
+D. Larynx
+ANSWER: B. Alveoli
+Feedback: Alveoli are tiny air sacs in the lungs where oxygen from inhaled air diffuses into the blood, and carbon dioxide diffuses out to be exhaled. They provide a large surface area and have thin walls to facilitate efficient gas exchange. The bronchi (A) and trachea (C) are air passageways, but they do not perform gas exchange. The larynx (D) is the voice box, which plays no role in respiration.
+
+
+10. Which of the following digestive organs is primarily responsible for nutrient absorption?
+A. Stomach
+B. Small intestine
+C. Large intestine
+D. Pancreas
+ANSWER: B.
+Feedback:The small intestine absorbs most nutrients (carbohydrates, proteins, fats, vitamins, and minerals) from food. It has villi and microvilli, which increase the surface area for absorption. The stomach (A) helps in digestion but does not absorb many nutrients. The large intestine (C) mainly absorbs water and minerals, while the pancreas (D) produces digestive enzymes but does not absorb nutrients.
+
+
+11. Which blood vessel carries oxygenated blood from the lungs to the heart?
+A. Pulmonary vein
+B. Pulmonary artery
+C. Inferior vena cava
+D. Aorta
+ANSWER: A. Pulmonary vein
+Feedback: The pulmonary vein is unique because it is the only vein that carries oxygenated blood (from the lungs to the left atrium of the heart). Most veins carry deoxygenated blood. The pulmonary artery (B) carries deoxygenated blood from the heart to the lungs. The inferior vena cava (C) brings deoxygenated blood from the lower body to the heart. The aorta (D) transports oxygenated blood from the heart to the rest of the body, not the lungs.
+
+
+12. Which endocrine gland regulates metabolism and produces hormones like thyroxine?
+A. Adrenal gland
+B. Thyroid gland
+C. Pituitary gland
+D. Pancreas
+ANSWER: B
+FEEDBACK: The thyroid gland produces thyroxine (T4) and triiodothyronine (T3), which regulate metabolism, growth, and energy levels. The adrenal gland (A) produces stress hormones like cortisol and adrenaline. The pituitary gland (C) is the "master gland" that regulates other glands. The pancreas (D) produces insulin but is more involved in blood sugar regulation than metabolism.
+
+
+13. Which structure in the kidneys is responsible for filtering blood to form urine?
+A. Bladder
+B. Ureter
+C. Nephron
+D. Urethra
+ANSWER: C
+FEEDBACK: The nephron is the functional unit of the kidney. It filters waste, excess water, and toxins from the blood to form urine. The bladder (A) stores urine, the ureter (B) transports urine from the kidney to the bladder, and the urethra (D) releases urine from the body.
+
+
+14. Which organelle is known as the "powerhouse of the cell" due to its role in ATP production?
+A. Ribosome
+B. Mitochondrion
+C. Lysosome
+D. Golgi apparatus
+ANSWER: B
+FEEDBACK: Mitochondria generate adenosine triphosphate (ATP), the cell's energy currency, through cellular respiration. The ribosome (A) synthesizes proteins, the lysosome (C) breaks down waste, and the Golgi apparatus (D) processes and packages proteins.
+
+
+15. If a homozygous dominant individual (AA) is crossed with a heterozygous individual (Aa), what percentage of the offspring will be heterozygous?
+A. 0%
+B. 25%
+C. 50%
+D. 100%
+ANSWER: C
+FEEDBACK: Using a Punnett square, crossing AA × Aa results in:
+* 50% AA (homozygous dominant)
+* 50% Aa (heterozygous)
+Since half of the offspring are heterozygous, the correct answer is 50%.
+
+
+16. Which pH value represents a basic (alkaline) solution?
+A. 2
+B. 5
+C. 7
+D. 10
+ANSWER: D
+FEEDBACK:The pH scale measures acidity and basicity:
+*    Acidic: pH < 7 (e.g., pH 2 is strongly acidic)
+*    Neutral: pH = 7 (pure water)
+*    Basic: pH > 7 (e.g., pH 10 is strongly basic)
+Thus, pH 10 is the correct answer.
+
+
+17. What force causes an object in free fall to accelerate toward the ground?
+A. Friction
+B. Gravity
+C. Air resistance
+D. Inertia
+ANSWER: B.
+FEEDBACK: Gravity is the force of attraction between objects with mass. On Earth, it causes objects to accelerate at 9.8 m/s². Air resistance (C) slows objects down, but gravity is the main accelerating force. Friction (A) is a force that opposes motion, and inertia (D) is the tendency of an object to resist changes in motion but does not cause acceleration.
+
+
+18. Which structure prevents food from entering the trachea during swallowing?
+A. Uvula
+B. Epiglottis
+C. Soft palate
+D. Pharynx
+ANSWER: B
+FEEDBACK: The epiglottis is a flap of tissue that covers the trachea (windpipe) during swallowing to prevent choking. The uvula (A) helps with speech and swallowing, the soft palate (C) closes off the nasal passage, and the pharynx (D) is a passageway for both food and air but does not prevent choking.

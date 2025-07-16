@@ -1,0 +1,438 @@
+﻿1. ﻿Which of the following best describes the nature of scientific hypotheses?
+A. A hypothesis is considered true until evidence suggests otherwise.
+B. A hypothesis must be capable of being disproved through experimentation.
+C. Once proven, a hypothesis is accepted as fact.
+D. Some scientific ideas are beyond the scope of experimental testing.
+ANSWER: B
+FEEDBACK:
+* A: This is a misunderstanding of the scientific process. A hypothesis is never considered "true"; rather, it is tentatively accepted until sufficient evidence disproves it.
+* B: Correct. A key principle of the scientific method is falsifiability—hypotheses must be testable in a way that allows for potential disproof. If a hypothesis cannot be falsified, it is not considered scientifically valid.
+* C: Scientific knowledge is always provisional. Even well-supported hypotheses remain subject to further testing and refinement.
+* D: While some concepts may be difficult to test directly, this does not align with the core principle of falsifiability in scientific inquiry.
+
+
+
+
+2. Which tissue forms the inner lining of the heart and its valves?
+A. Myocardium
+B. Pericardium
+C. Epicardium
+D. Endocardium
+ANSWER: D
+FEEDBACK:
+* A: The myocardium is the thick muscular layer of the heart responsible for contraction and pumping blood.
+* B: The pericardium is a protective sac surrounding the heart, providing lubrication and preventing friction.
+* C: The epicardium is the outermost layer of the heart wall, housing blood vessels and nerves.
+* D: Correct. The endocardium is a thin, smooth lining inside the heart chambers and valves, minimizing friction and facilitating efficient blood flow.
+
+
+3. What type of joint allows movement in multiple directions, such as the hip?
+A. Hinge
+B. Pivot
+C. Gliding
+D. Ball-and-socket
+ANSWER: D
+FEEDBACK:
+* A: Hinge joints, like the knee and elbow, allow movement in only one plane (flexion and extension).
+* B: Pivot joints, such as the one in the neck (atlantoaxial joint), allow rotational movement.
+* C: Gliding joints allow sliding movements between bones, such as in the wrist.
+* D: Correct. Ball-and-socket joints, like the hip and shoulder, allow for the widest range of motion, including rotation.
+
+
+4. Which component primarily makes up the gray matter of the brain?
+A. Neuron cell axons
+B. Meninges
+C. Corpus callosum
+D. Neuron cell bodies
+ANSWER: D
+FEEDBACK:
+*  A: Axons, which transmit nerve signals, are primarily found in the brain's white matter.
+* B: The meninges are protective membranes surrounding the brain and spinal cord.
+* C: The corpus callosum is a white matter structure that connects the two hemispheres of the brain.
+* D: Correct. Gray matter consists largely of neuron cell bodies, which are responsible for processing and integrating information.
+
+
+5. Which nucleotide is unique to RNA?
+A. Uracil
+B. Thymine
+C. Guanine
+D. Adenine
+ANSWER: A
+FEEDBACK:
+* A: Correct. Uracil replaces thymine in RNA and pairs with adenine.
+* B: Thymine is found only in DNA, where it pairs with adenine.
+* C: Guanine is present in both DNA and RNA, pairing with cytosine.
+* D: Adenine is present in both DNA and RNA, pairing with thymine in DNA and uracil in RNA.
+
+
+
+
+6. To confirm that an energy drink improves running speed in women, which test is best?
+A. Repeat the test with men instead of women.
+B. Use two different energy drinks and compare results.
+C. Have one group run 2 miles and another 5 miles.
+D. Give half the women water and the other half the energy drink.
+ANSWER: D
+FEEDBACK:
+* A: Changing the sample population introduces new variables, making it harder to isolate the energy drink’s effect.
+* B: Using different drinks adds another variable, making results harder to interpret.
+* C: Changing the running distance affects endurance rather than speed, which confounds the results.
+* D: Correct. A control group receiving water allows researchers to directly compare performance and isolate the energy drink’s effect.
+
+
+7. Which of the following would increase the rate of a chemical reaction?
+A. Grinding a solid reactant into powder.
+B. Adding more of the product.
+C. Decreasing reactant concentration.
+D. Sealing the reaction in an airtight container.
+ANSWER: A
+FEEDBACK:
+* A: Correct. Increasing surface area by grinding allows more reactant particles to interact, speeding up the reaction.
+* B: Adding product may shift the reaction equilibrium and could slow or reverse the reaction.
+* C: Decreasing reactant concentration reduces the likelihood of particle collisions, slowing the reaction.
+* D: Sealing the reaction may increase pressure but does not necessarily speed up the reaction unless gases are involved.
+
+
+8. Which organ removes nitrogenous waste from the body?
+A. Kidneys
+B. Liver
+C. Gallbladder
+D. Large intestine
+ANSWER: A
+FEEDBACK:
+* A: Correct. The kidneys filter nitrogenous waste (like urea) from the blood and excrete it as urine.
+* B: The liver processes nitrogenous waste but does not excrete it; it converts ammonia into urea, which is then excreted by the kidneys.
+* C: The gallbladder stores bile but does not participate in nitrogenous waste removal.
+* D: The large intestine absorbs water and electrolytes but does not filter nitrogenous waste.
+
+
+9. Where is hereditary information stored in human cells?
+A. Histones
+B. Chromatin
+C. ATP
+D. Plasmids
+ANSWER: B
+FEEDBACK:
+* A: Histones help package DNA but do not store genetic information themselves.
+* B: Correct. Chromatin is a combination of DNA and proteins that stores and organizes genetic material.
+* C: ATP provides energy but does not contain genetic information.
+* D: Plasmids are extra-chromosomal DNA found in bacteria, not in human cells.
+
+
+10. Which organelle in a eukaryotic cell is primarily responsible for generating the majority of the cell's ATP?
+A. Golgi apparatus
+B. Endoplasmic reticulum
+C. Mitochondria
+D. Ribosome
+Answer: C
+Feedback:
+* A. Golgi apparatus: Involved in modifying, sorting, and packaging proteins and lipids, but does not generate ATP.
+* B. Endoplasmic reticulum: Plays a role in protein and lipid synthesis, but not ATP production.
+* C. Mitochondria: Known as the "powerhouse of the cell," it produces ATP via cellular respiration.
+* D. Ribosome: Responsible for protein synthesis, not energy production.
+
+
+11. If one strand of DNA has the sequence 5' TACGTTAGC 3', what would be the sequence of the complementary strand?
+A. 5’ ATGCAATCG 3’
+B. 5’ GCTAACGTA 3’
+C. 3’ ATGCAATCG 5’
+D. 3’ ACGTTAGCT 5’
+Answer: C
+Feedback:
+* A. Incorrect: The sequence is complementary but is not written in the correct antiparallel orientation.
+* B. Incorrect: This is not the correct base-pairing sequence.
+* C. Correct: The complementary bases follow A-T and C-G pairing in the correct antiparallel direction.
+* D. Incorrect: This sequence does not correctly complement the given strand.
+
+
+12. Which endocrine gland plays a direct role in stimulating milk production in new mothers?
+A. Hypothalamus
+B. Pituitary gland
+C. Pancreas
+D. Adrenal gland
+Answer: B
+Feedback:
+* A. Hypothalamus: Regulates hormone release but does not directly stimulate milk production.
+* B. Pituitary gland: Secretes prolactin, which stimulates milk production after childbirth.
+* C. Pancreas: Regulates blood sugar levels but is not involved in lactation.
+* D. Adrenal gland: Produces stress hormones but does not regulate milk production.
+
+
+13. What is the primary structural difference between endocrine and exocrine glands?
+A. Their ability to store secretions
+B. The use of ducts for secretion
+C. The speed at which they release substances
+D. The type of substances they produce
+Answer: B
+Feedback:
+* A. Incorrect: Both types of glands can store secretions, but this is not their defining feature.
+* B. Correct: Endocrine glands release hormones directly into the bloodstream, while exocrine glands use ducts.
+* C. Incorrect: Speed of secretion varies, but it is not the key distinguishing factor.
+* D. Incorrect: Both glands can produce a variety of substances, such as enzymes and hormones.
+
+
+14. How does the pH scale function in relation to acidity and alkalinity?
+A. A pH of 2 is 100 times more acidic than a pH of 4.
+B. A pH of 8 is twice as basic as a pH of 7.
+C. A pH of 5 is 10 times less acidic than a pH of 4.
+D. A pH of 6 is neutral.
+Answer: C
+Feedback:
+* A. Incorrect: The pH scale is logarithmic, but each step represents a tenfold change, not 100 times.
+* B. Incorrect: The scale does not function in simple doubling increments.
+* C. Correct: Each step on the pH scale represents a tenfold difference in H⁺ ion concentration.
+* D. Incorrect: Neutral pH is 7; a pH of 6 is slightly acidic.
+
+
+15. In an antibiotic resistance experiment, which bacterial culture would indicate the highest resistance to the antibiotic?
+A. A plate with a large clear zone around the antibiotic disk
+B. A plate with bacteria growing close to the antibiotic disk
+C. A plate with bacteria only growing far from the antibiotic disk
+D. A plate where no bacterial growth is observed
+Answer: B
+Feedback:
+* A. Incorrect: A clear zone indicates strong antibiotic activity and little bacterial resistance.
+* B. Correct: If bacteria grow close to the antibiotic disk, they have a high resistance to it.
+* C. Incorrect: Growth far from the antibiotic suggests partial resistance, but not the highest.
+* D. Incorrect: No bacterial growth indicates that the antibiotic is fully effective.
+
+
+16. What is the correct order of blood flow from the heart to an organ?
+A. Heart → Veins → Capillaries → Organ
+B. Heart → Arteries → Capillaries → Organ
+C. Heart → Capillaries → Arteries → Organ
+D. Heart → Arteries → Veins → Organ
+Answer: B
+Feedback:
+* A. Incorrect: Veins return blood to the heart rather than deliver it to organs.
+* B. Correct: Blood flows from the heart through arteries, then arterioles, before reaching capillaries in organs.
+* C. Incorrect: Blood does not move from the heart directly to capillaries.
+* D. Incorrect: Arteries carry blood away from the heart, but veins do not deliver blood to organs.
+
+
+17. The vermiform appendix extends from which part of the large intestine?
+A. Ascending colon
+B. Cecum
+C. Ileum
+D. Rectum
+Answer: B
+Feedback:
+* A. Incorrect: The appendix is located before the ascending colon.
+* B. Correct: The appendix extends from the cecum, the first part of the large intestine.
+* C. Incorrect: The ileum is part of the small intestine.
+* D. Incorrect: The rectum is the final section of the large intestine, not the location of the appendix.
+
+
+18. Which epidermal cell type transfers pigment to surrounding cells?
+A. Melanocytes
+B. Keratinocytes
+C. Langerhans cells
+D. Merkel cells
+Answer: A
+Feedback:
+* A. Correct: Melanocytes produce and transfer melanin pigment to keratinocytes.
+* B. Incorrect: Keratinocytes receive pigment but do not transfer it.
+* C. Incorrect: Langerhans cells are immune cells in the epidermis.
+* D. Incorrect: Merkel cells are involved in sensory reception, not pigment transfer.
+
+
+19. Which of the following correctly ranks biological structures from simplest to most complex?
+A. Molecules, tissues, cells, organs
+B. Atoms, molecules, cells, tissues
+C. Organs, cells, tissues, molecules
+D. Cells, tissues, atoms, organs
+ANSWER: B
+FEEDBACK:
+* A. Incorrect – Tissues are made up of cells, so they cannot come before cells in terms of complexity.
+* B. Correct – The correct order follows the hierarchy of biological organization: Atoms (basic units of matter) → Molecules (formed by bonded atoms) → Cells (basic units of life) → Tissues (groups of similar cells).
+* C. Incorrect – Cells must come before tissues, and molecules are simpler than cells.
+* D. Incorrect – Atoms should be at the beginning, as they are the simplest unit of matter.
+
+
+20. Where does fertilization of an egg cell usually occur in the female reproductive system?
+A. Uterus
+B. Cervix
+C. Fallopian tube
+D. Ovary
+ANSWER: C
+FEEDBACK:
+* A. Incorrect – The uterus is where the fertilized egg implants and develops, but fertilization itself does not take place there.
+* B. Incorrect – The cervix is the lower part of the uterus that connects to the vagina; it is not involved in fertilization.
+* C. Correct – The Fallopian tube is where fertilization typically occurs as the egg travels toward the uterus.
+* D. Incorrect – The ovary produces and releases the egg, but fertilization does not take place there.
+
+
+21. Which structure is responsible for shedding blood and tissue during menstruation?
+A. Fallopian tube
+B. Endometrium
+C. Vagina
+D. Ovary
+ANSWER: B
+FEEDBACK:
+* A. Incorrect – The Fallopian tubes transport the egg but are not the source of menstrual blood.
+* B. Correct – The endometrium (the inner lining of the uterus) thickens in preparation for pregnancy. If fertilization does not occur, it is shed as menstrual blood.
+* C. Incorrect – The vagina is the exit route for menstrual blood but does not generate it.
+* D. Incorrect – The ovaries produce eggs and hormones but do not contribute to menstrual bleeding.
+
+
+22. Which of the following represents the correct sequence of biological structures from least to most complex?
+A. Cells → Organs → Tissues → Organ Systems
+B. Molecules → Cells → Tissues → Organs
+C. Organs → Cells → Tissues → Organ Systems
+D. Tissues → Atoms → Cells → Organ Systems
+Answer: B
+Feedback:
+* A: Incorrect. Tissues come before organs in complexity.
+* B: Correct. The sequence follows increasing complexity, starting from molecules (which make up cells), then cells (the basic unit of life), followed by tissues (groups of similar cells), and organs (structures composed of multiple tissues).
+* C & D: Incorrect sequences.
+
+
+23. Where does fertilization typically occur in the human female reproductive system?
+A. Uterus
+B. Ovary
+C. Cervix
+D. Fallopian Tube
+Answer: D
+Feedback:
+* A: Incorrect. The uterus is where implantation occurs, not fertilization.
+* B: Incorrect. The ovary releases the egg, but fertilization does not occur here.
+* C: Incorrect. The cervix is the passageway for sperm, not the fertilization site.
+* D: Correct. The Fallopian tube is where sperm meets the egg.
+
+
+24. Which part of the female reproductive system sheds its lining during menstruation?
+A. Ovaries
+B. Fallopian Tubes
+C. Endometrium
+D. Vagina
+Answer: C
+Feedback:
+* A & B: Incorrect. The ovaries and Fallopian tubes do not shed during menstruation.
+* C: Correct. The endometrium (uterine lining) is shed during menstruation.
+* D: Incorrect. The vagina is where menstrual blood exits but is not the source.
+
+
+25. Which of the following is an example of a chemical change involving water?
+A. Water evaporating from a pond
+B. Ice melting into liquid water
+C. Water reacting with calcium metal to form hydrogen gas
+D. Water and sand mixing
+Answer: C
+Feedback:
+* A & B: Incorrect. These are physical changes, not chemical reactions.
+* C: Correct. The reaction between water and calcium metal is a chemical reaction that produces hydrogen gas.
+* D: Incorrect. Mixing water and sand does not change the chemical composition of either.
+
+
+26. Which property of water helps regulate temperature changes in coastal regions?
+A. Water has a low boiling point
+B. Water has a high specific heat capacity
+C. Water forms ionic bonds with molecules
+D. Water evaporates quickly
+Answer: B
+Feedback:
+* A & D: Incorrect. Boiling and evaporation affect temperature but are not the main reasons for coastal climate stability.
+* B: Correct. Water’s high specific heat capacity allows it to absorb and release heat slowly, reducing temperature fluctuations.
+* C: Incorrect. Water forms covalent bonds, not ionic bonds.
+
+
+27. When an atom emits a proton, what happens to its atomic mass and atomic number?
+A. Atomic number decreases by 1, atomic mass remains the same
+B. Atomic number increases by 1, atomic mass increases by 1
+C. Atomic number decreases by 1, atomic mass decreases by 1
+D. Atomic number increases by 1, atomic mass decreases by 1
+Answer: C
+Feedback:
+* A & B: Incorrect. Emitting a proton means losing a positively charged particle, decreasing atomic number.
+* C: Correct. Since a proton has mass, its loss also reduces atomic mass.
+* D: Incorrect. Atomic number does not increase when losing a proton.
+
+
+28. Why does lemon juice prevent an apple slice from turning brown?
+A. The acid in lemon juice deactivates the enzyme responsible for browning
+B. The acid in lemon juice dilutes the pigment that causes browning
+C. The acid in lemon juice reacts with oxygen to block oxidation
+D. The acid in lemon juice dissolves the skin of the apple
+Answer: A
+Feedback:
+* A: Correct. The enzyme polyphenol oxidase is less active in acidic environments, preventing oxidation.
+* B, C & D: Incorrect explanations of the reaction.
+
+
+29. Which waste product is excreted in sweat as a result of protein metabolism?
+A. Sebum
+B. Urea
+C. Glucose
+D. Salts
+Answer: B
+Feedback:
+* A: Incorrect. Sebum is an oil produced by sebaceous glands, not a waste product.
+* B: Correct. Urea is a byproduct of protein metabolism and is excreted in sweat.
+* C & D: Incorrect. Glucose and salts are not directly related to protein breakdown.
+
+
+30. Which organelle is responsible for digesting cellular waste?
+A. Golgi Apparatus
+B. Lysosome
+C. Mitochondrion
+D. Ribosome
+Answer: B
+Feedback:
+* A, C & D: Incorrect. These organelles have other functions.
+* B: Correct. Lysosomes contain enzymes that break down cellular waste and debris.
+
+
+31. Which of the following contains the genetic instructions for making a protein?
+A. Chromosome
+B. Locus
+C. Gene
+D. Operator
+Answer: C
+Feedback:
+* A & B: Incorrect. Chromosomes contain many genes, and a locus is just a location on a chromosome.
+* C: Correct. A gene is the specific sequence that codes for a protein.
+* D: Incorrect. An operator is a regulatory DNA sequence, not a coding sequence.
+
+
+32. Which respiratory structure is primarily affected in emphysema, reducing gas exchange?
+A. Trachea
+B. Bronchi
+C. Alveoli
+D. Larynx
+Answer: C
+Feedback:
+* A, B & D: Incorrect. These structures conduct air but are not the main sites of gas exchange.
+* C: Correct. Emphysema damages alveoli, reducing surface area for oxygen exchange.
+
+
+33. Which immune cell activates other immune cells to respond to infections?
+A. Cytotoxic T-cell
+B. Helper T-cell
+C. Plasma cell
+D. Macrophage
+Answer: B
+Feedback:
+* A, C & D: Incorrect. These cells play different roles in immunity but do not coordinate responses.
+* B: Correct. Helper T-cells release signals to activate immune responses.
+
+
+34. Which of the following is a structural difference between skeletal and cardiac muscle?
+A. Cardiac muscle has intercalated discs, skeletal muscle does not
+B. Skeletal muscle is involuntary, cardiac muscle is voluntary
+C. Skeletal muscle is found in the heart, cardiac muscle is found in bones
+D. Cardiac muscle is controlled by the somatic nervous system
+Answer: A
+Feedback:
+* A: Correct. Cardiac muscle contains intercalated discs, which allow synchronized contraction.
+* B, C & D: Incorrect descriptions of muscle function and location.
+
+
+35. Which body system is responsible for breaking down proteins into amino acids?
+A. Circulatory
+B. Endocrine
+C. Excretory
+D. Digestive
+Answer: D
+Feedback:
+* A, B & C: Incorrect. These systems are involved in transport, hormone regulation, and waste removal, not digestion.
+* D: Correct. The digestive system breaks down proteins using enzymes like pepsin.

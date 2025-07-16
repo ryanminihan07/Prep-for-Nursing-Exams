@@ -1,0 +1,276 @@
+﻿1. Which organelle is primarily responsible for processing and packaging proteins and lipids for distribution within or outside the cell?
+ A. Golgi complex
+B. Mitochondrion
+C. Ribosome
+D. Rough Endoplasmic Reticulum
+ANSWER: A
+FEEDBACK: The Golgi complex modifies, sorts, and packages proteins and lipids into vesicles for transport.
+   * B is incorrect because mitochondria generate cellular energy (ATP).
+   * C is incorrect because ribosomes synthesize proteins but do not modify or package them.
+   * D is incorrect because the rough ER assists in protein synthesis but does not primarily package proteins.
+A nurse is reviewing the results of a patient’s DNA sequencing test, which was performed to diagnose a genetic disorder. The nurse notices that the patient has a mutation in one of the bases of the DNA. 
+
+
+   2. Which of the following is the correct term for this type of mutation?
+A. Deletion
+B. Insertion
+C. Substitution
+D. Inversion
+Answer: C
+Feedback: A substitution mutation occurs when one base in the DNA sequence is replaced by another base, potentially altering the genetic code.
+
+
+   3. What is the control group used for in scientific studies?
+A. To establish causality by isolating the effect of an independent variable.
+B. To establish the effect of a dependent variable on an independent variable.
+C. To control the impact of extraneous variables on the dependent variable.
+D. To control the impact of extraneous variables on the independent variable.
+Answer: A
+Feedback: A control group serves as a baseline, helping researchers isolate the effects of the independent variable to determine causality.
+
+
+   4. What is the name of the process in which an atom loses or gains electrons to form an ion?
+A. Ionization
+B. Oxidation
+C. Reduction
+D. Isotopic decay
+Answer: A
+Feedback: Ionization is the process where an atom gains or loses electrons, leading to the formation of an ion with a net electrical charge.
+
+
+   5. Which process involves the fusion of male and female gametes resulting in the formation of a zygote?
+A. Oogenesis
+B. Fertilization
+C. Meiosis
+D. Mitosis
+Answer: B
+Feedback: Fertilization is the process in which male and female gametes merge, resulting in the formation of a zygote.
+
+
+   6. Which type of lymphocyte is capable of killing tumor cells and infected cells without prior sensitization?
+A. Helper T cells
+B. B cells
+C. Natural killer cells
+D. Cytotoxic T cells
+Answer: C
+Feedback: Natural killer (NK) cells destroy infected or tumor cells without prior sensitization and are not restricted by MHC antigens.
+
+
+   7. Which factor is primarily responsible for the movement of water across cell membranes in osmosis?
+A. Hydrostatic pressure of the solution.
+B. Concentration of solute particles in the solution.
+C. Temperature of the solution.
+D. Kinetic energy of liquid water molecules.
+Answer: B
+Feedback: Osmosis is driven by solute concentration differences, causing water to move across the membrane toward a higher solute concentration.
+
+
+   8. Neurons relay information using which combination of signals?
+ A. Only electrical signals
+B. Only chemical signals
+C. Both electrical and chemical signals
+D. Only pressure-based signals
+ANSWER: C
+FEEDBACK: Neurons transmit signals using both electrical impulses (along the axon) and chemical messengers (neurotransmitters) at synapses.Diagram  
+      * A is incorrect because neurons also rely on chemical synapses.
+      * B is incorrect because electrical signals are essential for signal transmission.
+      * D is incorrect because neurons do not use mechanical pressure for communication.
+
+
+      9. Which part of the nephron is primarily involved in reabsorbing essential substances like glucose, water, and ions?
+ A. Distal convoluted tubule
+B. Proximal convoluted tubule
+C. Glomerulus
+D. Collecting duct
+ANSWER: B
+FEEDBACK: The proximal tubule reabsorbs most nutrients, water, and ions before further processing occurs.Diagram  
+         * A is incorrect because the distal tubule mainly regulates ion balance.
+         * C is incorrect because the glomerulus is responsible for filtration, not reabsorption.
+         * D is incorrect because the collecting duct regulates water balance rather than primary reabsorption.
+         10. What is the function of the neuromuscular junction in skeletal muscle contraction?
+ A. To link motor neurons to muscle fibers
+B. To store calcium ions for muscle contraction
+C. To produce neurotransmitters for nerve signaling
+D. To generate ATP for muscle activity
+ANSWER: A
+FEEDBACK: The neuromuscular junction connects motor neurons to muscle fibers, allowing nerve impulses to trigger muscle contraction.
+            * B is incorrect because calcium ions are stored in the sarcoplasmic reticulum.
+            * C is incorrect because neurotransmitters are produced in neurons, not the neuromuscular junction itself.
+            * D is incorrect because ATP production occurs in the mitochondria, not at the neuromuscular junction.
+            11. Which structure in the ovary produces progesterone to support the endometrial lining after ovulation?
+ A. Corpus luteum
+B. Ovarian follicles
+C. Fallopian tube
+D. Uterine lining
+ANSWER: A
+FEEDBACK: The corpus luteum forms after ovulation and secretes progesterone to maintain the endometrium.
+               * B is incorrect because follicles develop eggs but do not primarily produce progesterone post-ovulation.
+               * C is incorrect because the fallopian tube transports the egg but does not produce hormones.
+               * D is incorrect because the uterine lining does not synthesize hormones but responds to hormonal changes.
+
+
+               12. What term describes the beneficial microbial communities that naturally inhabit the human body?
+ A. Resident microbiota
+B. Pathogenic microbes
+C. Viral capsids
+D. Parasitic organisms
+ANSWER: A
+FEEDBACK: Resident microbiota (normal flora) consists of beneficial microbes in the gut, skin, and other areas that aid in health and immunity.
+                  * B is incorrect because pathogens cause disease, while normal flora is beneficial.
+                  * C is incorrect because viral capsids are protein coats surrounding viruses, unrelated to human microbiota.
+                  * D is incorrect because parasites harm their host, unlike normal flora, which is mostly beneficial.
+
+
+                  13. Which gland, located in the upper chest cavity, is essential for the maturation of immune T-cells?
+ A. Thymus
+B. Adrenal gland
+C. Pituitary gland
+D. Pancreas
+ANSWER: A
+FEEDBACK: The thymus is a lymphoid organ where T-cells mature, essential for adaptive immunity.
+                     * B is incorrect because the adrenal glands produce hormones like adrenaline and cortisol but do not aid in T-cell development.
+                     * C is incorrect because the pituitary gland regulates hormones but is not part of the immune system.
+                     * D is incorrect because the pancreas regulates blood sugar but does not play a role in T-cell maturation.
+
+
+                     14. Which of the following is a distinguishing feature between bacteria and archaea?
+ A. Archaea lack a nucleus, while bacteria have one.
+B. Some bacteria perform photosynthesis, but archaea do not.
+C. Archaea reproduce via spores, while bacteria reproduce by binary fission.
+D. Both bacteria and archaea have identical flagellar structures.
+ANSWER: B
+FEEDBACK: Some bacteria, such as cyanobacteria, can perform photosynthesis, whereas archaea lack this ability.
+                        * A is incorrect because neither bacteria nor archaea have a nucleus; both are prokaryotic.
+                        * C is incorrect because archaea reproduce via binary fission or budding, not spores.
+                        * D is incorrect because bacterial and archaeal flagella have different structural compositions.
+
+
+                        15. What process allows hemodialysis to remove waste substances from the blood?
+ A. Active transport
+B. Diffusion
+C. Osmosis
+D. Endocytosis
+ANSWER: B
+FEEDBACK: In hemodialysis, diffusion allows waste products to move from the bloodstream into the dialysate based on concentration gradients.
+                           * A is incorrect because active transport requires energy, whereas diffusion is a passive process.
+                           * C is incorrect because osmosis only involves water movement, not waste filtration.
+                           * D is incorrect because endocytosis refers to the engulfing of substances by cells, not waste removal in dialysis.
+                           16. Which of the following organelles plays a crucial role in modifying, sorting, and packaging proteins and lipids?
+A. Nucleus
+B. Golgi apparatus
+C. Lysosome
+D. Mitochondrion
+Answer: B
+Feedback: The Golgi apparatus is responsible for modifying, sorting, and packaging proteins and lipids for transport. The nucleus (A) houses genetic material, lysosomes (C) contain digestive enzymes, and mitochondria (D) generate energy.
+                           17. Neurons primarily communicate with each other using:
+A. Electrical signals only
+B. Chemical signals only
+C. Both electrical and chemical signals
+D. Mechanical signals
+Answer: C
+Feedback: Neurons use both electrical signals (action potentials) and chemical signals (neurotransmitters) at synapses to communicate.
+                           18. Which part of the nephron is primarily responsible for the reabsorption of water, ions, and nutrients?
+A. Loop of Henle
+B. Proximal tubule
+C. Glomerulus
+D. Collecting duct
+Answer: B
+Feedback: The proximal tubule is essential for the reabsorption of nutrients, ions, and water, while the Loop of Henle (A) concentrates urine, the glomerulus (C) filters blood, and the collecting duct (D) manages water balance.
+                           19. During the menstrual cycle, which ovarian structure produces progesterone to prepare the uterus for implantation?
+A. Corpus luteum
+B. Fallopian tube
+C. Follicle
+D. Ovarian ligament
+Answer: A
+Feedback: Diagram   The corpus luteum secretes progesterone to maintain the uterine lining, while the follicle (C) houses the developing egg, and the ovarian ligament (D) connects the ovary to the uterus.
+                           20. What is the role of the neuromuscular junction?
+A. To connect muscle fibers to motor neurons
+B. To produce acetylcholine
+C. To store calcium ions
+D. To regulate blood flow to muscles
+Answer: A
+Feedback: The neuromuscular junction is where motor neurons transmit signals to muscles, leading to contraction. Acetylcholine (B) is involved in this process, but its production is not the primary function of the junction.
+                           21. Which gland located in the mediastinum plays a key role in T-lymphocyte maturation?
+A. Thymus
+B. Parathyroid
+C. Adrenal
+D. Pituitary
+Answer: A
+Feedback: Diagram  The thymus is crucial for T-cell development, while the parathyroid (B) regulates calcium, the adrenal glands (C) produce hormones like cortisol, and the pituitary (D) regulates other endocrine glands.
+
+
+                           22. Which of the following statements about bacteria and archaea is true?
+A. Archaea have a true nucleus, while bacteria do not.
+B. Archaea reproduce by spores, while bacteria reproduce by fission.
+C. Bacteria can perform photosynthesis, while archaea generally cannot.
+D. Bacterial and archaeal flagella are structurally identical.
+Answer: C
+Feedback: Some bacteria can perform photosynthesis, whereas archaea typically do not. Both groups lack a true nucleus, and their flagella differ structurally.
+
+
+                           23. During hemodialysis, how are waste products and excess fluids removed from the patient’s blood?
+A. Active transport
+B. Osmosis
+C. Diffusion
+D. Facilitated diffusion
+Answer: C
+Feedback: Diffusion allows waste products to move from the blood to the dialysis fluid, while osmosis (B) controls water balance, and active transport (A) requires energy.
+
+
+                           24. Additional Complex Question: Which statement best describes the role of enzymes in biochemical reactions?
+A. Enzymes are consumed in the reactions they catalyze.
+B. Enzymes decrease the activation energy required for reactions.
+C. Enzymes slow down reactions by stabilizing substrates.
+D. Enzymes function independently of temperature and pH.
+Answer: B
+Feedback: Enzymes speed up reactions by lowering activation energy. They are not consumed (A) and their activity depends on temperature and pH (D).
+A nurse is caring for a patient who has suffered a traumatic brain injury after falling from a height. The nurse knows that the severity of the injury depends on the speed at which the patient hits the ground. 
+
+
+                           25. Which of the following factors affects the terminal velocity of a falling object?
+A. The shape and surface area of the object.
+B. The mass and volume of the object.
+C. The acceleration and momentum of the object.
+D. The height and distance of the fall.
+Answer: A
+Feedback: The terminal velocity of a falling object is influenced by its shape and surface area, as these factors determine the air resistance it encounters. Mass and volume, acceleration, and height are not primary determinants of terminal velocity.
+
+
+                           26. What is the organelle that encapsulates the contents of the cell and plays a vital role in regulating the movement of substances in and out of the cell?
+A. Ribosome
+B. Nucleus
+C. Mitochondria
+D. Plasma membrane
+Answer: D
+Feedback: The plasma membrane regulates the movement of substances into and out of the cell. It acts as a selectively permeable barrier separating the internal and external environments of the cell.
+                           27. A patient who has been hospitalized for several weeks develops a urinary tract infection caused by bacteria that are normally present in the gut but have entered the urinary tract.
+What is the term for the beneficial microorganisms that naturally inhabit the human body and can sometimes cause opportunistic infections?
+ A. Pathogenic bacteria
+B. Normal flora
+C. Virulent microorganisms
+D. Autoimmune bacteria
+Answer: B
+Feedback: Normal flora consists of microorganisms that naturally reside on and within the human body, providing protective and beneficial functions. However, if these bacteria enter areas where they are not normally found, such as the urinary tract, they can cause infections.
+                              28. A newborn baby is found to have a weakened immune system due to an underdeveloped gland in the mediastinum, leading to frequent infections.
+Which organ is essential for the development and maturation of T-lymphocytes in children?
+ A. Thymus
+B. Adrenal gland
+C. Pituitary gland
+D. Spleen
+Answer: A
+Feedback: The thymus is crucial in early life for the development of T-lymphocytes, which play a vital role in adaptive immunity. Over time, the thymus shrinks, but in infancy and childhood, it is necessary for immune system function.
+                                 29. A scientist is studying bacteria from different environments and finds that some of them can survive in extreme conditions, such as high temperatures or acidic environments.
+Which domain of microorganisms is known for surviving in extreme environments and is distinct from bacteria?
+ A. Protozoa
+B. Archaea
+C. Fungi
+D. Viruses
+Answer: B
+Feedback: Archaea are single-celled microorganisms that can thrive in extreme conditions, such as hot springs and acidic lakes, and are distinct from bacteria due to differences in their cell membrane composition and genetic material.
+                                    30. A patient suffering from kidney failure is receiving hemodialysis to remove toxins from the blood. Which process is responsible for the movement of waste products from the blood into the dialysis fluid during hemodialysis?
+ A. Active transport
+B. Osmosis
+C. Diffusion
+D. Endocytosis
+Answer: C
+Feedback: Diffusion allows waste products to move from an area of higher concentration in the bloodstream to an area of lower concentration in the dialysis fluid, helping to cleanse the blood.

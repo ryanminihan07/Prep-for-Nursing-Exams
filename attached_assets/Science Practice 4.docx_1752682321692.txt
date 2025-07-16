@@ -1,0 +1,407 @@
+﻿1. Which of the following structures is responsible for filtering waste from the blood in the kidneys?
+ A. Ureter
+B. Nephron
+C. Urethra
+D. Glomerulus
+ANSWER: D
+FEEDBACK: The glomerulus is a network of capillaries in the nephron that filters waste, excess substances, and fluids from the blood to form urine.
+
+
+   2. Which organelle is responsible for producing the majority of ATP in a cell?
+ A. Nucleus
+B. Golgi apparatus
+C. Mitochondrion
+D. Endoplasmic reticulum
+ANSWER: C
+FEEDBACK: The mitochondria is known as the "powerhouse of the cell" because it produces ATP through cellular respiration.
+
+
+      3. What type of joint allows for movement in all directions, such as the shoulder and hip?
+ A. Hinge joint
+B. Ball-and-socket joint
+C. Pivot joint
+D. Gliding joint
+ANSWER: B
+FEEDBACK: Ball-and-socket joints allow for movement in multiple directions, including rotation, making them the most flexible type of joint in the body.
+
+      4. Which macromolecule is primarily responsible for storing genetic information?
+ A. Proteins
+B. Carbohydrates
+C. Nucleic acids
+D. Lipids
+ANSWER: C
+FEEDBACK: Nucleic acids, such as DNA and RNA, store and transmit genetic information essential for cell function and reproduction.
+
+      5. Which type of blood vessel carries oxygenated blood away from the heart?
+ A. Veins
+B. Capillaries
+C. Arteries
+D. Venules
+ANSWER: C
+FEEDBACK: Arteries carry oxygen-rich blood away from the heart to supply the body's tissues, while veins return deoxygenated blood to the heart.
+
+      6. Which process allows water molecules to move across a semipermeable membrane from an area of lower solute concentration to an area of higher solute concentration?
+ A. Diffusion
+B. Osmosis
+C. Active transport
+D. Endocytosis
+ANSWER: B
+FEEDBACK: Osmosis is the passive movement of water molecules across a membrane to balance solute concentrations on both sides.
+
+      7. What is the primary function of hemoglobin in red blood cells?
+ A. To break down glucose for energy
+B. To transport oxygen throughout the body
+C. To aid in blood clotting
+D. To fight infections
+ANSWER: B
+FEEDBACK: Hemoglobin is a protein in red blood cells that binds to oxygen in the lungs and transports it to tissues throughout the body.
+
+      8. Which part of the brain controls involuntary functions such as heart rate and breathing?
+ A. Cerebrum
+B. Cerebellum
+C. Medulla oblongata
+D. Hypothalamus
+ANSWER: C
+FEEDBACK: The medulla oblongata is part of the brainstem and regulates essential involuntary functions, including heart rate and respiration.
+
+      9. What is the primary role of the large intestine in digestion?
+ A. Breaking down proteins
+B. Absorbing nutrients
+C. Absorbing water and forming feces
+D. Producing digestive enzymes
+ANSWER: C
+FEEDBACK: The large intestine absorbs water from undigested food and compacts waste into feces for elimination.
+
+      10. Which of the following hormones helps regulate blood sugar levels by promoting the uptake of glucose into cells?
+ A. Glucagon
+B. Insulin
+C. Cortisol
+D. Adrenaline
+ANSWER: B
+FEEDBACK: Insulin is a hormone produced by the pancreas that lowers blood sugar levels by facilitating glucose uptake into cells for energy storage.
+
+
+         11. Which of the following correctly describes the function of enzymes in biological systems?
+A. Enzymes act as reactants in chemical reactions.
+B. Enzymes speed up chemical reactions by lowering activation energy.
+C. Enzymes are permanently changed after catalyzing a reaction.
+D. Enzymes increase activation energy to slow down reactions.
+ANSWER: B
+FEEDBACK:
+ Enzymes are biological catalysts that speed up chemical reactions by lowering the activation energy required for the reaction to occur. Activation energy is the energy needed to initiate a reaction, and by reducing it, enzymes make biochemical reactions occur more efficiently and at a faster rate.
+         * Enzymes are not reactants (Option A) – Instead, they facilitate the transformation of reactants (substrates) into products without being consumed in the reaction.
+         * Enzymes are not permanently changed (Option C) – They remain unchanged after catalysis, meaning they can be reused multiple times.
+         * Enzymes do not increase activation energy (Option D) – Instead, they decrease it to allow reactions to proceed more rapidly.
+Enzymes are highly specific and function by binding to a specific substrate at their active site, forming an enzyme-substrate complex. Factors such as temperature, pH, and substrate concentration influence enzyme activity.
+         12. Which of the following best describes the role of innate immunity in the body?
+ A. It provides long-term, specific protection against pathogens.
+B. It includes physical and chemical barriers that provide immediate defense.
+C. It produces antibodies that specifically target pathogens.
+D. It only activates when adaptive immunity fails.
+Answer: B
+ Feedback: Innate immunity serves as the body's first line of defense against pathogens. It consists of physical barriers (such as skin and mucous membranes) and cellular responses (such as phagocytosis and inflammation). Unlike adaptive immunity, which is specific and develops over time, innate immunity responds immediately in a non-specific manner.
+
+
+            13. What is the primary function of osmosis in biological systems?
+ A. To facilitate the movement of ions across cell membranes.
+B. To balance water levels by moving water molecules through a selectively permeable membrane.
+C. To transport large molecules into cells through endocytosis.
+D. To generate ATP for cellular energy.
+Answer: B
+ Feedback: Osmosis is a process where water moves across a selectively permeable membrane from an area of lower solute concentration to an area of higher solute concentration. This helps maintain cellular hydration and balance in biological systems, such as in kidney function and plant water uptake.
+
+
+               14. Which of the following is an example of a chemical change?
+ A. Melting of ice
+B. Rusting of iron
+C. Dissolving sugar in water
+D. Cutting a piece of paper
+Answer: B
+ Feedback: A chemical change results in the formation of new substances with different chemical properties. Rusting of iron is a chemical change because iron reacts with oxygen and moisture to form iron oxide (rust). In contrast, physical changes, such as melting ice or cutting paper, do not alter the substance’s chemical composition.
+
+
+                  15. Which part of the plant cell contains the pigment responsible for photosynthesis?
+ A. Nucleus
+B. Mitochondria
+C. Chloroplast
+D. Endoplasmic Reticulum
+Answer: C
+ Feedback: Photosynthesis occurs in the chloroplasts, which contain chlorophyll—a green pigment that captures light energy. This energy is used to convert carbon dioxide and water into glucose and oxygen. While mitochondria are responsible for energy production through cellular respiration, they do not contain photosynthetic pigments.
+
+
+                     16. How do vaccines help the immune system fight infections?
+ A. By introducing fully active pathogens to the body.
+B. By providing pre-made antibodies that attack pathogens.
+C. By exposing the body to a weakened or inactive form of the pathogen to trigger an immune response.
+D. By preventing the production of immune cells.
+Answer: C
+ Feedback: Vaccines contain weakened or inactivated forms of a pathogen or its antigens. This exposure stimulates the immune system to recognize and remember the pathogen, allowing for a faster and stronger response if the individual is exposed in the future. This process builds immunity without causing the actual disease.
+
+
+                        17. Which of the following organelles is responsible for protein synthesis in a cell?
+ A. Mitochondria
+B. Ribosomes
+C. Golgi apparatus
+D. Lysosomes
+Answer: B
+ Feedback: Ribosomes are responsible for synthesizing proteins by translating messenger RNA (mRNA) into amino acid chains. They can be found floating freely in the cytoplasm or attached to the rough endoplasmic reticulum. Proteins are crucial for cell function, structure, and signaling.
+
+
+                           18. Which hormone is primarily responsible for lowering blood sugar levels?
+ A. Insulin
+B. Glucagon
+C. Cortisol
+D. Adrenaline
+Answer: A
+ Feedback: Insulin, produced by the pancreas, helps regulate blood sugar levels by promoting the uptake of glucose into cells. It lowers blood sugar after meals by signaling cells to store or use glucose. Glucagon, in contrast, raises blood sugar by breaking down stored glycogen in the liver.
+
+
+                              19. What type of joint is found at the shoulder and allows for a wide range of motion?
+ A. Hinge joint
+B. Ball-and-socket joint
+C. Pivot joint
+D. Saddle joint
+Answer: B
+ Feedback: The shoulder joint is a ball-and-socket joint, which allows movement in multiple directions, including rotation. This joint provides greater flexibility compared to hinge joints (such as the knee) and pivot joints (such as those in the neck).
+
+
+                                 20. Which heart valve prevents the backflow of blood from the left ventricle to the left atrium?
+ A. Tricuspid valve
+B. Pulmonary valve
+C. Mitral valve
+D. Aortic valve
+Answer: C
+ Feedback: The mitral valve (also known as the bicuspid valve) ensures that blood flows in one direction from the left atrium to the left ventricle. It closes during ventricular contraction to prevent backflow into the atrium. Other valves in the heart regulate blood flow between different chambers and major arteries.
+
+
+                                    21. What is the molecular shape of a water (H₂O) molecule?
+ A. Linear
+B. Trigonal planar
+C. Bent
+D. Tetrahedral
+Answer: C
+ Feedback: The molecular geometry of a water molecule is bent due to the two lone pairs of electrons on the oxygen atom. These lone pairs push the hydrogen atoms closer together, creating a V-shape. This geometry contributes to water’s unique properties, including its high boiling point and polarity.
+
+
+                                       22. Which chromosomal abnormality causes Down syndrome?
+ A. Deletion of chromosome 21
+B. Extra copy of chromosome 21
+C. Extra copy of chromosome X
+D. Mutation in chromosome 12
+Answer: B
+ Feedback: Down syndrome is caused by trisomy 21, meaning an individual has three copies of chromosome 21 instead of two. This genetic condition results in developmental and intellectual differences, as well as characteristic physical traits.
+
+
+                                          23. Which type of RNA carries the genetic code from DNA to the ribosome?
+ A. Transfer RNA (tRNA)
+B. Messenger RNA (mRNA)
+C. Ribosomal RNA (rRNA)
+D. Small nuclear RNA (snRNA)
+Answer: B
+ Feedback: Messenger RNA (mRNA) carries genetic information from DNA in the nucleus to ribosomes in the cytoplasm, where it directs protein synthesis. Transfer RNA (tRNA) brings amino acids to the ribosome, while ribosomal RNA (rRNA) helps form the ribosome itself.
+
+
+                                             24. What is the correct order of vertebral regions from top to bottom?
+ A. Thoracic, cervical, lumbar, sacral, coccygeal
+B. Cervical, thoracic, lumbar, sacral, coccygeal
+C. Lumbar, thoracic, cervical, coccygeal, sacral
+D. Sacral, lumbar, cervical, thoracic, coccygeal
+Answer: B
+ Feedback: The vertebral column is divided into five regions:
+                                                * Cervical (neck, 7 vertebrae)
+                                                * Thoracic (upper back, 12 vertebrae)
+                                                * Lumbar (lower back, 5 vertebrae)
+                                                * Sacral (pelvic region, 5 fused vertebrae)
+                                                * Coccygeal (tailbone, 3-5 fused vertebrae)
+ This arrangement provides both flexibility and structural support.
+
+
+                                                   25. What type of reaction occurs when an acid reacts with a base to produce water and a salt?
+ A. Decomposition
+B. Combustion
+C. Neutralization
+D. Synthesis
+Answer: C
+ Feedback: A neutralization reaction occurs when an acid and a base react to form water and a salt. This reaction helps maintain pH balance in biological and chemical systems. For example, hydrochloric acid (HCl) and sodium hydroxide (NaOH) react to form water (H₂O) and sodium chloride (NaCl).
+                                                      26. Which of the following correctly describes the function of enzymes in biological systems?
+A. Enzymes act as reactants in chemical reactions.
+B. Enzymes speed up chemical reactions by lowering activation energy.
+C. Enzymes are permanently changed after catalyzing a reaction.
+D. Enzymes increase activation energy to slow down reactions.
+ANSWER: B
+FEEDBACK:
+ Enzymes are biological catalysts that speed up chemical reactions by lowering the activation energy required for the reaction to occur. Activation energy is the energy needed to initiate a reaction, and by reducing it, enzymes make biochemical reactions occur more efficiently and at a faster rate.
+                                                      * Enzymes are not reactants (Option A) – Instead, they facilitate the transformation of reactants (substrates) into products without being consumed in the reaction.
+                                                      * Enzymes are not permanently changed (Option C) – They remain unchanged after catalysis, meaning they can be reused multiple times.
+                                                      * Enzymes do not increase activation energy (Option D) – Instead, they decrease it to allow reactions to proceed more rapidly.
+Enzymes are highly specific and function by binding to a specific substrate at their active site, forming an enzyme-substrate complex. Factors such as temperature, pH, and substrate concentration influence enzyme activity.
+                                                      27. Which of the following best describes why water is considered a universal solvent?
+A. Water has a high boiling point, allowing many substances to dissolve.
+B. Water has polar molecules that allow it to dissolve many substances.
+C. Water has nonpolar molecules that interact with hydrophobic substances.
+D. Water remains in a solid state across most temperature ranges.
+ANSWER: B
+FEEDBACK: Water is known as the universal solvent because of its polar nature. The oxygen atom in a water molecule carries a slight negative charge, while the hydrogen atoms carry a slight positive charge. This polarity allows water molecules to surround and interact with charged and polar molecules, helping them dissolve.
+                                                      * Water’s boiling point (Option A) is not directly related to its ability to dissolve substances.
+                                                      * Nonpolar molecules (Option C) generally do not dissolve well in water. Instead, water dissolves polar and ionic compounds (like salt and sugar), while nonpolar substances (like oil) do not mix well with water.
+                                                      * Water does not remain solid across most temperatures (Option D) – It exists as liquid in most biological conditions, which is crucial for life.
+Water’s ability to dissolve a wide range of substances makes it essential in biological processes such as nutrient transport, chemical reactions, and cellular metabolism.
+                                                      28. What happens to red blood cells when placed in a hypertonic solution?
+A. The cells swell and burst due to water entering the cell.
+B. The cells shrink due to water leaving the cell.
+C. There is no net movement of water in or out of the cell.
+D. The cell membrane becomes more permeable to solutes.
+ANSWER: B
+FEEDBACK:A hypertonic solution has a higher solute concentration outside the cell than inside. As a result, water moves out of the red blood cell (RBC) by osmosis, causing it to shrink in a process called crenation.
+                                                      * Swelling and bursting (Option A) occurs in hypotonic solutions, where water enters the cell due to a lower solute concentration outside.
+                                                      * No net movement of water (Option C) occurs in an isotonic solution, where solute concentrations are equal inside and outside the cell.
+                                                      * Changes in permeability (Option D) are not directly related to osmosis but could occur due to other factors such as membrane damage or active transport processes.
+The effects of tonicity are critical in medical treatments, IV fluid administration, and cell function, as imbalances can lead to dehydration or overhydration of cells.
+                                                      29. Which organelle is responsible for packaging and modifying proteins?
+A. Mitochondria
+B. Golgi apparatus
+C. Ribosomes
+D. Nucleus
+ANSWER: B
+FEEDBACK:
+The Golgi apparatus is an organelle responsible for modifying, packaging, and distributing proteins. Proteins synthesized by ribosomes are transported to the Golgi apparatus, where they undergo post-translational modifications such as folding, glycosylation (addition of sugar molecules), and sorting into vesicles for transport.
+                                                      * Mitochondria (Option A) are responsible for energy production through cellular respiration.
+                                                      * Ribosomes (Option C) synthesize proteins but do not package them.
+                                                      * The nucleus (Option D) contains DNA and directs protein synthesis but does not process or package proteins.
+The Golgi apparatus plays a crucial role in cell communication, secretion, and intracellular transport, making it essential for hormone secretion, immune responses, and neurotransmitter release.
+                                                      30. Which of the following describes a key difference between prokaryotic and eukaryotic cells?
+A. Eukaryotic cells lack a nucleus, while prokaryotic cells have a nucleus.
+B. Prokaryotic cells contain membrane-bound organelles, while eukaryotic cells do not.
+C. Prokaryotic cells have circular DNA, while eukaryotic cells have linear DNA.
+D. Eukaryotic cells are always unicellular, while prokaryotic cells are always multicellular.
+ANSWER: C
+FEEDBACK:
+ Prokaryotic cells have circular DNA located in a region called the nucleoid, while eukaryotic cells have linear DNA stored within a membrane-bound nucleus.
+                                                      * Eukaryotic cells have a nucleus, while prokaryotic cells do not (Option A).
+                                                      * Prokaryotic cells lack membrane-bound organelles, while eukaryotic cells contain them (Option B) – Examples include mitochondria, Golgi apparatus, and endoplasmic reticulum in eukaryotic cells.
+                                                      * Eukaryotic cells can be unicellular or multicellular (Option D) – Some eukaryotic organisms, such as protists, are unicellular.
+Prokaryotic cells (such as bacteria and archaea) are simpler and evolved earlier, while eukaryotic cells (found in plants, animals, fungi, and protists) are more complex and specialized. 
+
+
+                                                      31. Which macromolecule serves as the primary source of energy for most living organisms?
+A. Proteins
+B. Lipids
+C. Carbohydrates
+D. Nucleic acids
+ANSWER: C
+FEEDBACK: Carbohydrates, such as glucose, are the primary energy source for cells. They provide quick energy through cellular respiration. Lipids store long-term energy, proteins serve structural and enzymatic roles, and nucleic acids store genetic information.
+
+
+                                                      32. What type of bond holds the two strands of DNA together?
+A. Ionic bonds
+B. Covalent bonds
+C. Hydrogen bonds
+D. Peptide bonds
+ANSWER: C
+FEEDBACK: Hydrogen bonds form between complementary nitrogenous bases (A-T, G-C) in DNA. These weak bonds allow DNA to separate during replication and transcription.
+                                                      33. Which of the following is an example of active transport?
+A. Osmosis
+B. Facilitated diffusion
+C. Sodium-potassium pump
+D. Diffusion
+ANSWER: C
+FEEDBACK: The sodium-potassium pump moves ions against their concentration gradient using ATP, which is a characteristic of active transport. Diffusion and osmosis are passive processes.
+                                                      34. Which organelle is known as the powerhouse of the cell?
+A. Golgi apparatus
+B. Nucleus
+C. Mitochondria
+D. Ribosomes
+ANSWER: C
+FEEDBACK: Mitochondria produce ATP through cellular respiration, providing energy for cell functions.
+                                                      35. In which phase of the cell cycle does DNA replication occur?
+A. G1 phase
+B. S phase
+C. G2 phase
+D. M phase
+ANSWER: B
+FEEDBACK: DNA replication occurs during the S phase (Synthesis phase) of the cell cycle to prepare for mitosis.
+                                                      36. What is the function of ribosomes?
+A. Lipid synthesis
+B. Protein synthesis
+C. Energy production
+D. DNA replication
+ANSWER: B
+FEEDBACK: Ribosomes synthesize proteins by translating messenger RNA (mRNA).
+                                                      37. What is the main structural component of the cell membrane?
+A. Proteins
+B. Phospholipids
+C. Carbohydrates
+D. Cholesterol
+ANSWER: B
+FEEDBACK: The phospholipid bilayer forms the cell membrane, with hydrophilic heads and hydrophobic tails.
+                                                      38. What is the process by which plants convert sunlight into chemical energy?
+A. Cellular respiration
+B. Fermentation
+C. Photosynthesis
+D. Transpiration
+ANSWER: C
+FEEDBACK: Photosynthesis converts light energy into chemical energy (glucose) in the chloroplasts of plant cells.
+                                                      39. Which gas is required for aerobic respiration?
+A. Nitrogen
+B. Oxygen
+C. Carbon dioxide
+D. Hydrogen
+ANSWER: B
+FEEDBACK: Oxygen is required for aerobic respiration to generate ATP in mitochondria.
+                                                      40. What is the end product of glycolysis?
+A. Glucose
+B. Pyruvate
+C. ATP only
+D. Carbon dioxide
+ANSWER: B
+FEEDBACK: Glycolysis breaks down glucose into pyruvate, producing ATP and NADH.
+                                                      41. Which organelle is responsible for detoxification of harmful substances?
+A. Rough ER
+B. Smooth ER
+C. Ribosomes
+D. Lysosomes
+ANSWER: B
+FEEDBACK: (Diagram) The Smooth ER detoxifies harmful substances and synthesizes lipids.
+                                                      42. What is the function of the kidneys?
+A. Produce red blood cells
+B. Filter waste from the blood
+C. Break down proteins
+D. Produce insulin
+ANSWER: B
+FEEDBACK: Kidneys filter waste from blood, regulate electrolytes, and produce urine.
+(Diagram)
+  
+
+  
+
+  
+
+Kidneys remove waste (e.g., urea, excess salts) from blood and produce urine. They also help regulate blood pressure, electrolyte balance, and pH levels. Each kidney contains nephrons, which filter and reabsorb essential nutrients.
+                                                      43. What is the function of neurotransmitters?
+A. Carry oxygen in blood
+B. Transmit signals in the nervous system
+C. Digest proteins
+D. Fight infections
+ANSWER: B
+FEEDBACK: Neurotransmitters are chemical messengers that transmit signals between nerve cells.(Diagram)  
+Neurotransmitters are chemical messengers that help nerve cells (neurons) communicate. Examples include dopamine (pleasure & movement), serotonin (mood & sleep), and acetylcholine (muscle movement). These chemicals allow the brain to process thoughts, emotions, and actions.
+                                                      44. Which blood vessels carry oxygenated blood away from the heart?
+A. Veins
+B. Arteries
+C. Capillaries
+D. Venules
+ANSWER: B
+FEEDBACK: Arteries carry oxygen-rich blood away from the heart, while veins return deoxygenated blood.
+                                                      45. Which biomolecule contains genetic information?
+A. Proteins
+B. Lipids
+C. Carbohydrates
+D. Nucleic acids
+ANSWER: D
+FEEDBACK: DNA and RNA (nucleic acids) store and transmit genetic information.(Diagram)  
+Nucleic acids, including DNA (deoxyribonucleic acid) and RNA (ribonucleic acid), are essential for genetic inheritance. DNA carries instructions for protein synthesis, while RNA helps translate these instructions into functional proteins. DNA is composed of nucleotides, which include a phosphate group, a deoxyribose sugar, and a nitrogenous base (A, T, C, G). The sequence of these bases forms the genetic code that determines an organism’s traits.Nucleic acids, such as DNA (Deoxyribonucleic Acid) and RNA (Ribonucleic Acid), are the biomolecules responsible for storing and transmitting genetic information in all living organisms.
+                                                      * DNA contains the instructions for building proteins and is passed from parents to offspring. It has a double-helix structure and is composed of four nitrogenous bases: Adenine (A), Thymine (T), Cytosine (C), and Guanine (G).
+                                                      * RNA helps in protein synthesis and comes in different forms, such as mRNA (messenger RNA), tRNA (transfer RNA), and rRNA (ribosomal RNA). RNA contains Uracil (U) instead of Thymine (T).Other biomolecules:
+                                                      * Proteins: Function as enzymes, structural components, and signaling molecules but do not store genetic information.
+                                                      * Lipids: Important for energy storage and cell membranes but do not play a role in genetics.
+                                                      * Carbohydrates: Serve as an energy source but do not store genetic data.

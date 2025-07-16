@@ -1,0 +1,182 @@
+﻿1. Terminal Velocity Experiment
+A group of students conducted an experiment to measure how the number of stacked coffee filters affects the speed at which they reach terminal velocity. Based on the data table below, which conclusion is best supported by the results?
+# of Filters
+	Mass (g)
+	Terminal Velocity (m/s)
+	1
+	1.01
+	1.74
+	2
+	1.99
+	2.48
+	3
+	3.02
+	3.04
+	4
+	4.00
+	3.50
+	5
+	5.01
+	3.80
+	A. Terminal velocity occurs when gravitational force equals air resistance.
+B. Heavier objects require more time to reach terminal velocity.
+C. As the number of filters increases, the terminal velocity decreases.
+D. Objects with greater mass fall faster than lighter ones.
+Answer: D
+ Feedback: Terminal velocity is the maximum speed an object reaches when falling through a fluid, where gravitational force and air resistance balance. The data show that as mass increases, terminal velocity also increases, supporting the conclusion that heavier objects fall faster than lighter ones.
+   2. Which of the following correctly identifies the two main divisions of the nervous system?
+A. Autonomic nervous system and central nervous system
+B. Peripheral nervous system and central nervous system
+C. Peripheral nervous system and somatic nervous system
+D. Autonomic nervous system and somatic nervous system
+Answer: B
+Feedback: The nervous system is divided into the central nervous system (CNS), which includes the brain and spinal cord, and the peripheral nervous system (PNS), which consists of all nerves outside the CNS.
+
+   3. A myocardial infarction results from a blockage in which of the following blood vessels?
+A. Pulmonary artery
+B. Aorta
+C. Vena cava
+D. Coronary artery
+Answer: D
+Feedback: A myocardial infarction, or heart attack, occurs when blood flow to the heart muscle is obstructed, typically due to plaque buildup in the coronary arteries.
+
+   4. Which endocrine organ regulates milk production after childbirth?
+A. Thyroid gland
+B. Pituitary gland
+C. Adrenal glands
+D. Ovaries
+Answer: B
+Feedback: The pituitary gland secretes prolactin, the hormone responsible for stimulating milk production in the mammary glands.
+   5.  Why is nitrogen gas highly stable?
+A. It forms ionic bonds.
+B. It has triple covalent bonds.
+C. It undergoes resonance bonding.
+D. It forms hydrogen bonds.
+Answer: B
+ Feedback: Nitrogen gas (N₂) consists of two nitrogen atoms held together by a strong triple covalent bond, making it highly stable and resistant to breaking apart.
+   6. In a plant species where fuzzy leaves (F) are dominant over smooth leaves (f), which cross will produce only offspring with smooth leaves?
+A. ff × ff
+B. Ff × Ff
+C. Ff × ff
+D. FF × FF
+Answer: A
+Feedback: To produce only smooth-leafed offspring, both parents must carry only the recessive allele (ff). Since the allele for smooth leaves is recessive, only plants with two copies of the ‘f’ allele (ff) will exhibit this trait. In contrast, crosses involving F (dominant allele) will result in at least some fuzzy-leafed offspring.
+   7. Which of the following laboratory techniques is best suited for separating DNA fragments based on size?
+A. Filtration
+B. Spectrophotometry
+C. Titration
+D. Electrophoresis
+Answer: D
+Feedback: Gel electrophoresis is the standard method for separating DNA fragments by size. DNA molecules are placed in a gel matrix and subjected to an electric field, causing them to migrate based on their charge and size. Smaller fragments travel faster and farther through the gel, allowing for size-based separation. This technique is widely used in genetics, forensics, and molecular biology research.
+   8. Which of the following ions binds to the troponin complex, initiating muscle contraction?
+A. Sodium
+B. Potassium
+C. Calcium
+D. Phosphorus
+Answer: C
+Feedback: Muscle contraction is triggered when calcium ions (Ca²⁺) bind to the troponin complex on actin filaments. This binding causes a conformational change that exposes the active sites on actin, allowing myosin heads to attach and generate movement. The release of calcium from the sarcoplasmic reticulum is regulated by nerve impulses, ensuring precise muscle function.
+   9. In a hypertonic solution, water flows out of a cell through aquaporins. This process is best described as:
+A. Osmosis
+B. Diffusion
+C. Facilitated diffusion
+D. Active transport
+Answer: A
+Feedback: Osmosis is the movement of water across a selectively permeable membrane from an area of lower solute concentration to an area of higher solute concentration. In a hypertonic solution, the extracellular environment has a higher solute concentration than the cell's interior, causing water to move out of the cell through specialized channels called aquaporins. This can lead to cell shrinkage, known as crenation in animal cells or plasmolysis in plant cells.
+   10. What is the role of a catalyst in a chemical reaction?
+A. It increases the reaction speed by lowering activation energy.
+B. It increases the amount of product formed.
+C. It changes the equilibrium point of the reaction.
+D. It provides additional reactants to the reaction.
+Answer: A
+Feedback: A catalyst speeds up a chemical reaction by lowering its activation energy—the minimum energy required for reactants to transform into products. However, a catalyst does not alter the equilibrium or the overall yield of the reaction. Enzymes, which are biological catalysts, function similarly by increasing reaction rates in biological systems.
+   11. Which of the following best describes the role of osteoclasts in bone remodeling?
+ A. They synthesize collagen and deposit calcium phosphate.
+B. They break down bone matrix, releasing minerals into the bloodstream.
+C. They maintain bone structure by filling in microscopic fractures.
+D. They inhibit the activity of osteoblasts to regulate bone density.
+Answer: B
+Feedback: Osteoclasts are responsible for bone resorption, a process in which they break down bone tissue to release stored minerals, such as calcium and phosphate, into the bloodstream. This activity is balanced by osteoblasts, which build new bone. In osteoporosis, osteoclast activity continues as normal while osteoblast activity declines, leading to bone loss.
+      12. Which of the following determines the identity of an element?
+ A. The number of neutrons in the nucleus
+B. The total number of electrons in the atom
+C. The number of protons in the nucleus
+D. The ratio of protons to neutrons
+Answer: C
+Feedback: The atomic number, which corresponds to the number of protons in an atom’s nucleus, uniquely identifies an element. While the number of neutrons can vary (leading to 
+         13. Which of the following natural events is least likely to generate a tsunami?
+ A. An undersea volcanic eruption
+B. A landslide into the ocean
+C. A strong hurricane
+D. A large underwater earthquake
+Answer: C
+Feedback: Tsunamis are typically triggered by sudden disturbances in large bodies of water, such as undersea earthquakes, volcanic eruptions, or landslides. Hurricanes, while capable of causing coastal flooding, do not displace large volumes of water in the same way and thus are not a direct cause of tsunamis.
+            14. Which of the following distinguishes viruses from bacteria?
+ A. Viruses have cell walls, while bacteria do not.
+B. Viruses rely on host cells to replicate, while bacteria reproduce independently.
+C. Viruses contain both DNA and RNA, while bacteria contain only RNA.
+D. Viruses can generate their own energy, while bacteria cannot.
+Answer: B
+Feedback: Viruses lack the necessary cellular machinery to reproduce on their own and must infect a host cell to replicate. In contrast, bacteria are living organisms that can reproduce independently through processes like binary fission.
+               15. If a person's blood pH drops below normal, which of the following is most likely to occur?
+ A. The kidneys will excrete more bicarbonate ions.
+B. The body will produce more carbonic acid.
+C. The respiratory system will increase breathing rate to expel CO2.
+D. The body will stop producing hydrogen ions.
+Answer: C
+Feedback: When blood pH drops (becomes more acidic), the body compensates by increasing respiration to expel CO2, which shifts the equilibrium in the bicarbonate buffer system to reduce the concentration of hydrogen ions and restore normal pH.
+                  16. Which of the following best describes the purpose of a Punnett square?
+ A. To determine the exact DNA sequence of an organism
+B. To predict the probability of offspring inheriting certain traits
+C. To measure the rate of genetic mutations in a population
+D. To identify the number of chromosomes in an organism
+Answer: B
+Feedback: A Punnett square is a tool used in genetics to predict the probability of different genotypes and phenotypes in offspring based on the genetic makeup of the parents.
+                     17. Which of the following systems is responsible for transporting oxygen and nutrients to body tissues?
+ A. Nervous system
+B. Endocrine system
+C. Circulatory system
+D. Digestive system
+Answer: C
+Feedback: The circulatory system, consisting of the heart, blood vessels, and blood, is responsible for transporting oxygen, nutrients, and waste products throughout the body. The heart pumps oxygenated blood to tissues and returns deoxygenated blood to the lungs for gas exchange.
+                        18. Which organelle is responsible for packaging and distributing proteins in a eukaryotic cell?
+ A. Mitochondria
+B. Golgi apparatus
+C. Ribosomes
+D. Nucleus
+Answer: B
+Feedback: The Golgi apparatus modifies, sorts, and packages proteins and lipids for transport within the cell or for secretion outside the cell. It plays a critical role in cellular communication and function.
+                           19. A solution with a pH of 2 is considered to be which of the following?
+ A. Neutral
+B. Weakly acidic
+C. Strongly acidic
+D. Basic
+Answer: C
+Feedback: The pH scale measures the acidity or basicity of a solution. A pH of 7 is neutral, values below 7 are acidic, and values above 7 are basic. A pH of 2 is strongly acidic, meaning it has a high concentration of hydrogen ions (H⁺).
+                              20. Which of the following is an example of a biotic factor in an ecosystem?
+ A. Soil composition
+B. Temperature
+C. Sunlight
+D. A population of deer
+Answer: D
+Feedback: Biotic factors refer to living components of an ecosystem, such as plants, animals, fungi, and bacteria. Abiotic factors, like temperature, sunlight, and soil, are non-living components that affect the ecosystem.
+                                 21. Which type of energy transformation occurs when a roller coaster moves from the top of a hill downward?
+ A. Kinetic energy to potential energy
+B. Chemical energy to thermal energy
+C. Electrical energy to kinetic energy
+D. Potential energy to kinetic energy
+Answer: D
+Feedback: At the top of the hill, the roller coaster has maximum potential energy due to its height. As it moves downward, this potential energy is converted into kinetic energy as it gains speed.
+                                    22. Which of the following is a key characteristic of bacterial reproduction?
+ A. It occurs through binary fission
+B. It requires a host cell for replication
+C. It involves mitosis and meiosis
+D. It only happens in the presence of oxygen
+Answer: A
+Feedback: Most bacteria reproduce asexually through binary fission, a process in which a single bacterial cell divides into two identical daughter cells. Unlike viruses, bacteria do not require a host cell to replicate.
+                                       23. Which of the following atmospheric layers contains the ozone layer?
+ A. Troposphere
+B. Stratosphere
+C. Mesosphere
+D. Thermosphere
+Answer: B
+Feedback: The ozone layer is found in the stratosphere, where it absorbs and protects the Earth from harmful ultraviolet (UV) radiation from the sun. This layer plays a crucial role in maintaining life on Earth.
