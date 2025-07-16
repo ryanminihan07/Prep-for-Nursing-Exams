@@ -236,9 +236,9 @@ const practiceTopics: PracticeTopic[] = [
   {
     id: "ati-teas-7-english-practice-3",
     title: "TEAS 7 English Practice 3",
-    description: "Comma usage, punctuation, and sentence structure",
-    questionCount: 1,
-    estimatedTime: "3 min",
+    description: "Plagiarism, subject-verb agreement, prefixes, punctuation, and advanced grammar",
+    questionCount: 21,
+    estimatedTime: "42 min",
     difficulty: "Medium",
     available: true
   },
