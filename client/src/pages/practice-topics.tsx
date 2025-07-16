@@ -15,6 +15,7 @@ interface PracticeTopic {
 }
 
 const topicIcons: { [key: string]: string } = {
+  // Math icons
   "ati-teas-7-math-practice-1": "/math-icon.svg",
   "ati-teas-7-math-practice-2": "/math-icon.svg",
   "ati-teas-7-math-practice-3": "/math-icon.svg",
@@ -25,9 +26,31 @@ const topicIcons: { [key: string]: string } = {
   "ati-teas-7-math-practice-8": "/math-icon.svg",
   "ati-teas-7-math-practice-9": "/math-icon.svg",
   "ati-teas-7-math-practice-10": "/math-icon.svg",
+  // Reading icons
   "ati-teas-7-reading-practice-1": "/reading-icon.svg",
+  "ati-teas-7-reading-practice-2": "/reading-icon.svg",
+  "ati-teas-7-reading-practice-3": "/reading-icon.svg",
+  "ati-teas-7-reading-practice-4": "/reading-icon.svg",
+  "ati-teas-7-reading-practice-5": "/reading-icon.svg",
+  "ati-teas-7-reading-practice-6": "/reading-icon.svg",
+  "ati-teas-7-reading-practice-7": "/reading-icon.svg",
+  // English icons
   "ati-teas-7-english-practice-1": "/english-icon.svg",
+  "ati-teas-7-english-practice-2": "/english-icon.svg",
+  "ati-teas-7-english-practice-3": "/english-icon.svg",
+  "ati-teas-7-english-practice-4": "/english-icon.svg",
+  "ati-teas-7-english-practice-5": "/english-icon.svg",
+  // Science icons
   "ati-teas-7-science-practice-1": "/science-icon.svg",
+  "ati-teas-7-science-practice-2": "/science-icon.svg",
+  "ati-teas-7-science-practice-3": "/science-icon.svg",
+  "ati-teas-7-science-practice-4": "/science-icon.svg",
+  "ati-teas-7-science-practice-5": "/science-icon.svg",
+  "ati-teas-7-science-practice-6": "/science-icon.svg",
+  "ati-teas-7-science-practice-7": "/science-icon.svg",
+  "ati-teas-7-science-practice-8": "/science-icon.svg",
+  "ati-teas-7-science-practice-9": "/science-icon.svg",
+  // Generic subject icons
   "science": "/science-icon.svg",
   "reading": "/reading-icon.svg",
   "english": "/english-icon.svg"
@@ -136,6 +159,60 @@ const practiceTopics: PracticeTopic[] = [
     difficulty: "Medium",
     available: true
   },
+  {
+    id: "ati-teas-7-reading-practice-2",
+    title: "TEAS 7 Reading Practice 2",
+    description: "Facts vs. opinions, author's purpose, and analytical reading",
+    questionCount: 2,
+    estimatedTime: "6 min",
+    difficulty: "Medium",
+    available: true
+  },
+  {
+    id: "ati-teas-7-reading-practice-3",
+    title: "TEAS 7 Reading Practice 3",
+    description: "Supporting details, evidence, and paragraph structure",
+    questionCount: 1,
+    estimatedTime: "3 min",
+    difficulty: "Medium",
+    available: true
+  },
+  {
+    id: "ati-teas-7-reading-practice-4",
+    title: "TEAS 7 Reading Practice 4",
+    description: "Sequence, chronological order, and logical progression",
+    questionCount: 1,
+    estimatedTime: "3 min",
+    difficulty: "Easy",
+    available: true
+  },
+  {
+    id: "ati-teas-7-reading-practice-5",
+    title: "TEAS 7 Reading Practice 5",
+    description: "Identifying bias, emotional language, and critical analysis",
+    questionCount: 1,
+    estimatedTime: "3 min",
+    difficulty: "Hard",
+    available: true
+  },
+  {
+    id: "ati-teas-7-reading-practice-6",
+    title: "TEAS 7 Reading Practice 6",
+    description: "Transition words, text connections, and flow",
+    questionCount: 1,
+    estimatedTime: "3 min",
+    difficulty: "Medium",
+    available: true
+  },
+  {
+    id: "ati-teas-7-reading-practice-7",
+    title: "TEAS 7 Reading Practice 7",
+    description: "Explicit vs. implicit information and inference skills",
+    questionCount: 1,
+    estimatedTime: "3 min",
+    difficulty: "Hard",
+    available: true
+  },
   
   // English and Language Usage Practice Tests
   {
@@ -144,6 +221,42 @@ const practiceTopics: PracticeTopic[] = [
     description: "Grammar, punctuation, sentence structure, and language usage",
     questionCount: 3,
     estimatedTime: "8 min",
+    difficulty: "Medium",
+    available: true
+  },
+  {
+    id: "ati-teas-7-english-practice-2",
+    title: "TEAS 7 English Practice 2",
+    description: "Homophones, contractions, and plural forms",
+    questionCount: 2,
+    estimatedTime: "6 min",
+    difficulty: "Medium",
+    available: true
+  },
+  {
+    id: "ati-teas-7-english-practice-3",
+    title: "TEAS 7 English Practice 3",
+    description: "Comma usage, punctuation, and sentence structure",
+    questionCount: 1,
+    estimatedTime: "3 min",
+    difficulty: "Medium",
+    available: true
+  },
+  {
+    id: "ati-teas-7-english-practice-4",
+    title: "TEAS 7 English Practice 4",
+    description: "Affect vs. effect, word choice, and meaning",
+    questionCount: 1,
+    estimatedTime: "3 min",
+    difficulty: "Hard",
+    available: true
+  },
+  {
+    id: "ati-teas-7-english-practice-5",
+    title: "TEAS 7 English Practice 5",
+    description: "Verb tenses, past participles, and temporal expressions",
+    questionCount: 1,
+    estimatedTime: "3 min",
     difficulty: "Medium",
     available: true
   },
@@ -156,6 +269,78 @@ const practiceTopics: PracticeTopic[] = [
     questionCount: 3,
     estimatedTime: "8 min",
     difficulty: "Medium",
+    available: true
+  },
+  {
+    id: "ati-teas-7-science-practice-2",
+    title: "TEAS 7 Science Practice 2",
+    description: "Body systems, circulation, and oxygen transport",
+    questionCount: 1,
+    estimatedTime: "3 min",
+    difficulty: "Medium",
+    available: true
+  },
+  {
+    id: "ati-teas-7-science-practice-3",
+    title: "TEAS 7 Science Practice 3",
+    description: "DNA, genetics, and heredity",
+    questionCount: 1,
+    estimatedTime: "3 min",
+    difficulty: "Hard",
+    available: true
+  },
+  {
+    id: "ati-teas-7-science-practice-4",
+    title: "TEAS 7 Science Practice 4",
+    description: "Elements, human body composition, and chemistry",
+    questionCount: 1,
+    estimatedTime: "3 min",
+    difficulty: "Medium",
+    available: true
+  },
+  {
+    id: "ati-teas-7-science-practice-5",
+    title: "TEAS 7 Science Practice 5",
+    description: "Photosynthesis, plant biology, and energy processes",
+    questionCount: 1,
+    estimatedTime: "3 min",
+    difficulty: "Easy",
+    available: true
+  },
+  {
+    id: "ati-teas-7-science-practice-6",
+    title: "TEAS 7 Science Practice 6",
+    description: "Muscle types, cardiac function, and anatomy",
+    questionCount: 1,
+    estimatedTime: "3 min",
+    difficulty: "Medium",
+    available: true
+  },
+  {
+    id: "ati-teas-7-science-practice-7",
+    title: "TEAS 7 Science Practice 7",
+    description: "Cell division, mitosis vs. meiosis, and reproduction",
+    questionCount: 1,
+    estimatedTime: "3 min",
+    difficulty: "Hard",
+    available: true
+  },
+  {
+    id: "ati-teas-7-science-practice-8",
+    title: "TEAS 7 Science Practice 8",
+    description: "Hormones, insulin, and blood glucose regulation",
+    questionCount: 1,
+    estimatedTime: "3 min",
+    difficulty: "Medium",
+    available: true
+  },
+  {
+    id: "ati-teas-7-science-practice-9",
+    title: "TEAS 7 Science Practice 9",
+    description: "Enzymes, catalysis, and biochemical reactions",
+    questionCount: 1,
+    estimatedTime: "3 min",
+    difficulty: "Hard",
     available: true
   }
 ];
