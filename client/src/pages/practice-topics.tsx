@@ -245,10 +245,10 @@ const practiceTopics: PracticeTopic[] = [
   {
     id: "ati-teas-7-english-practice-4",
     title: "TEAS 7 English Practice 4",
-    description: "Affect vs. effect, word choice, and meaning",
-    questionCount: 1,
-    estimatedTime: "3 min",
-    difficulty: "Hard",
+    description: "Direct objects, semicolons, suffixes, modifiers, and sentence types",
+    questionCount: 20,
+    estimatedTime: "40 min",
+    difficulty: "Medium",
     available: true
   },
   {
