@@ -92,18 +92,19 @@ DATABASE_URL=postgresql://...
 
 ## Recent Changes
 ```
-- July 16, 2025: Completed comprehensive TEAS 7 Science Practice expansion
-  * Successfully uploaded all 9 Science Practice sessions with complete question sets
+- July 16, 2025: Completed comprehensive TEAS 7 Science Practice expansion with corrected question counts
+  * Successfully uploaded all 9 Science Practice sessions with accurate question counts from source files
   * Science Practice 1: 23 questions (46 min) - Biology, chemistry, anatomy, scientific reasoning
-  * Science Practice 2: 21 questions (42 min) - Body systems, circulation, oxygen transport
-  * Science Practice 3: 21 questions (42 min) - DNA, genetics, heredity
-  * Science Practice 4: 21 questions (42 min) - Elements, human body composition, chemistry
-  * Science Practice 5: 21 questions (42 min) - Photosynthesis, plant biology, energy processes
-  * Science Practice 6: 21 questions (42 min) - Muscle types, cardiac function, anatomy
-  * Science Practice 7: 19 questions (38 min) - Cell division, mitosis vs. meiosis, reproduction
-  * Science Practice 8: 11 questions (22 min) - Hormones, insulin, blood glucose regulation
-  * Science Practice 9: 21 questions (42 min) - Enzymes, catalysis, biochemical reactions
-  * Total Science questions: 179 (previously 11) across 9 comprehensive practice sessions
+  * Science Practice 2: 20 questions (40 min) - Body systems, circulation, oxygen transport
+  * Science Practice 3: 44 questions (88 min) - DNA, genetics, heredity
+  * Science Practice 4: 45 questions (90 min) - Elements, human body composition, chemistry
+  * Science Practice 5: 30 questions (60 min) - Photosynthesis, plant biology, energy processes
+  * Science Practice 6: 33 questions (66 min) - Muscle types, cardiac function, anatomy
+  * Science Practice 7: 18 questions (36 min) - Cell division, mitosis vs. meiosis, reproduction
+  * Science Practice 8: 10 questions (20 min) - Hormones, insulin, blood glucose regulation
+  * Science Practice 9: 35 questions (70 min) - Enzymes, catalysis, biochemical reactions
+  * Total Science questions: 258 (previously 11) across 9 comprehensive practice sessions
+  * Created automated parsing system to ensure accurate question counts from source files
   * Updated practice topics display with correct question counts and time estimates
 - July 16, 2025: Expanded TEAS 7 practice tests to comprehensive coverage
   * Reading expanded from 1 to 7 practice tests (10 total questions)
@@ -114,7 +115,7 @@ DATABASE_URL=postgresql://...
   * Added 19 comprehensive English Practice 4 questions covering direct objects, semicolons, suffixes, modifiers, and sentence types
   * Added 20 comprehensive English Practice 5 questions covering spelling, conjunctions, capitalization, adverbs, and formal language
   * Mathematics maintained at 10 practice tests (307 total questions)
-  * Platform now offers 31 total practice tests with 595 total questions (Math: 307, Reading: 10, English: 109, Science: 179)
+  * Platform now offers 31 total practice tests with 678 total questions (Math: 307, Reading: 10, English: 103, Science: 258)
 - July 9, 2025: Professional payment system with direct IntaSend integration - FIXED
   * Fixed iframe embedding issue - IntaSend doesn't allow iframe embedding
   * Implemented direct payment redirect matching industry standards

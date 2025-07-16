@@ -275,8 +275,8 @@ const practiceTopics: PracticeTopic[] = [
     id: "ati-teas-7-science-practice-2",
     title: "TEAS 7 Science Practice 2",
     description: "Body systems, circulation, and oxygen transport",
-    questionCount: 21,
-    estimatedTime: "42 min",
+    questionCount: 20,
+    estimatedTime: "40 min",
     difficulty: "Medium",
     available: true
   },
@@ -284,8 +284,8 @@ const practiceTopics: PracticeTopic[] = [
     id: "ati-teas-7-science-practice-3",
     title: "TEAS 7 Science Practice 3",
     description: "DNA, genetics, and heredity",
-    questionCount: 21,
-    estimatedTime: "42 min",
+    questionCount: 44,
+    estimatedTime: "88 min",
     difficulty: "Hard",
     available: true
   },
@@ -293,8 +293,8 @@ const practiceTopics: PracticeTopic[] = [
     id: "ati-teas-7-science-practice-4",
     title: "TEAS 7 Science Practice 4",
     description: "Elements, human body composition, and chemistry",
-    questionCount: 21,
-    estimatedTime: "42 min",
+    questionCount: 45,
+    estimatedTime: "90 min",
     difficulty: "Medium",
     available: true
   },
@@ -302,8 +302,8 @@ const practiceTopics: PracticeTopic[] = [
     id: "ati-teas-7-science-practice-5",
     title: "TEAS 7 Science Practice 5",
     description: "Photosynthesis, plant biology, and energy processes",
-    questionCount: 21,
-    estimatedTime: "42 min",
+    questionCount: 30,
+    estimatedTime: "60 min",
     difficulty: "Easy",
     available: true
   },
@@ -311,8 +311,8 @@ const practiceTopics: PracticeTopic[] = [
     id: "ati-teas-7-science-practice-6",
     title: "TEAS 7 Science Practice 6",
     description: "Muscle types, cardiac function, and anatomy",
-    questionCount: 21,
-    estimatedTime: "42 min",
+    questionCount: 33,
+    estimatedTime: "66 min",
     difficulty: "Medium",
     available: true
   },
@@ -320,8 +320,8 @@ const practiceTopics: PracticeTopic[] = [
     id: "ati-teas-7-science-practice-7",
     title: "TEAS 7 Science Practice 7",
     description: "Cell division, mitosis vs. meiosis, and reproduction",
-    questionCount: 19,
-    estimatedTime: "38 min",
+    questionCount: 18,
+    estimatedTime: "36 min",
     difficulty: "Hard",
     available: true
   },
@@ -329,8 +329,8 @@ const practiceTopics: PracticeTopic[] = [
     id: "ati-teas-7-science-practice-8",
     title: "TEAS 7 Science Practice 8",
     description: "Hormones, insulin, and blood glucose regulation",
-    questionCount: 11,
-    estimatedTime: "22 min",
+    questionCount: 10,
+    estimatedTime: "20 min",
     difficulty: "Medium",
     available: true
   },
@@ -338,8 +338,8 @@ const practiceTopics: PracticeTopic[] = [
     id: "ati-teas-7-science-practice-9",
     title: "TEAS 7 Science Practice 9",
     description: "Enzymes, catalysis, and biochemical reactions",
-    questionCount: 21,
-    estimatedTime: "42 min",
+    questionCount: 35,
+    estimatedTime: "70 min",
     difficulty: "Hard",
     available: true
   }
