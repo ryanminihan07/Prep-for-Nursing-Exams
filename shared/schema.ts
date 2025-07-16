@@ -87,6 +87,8 @@ export const questions = pgTable("questions", {
   category: text("category").notNull(), // e.g., "Numbers and Operations", "Algebra", etc.
   difficulty: text("difficulty").notNull(), // easy, medium, hard
   questionText: text("question_text").notNull(),
+  passageText: text("passage_text"), // For reading comprehension questions
+  passageId: text("passage_id"), // Groups questions by passage (e.g., "passage-1", "passage-2")
   options: jsonb("options").notNull(), // Array of {id: 'A', text: 'option text'}
   correctAnswer: text("correct_answer").notNull(), // 'A', 'B', 'C', or 'D'
   explanation: text("explanation").notNull(),

@@ -16,6 +16,14 @@ interface QuestionWithProgress extends Question {
   isAnswered?: boolean;
   isCorrect?: boolean;
   showExplanation?: boolean;
+  passageText?: string;
+  passageId?: string;
+}
+
+interface PassageGroup {
+  passageId: string;
+  passageText: string;
+  questions: QuestionWithProgress[];
 }
 
 interface PracticeQuestionsProps {
@@ -28,9 +36,15 @@ export default function PracticeQuestions({ params }: PracticeQuestionsProps) {
   const topicId = params?.topicId || 'ati-teas-7-mathematics';
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [questionsWithProgress, setQuestionsWithProgress] = useState<QuestionWithProgress[]>([]);
+  const [passageGroups, setPassageGroups] = useState<PassageGroup[]>([]);
+  const [currentPassageIndex, setCurrentPassageIndex] = useState(0);
+  const [currentPassageQuestionIndex, setCurrentPassageQuestionIndex] = useState(0);
   const [bookmarkedQuestions, setBookmarkedQuestions] = useState<Set<number>>(new Set());
   const { toast } = useToast();
   const queryClient = useQueryClient();
+  
+  // Check if this is a reading practice (passage-based questions)
+  const isReadingPractice = topicId.includes('reading-practice');
 
   // Fetch questions and progress
   const { data, isLoading, error } = useQuery({
@@ -107,13 +121,42 @@ export default function PracticeQuestions({ params }: PracticeQuestionsProps) {
   // Initialize questions with progress
   useEffect(() => {
     if (data?.questions) {
-      setQuestionsWithProgress(data.questions.map((q: Question) => ({
+      const questionsWithDefaults = data.questions.map((q: Question) => ({
         ...q,
         userAnswer: undefined,
         isAnswered: false,
         isCorrect: undefined,
         showExplanation: false,
-      })));
+      }));
+      
+      setQuestionsWithProgress(questionsWithDefaults);
+      
+      // If this is reading practice, group questions by passage
+      if (isReadingPractice) {
+        const grouped = questionsWithDefaults.reduce((acc: { [key: string]: PassageGroup }, question) => {
+          if (question.passageId && question.passageText) {
+            if (!acc[question.passageId]) {
+              acc[question.passageId] = {
+                passageId: question.passageId,
+                passageText: question.passageText,
+                questions: []
+              };
+            }
+            acc[question.passageId].questions.push(question);
+          } else {
+            // For questions without passages, create individual groups
+            const individualId = `question-${question.id}`;
+            acc[individualId] = {
+              passageId: individualId,
+              passageText: '',
+              questions: [question]
+            };
+          }
+          return acc;
+        }, {});
+        
+        setPassageGroups(Object.values(grouped));
+      }
       
       // Check bookmark status for all questions
       data.questions.forEach(async (q: Question) => {
@@ -128,9 +171,16 @@ export default function PracticeQuestions({ params }: PracticeQuestionsProps) {
         }
       });
     }
-  }, [data]);
+  }, [data, isReadingPractice]);
 
-  const currentQuestion = questionsWithProgress[currentQuestionIndex];
+  // Get current question based on whether it's reading practice or not
+  const currentQuestion = isReadingPractice && passageGroups.length > 0 
+    ? passageGroups[currentPassageIndex]?.questions[currentPassageQuestionIndex]
+    : questionsWithProgress[currentQuestionIndex];
+  
+  const currentPassage = isReadingPractice && passageGroups.length > 0 
+    ? passageGroups[currentPassageIndex]
+    : null;
 
   const handleAnswerSelect = async (answer: string) => {
     if (!currentQuestion || currentQuestion.isAnswered) return;
@@ -143,13 +193,34 @@ export default function PracticeQuestions({ params }: PracticeQuestionsProps) {
 
     // Update local state
     const updatedQuestions = [...questionsWithProgress];
-    updatedQuestions[currentQuestionIndex] = {
-      ...currentQuestion,
-      userAnswer: answer,
-      isAnswered: true,
-      isCorrect: result.isCorrect,
-    };
-    setQuestionsWithProgress(updatedQuestions);
+    const questionIndex = updatedQuestions.findIndex(q => q.id === currentQuestion.id);
+    if (questionIndex !== -1) {
+      updatedQuestions[questionIndex] = {
+        ...currentQuestion,
+        userAnswer: answer,
+        isAnswered: true,
+        isCorrect: result.isCorrect,
+      };
+      setQuestionsWithProgress(updatedQuestions);
+    }
+
+    // Update passage groups if reading practice
+    if (isReadingPractice && passageGroups.length > 0) {
+      const updatedPassageGroups = [...passageGroups];
+      const passageGroup = updatedPassageGroups[currentPassageIndex];
+      if (passageGroup) {
+        const questionIndex = passageGroup.questions.findIndex(q => q.id === currentQuestion.id);
+        if (questionIndex !== -1) {
+          passageGroup.questions[questionIndex] = {
+            ...currentQuestion,
+            userAnswer: answer,
+            isAnswered: true,
+            isCorrect: result.isCorrect,
+          };
+          setPassageGroups(updatedPassageGroups);
+        }
+      }
+    }
   };
 
   const handleShowExplanation = async () => {
@@ -168,14 +239,37 @@ export default function PracticeQuestions({ params }: PracticeQuestionsProps) {
   };
 
   const handleNextQuestion = () => {
-    if (currentQuestionIndex < questionsWithProgress.length - 1) {
-      setCurrentQuestionIndex(currentQuestionIndex + 1);
+    if (isReadingPractice && passageGroups.length > 0) {
+      const currentPassageQuestions = passageGroups[currentPassageIndex]?.questions || [];
+      if (currentPassageQuestionIndex < currentPassageQuestions.length - 1) {
+        // Move to next question in same passage
+        setCurrentPassageQuestionIndex(currentPassageQuestionIndex + 1);
+      } else if (currentPassageIndex < passageGroups.length - 1) {
+        // Move to first question of next passage
+        setCurrentPassageIndex(currentPassageIndex + 1);
+        setCurrentPassageQuestionIndex(0);
+      }
+    } else {
+      if (currentQuestionIndex < questionsWithProgress.length - 1) {
+        setCurrentQuestionIndex(currentQuestionIndex + 1);
+      }
     }
   };
 
   const handlePreviousQuestion = () => {
-    if (currentQuestionIndex > 0) {
-      setCurrentQuestionIndex(currentQuestionIndex - 1);
+    if (isReadingPractice && passageGroups.length > 0) {
+      if (currentPassageQuestionIndex > 0) {
+        // Move to previous question in same passage
+        setCurrentPassageQuestionIndex(currentPassageQuestionIndex - 1);
+      } else if (currentPassageIndex > 0) {
+        // Move to last question of previous passage
+        setCurrentPassageIndex(currentPassageIndex - 1);
+        setCurrentPassageQuestionIndex(passageGroups[currentPassageIndex - 1]?.questions.length - 1 || 0);
+      }
+    } else {
+      if (currentQuestionIndex > 0) {
+        setCurrentQuestionIndex(currentQuestionIndex - 1);
+      }
     }
   };
 
@@ -211,17 +305,36 @@ export default function PracticeQuestions({ params }: PracticeQuestionsProps) {
   }
 
   const progressPercentage = (data.progress.attempted / data.progress.total) * 100;
+  
+  // Calculate current question position for display
+  const getCurrentQuestionPosition = () => {
+    if (isReadingPractice && passageGroups.length > 0) {
+      let totalQuestions = 0;
+      for (let i = 0; i < currentPassageIndex; i++) {
+        totalQuestions += passageGroups[i]?.questions.length || 0;
+      }
+      return totalQuestions + currentPassageQuestionIndex + 1;
+    }
+    return currentQuestionIndex + 1;
+  };
 
   return (
     <div className="min-h-screen bg-slate-900 p-4">
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="mb-6">
-          <h1 className="text-3xl font-bold text-white mb-2">ATI TEAS 7 Mathematics</h1>
+          <h1 className="text-3xl font-bold text-white mb-2">
+            {isReadingPractice ? 'ATI TEAS 7 Reading' : 'ATI TEAS 7 Mathematics'}
+          </h1>
           <div className="flex items-center gap-4">
             <Badge variant="outline" className="text-teal-400 border-teal-400">
-              Question {currentQuestionIndex + 1} of {questionsWithProgress.length}
+              Question {getCurrentQuestionPosition()} of {questionsWithProgress.length}
             </Badge>
+            {isReadingPractice && currentPassage && (
+              <Badge variant="outline" className="text-blue-400 border-blue-400">
+                Passage {currentPassageIndex + 1} - Question {currentPassageQuestionIndex + 1} of {currentPassage.questions.length}
+              </Badge>
+            )}
             <div className="flex-1">
               <Progress value={progressPercentage} className="h-2" />
               <p className="text-sm text-gray-400 mt-1">
@@ -231,6 +344,22 @@ export default function PracticeQuestions({ params }: PracticeQuestionsProps) {
           </div>
         </div>
 
+        {/* Passage Card (for reading comprehension) */}
+        {isReadingPractice && currentPassage && currentPassage.passageText && (
+          <Card className="bg-slate-800 border-slate-700 mb-6">
+            <CardHeader>
+              <CardTitle className="text-xl text-white">
+                Reading Passage {currentPassageIndex + 1}
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="text-gray-300 leading-relaxed whitespace-pre-line">
+                {currentPassage.passageText}
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
         {/* Question Card */}
         {currentQuestion && (
           <Card className="bg-slate-800 border-slate-700 mb-6">
@@ -238,7 +367,7 @@ export default function PracticeQuestions({ params }: PracticeQuestionsProps) {
               <div className="flex items-start justify-between">
                 <div>
                   <CardTitle className="text-xl text-white">
-                    Question {currentQuestionIndex + 1}
+                    {isReadingPractice ? `Question ${currentPassageQuestionIndex + 1}` : `Question ${getCurrentQuestionPosition()}`}
                   </CardTitle>
                   <Badge className="w-fit mt-2" variant={
                     currentQuestion.difficulty === 'easy' ? 'default' :
@@ -352,7 +481,10 @@ export default function PracticeQuestions({ params }: PracticeQuestionsProps) {
         <div className="flex justify-between">
           <Button
             onClick={handlePreviousQuestion}
-            disabled={currentQuestionIndex === 0}
+            disabled={isReadingPractice ? 
+              (currentPassageIndex === 0 && currentPassageQuestionIndex === 0) : 
+              currentQuestionIndex === 0
+            }
             variant="outline"
             className="text-white border-slate-600 hover:bg-slate-700"
           >
@@ -361,7 +493,11 @@ export default function PracticeQuestions({ params }: PracticeQuestionsProps) {
           </Button>
           <Button
             onClick={handleNextQuestion}
-            disabled={currentQuestionIndex === questionsWithProgress.length - 1}
+            disabled={isReadingPractice ? 
+              (currentPassageIndex === passageGroups.length - 1 && 
+               currentPassageQuestionIndex === (passageGroups[currentPassageIndex]?.questions.length || 1) - 1) :
+              currentQuestionIndex === questionsWithProgress.length - 1
+            }
             className="bg-teal-600 hover:bg-teal-700"
           >
             Next
