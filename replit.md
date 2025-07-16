@@ -106,8 +106,16 @@ DATABASE_URL=postgresql://...
   * Total Science questions: 258 (previously 11) across 9 comprehensive practice sessions
   * Created automated parsing system to ensure accurate question counts from source files
   * Updated practice topics display with correct question counts and time estimates
-- July 16, 2025: Expanded TEAS 7 practice tests to comprehensive coverage
-  * Reading expanded from 1 to 7 practice tests (10 total questions)
+- July 16, 2025: Expanded TEAS 7 Reading Practice to comprehensive coverage
+  * Reading expanded from 1 to 7 practice tests (173 total questions)
+  * Reading Practice 1: 39 questions (78 min) - Reading comprehension, main ideas, inferences, text analysis
+  * Reading Practice 2: 13 questions (26 min) - Facts vs. opinions, author's purpose, analytical reading
+  * Reading Practice 3: 24 questions (48 min) - Supporting details, evidence, paragraph structure
+  * Reading Practice 4: 30 questions (60 min) - Sequence, chronological order, logical progression
+  * Reading Practice 5: 24 questions (48 min) - Identifying bias, emotional language, critical analysis
+  * Reading Practice 6: 18 questions (36 min) - Transition words, text connections, flow
+  * Reading Practice 7: 5 questions (10 min) - Explicit vs. implicit information, inference skills
+  * Created automated parsing system to extract questions from passage-based practice sessions
   * English and Language Usage expanded from 1 to 5 practice tests (109 total questions)
   * Added 20 comprehensive English Practice 1 questions covering grammar, punctuation, sentence structure, capitalization, and language usage
   * Added 19 comprehensive English Practice 2 questions covering suffixes, pronouns, citations, punctuation, and sentence structure
@@ -115,7 +123,7 @@ DATABASE_URL=postgresql://...
   * Added 19 comprehensive English Practice 4 questions covering direct objects, semicolons, suffixes, modifiers, and sentence types
   * Added 20 comprehensive English Practice 5 questions covering spelling, conjunctions, capitalization, adverbs, and formal language
   * Mathematics maintained at 10 practice tests (307 total questions)
-  * Platform now offers 31 total practice tests with 678 total questions (Math: 307, Reading: 10, English: 103, Science: 258)
+  * Platform now offers 31 total practice tests with 827 total questions (Math: 307, Reading: 153, English: 103, Science: 258)
 - July 9, 2025: Professional payment system with direct IntaSend integration - FIXED
   * Fixed iframe embedding issue - IntaSend doesn't allow iframe embedding
   * Implemented direct payment redirect matching industry standards
