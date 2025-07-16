@@ -219,8 +219,8 @@ const practiceTopics: PracticeTopic[] = [
     id: "ati-teas-7-english-practice-1",
     title: "TEAS 7 English Practice 1",
     description: "Grammar, punctuation, sentence structure, and language usage",
-    questionCount: 3,
-    estimatedTime: "8 min",
+    questionCount: 20,
+    estimatedTime: "40 min",
     difficulty: "Medium",
     available: true
   },

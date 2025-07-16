@@ -92,6 +92,14 @@ DATABASE_URL=postgresql://...
 
 ## Recent Changes
 ```
+- July 16, 2025: Expanded TEAS 7 practice tests to comprehensive coverage
+  * Reading expanded from 1 to 7 practice tests (10 total questions)
+  * English and Language Usage expanded from 1 to 5 practice tests (28 total questions)
+  * Science expanded from 1 to 9 practice tests (11 total questions)
+  * Added 20 additional comprehensive English Practice 1 questions covering grammar, punctuation, sentence structure, capitalization, and language usage
+  * Mathematics maintained at 10 practice tests (307 total questions)
+  * Platform now offers 31 total practice tests with 356 total questions
+  * Updated practice topics page with proper question counts and time estimates
 - July 9, 2025: Professional payment system with direct IntaSend integration - FIXED
   * Fixed iframe embedding issue - IntaSend doesn't allow iframe embedding
   * Implemented direct payment redirect matching industry standards
