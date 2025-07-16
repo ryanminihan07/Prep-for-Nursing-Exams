@@ -450,11 +450,13 @@ Explanation: Using the ABC priority framework, maintaining airway patency is alw
   const getSubjectDisplayName = (subject: string) => {
     const displayNames: Record<string, string> = {
       'math': 'Mathematics',
+      'mathematics': 'Mathematics',
+      'reading': 'Reading',
+      'english': 'English and Language Usage',
+      'science': 'Science',
       'anatomy': 'Anatomy and Physiology',
       'biology': 'Biology',
-      'mathematics': 'Mathematics',
       'grammar': 'Grammar',
-      'reading': 'Reading Comprehension',
       'vocabulary': 'Vocabulary'
     };
     return displayNames[subject] || subject.charAt(0).toUpperCase() + subject.slice(1);

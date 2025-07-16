@@ -25,12 +25,16 @@ const topicIcons: { [key: string]: string } = {
   "ati-teas-7-math-practice-8": "/math-icon.svg",
   "ati-teas-7-math-practice-9": "/math-icon.svg",
   "ati-teas-7-math-practice-10": "/math-icon.svg",
+  "ati-teas-7-reading-practice-1": "/reading-icon.svg",
+  "ati-teas-7-english-practice-1": "/english-icon.svg",
+  "ati-teas-7-science-practice-1": "/science-icon.svg",
   "science": "/science-icon.svg",
   "reading": "/reading-icon.svg",
   "english": "/english-icon.svg"
 };
 
 const practiceTopics: PracticeTopic[] = [
+  // Mathematics Practice Tests
   {
     id: "ati-teas-7-math-practice-1",
     title: "TEAS 7 Math Practice 1",
@@ -120,6 +124,39 @@ const practiceTopics: PracticeTopic[] = [
     estimatedTime: "19 min",
     difficulty: "Hard",
     available: true
+  },
+  
+  // Reading Practice Tests
+  {
+    id: "ati-teas-7-reading-practice-1",
+    title: "TEAS 7 Reading Practice 1",
+    description: "Reading comprehension, main ideas, inferences, and text analysis",
+    questionCount: 3,
+    estimatedTime: "8 min",
+    difficulty: "Medium",
+    available: true
+  },
+  
+  // English and Language Usage Practice Tests
+  {
+    id: "ati-teas-7-english-practice-1",
+    title: "TEAS 7 English Practice 1",
+    description: "Grammar, punctuation, sentence structure, and language usage",
+    questionCount: 3,
+    estimatedTime: "8 min",
+    difficulty: "Medium",
+    available: true
+  },
+  
+  // Science Practice Tests
+  {
+    id: "ati-teas-7-science-practice-1",
+    title: "TEAS 7 Science Practice 1",
+    description: "Biology, chemistry, anatomy, and scientific reasoning",
+    questionCount: 3,
+    estimatedTime: "8 min",
+    difficulty: "Medium",
+    available: true
   }
 ];
 
@@ -139,68 +176,263 @@ export default function PracticeTopics() {
         {/* Header */}
         <div className="mb-8">
           <h1 className="text-4xl font-bold text-white mb-4">
-            ATI TEAS 7 Mathematics Practice
+            ATI TEAS 7 Practice Tests
           </h1>
           <p className="text-xl text-gray-400">
-            Choose a practice test to improve your math skills for the TEAS exam
+            Choose a practice test to improve your skills across all TEAS 7 subjects: Mathematics, Reading, English, and Science
           </p>
         </div>
 
-        {/* Practice Topics Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {practiceTopics.map((topic) => (
-            <Card key={topic.id} className="bg-slate-800 border-slate-700 hover:border-teal-500 transition-colors">
-              <CardHeader>
-                <div className="flex items-center justify-between mb-2">
-                  <Badge className={`${getDifficultyColor(topic.difficulty)} text-white`}>
-                    {topic.difficulty}
-                  </Badge>
-                  <Badge variant="outline" className="text-teal-400 border-teal-400">
-                    {topic.questionCount} questions
-                  </Badge>
-                </div>
-                <div className="flex items-center gap-3 mt-4">
-                  <img 
-                    src={topicIcons[topic.id] || "/images/math-icon.svg"} 
-                    alt={topic.title} 
-                    className="h-12 w-12"
-                  />
-                  <CardTitle className="text-xl text-white">
-                    {topic.title}
-                  </CardTitle>
-                </div>
-              </CardHeader>
-              <CardContent>
-                <p className="text-gray-400 mb-4 text-sm">
-                  {topic.description}
-                </p>
-                
-                <div className="flex items-center gap-4 mb-4 text-sm text-gray-500">
-                  <div className="flex items-center gap-1">
-                    <Clock className="h-4 w-4" />
-                    {topic.estimatedTime}
+        {/* Mathematics Section */}
+        <div className="mb-12">
+          <h2 className="text-2xl font-bold text-white mb-6 flex items-center">
+            <BookOpen className="mr-3 h-6 w-6 text-teal-400" />
+            Mathematics Practice Tests
+          </h2>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {practiceTopics.filter(topic => topic.id.includes('math')).map((topic) => (
+              <Card key={topic.id} className="bg-slate-800 border-slate-700 hover:border-teal-500 transition-colors">
+                <CardHeader>
+                  <div className="flex items-center justify-between mb-2">
+                    <Badge className={`${getDifficultyColor(topic.difficulty)} text-white`}>
+                      {topic.difficulty}
+                    </Badge>
+                    <Badge variant="outline" className="text-teal-400 border-teal-400">
+                      {topic.questionCount} questions
+                    </Badge>
                   </div>
-                  <div className="flex items-center gap-1">
-                    <Target className="h-4 w-4" />
-                    Practice Test
+                  <div className="flex items-center gap-3 mt-4">
+                    <img 
+                      src={topicIcons[topic.id] || "/images/math-icon.svg"} 
+                      alt={topic.title} 
+                      className="h-12 w-12"
+                    />
+                    <CardTitle className="text-xl text-white">
+                      {topic.title}
+                    </CardTitle>
                   </div>
-                </div>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-gray-400 mb-4 text-sm">
+                    {topic.description}
+                  </p>
+                  
+                  <div className="flex items-center gap-4 mb-4 text-sm text-gray-500">
+                    <div className="flex items-center gap-1">
+                      <Clock className="h-4 w-4" />
+                      {topic.estimatedTime}
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <Target className="h-4 w-4" />
+                      Practice Test
+                    </div>
+                  </div>
 
-                {topic.available ? (
-                  <Link href={`/practice/${topic.id}`} className="block">
-                    <Button className="w-full bg-teal-600 hover:bg-teal-700 text-white">
-                      <BookOpen className="mr-2 h-4 w-4" />
-                      Start Practice
+                  {topic.available ? (
+                    <Link href={`/practice/${topic.id}`} className="block">
+                      <Button className="w-full bg-teal-600 hover:bg-teal-700 text-white">
+                        <BookOpen className="mr-2 h-4 w-4" />
+                        Start Practice
+                      </Button>
+                    </Link>
+                  ) : (
+                    <Button disabled className="w-full">
+                      Coming Soon
                     </Button>
-                  </Link>
-                ) : (
-                  <Button disabled className="w-full">
-                    Coming Soon
-                  </Button>
-                )}
-              </CardContent>
-            </Card>
-          ))}
+                  )}
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+
+        {/* Reading Section */}
+        <div className="mb-12">
+          <h2 className="text-2xl font-bold text-white mb-6 flex items-center">
+            <BookOpen className="mr-3 h-6 w-6 text-blue-400" />
+            Reading Practice Tests
+          </h2>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {practiceTopics.filter(topic => topic.id.includes('reading')).map((topic) => (
+              <Card key={topic.id} className="bg-slate-800 border-slate-700 hover:border-blue-500 transition-colors">
+                <CardHeader>
+                  <div className="flex items-center justify-between mb-2">
+                    <Badge className={`${getDifficultyColor(topic.difficulty)} text-white`}>
+                      {topic.difficulty}
+                    </Badge>
+                    <Badge variant="outline" className="text-blue-400 border-blue-400">
+                      {topic.questionCount} questions
+                    </Badge>
+                  </div>
+                  <div className="flex items-center gap-3 mt-4">
+                    <img 
+                      src={topicIcons[topic.id] || "/images/reading-icon.svg"} 
+                      alt={topic.title} 
+                      className="h-12 w-12"
+                    />
+                    <CardTitle className="text-xl text-white">
+                      {topic.title}
+                    </CardTitle>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-gray-400 mb-4 text-sm">
+                    {topic.description}
+                  </p>
+                  
+                  <div className="flex items-center gap-4 mb-4 text-sm text-gray-500">
+                    <div className="flex items-center gap-1">
+                      <Clock className="h-4 w-4" />
+                      {topic.estimatedTime}
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <Target className="h-4 w-4" />
+                      Practice Test
+                    </div>
+                  </div>
+
+                  {topic.available ? (
+                    <Link href={`/practice/${topic.id}`} className="block">
+                      <Button className="w-full bg-blue-600 hover:bg-blue-700 text-white">
+                        <BookOpen className="mr-2 h-4 w-4" />
+                        Start Practice
+                      </Button>
+                    </Link>
+                  ) : (
+                    <Button disabled className="w-full">
+                      Coming Soon
+                    </Button>
+                  )}
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+
+        {/* English Section */}
+        <div className="mb-12">
+          <h2 className="text-2xl font-bold text-white mb-6 flex items-center">
+            <BookOpen className="mr-3 h-6 w-6 text-purple-400" />
+            English and Language Usage Practice Tests
+          </h2>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {practiceTopics.filter(topic => topic.id.includes('english')).map((topic) => (
+              <Card key={topic.id} className="bg-slate-800 border-slate-700 hover:border-purple-500 transition-colors">
+                <CardHeader>
+                  <div className="flex items-center justify-between mb-2">
+                    <Badge className={`${getDifficultyColor(topic.difficulty)} text-white`}>
+                      {topic.difficulty}
+                    </Badge>
+                    <Badge variant="outline" className="text-purple-400 border-purple-400">
+                      {topic.questionCount} questions
+                    </Badge>
+                  </div>
+                  <div className="flex items-center gap-3 mt-4">
+                    <img 
+                      src={topicIcons[topic.id] || "/images/english-icon.svg"} 
+                      alt={topic.title} 
+                      className="h-12 w-12"
+                    />
+                    <CardTitle className="text-xl text-white">
+                      {topic.title}
+                    </CardTitle>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-gray-400 mb-4 text-sm">
+                    {topic.description}
+                  </p>
+                  
+                  <div className="flex items-center gap-4 mb-4 text-sm text-gray-500">
+                    <div className="flex items-center gap-1">
+                      <Clock className="h-4 w-4" />
+                      {topic.estimatedTime}
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <Target className="h-4 w-4" />
+                      Practice Test
+                    </div>
+                  </div>
+
+                  {topic.available ? (
+                    <Link href={`/practice/${topic.id}`} className="block">
+                      <Button className="w-full bg-purple-600 hover:bg-purple-700 text-white">
+                        <BookOpen className="mr-2 h-4 w-4" />
+                        Start Practice
+                      </Button>
+                    </Link>
+                  ) : (
+                    <Button disabled className="w-full">
+                      Coming Soon
+                    </Button>
+                  )}
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+
+        {/* Science Section */}
+        <div className="mb-12">
+          <h2 className="text-2xl font-bold text-white mb-6 flex items-center">
+            <BookOpen className="mr-3 h-6 w-6 text-green-400" />
+            Science Practice Tests
+          </h2>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {practiceTopics.filter(topic => topic.id.includes('science')).map((topic) => (
+              <Card key={topic.id} className="bg-slate-800 border-slate-700 hover:border-green-500 transition-colors">
+                <CardHeader>
+                  <div className="flex items-center justify-between mb-2">
+                    <Badge className={`${getDifficultyColor(topic.difficulty)} text-white`}>
+                      {topic.difficulty}
+                    </Badge>
+                    <Badge variant="outline" className="text-green-400 border-green-400">
+                      {topic.questionCount} questions
+                    </Badge>
+                  </div>
+                  <div className="flex items-center gap-3 mt-4">
+                    <img 
+                      src={topicIcons[topic.id] || "/images/science-icon.svg"} 
+                      alt={topic.title} 
+                      className="h-12 w-12"
+                    />
+                    <CardTitle className="text-xl text-white">
+                      {topic.title}
+                    </CardTitle>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-gray-400 mb-4 text-sm">
+                    {topic.description}
+                  </p>
+                  
+                  <div className="flex items-center gap-4 mb-4 text-sm text-gray-500">
+                    <div className="flex items-center gap-1">
+                      <Clock className="h-4 w-4" />
+                      {topic.estimatedTime}
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <Target className="h-4 w-4" />
+                      Practice Test
+                    </div>
+                  </div>
+
+                  {topic.available ? (
+                    <Link href={`/practice/${topic.id}`} className="block">
+                      <Button className="w-full bg-green-600 hover:bg-green-700 text-white">
+                        <BookOpen className="mr-2 h-4 w-4" />
+                        Start Practice
+                      </Button>
+                    </Link>
+                  ) : (
+                    <Button disabled className="w-full">
+                      Coming Soon
+                    </Button>
+                  )}
+                </CardContent>
+              </Card>
+            ))}
+          </div>
         </div>
 
         {/* Back Button */}
