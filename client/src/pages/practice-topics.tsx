@@ -254,9 +254,9 @@ const practiceTopics: PracticeTopic[] = [
   {
     id: "ati-teas-7-english-practice-5",
     title: "TEAS 7 English Practice 5",
-    description: "Verb tenses, past participles, and temporal expressions",
-    questionCount: 1,
-    estimatedTime: "3 min",
+    description: "Spelling, conjunctions, capitalization, adverbs, and formal language",
+    questionCount: 21,
+    estimatedTime: "42 min",
     difficulty: "Medium",
     available: true
   },
