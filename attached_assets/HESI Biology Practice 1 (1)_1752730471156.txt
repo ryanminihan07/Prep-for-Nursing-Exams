@@ -1,0 +1,382 @@
+﻿1. ﻿Which part of the inner ear is primarily responsible for converting sound waves into nerve signals?
+A. Vestibule
+B. Cochlea
+C. Eustachian tube
+D. Semicircular canals
+ANSWER: B
+FEEDBACK: The cochlea is a spiral-shaped, fluid-filled structure in the inner ear that contains hair cells responsible for translating sound vibrations into electrical signals sent to the brain.
+* Choice A (Vestibule) is incorrect because it is involved in balance, not hearing.
+* Choice C (Eustachian tube) is incorrect because it helps regulate air pressure in the middle ear but does not process sound.
+* Choice D (Semicircular canals) is incorrect because they play a role in balance and equilibrium, not hearing.
+
+
+2. The hammer, anvil, and stirrup are small bones found in which part of the body?
+A. Larynx
+B. Skull
+C. Middle ear
+D. Nasal cavity
+ANSWER: C
+FEEDBACK: The hammer (malleus), anvil (incus), and stirrup (stapes) are the three small bones in the middle ear responsible for transmitting sound vibrations from the eardrum to the inner ear.
+* Choice A (Larynx) is incorrect because the larynx contains vocal cords but no bones.
+* Choice B (Skull) is incorrect because, although the ear is located in the skull, these specific bones are only found in the middle ear.
+* Choice D (Nasal cavity) is incorrect because the nasal cavity contains cartilage and soft tissue, not these auditory bones.
+
+
+3. A person who struggles to see distant objects clearly but has no trouble reading up close is experiencing which condition?
+A. Hyperopia
+B. Myopia
+C. Astigmatism
+D. Glaucoma
+ANSWER: B
+FEEDBACK: Myopia, or nearsightedness, occurs when the eye's shape causes light to focus in front of the retina, making distant objects appear blurry while near objects remain clear.
+* Choice A (Hyperopia) is incorrect because it refers to farsightedness, where near objects appear blurry.
+* Choice C (Astigmatism) is incorrect because it results from an irregular cornea shape, affecting vision at all distances.
+* Choice D (Glaucoma) is incorrect because it is an eye condition that damages the optic nerve, often causing peripheral vision loss rather than blurred distance vision.
+
+
+4. In which part of a long bone does growth primarily occur during childhood and adolescence?
+A. Medullary cavity
+B. Periosteum
+C. Epiphyseal plate
+D. Compact bone
+ANSWER: C
+FEEDBACK: The epiphyseal plate, also known as the growth plate, is a region of cartilage at the ends of long bones where new bone tissue forms, allowing bones to lengthen during growth.
+* Choice A (Medullary cavity) is incorrect because it houses bone marrow but does not contribute to bone lengthening.
+* Choice B (Periosteum) is incorrect because it is the outer covering of the bone that supports growth in thickness, not length.
+* Choice D (Compact bone) is incorrect because it provides strength and support but does not contribute to longitudinal bone growth.
+
+
+5. Which hormone is primarily responsible for the development of secondary sexual characteristics in males?
+A. Estrogen
+B. Progesterone
+C. Testosterone
+D. Oxytocin
+ANSWER: C
+ FEEDBACK: Testosterone is an androgen hormone that stimulates male puberty changes, such as the growth of facial and body hair, deepening of the voice, and increased muscle mass.
+* Choice A (Estrogen) is incorrect because it is the primary female sex hormone responsible for female reproductive development.
+* Choice B (Progesterone) is incorrect because it helps regulate the menstrual cycle and pregnancy.
+* Choice D (Oxytocin) is incorrect because it plays a role in childbirth and social bonding but does not influence puberty-related changes.
+
+
+6. The tibialis anterior muscle plays a key role in which movement?
+A. Extending the knee
+B. Flexing the elbow
+C. Dorsiflexing the foot
+D. Rotating the hip
+ANSWER: C
+FEEDBACK: The tibialis anterior is a muscle located in the lower leg that is responsible for dorsiflexion, which involves pulling the foot upward toward the shin.
+* Choice A (Extending the knee) is incorrect because knee extension is primarily performed by the quadriceps.
+* Choice B (Flexing the elbow) is incorrect because this movement is controlled by the biceps brachii and brachialis.
+* Choice D (Rotating the hip) is incorrect because the hip rotators, such as the gluteal muscles, control this action.
+
+
+7. Which component of red blood cells binds to oxygen for transport throughout the body?
+A. Platelets
+B. Hemoglobin
+C. Leukocytes
+D. Plasma
+ANSWER: B
+ FEEDBACK: Hemoglobin is a protein in red blood cells that binds to oxygen in the lungs and carries it to tissues throughout the body.
+* Choice A (Platelets) is incorrect because platelets help with blood clotting, not oxygen transport.
+* Choice C (Leukocytes) is incorrect because leukocytes (white blood cells) are involved in immune function.
+* Choice D (Plasma) is incorrect because plasma is the liquid component of blood that transports nutrients and hormones but does not directly bind to oxygen.
+
+
+8. The layer of skin that contains sensory receptors, blood vessels, and hair follicles is called the:
+A. Epidermis
+B. Hypodermis
+C. Dermis
+D. Subcutaneous tissue
+ANSWER: C
+FEEDBACK: The dermis is the middle layer of skin that contains nerve endings for sensation, blood vessels for circulation, and hair follicles.
+* Choice A (Epidermis) is incorrect because it is the outermost layer that provides protection but lacks nerve endings and blood vessels.
+* Choice B (Hypodermis) is incorrect because it refers to a layer of fat and connective tissue beneath the dermis.
+* Choice D (Subcutaneous tissue) is incorrect because, while it provides insulation and cushioning, it does not contain sensory receptors.
+
+
+9. Which structure is positioned superior to the diaphragm and to the left of the mediastinum?
+A. Liver
+B. Left lung
+C. Pancreas
+D. Gallbladder
+ANSWER: B
+FEEDBACK: The left lung is located above the diaphragm and to the left of the mediastinum, which contains the heart and major blood vessels.
+* Choice A (Liver) is incorrect because it is found in the upper right quadrant of the abdomen, below the diaphragm.
+* Choice C (Pancreas) is incorrect because it is located in the abdomen, behind the stomach.
+* Choice D (Gallbladder) is incorrect because it is located beneath the liver on the right side of the body.
+
+
+10. Chemoreceptors involved in respiratory regulation are primarily stimulated by which factor?
+A. Decrease in blood glucose
+B. Rise in carbon dioxide and drop in oxygen levels
+C. Increase in heart rate
+D. Decrease in body temperature
+ANSWER: B
+FEEDBACK: Chemoreceptors in the carotid and aortic bodies detect high carbon dioxide and low oxygen levels in the blood, triggering an increase in breathing rate to restore balance.
+* Choice A (Decrease in blood glucose) is incorrect because blood glucose levels are monitored by pancreatic cells, not respiratory chemoreceptors.
+* Choice C (Increase in heart rate) is incorrect because heart rate changes are regulated by baroreceptors, not chemoreceptors.
+* Choice D (Decrease in body temperature) is incorrect because thermoreceptors, not chemoreceptors, detect changes in body temperature.
+
+
+11. Which organ is responsible for filtering waste from the blood?
+A. Liver
+B. Lungs
+C. Kidneys
+D. Pancreas
+ANSWER: C
+FEEDBACK: The kidneys filter waste, excess fluids, and toxins from the blood to form urine. They also help regulate blood pressure, electrolyte balance, and red blood cell production.
+Choice A (Liver) is incorrect because the liver detoxifies chemicals, metabolizes drugs, and produces bile.
+Choice B (Lungs) is incorrect because the lungs primarily facilitate gas exchange, removing carbon dioxide from the blood.
+Choice D (Pancreas) is incorrect because the pancreas regulates blood sugar levels and aids digestion through enzyme production.
+
+
+12. What is the primary function of red blood cells?
+A. Fight infections
+B. Transport oxygen
+C. Produce antibodies
+D. Clot blood
+ANSWER: B
+FEEDBACK: Red blood cells (erythrocytes) contain hemoglobin, which binds oxygen in the lungs and delivers it to tissues throughout the body.
+Choice A (Fight infections) is incorrect because white blood cells are responsible for immune defense.
+Choice C (Produce antibodies) is incorrect because antibodies are produced by B lymphocytes, a type of white blood cell.
+Choice D (Clot blood) is incorrect because platelets and clotting factors, not red blood cells, are responsible for blood clotting.
+
+
+13. Which part of the brain controls balance and coordination?
+A. Cerebrum
+B. Cerebellum
+C. Hypothalamus
+D. Medulla oblongata
+ANSWER: B
+FEEDBACK: The cerebellum is responsible for coordinating voluntary movements, maintaining balance, and fine-tuning motor activity.
+Choice A (Cerebrum) is incorrect because it controls higher cognitive functions such as thought, memory, and voluntary movement.
+Choice C (Hypothalamus) is incorrect because it regulates homeostasis, including hunger, thirst, and body temperature.
+Choice D (Medulla oblongata) is incorrect because it controls involuntary functions such as breathing and heart rate.
+
+
+14. Which macromolecule is the primary source of energy for the human body?
+A. Proteins
+B. Carbohydrates
+C. Lipids
+D. Nucleic acids
+ANSWER: B
+FEEDBACK: Carbohydrates are the body's main energy source, as they are broken down into glucose, which fuels cellular activities.
+Choice A (Proteins) is incorrect because proteins primarily function in tissue repair, enzyme production, and cell signaling.
+Choice C (Lipids) is incorrect because lipids serve as long-term energy storage and structural components of cell membranes.
+Choice D (Nucleic acids) is incorrect because nucleic acids (DNA and RNA) store and transmit genetic information.
+
+
+15. What is the smallest unit of life?
+A. Atom
+B. Molecule
+C. Cell
+D. Tissue
+ANSWER: C
+FEEDBACK: The cell is the fundamental unit of life, capable of carrying out all life processes.
+Choice A (Atom) is incorrect because atoms are the smallest unit of matter but not of life.
+Choice B (Molecule) is incorrect because molecules are composed of atoms but do not function independently as living units.
+Choice D (Tissue) is incorrect because tissues are composed of multiple cells working together.
+
+
+16. Which organelle is responsible for energy production in cells?
+A. Nucleus
+B. Ribosome
+C. Mitochondrion
+D. Golgi apparatus
+ANSWER: C
+FEEDBACK: The mitochondrion is known as the "powerhouse of the cell" because it produces ATP through cellular respiration.
+Choice A (Nucleus) is incorrect because the nucleus stores genetic material and controls cell activities.
+Choice B (Ribosome) is incorrect because ribosomes synthesize proteins but do not generate energy.
+Choice D (Golgi apparatus) is incorrect because it modifies, packages, and distributes proteins.
+
+
+17. What is the primary function of the respiratory system?
+A. Transport oxygen and remove carbon dioxide
+B. Digest food
+C. Regulate body temperature
+D. Produce red blood cells
+ANSWER: A
+FEEDBACK: The respiratory system ensures oxygen enters the blood and carbon dioxide is expelled.
+Choice B (Digest food) is incorrect because digestion is the function of the digestive system.
+Choice C (Regulate body temperature) is incorrect because temperature regulation is managed by the hypothalamus and skin.
+Choice D (Produce red blood cells) is incorrect because red blood cells are made in the bone marrow.
+
+
+18. Which type of joint allows for the greatest range of motion?
+A. Hinge joint
+B. Ball-and-socket joint
+C. Pivot joint
+D. Gliding joint
+ANSWER: B
+FEEDBACK: Ball-and-socket joints (found in the shoulder and hip) allow movement in all directions, including rotation.
+Choice A (Hinge joint) is incorrect because hinge joints (e.g., knee, elbow) allow movement in only one plane.
+Choice C (Pivot joint) is incorrect because pivot joints (e.g., neck) allow rotational movement around an axis.
+Choice D (Gliding joint) is incorrect because gliding joints permit limited movement between flat bones.
+
+
+19. Which blood vessel carries oxygen-rich blood away from the heart?
+A. Vein
+B. Artery
+C. Capillary
+D. Lymphatic vessel
+ANSWER: B
+FEEDBACK: Arteries carry oxygen-rich blood from the heart to body tissues.
+Choice A (Vein) is incorrect because veins carry deoxygenated blood back to the heart.
+Choice C (Capillary) is incorrect because capillaries are small blood vessels where gas exchange occurs.
+Choice D (Lymphatic vessel) is incorrect because lymphatic vessels transport lymph, not blood.
+
+
+20. What is the primary function of the digestive system?
+A. Absorb oxygen
+B. Break down food and absorb nutrients
+C. Regulate blood sugar levels
+D. Produce red blood cells
+ANSWER: B
+FEEDBACK: The digestive system breaks down food into nutrients that the body absorbs for energy and growth.
+Choice A (Absorb oxygen) is incorrect because the respiratory system is responsible for gas exchange.
+Choice C (Regulate blood sugar levels) is incorrect because blood sugar regulation is controlled by the pancreas.
+Choice D (Produce red blood cells) is incorrect because red blood cells are made in the bone marrow.
+
+
+21. What is the primary function of white blood cells?
+A. Transport oxygen
+B. Fight infections
+C. Store energy
+D. Produce hormones
+ANSWER: B
+FEEDBACK: White blood cells (leukocytes) are part of the immune system and help fight infections by attacking pathogens.
+Choice A (Transport oxygen) is incorrect because red blood cells transport oxygen.
+Choice C (Store energy) is incorrect because energy storage is the function of fat and glycogen.
+Choice D (Produce hormones) is incorrect because hormone production is regulated by endocrine glands.
+
+
+22. Which type of muscle is found in the walls of internal organs?
+A. Skeletal muscle
+B. Cardiac muscle
+C. Smooth muscle
+D. Voluntary muscle
+ANSWER: C
+FEEDBACK: Smooth muscle is found in the walls of internal organs and blood vessels, and it contracts involuntarily.
+Choice A (Skeletal muscle) is incorrect because skeletal muscles are voluntary and attached to bones.
+Choice B (Cardiac muscle) is incorrect because cardiac muscle is found only in the heart.
+Choice D (Voluntary muscle) is incorrect because smooth muscle is involuntary.
+
+
+23. Which part of the eye regulates the amount of light entering the pupil?
+A. Retina
+B. Cornea
+C. Lens
+D. Iris
+ANSWER: D
+FEEDBACK: The iris adjusts the size of the pupil to control how much light enters the eye.
+Choice A (Retina) is incorrect because the retina contains photoreceptors but does not regulate light entry.
+Choice B (Cornea) is incorrect because the cornea helps focus light but does not control light entry.
+Choice C (Lens) is incorrect because the lens adjusts focus but does not control light intake.
+
+
+24. What is the primary function of the kidneys?
+A. Produce hormones
+B. Filter waste from the blood
+C. Store bile
+D. Absorb nutrients
+ANSWER: B
+FEEDBACK: The kidneys filter waste products from the blood and regulate fluid balance by producing urine.
+Choice A (Produce hormones) is incorrect because hormone production is mainly the function of endocrine glands.
+Choice C (Store bile) is incorrect because bile is stored in the gallbladder.
+Choice D (Absorb nutrients) is incorrect because nutrient absorption occurs in the intestines.
+
+
+25. Which biomolecule is primarily responsible for storing genetic information?
+A. Carbohydrates
+B. Proteins
+C. Lipids
+D. Nucleic acids
+ANSWER: D
+FEEDBACK: Nucleic acids (DNA and RNA) store and transmit genetic information necessary for cell function and reproduction.
+Choice A (Carbohydrates) is incorrect because they serve as an energy source.
+Choice B (Proteins) is incorrect because proteins are responsible for structure and enzymatic functions.
+Choice C (Lipids) is incorrect because lipids store energy and provide insulation.
+
+
+26. Which chamber of the heart pumps oxygenated blood to the rest of the body?
+A. Right atrium
+B. Right ventricle
+C. Left atrium
+D. Left ventricle
+ANSWER: D
+FEEDBACK: The left ventricle pumps oxygen-rich blood into the aorta, distributing it to the body.
+Choice A (Right atrium) is incorrect because it receives deoxygenated blood from the body.
+Choice B (Right ventricle) is incorrect because it pumps deoxygenated blood to the lungs.
+Choice C (Left atrium) is incorrect because it receives oxygenated blood from the lungs but does not pump it to the body.
+
+
+27. What type of immunity is provided by vaccines?
+A. Passive immunity
+B. Active immunity
+C. Innate immunity
+D. Autoimmune response
+ANSWER: B
+FEEDBACK: Vaccines stimulate the immune system to produce antibodies, providing long-term active immunity.
+Choice A (Passive immunity) is incorrect because passive immunity is acquired through antibodies from another source (e.g., mother’s milk).
+Choice C (Innate immunity) is incorrect because innate immunity is a natural, non-specific defense mechanism.
+Choice D (Autoimmune response) is incorrect because autoimmune responses occur when the immune system attacks the body's own cells.
+
+
+28. What is the function of the large intestine in digestion?
+A. Absorb nutrients
+B. Produce digestive enzymes
+C. Absorb water and form feces
+D. Break down proteins
+ANSWER: C
+FEEDBACK: The large intestine absorbs water and electrolytes while forming and storing feces.
+Choice A (Absorb nutrients) is incorrect because most nutrient absorption occurs in the small intestine.
+Choice B (Produce digestive enzymes) is incorrect because enzymes are mainly produced by the stomach and pancreas.
+Choice D (Break down proteins) is incorrect because protein digestion occurs mainly in the stomach and small intestine.
+
+
+29. Which gas is a waste product of cellular respiration?
+A. Oxygen
+B. Nitrogen
+C. Carbon dioxide
+D. Hydrogen
+ANSWER: C
+FEEDBACK: Carbon dioxide is produced as a waste product during cellular respiration and is expelled through exhalation.
+Choice A (Oxygen) is incorrect because oxygen is required for cellular respiration.
+Choice B (Nitrogen) is incorrect because nitrogen is not a byproduct of cellular respiration.
+Choice D (Hydrogen) is incorrect because hydrogen is not a primary waste product of respiration.
+
+
+30. Which part of the brain is responsible for maintaining homeostasis?
+A. Cerebrum
+B. Cerebellum
+C. Hypothalamus
+D. Medulla oblongata
+ANSWER: C
+FEEDBACK: The hypothalamus regulates homeostasis by controlling body temperature, hunger, thirst, and hormone release.
+Choice A (Cerebrum) is incorrect because it controls voluntary movements and higher cognitive functions.
+Choice B (Cerebellum) is incorrect because it coordinates movement and balance.
+Choice D (Medulla oblongata) is incorrect because it controls vital functions such as heart rate and breathing but not overall homeostasis.
+
+
+31. What is the function of hemoglobin in red blood cells?
+A. Transport oxygen
+B. Fight infections
+C. Aid in digestion
+D. Regulate temperature
+ANSWER: A
+FEEDBACK: Hemoglobin binds to oxygen in the lungs and transports it throughout the body.
+Choice B (Fight infections) is incorrect because white blood cells fight infections.
+Choice C (Aid in digestion) is incorrect because digestion is managed by enzymes and stomach acids.
+Choice D (Regulate temperature) is incorrect because thermoregulation is controlled by the hypothalamus.
+
+
+32. What is the structural and functional unit of the nervous system?
+A. Nephron
+B. Neuron
+C. Alveolus
+D. Osteon
+ANSWER: B
+FEEDBACK: Neurons are specialized cells that transmit nerve impulses throughout the nervous system.
+Choice A (Nephron) is incorrect because nephrons are the functional units of the kidney.
+Choice C (Alveolus) is incorrect because alveoli are air sacs in the lungs for gas exchange.
+Choice D (Osteon) is incorrect because osteons are structural units of bone tissue.

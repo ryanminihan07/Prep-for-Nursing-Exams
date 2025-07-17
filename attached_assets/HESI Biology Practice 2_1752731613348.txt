@@ -1,0 +1,223 @@
+﻿1. ﻿Which type of blood vessel carries oxygen-rich blood away from the heart?
+A. Veins
+B. Arteries
+C. Capillaries
+D. Venules
+ANSWER: B
+FEEDBACK: Arteries are blood vessels that carry oxygen-rich blood from the heart to various parts of the body. They have thick, muscular walls to withstand the high pressure of blood being pumped by the heart. The largest artery in the body is the aorta, which branches into smaller arteries that deliver oxygen and nutrients to tissues. Veins (Choice A) carry blood back to the heart and are typically lower in oxygen, except for the pulmonary veins. Capillaries (Choice C) are the smallest blood vessels where gas and nutrient exchange occur. Venules (Choice D) are small veins that collect blood from capillaries and transport it to larger veins.
+
+
+2. Which organ is primarily responsible for detoxifying chemicals and metabolizing drugs in the human body?
+A. Kidney
+B. Liver
+C. Pancreas
+D. Spleen
+ANSWER: B
+FEEDBACK: The liver is the body's primary detoxification center, breaking down harmful substances, metabolizing drugs, and processing nutrients from food. It produces bile, which aids in fat digestion, and also helps regulate blood sugar levels. The kidneys (Choice A) filter waste from the blood and help maintain fluid balance, but they do not play the main role in detoxification. The pancreas (Choice C) produces digestive enzymes and insulin but does not detoxify the blood. The spleen (Choice D) helps filter blood and remove old red blood cells but is not involved in detoxification.
+
+
+3. What is the primary function of the large intestine in digestion?
+A. Absorbing nutrients
+B. Breaking down proteins
+C. Absorbing water and electrolytes
+D. Producing bile
+ANSWER: C
+FEEDBACK: The large intestine (colon) is mainly responsible for absorbing water and electrolytes from digested food, forming solid waste (feces) for excretion. It also houses beneficial bacteria that aid in digestion and produce certain vitamins. The small intestine (Choice A) is the main site for nutrient absorption. Protein breakdown (Choice B) occurs primarily in the stomach and small intestine. Bile production (Choice D) is a function of the liver, not the large intestine.
+
+
+4. Which hormone regulates blood sugar levels by facilitating glucose uptake into cells?
+A. Glucagon
+B. Insulin
+C. Cortisol
+D. Adrenaline
+ANSWER: B
+FEEDBACK: Insulin, produced by the pancreas, lowers blood sugar levels by allowing glucose to enter cells, where it can be used for energy or stored as glycogen. Glucagon (Choice A) does the opposite—it raises blood sugar by signaling the liver to release stored glucose. Cortisol (Choice C) is a stress hormone that influences metabolism and can raise blood sugar levels over time. Adrenaline (Choice D) is another stress hormone that temporarily increases blood sugar to provide quick energy in emergencies.
+
+
+5. Which structure in the respiratory system prevents food from entering the windpipe?
+A. Larynx
+B. Epiglottis
+C. Trachea
+D. Bronchi
+ANSWER: B
+FEEDBACK: The epiglottis is a flap of cartilage located at the entrance of the larynx. When swallowing, it folds over the trachea (windpipe) to prevent food and liquids from entering the airway, directing them instead into the esophagus. The larynx (Choice A), or voice box, contains the vocal cords and plays a role in sound production but does not prevent food from entering the airway. The trachea (Choice C) is the tube that carries air to the lungs, and the bronchi (Choice D) are its branches that distribute air into the lungs.
+
+
+6. Which part of the neuron transmits electrical signals to other neurons or muscles?
+A. Dendrites
+B. Axon
+C. Myelin sheath
+D. Cell body
+ANSWER: B
+FEEDBACK: The axon carries electrical impulses away from the neuron's cell body toward other neurons, muscles, or glands. Dendrites (Choice A) receive signals, the cell body (Choice D) processes them, and the myelin sheath (Choice C) insulates the axon to speed up transmission.
+
+
+7. Which molecule is the primary energy carrier in cells?
+A. Glucose
+B. ATP
+C. DNA
+D. RNA
+ANSWER: B
+FEEDBACK: ATP (Adenosine Triphosphate) is the main energy currency of cells, providing energy for biological processes like muscle contraction and active transport. Glucose (Choice A) is used to generate ATP. DNA (Choice C) and RNA (Choice D) are involved in genetic coding, not energy storage.
+
+
+8. Which component of the eye is responsible for focusing light onto the retina?
+A. Cornea
+B. Pupil
+C. Lens
+D. Optic nerve
+ANSWER: C
+FEEDBACK: The lens adjusts its shape to focus light on the retina. The cornea (Choice A) also contributes to light bending but does not adjust focus. The pupil (Choice B) controls light entry, and the optic nerve (Choice D) transmits visual information to the brain.
+
+
+9. What is the function of hemoglobin in red blood cells?
+A. Blood clotting
+B. Carrying oxygen
+C. Fighting infection
+D. Transporting waste
+ANSWER: B
+FEEDBACK: Hemoglobin binds oxygen in the lungs and delivers it to body tissues. Blood clotting (Choice A) is the function of platelets. Fighting infection (Choice C) is the role of white blood cells. Transporting waste (Choice D) is done by plasma and other proteins.
+
+
+10. Which organ produces bile, a substance that aids in fat digestion?
+A. Stomach
+B. Liver
+C. Pancreas
+D. Gallbladder
+ANSWER: B
+FEEDBACK: The liver produces bile, which helps break down fats. The gallbladder (Choice D) stores bile but does not produce it. The stomach (Choice A) secretes acid and enzymes for digestion, and the pancreas (Choice C) produces digestive enzymes but not bile.
+
+
+11. Which part of the heart pumps oxygenated blood to the rest of the body?
+A. Right atrium
+B. Left ventricle
+C. Right ventricle
+D. Left atrium
+ANSWER: B
+FEEDBACK: The left ventricle pumps oxygen-rich blood into the aorta for systemic circulation.
+
+
+12. Which vitamin is essential for calcium absorption in the body?
+A. Vitamin A
+B. Vitamin B12
+C. Vitamin C
+D. Vitamin D
+ANSWER: D
+FEEDBACK: Vitamin D enhances calcium absorption, crucial for bone strength and health.
+
+
+13. Which gas is most abundant in Earth’s atmosphere?
+A. Oxygen
+B. Carbon dioxide
+C. Nitrogen
+D. Argon
+ANSWER: C
+FEEDBACK: Nitrogen makes up about 78% of Earth’s atmosphere, while oxygen comprises around 21%.
+
+
+14. Which part of the ear is responsible for detecting balance and motion?
+A. Cochlea
+B. Eustachian tube
+C. Semicircular canals
+D. Tympanic membrane
+ANSWER: C
+FEEDBACK: The semicircular canals detect head movement and help maintain balance.
+
+
+15. Which type of joint allows for the widest range of motion?
+A. Hinge joint
+B. Ball-and-socket joint
+C. Pivot joint
+D. Gliding joint
+ANSWER: B
+FEEDBACK: Ball-and-socket joints (shoulder, hip) allow movement in multiple directions
+
+
+16. Which enzyme is responsible for breaking down starch into simple sugars in the mouth?
+A. Pepsin
+B. Amylase
+C. Lipase
+D. Trypsin
+ANSWER: B
+FEEDBACK: Amylase, found in saliva, breaks down starch into maltose and other simple sugars. Pepsin (Choice A) digests proteins in the stomach. Lipase (Choice C) breaks down fats, while trypsin (Choice D) aids protein digestion in the small intestine.
+
+
+17. Which type of muscle is involuntary and found in the walls of internal organs?
+A. Skeletal muscle
+B. Cardiac muscle
+C. Smooth muscle
+D. Striated muscle
+ANSWER: C
+FEEDBACK: Smooth muscle is involuntary and lines organs like the stomach and intestines. Skeletal muscle (Choice A) is voluntary, and cardiac muscle (Choice B) is found only in the heart. Striated muscle (Choice D) refers to skeletal and cardiac muscles due to their striped appearance.
+
+
+18. Which structure in the kidney is primarily responsible for filtering blood?
+A. Ureter
+B. Nephron
+C. Renal artery
+D. Bladder
+ANSWER: B
+FEEDBACK: The nephron is the functional unit of the kidney that filters blood and produces urine. The ureter (Choice A) transports urine, the renal artery (Choice C) brings blood to the kidney, and the bladder (Choice D) stores urine.
+
+
+19. Which part of the brain is responsible for regulating body temperature and hunger?
+A. Cerebrum
+B. Hypothalamus
+C. Cerebellum
+D. Medulla oblongata
+ANSWER: B
+FEEDBACK: The hypothalamus maintains homeostasis by controlling temperature, hunger, thirst, and hormone release. The cerebrum (Choice A) handles higher thinking, the cerebellum (Choice C) controls coordination, and the medulla oblongata (Choice D) regulates involuntary functions like breathing and heart rate.
+
+
+20. Which layer of the skin contains blood vessels, nerve endings, and hair follicles?
+A. Epidermis
+B. Dermis
+C. Hypodermis
+D. Stratum corneum
+ANSWER: B
+FEEDBACK: The dermis is the middle skin layer, containing nerves, blood vessels, and hair follicles. The epidermis (Choice A) is the outer layer without blood supply. The hypodermis (Choice C) is the deepest layer that stores fat. The stratum corneum (Choice D) is part of the epidermis and consists of dead skin cells.
+
+
+21. Which organelle is responsible for generating the majority of a cell’s energy in the form of ATP?
+A. Ribosome
+B. Mitochondrion
+C. Golgi apparatus
+D. Lysosome
+ANSWER: B
+FEEDBACK: The mitochondrion is known as the "powerhouse of the cell" because it generates ATP through cellular respiration. Ribosomes (Choice A) synthesize proteins, the Golgi apparatus (Choice C) packages and transports proteins, and lysosomes (Choice D) break down waste and cellular debris.
+
+
+22. Which type of joint allows for rotation around a single axis, such as the movement of the head?
+A. Ball-and-socket joint
+B. Hinge joint
+C. Pivot joint
+D. Saddle joint
+ANSWER: C
+FEEDBACK: Pivot joints (e.g., the atlantoaxial joint in the neck) allow rotational movement. Ball-and-socket joints (Choice A) allow multi-directional movement, hinge joints (Choice B) permit bending and straightening (e.g., knee, elbow), and saddle joints (Choice D) allow movements in two planes but not rotation.
+
+
+23. Which hormone stimulates the production of red blood cells in the bone marrow?
+A. Insulin
+B. Erythropoietin
+C. Cortisol
+D. Thyroxine
+ANSWER: B
+FEEDBACK: Erythropoietin (EPO) is a hormone produced by the kidneys that stimulates red blood cell production when oxygen levels are low. Insulin (Choice A) regulates blood sugar, cortisol (Choice C) manages stress responses, and thyroxine (Choice D) controls metabolism.
+
+
+24. Which structure in the eye is responsible for detecting color?
+A. Rods
+B. Cones
+C. Cornea
+D. Optic nerve
+ANSWER: B
+FEEDBACK: Cones are photoreceptor cells in the retina that detect color and work best in bright light. Rods (Choice A) are responsible for low-light vision but do not detect color. The cornea (Choice C) is the transparent outer layer that focuses light, and the optic nerve (Choice D) transmits visual signals to the brain.
+
+
+25. Which type of white blood cell is primarily responsible for producing antibodies?
+A. Neutrophils
+B. Monocytes
+C. Lymphocytes
+D. Basophils
+ANSWER: C
+FEEDBACK: Lymphocytes, specifically B cells, produce antibodies that help the immune system fight infections. Neutrophils (Choice A) engulf bacteria, monocytes (Choice B) develop into macrophages for immune response, and basophils (Choice D) release histamines during allergic reactions.

@@ -1,0 +1,457 @@
+﻿1. Which of the following cell types lacks membrane-bound organelles?
+A. Eukaryotic cells
+B. Somatic cells
+C. Prokaryotic cells
+D. Multicellular cells
+ANSWER: C
+FEEDBACK: Prokaryotic cells are structurally simpler than eukaryotic cells and lack membrane-bound organelles, including a true nucleus. Instead, their genetic material is found in a region called the nucleoid. Prokaryotic cells, such as bacteria and archaea, are typically unicellular and can thrive in a wide range of environments, from extreme heat to deep-sea vents.
+
+
+2. In the classification of the red fox (Vulpes vulpes), which taxonomic rank represents the genus?
+A. Vulpes
+B. Canidae
+C. Carnivora
+D. Mammalia
+ANSWER: A
+FEEDBACK: In biological classification, the genus is a rank above species and groups closely related organisms. In this case, Vulpes is the genus, which includes species like the red fox (Vulpes vulpes). The family (Canidae) includes foxes, wolves, and domestic dogs, while the order (Carnivora) and class (Mammalia) represent broader taxonomic levels.
+
+
+3. Which biomolecule serves as the primary immediate energy source for cells?
+A. Lipids
+B. Proteins
+C. Carbohydrates
+D. Nucleic acids
+ANSWER: C
+FEEDBACK: Carbohydrates are the primary source of immediate energy for cells. Glucose, a simple sugar, is broken down through glycolysis and cellular respiration to generate ATP, the cell's energy currency. While lipids provide long-term energy storage and proteins play structural and enzymatic roles, carbohydrates are most readily used for quick energy production.
+
+
+4. The ability of an organism to maintain stable internal conditions, such as temperature and pH, is known as:
+A. Thermoregulation
+B. Homeostasis
+C. Neutralization
+D. Metabolism
+ANSWER: B
+FEEDBACK: Homeostasis refers to the regulation of internal conditions within an organism to maintain a stable state, despite external environmental changes. Examples include body temperature regulation, blood glucose levels, and pH balance. This is achieved through feedback mechanisms involving sensors, control centers, and effectors.
+
+
+5. Which nitrogenous base is found in RNA but not in DNA?
+A. Thymine
+B. Guanine
+C. Uracil
+D. Adenine
+ANSWER: C
+FEEDBACK: RNA contains uracil (U) instead of thymine (T), which is found in DNA. Uracil pairs with adenine during transcription. The presence of uracil is one of the key differences between RNA and DNA, alongside the sugar component (ribose in RNA vs. deoxyribose in DNA) and RNA being typically single-stranded.
+
+
+6. A genetic cross between two plants produces offspring with a 3:1 ratio of dominant to recessive traits. What does this suggest about the parental genotypes?
+A. Both parents are heterozygous
+B. One parent is homozygous dominant, and the other is homozygous recessive
+C. Both parents are homozygous dominant
+D. One parent is heterozygous, and the other is homozygous recessive
+ANSWER: A
+FEEDBACK: A 3:1 phenotypic ratio in offspring suggests a classic Mendelian monohybrid cross, where both parents are heterozygous (Aa). When crossed (Aa × Aa), the offspring genotypes follow a 1:2:1 ratio (AA, Aa, Aa, aa), but since the dominant trait masks the recessive one, the phenotypic ratio is 3 dominant : 1 recessive.
+
+
+7. Osmotic pressure influences the movement of which substance across a semipermeable membrane?
+A. Solutes
+B. Proteins
+C. Ions
+D. Water
+ANSWER: D
+FEEDBACK: Osmotic pressure is the force that drives the movement of water across a semipermeable membrane. Water moves from an area of lower solute concentration (hypotonic) to an area of higher solute concentration (hypertonic) to achieve equilibrium. This process is crucial in maintaining cell structure and function.
+
+
+8. Why do smaller cells typically have a higher surface-area-to-volume ratio than larger cells?
+A. It allows for more efficient diffusion of nutrients and gases
+B. It increases cellular complexity
+C. It allows for larger organelles
+D. It decreases metabolic rates
+ANSWER: A
+FEEDBACK: A higher surface-area-to-volume ratio enables efficient exchange of nutrients, gases, and waste. As cells increase in size, their volume grows faster than their surface area, making diffusion less effective. This is why many large organisms are multicellular, allowing cells to remain small and efficient.
+
+
+9. What does a capital letter represent in a Punnett square?
+A. A recessive allele
+B. A dominant allele
+C. A codominant trait
+D. A heterozygous trait
+ANSWER: B
+FEEDBACK: In genetic notation, a capital letter (e.g., "A") represents a dominant allele, which is expressed when present in either a heterozygous (Aa) or homozygous dominant (AA) genotype. A lowercase letter (e.g., "a") represents a recessive allele, which is only expressed when homozygous recessive (aa).
+
+
+10. If a homozygous dominant individual and a homozygous recessive individual are crossed, what percentage of their offspring will express the dominant trait?
+A. 25%
+B. 50%
+C. 75%
+D. 100%
+ANSWER: D
+FEEDBACK: A cross between a homozygous dominant (AA) and a homozygous recessive (aa) individual will result in all offspring having the heterozygous genotype (Aa). Since the dominant allele is expressed in heterozygotes, 100% of the offspring will exhibit the dominant trait.
+
+
+11. The liver plays a role in regulating acid-base balance. If it is damaged, which process is most likely to be disrupted?
+A. Cell division
+B. Homeostasis
+C. Digestion
+D. Photosynthesis
+ANSWER: B
+FEEDBACK: The liver is vital for maintaining homeostasis by metabolizing acids and bases, detoxifying substances, and regulating blood chemistry. Damage to the liver can disrupt pH balance, metabolic processes, and overall homeostasis, leading to systemic health issues.
+
+
+12. Where does photosynthesis primarily occur in plant cells?
+A. Mitochondria
+B. Golgi apparatus
+C. Chloroplasts
+D. Nucleus
+ANSWER: C
+FEEDBACK: Photosynthesis occurs in the chloroplasts of plant cells, where light energy is converted into chemical energy in the form of glucose. Chlorophyll, the green pigment in chloroplasts, absorbs light to drive the process. The mitochondria, by contrast, break down glucose to generate ATP during cellular respiration.
+
+
+13. Which system provides both innate and adaptive responses to invading pathogens?
+A. Nervous
+B. Cardiovascular
+C. Immune
+D. Muscular
+ANSWER: C
+FEEDBACK: The immune system consists of two main components: the innate (nonspecific) immune response and the adaptive (specific) immune response. The innate immune system provides immediate protection through physical barriers (such as skin and mucous membranes), phagocytic cells (e.g., macrophages, neutrophils), and chemical mediators (e.g., cytokines, complement proteins). The adaptive immune response, which develops more slowly, involves highly specific recognition of pathogens through B cells (which produce antibodies) and T cells (which attack infected cells). The immune system's ability to "remember" pathogens allows for a faster and stronger response upon future exposure.
+
+
+14. What term refers to the total of all biochemical reactions occurring in an organism?
+A. Catabolism
+B. Anabolism
+C. Metabolism
+D. Respiration
+ANSWER: C
+FEEDBACK: Metabolism is the collective term for all biochemical reactions occurring in an organism. It includes catabolic reactions, which break down complex molecules into simpler ones to release energy, and anabolic reactions, which build complex molecules from simpler ones, requiring energy. Metabolism is essential for cellular function, energy production, and homeostasis.
+
+
+15. Which type of infection is best treated with antibiotics?
+A. Viral
+B. Bacterial
+C. Fungal
+D. Parasitic
+ANSWER: B
+FEEDBACK: Antibiotics are designed to target bacterial infections by inhibiting bacterial growth or killing bacteria outright. They do so by interfering with essential bacterial processes such as cell wall synthesis, protein production, or DNA replication. Since viruses do not have these bacterial structures, antibiotics are ineffective against viral infections such as the flu or common cold. Overuse of antibiotics can contribute to antibiotic resistance, making bacterial infections harder to treat.
+
+
+16. Enzymes increase the rate of chemical reactions by:
+A. Raising the activation energy
+B. Changing the substrate into a different molecule
+C. Lowering the activation energy
+D. Removing the product from the reaction site
+ANSWER: C
+FEEDBACK: Enzymes function as biological catalysts by lowering the activation energy required for a reaction to occur. This allows biochemical reactions to proceed more efficiently and at a faster rate, without requiring excessive heat or energy input. Enzymes remain unchanged after the reaction, allowing them to catalyze multiple reactions.
+
+
+17. Which of the following is a qualitative observation?
+A. The solution has a pH of 7.2.
+B. The mass of the object is 2.5 kg.
+C. The plant's leaves are dark green.
+D. The speed of the car is 60 km/h.
+ANSWER: C
+FEEDBACK: Qualitative observations describe characteristics or qualities of an object without using numbers or measurements. The color of a plant's leaves is a qualitative property, while measurements of pH, mass, or speed are quantitative observations.
+
+
+18. Which type of transport occurs without the use of cellular energy?
+A. Endocytosis
+B. Active transport
+C. Passive transport
+D. Sodium-potassium pump
+ANSWER: C
+FEEDBACK: Passive transport allows substances to move across cell membranes without the need for ATP (cellular energy). It relies on concentration gradients, allowing molecules to move from areas of higher concentration to areas of lower concentration. Examples of passive transport include simple diffusion, facilitated diffusion (through protein channels), and osmosis (the movement of water).
+
+
+19. Which phase of mitosis immediately precedes cytokinesis?
+A. Prophase
+B. Anaphase
+C. Metaphase
+D. Telophase
+ANSWER: D
+FEEDBACK: Telophase is the final stage of mitosis before cytokinesis. During telophase, the nuclear membrane re-forms around each set of separated chromosomes, and the chromosomes begin to decondense. In animal cells, a cleavage furrow forms, leading to cytokinesis, while in plant cells, a cell plate forms between the daughter cells.
+
+
+20. What process involves the movement of water across a semipermeable membrane due to concentration differences?
+A. Facilitated diffusion
+B. Active transport
+C. Osmosis
+D. Endocytosis
+ANSWER: C
+FEEDBACK: Osmosis is the passive transport of water across a semipermeable membrane from an area of lower solute concentration to an area of higher solute concentration. This movement helps cells maintain homeostasis and is important in processes like hydration, kidney function, and plant water absorption.
+
+
+21. A hospital IV solution must be _____ to prevent damage to blood cells.
+A. Hypotonic
+B. Isotonic
+C. Hypertonic
+D. Acidic
+ANSWER: B
+FEEDBACK: IV solutions must be isotonic to match the osmolarity of blood plasma, preventing cells from shrinking (crenation) in a hypertonic solution or swelling and bursting (lysis) in a hypotonic solution. Common isotonic IV solutions include normal saline (0.9% NaCl) and lactated Ringer’s solution.
+
+
+22. Which process allows a cell to release materials into the extracellular environment?
+A. Endocytosis
+B. Phagocytosis
+C. Pinocytosis
+D. Exocytosis
+ANSWER: D
+FEEDBACK: Exocytosis is a process where vesicles containing substances fuse with the plasma membrane, releasing their contents outside the cell. This is essential for processes such as neurotransmitter release, hormone secretion, and expelling waste products.
+
+
+23. Which process describes the passive movement of molecules from high to low concentration without using a transport protein?
+A. Active transport
+B. Facilitated diffusion
+C. Simple diffusion
+D. Osmosis
+ANSWER: C
+FEEDBACK: Simple diffusion is the unassisted movement of molecules across a membrane from an area of high concentration to low concentration. This process is driven by the concentration gradient and does not require ATP or transport proteins.
+
+
+24. Which organelle is the primary site of ATP production in eukaryotic cells?
+A. Chloroplast
+B. Mitochondrion
+C. Ribosome
+D. Golgi apparatus
+ANSWER: B
+FEEDBACK: The mitochondrion is the powerhouse of the cell, where cellular respiration occurs to generate ATP. It contains the enzymes needed for the Krebs cycle and the electron transport chain, both of which play a crucial role in energy production.
+
+
+25. What is the correct sequence of mitotic stages?
+A. Metaphase, prophase, anaphase, telophase
+B. Prophase, metaphase, anaphase, telophase
+C. Anaphase, metaphase, telophase, prophase
+D. Telophase, anaphase, prophase, metaphase
+ANSWER: B
+FEEDBACK: The correct order of mitotic stages is prophase (chromosomes condense, spindle fibers form), metaphase (chromosomes align in the center), anaphase (sister chromatids separate), and telophase (nuclear membranes reform). Cytokinesis often overlaps with telophase, completing cell division.
+
+
+26. Which type of immunity involves the production of antibodies in response to an infection?
+A. Innate immunity
+B. Adaptive immunity
+C. Passive immunity
+D. Autoimmunity
+ANSWER: B
+FEEDBACK: Adaptive immunity, also known as acquired immunity, involves the body's ability to recognize and remember specific pathogens. It includes humoral immunity (B cells producing antibodies) and cell-mediated immunity (T cells targeting infected cells). This type of immunity develops after exposure to an infection or vaccination, leading to long-term protection.
+
+
+27. What is the main energy-carrying molecule in cells?
+A. Glucose
+B. ATP
+C. DNA
+D. RNA
+ANSWER: B
+FEEDBACK: Adenosine triphosphate (ATP) is the primary energy carrier in cells. It stores and releases energy by breaking and reforming the bonds between its phosphate groups. ATP is used in cellular processes such as active transport, muscle contraction, and biochemical reactions.
+
+
+28. What term describes the movement of substances against their concentration gradient, requiring energy?
+A. Simple diffusion
+B. Facilitated diffusion
+C. Passive transport
+D. Active transport
+ANSWER: D
+FEEDBACK: Active transport moves substances from a lower to a higher concentration, requiring ATP. This process is crucial for maintaining concentration gradients essential for cell function. Examples include the sodium-potassium pump and proton pumps in cellular respiration.
+
+
+29. Which organelle is responsible for protein synthesis?
+A. Lysosome
+B. Ribosome
+C. Golgi apparatus
+D. Mitochondrion
+ANSWER: B
+FEEDBACK: Ribosomes are the cellular structures responsible for synthesizing proteins by translating messenger RNA (mRNA). They can be free-floating in the cytoplasm or attached to the rough endoplasmic reticulum, where they produce proteins for secretion or membrane incorporation.
+
+
+30. Which macromolecule is primarily responsible for storing genetic information?
+A. Proteins
+B. Lipids
+C. Nucleic acids
+D. Carbohydrates
+ANSWER: C
+FEEDBACK: Nucleic acids, such as DNA and RNA, store and transmit genetic information. DNA contains the instructions for building proteins, while RNA plays a role in protein synthesis. These molecules are composed of nucleotides, including a phosphate group, a sugar, and a nitrogenous base.
+
+
+31. Which type of cell division produces genetically identical daughter cells?
+A. Meiosis
+B. Binary fission
+C. Mitosis
+D. Cytokinesis
+ANSWER: C
+FEEDBACK: Mitosis is the process by which a single cell divides to produce two genetically identical daughter cells. It is essential for growth, repair, and asexual reproduction. The stages of mitosis include prophase, metaphase, anaphase, and telophase.
+
+
+32. What is the main function of the large intestine in the digestive system?
+A. Nutrient absorption
+B. Water absorption and waste formation
+C. Protein digestion
+D. Lipid breakdown
+ANSWER: B
+FEEDBACK: The large intestine absorbs water and electrolytes from undigested food material, forming solid waste (feces). It also houses beneficial bacteria that help break down some remaining substances and produce vitamins such as vitamin K.
+
+
+33. What is the role of hemoglobin in the circulatory system?
+A. Transporting white blood cells
+B. Carrying oxygen in red blood cells
+C. Clotting blood during injuries
+D. Producing antibodies
+ANSWER: B
+FEEDBACK: Hemoglobin is a protein found in red blood cells that binds oxygen in the lungs and delivers it to tissues throughout the body. It also helps transport carbon dioxide back to the lungs for exhalation.
+
+
+34. Which part of the brain is responsible for regulating involuntary functions such as breathing and heart rate?
+A. Cerebrum
+B. Cerebellum
+C. Medulla oblongata
+D. Hypothalamus
+ANSWER: C
+FEEDBACK: The medulla oblongata, part of the brainstem, controls vital autonomic functions such as respiration, heart rate, and blood pressure. It ensures the body's essential functions continue without conscious effort.
+
+
+35. What type of biomolecule are enzymes?
+A. Carbohydrates
+B. Proteins
+C. Lipids
+D. Nucleic acids
+ANSWER: B
+FEEDBACK: Enzymes are specialized proteins that act as biological catalysts, speeding up chemical reactions without being consumed. They function by lowering activation energy, facilitating essential metabolic processes like digestion and DNA replication.
+
+
+36. Which organelle is responsible for modifying, sorting, and packaging proteins for secretion?
+A. Mitochondrion
+B. Golgi apparatus
+C. Lysosome
+D. Ribosome
+ANSWER: B
+FEEDBACK: The Golgi apparatus processes and packages proteins before they are transported to their final destinations. It modifies proteins received from the endoplasmic reticulum and sorts them for secretion or use within the cell.
+
+
+37. What type of bond holds the two strands of DNA together?
+A. Covalent bonds
+B. Ionic bonds
+C. Hydrogen bonds
+D. Peptide bonds
+ANSWER: C
+FEEDBACK: Hydrogen bonds between complementary base pairs (adenine-thymine and cytosine-guanine) hold the two strands of DNA together, allowing them to separate during replication and transcription.
+
+
+38. Which macromolecule is the primary component of cell membranes?
+A. Carbohydrates
+B. Proteins
+C. Lipids
+D. Nucleic acids
+ANSWER: C
+FEEDBACK: The phospholipid bilayer forms the structural basis of the cell membrane, providing a semi-permeable barrier that regulates the passage of substances in and out of the cell.
+
+
+39. Which gas is produced as a byproduct of photosynthesis?
+A. Carbon dioxide
+B. Oxygen
+C. Nitrogen
+D. Methane
+ANSWER: B
+FEEDBACK: Oxygen is released during the light-dependent reactions of photosynthesis when water molecules are split to provide electrons for the electron transport chain.
+
+
+40. Which type of RNA carries amino acids to the ribosome for protein synthesis?
+A. mRNA
+B. tRNA
+C. rRNA
+D. siRNA
+ANSWER: B
+FEEDBACK: Transfer RNA (tRNA) transports specific amino acids to the ribosome, where they are assembled into proteins based on the sequence of codons in messenger RNA (mRNA).
+
+
+41. In humans, what is the diploid number of chromosomes?
+A. 23
+B. 46
+C. 92
+D. 12
+ANSWER: B
+FEEDBACK: Humans have a diploid number of 46 chromosomes, consisting of 23 pairs. These include 22 pairs of autosomes and one pair of sex chromosomes.
+
+
+42. Which part of the brain controls involuntary actions such as breathing and heart rate?
+A. Cerebrum
+B. Cerebellum
+C. Medulla oblongata
+D. Hypothalamus
+ANSWER: C
+FEEDBACK: The medulla oblongata regulates essential involuntary functions, including breathing, heart rate, and blood pressure.
+
+
+43. What is the functional unit of the kidney responsible for filtering blood?
+A. Neuron
+B. Alveolus
+C. Nephron
+D. Glomerulus
+ANSWER: C
+FEEDBACK: The nephron is the kidney's functional unit, filtering blood to form urine while reabsorbing essential nutrients and maintaining fluid balance.
+
+
+44. Which of the following is an example of a prokaryotic organism?
+A. Fungi
+B. Protists
+C. Bacteria
+D. Plants
+ANSWER: C
+FEEDBACK: Bacteria are prokaryotic organisms, meaning they lack a nucleus and membrane-bound organelles, unlike eukaryotic cells found in plants, animals, fungi, and protists.
+
+
+45. Which blood component is primarily responsible for clotting?
+A. Red blood cells
+B. White blood cells
+C. Plasma
+D. Platelets
+ANSWER: D
+FEEDBACK: Platelets (thrombocytes) are responsible for blood clotting by forming a temporary plug and activating clotting factors to prevent excessive bleeding.
+
+
+46. Which of the following is an example of an autotroph?
+A. Lion
+B. Mushroom
+C. Oak tree
+D. Human
+ANSWER: C
+FEEDBACK: Autotrophs, such as plants and algae, produce their own food through photosynthesis or chemosynthesis, unlike heterotrophs, which consume other organisms.
+
+
+47. What molecule acts as the final electron acceptor in aerobic cellular respiration?
+A. NADH
+B. Carbon dioxide
+C. Oxygen
+D. Water
+ANSWER: C
+FEEDBACK: Oxygen serves as the final electron acceptor in the electron transport chain, combining with electrons and protons to form water and allowing ATP production to continue efficiently.
+
+
+48. What is the main function of the large intestine?
+A. Absorption of nutrients
+B. Filtration of blood
+C. Water and electrolyte absorption
+D. Production of bile
+ANSWER: C
+FEEDBACK: The large intestine absorbs water and electrolytes, compacts waste, and houses beneficial gut bacteria that aid in digestion.
+
+
+49. Which structure in plant cells stores water, nutrients, and waste?
+A. Mitochondrion
+B. Central vacuole
+C. Chloroplast
+D. Nucleus
+ANSWER: B
+FEEDBACK: The central vacuole in plant cells stores water, nutrients, and waste, and it helps maintain cell structure by exerting turgor pressure against the cell wall.
+
+
+50. What type of joint is found in the shoulder and hip, allowing for a wide range of motion?
+A. Hinge joint
+B. Pivot joint
+C. Ball-and-socket joint
+D. Gliding joint
+ANSWER: C
+FEEDBACK: Ball-and-socket joints, such as those in the shoulder and hip, allow movement in multiple directions, including rotation, making them the most flexible type of joint.
+
+
+51. What is the main function of ribosomes in a cell?
+A. Energy production
+B. Protein synthesis
+C. DNA replication
+D. Cell division
+ANSWER: B
+FEEDBACK: Ribosomes are responsible for protein synthesis, translating messenger RNA (mRNA) sequences into amino acid chains that fold into functional proteins.
