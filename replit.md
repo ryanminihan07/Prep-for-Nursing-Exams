@@ -92,6 +92,15 @@ DATABASE_URL=postgresql://...
 
 ## Recent Changes
 ```
+- July 17, 2025: Completed comprehensive HESI A2 Biology Practice expansion with accurate question counts
+  * Successfully uploaded all 4 HESI A2 Biology Practice sessions with accurate question counts from source files
+  * HESI A2 Biology Practice 1: 32 questions (64 min) - Inner ear, vision, bone growth, hormones, muscles, blood components, skin layers, respiratory regulation, organ systems, brain function, energy metabolism
+  * HESI A2 Biology Practice 2: 25 questions (50 min) - Circulatory system, liver function, digestion, hormone regulation, respiratory system, neurons, energy carriers, eye components, joint types, enzymes
+  * HESI A2 Biology Practice 3: 51 questions (102 min) - Cell types, taxonomy, biomolecules, homeostasis, genetics, transport mechanisms, cellular processes, immune system, metabolism, mitosis
+  * HESI A2 Biology Practice 4: 28 questions (56 min) - Nuclear structure, cell membrane functions, cellular transport, mitosis, organelles, biological processes, ATP production, protein synthesis
+  * Total HESI A2 Biology questions: 136 (previously 80) across 4 comprehensive practice sessions
+  * Created automated parsing system to extract all questions from source files with proper formatting
+  * Updated practice topics display with correct question counts and time estimates
 - July 16, 2025: Completed comprehensive TEAS 7 Science Practice expansion with corrected question counts
   * Successfully uploaded all 9 Science Practice sessions with accurate question counts from source files
   * Science Practice 1: 23 questions (46 min) - Biology, chemistry, anatomy, scientific reasoning
@@ -123,7 +132,7 @@ DATABASE_URL=postgresql://...
   * Added 19 comprehensive English Practice 4 questions covering direct objects, semicolons, suffixes, modifiers, and sentence types
   * Added 20 comprehensive English Practice 5 questions covering spelling, conjunctions, capitalization, adverbs, and formal language
   * Mathematics maintained at 10 practice tests (307 total questions)
-  * Platform now offers 31 total practice tests with 827 total questions (Math: 307, Reading: 153, English: 103, Science: 258)
+  * Platform now offers 35 total practice tests with 962 total questions (Math: 307, Reading: 153, English: 103, Science: 258, HESI A2 Biology: 136)
 - July 9, 2025: Professional payment system with direct IntaSend integration - FIXED
   * Fixed iframe embedding issue - IntaSend doesn't allow iframe embedding
   * Implemented direct payment redirect matching industry standards
