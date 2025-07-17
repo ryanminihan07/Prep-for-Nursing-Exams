@@ -405,9 +405,9 @@ const practiceTopics: PracticeTopic[] = [
     id: "hesi-a2-mathematics-practice-2",
     title: "HESI A2 Mathematics Practice 2",
     description: "Fractions, decimals, percentages, units of measurement, and practical applications",
-    questionCount: 8,
-    estimatedTime: "16 min",
-    difficulty: "Easy",
+    questionCount: 25,
+    estimatedTime: "50 min",
+    difficulty: "Medium",
     available: true
   },
   {

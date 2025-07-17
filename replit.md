@@ -92,14 +92,14 @@ DATABASE_URL=postgresql://...
 
 ## Recent Changes
 ```
-- July 17, 2025: Completed comprehensive HESI A2 Mathematics Practice expansion with 167 total questions
+- July 17, 2025: Completed comprehensive HESI A2 Mathematics Practice expansion with 184 total questions
   * Successfully uploaded all 5 HESI A2 Mathematics Practice sessions with accurate question counts from source files
   * HESI A2 Mathematics Practice 1: 28 questions (56 min) - Percentages, ratios, proportions, basic algebra, conversions, and word problems
-  * HESI A2 Mathematics Practice 2: 8 questions (16 min) - Fractions, decimals, percentages, units of measurement, and practical applications
+  * HESI A2 Mathematics Practice 2: 25 questions (50 min) - Fractions, decimals, percentages, units of measurement, and practical applications
   * HESI A2 Mathematics Practice 3: 30 questions (60 min) - Ratios, proportions, fractions, division, conversions, and algebraic expressions
   * HESI A2 Mathematics Practice 4: 59 questions (118 min) - Comprehensive review: ratios, decimals, percentages, conversions, geometry, and problem solving
   * HESI A2 Mathematics Practice 5: 42 questions (84 min) - Advanced mathematics: fractions, percentages, conversions, geometry, time calculations, and complex word problems
-  * Total HESI A2 Mathematics questions: 167 across 5 comprehensive practice sessions
+  * Total HESI A2 Mathematics questions: 184 across 5 comprehensive practice sessions
   * Created automated parsing system to extract all questions from source files with proper formatting and explanations
   * Updated practice topics display with correct question counts and time estimates
 - July 17, 2025: Completed comprehensive HESI A2 Biology Practice expansion with accurate question counts
@@ -142,7 +142,7 @@ DATABASE_URL=postgresql://...
   * Added 19 comprehensive English Practice 4 questions covering direct objects, semicolons, suffixes, modifiers, and sentence types
   * Added 20 comprehensive English Practice 5 questions covering spelling, conjunctions, capitalization, adverbs, and formal language
   * Mathematics maintained at 10 practice tests (307 total questions)
-  * Platform now offers 40 total practice tests with 1,128 total questions (Math: 307, Reading: 153, English: 103, Science: 258, HESI A2 Biology: 136, HESI A2 Mathematics: 167)
+  * Platform now offers 40 total practice tests with 1,145 total questions (Math: 307, Reading: 153, English: 103, Science: 258, HESI A2 Biology: 136, HESI A2 Mathematics: 184)
 - July 9, 2025: Professional payment system with direct IntaSend integration - FIXED
   * Fixed iframe embedding issue - IntaSend doesn't allow iframe embedding
   * Implemented direct payment redirect matching industry standards

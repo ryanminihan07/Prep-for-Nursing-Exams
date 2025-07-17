@@ -16,6 +16,7 @@ function parseQuestionsFromFile(filePath, practiceId, practiceName) {
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i].trim();
     
+    // Handle different question formats
     // Match question pattern like "1. " or "2. " etc
     const questionMatch = line.match(/^(\d+)\.\s*(.+)/);
     if (questionMatch) {
@@ -36,6 +37,29 @@ function parseQuestionsFromFile(filePath, practiceId, practiceName) {
       currentAnswer = null;
       currentExplanation = null;
       continue;
+    }
+    
+    // For Practice 2, questions start directly without numbering
+    if (practiceId === 'hesi-a2-mathematics-practice-2') {
+      // Check if this is a new question by looking for a pattern ending with a question mark
+      if (line.endsWith('?') && !line.match(/^[A-D]\./) && !line.match(/^ANSWER:/) && !line.match(/^EXPLANATION:/)) {
+        // Save previous question if exists
+        if (currentQuestion && currentOptions.length > 0 && currentAnswer !== null) {
+          questions.push({
+            question: currentQuestion,
+            options: currentOptions,
+            correct: currentAnswer,
+            explanation: currentExplanation || "No explanation provided."
+          });
+        }
+        
+        // Start new question
+        currentQuestion = line;
+        currentOptions = [];
+        currentAnswer = null;
+        currentExplanation = null;
+        continue;
+      }
     }
     
     // Match option pattern like "A. " or "B. " etc
