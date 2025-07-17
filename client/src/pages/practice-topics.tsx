@@ -53,7 +53,12 @@ const topicIcons: { [key: string]: string } = {
   // Generic subject icons
   "science": "/science-icon.svg",
   "reading": "/reading-icon.svg",
-  "english": "/english-icon.svg"
+  "english": "/english-icon.svg",
+  // HESI A2 Biology icons
+  "hesi-a2-biology-practice-1": "/biology-icon.svg",
+  "hesi-a2-biology-practice-2": "/biology-icon.svg",
+  "hesi-a2-biology-practice-3": "/biology-icon.svg",
+  "hesi-a2-biology-practice-4": "/biology-icon.svg"
 };
 
 const practiceTopics: PracticeTopic[] = [
@@ -342,6 +347,43 @@ const practiceTopics: PracticeTopic[] = [
     estimatedTime: "70 min",
     difficulty: "Hard",
     available: true
+  },
+  // HESI A2 Biology Practice Tests
+  {
+    id: "hesi-a2-biology-practice-1",
+    title: "HESI A2 Biology Practice 1",
+    description: "Cell Biology, Genetics, Cardiovascular, and Endocrine Systems",
+    questionCount: 20,
+    estimatedTime: "40 min",
+    difficulty: "Medium",
+    available: true
+  },
+  {
+    id: "hesi-a2-biology-practice-2",
+    title: "HESI A2 Biology Practice 2",
+    description: "Plant Biology, Cell Division, Respiratory, and Digestive Systems",
+    questionCount: 20,
+    estimatedTime: "40 min",
+    difficulty: "Medium",
+    available: true
+  },
+  {
+    id: "hesi-a2-biology-practice-3",
+    title: "HESI A2 Biology Practice 3",
+    description: "Immune System, Muscular, Nervous, and Evolution",
+    questionCount: 20,
+    estimatedTime: "40 min",
+    difficulty: "Medium",
+    available: true
+  },
+  {
+    id: "hesi-a2-biology-practice-4",
+    title: "HESI A2 Biology Practice 4",
+    description: "Biochemistry, Sensory Systems, Lymphatic, and Reproductive Systems",
+    questionCount: 20,
+    estimatedTime: "40 min",
+    difficulty: "Medium",
+    available: true
   }
 ];
 
@@ -361,10 +403,10 @@ export default function PracticeTopics() {
         {/* Header */}
         <div className="mb-8">
           <h1 className="text-4xl font-bold text-white mb-4">
-            ATI TEAS 7 Practice Tests
+            Nursing Exam Practice Tests
           </h1>
           <p className="text-xl text-gray-400">
-            Choose a practice test to improve your skills across all TEAS 7 subjects: Mathematics, Reading, English, and Science
+            Choose a practice test to improve your skills across ATI TEAS 7 and HESI A2 subjects: Mathematics, Reading, English, Science, and Biology
           </p>
         </div>
 
@@ -605,6 +647,69 @@ export default function PracticeTopics() {
                   {topic.available ? (
                     <Link href={`/practice/${topic.id}`} className="block">
                       <Button className="w-full bg-green-600 hover:bg-green-700 text-white">
+                        <BookOpen className="mr-2 h-4 w-4" />
+                        Start Practice
+                      </Button>
+                    </Link>
+                  ) : (
+                    <Button disabled className="w-full">
+                      Coming Soon
+                    </Button>
+                  )}
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+
+        {/* HESI A2 Biology Section */}
+        <div className="mb-12">
+          <h2 className="text-2xl font-bold text-white mb-6 flex items-center">
+            <BookOpen className="mr-3 h-6 w-6 text-orange-400" />
+            HESI A2 Biology Practice Tests
+          </h2>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {practiceTopics.filter(topic => topic.id.includes('hesi-a2-biology')).map((topic) => (
+              <Card key={topic.id} className="bg-slate-800 border-slate-700 hover:border-orange-500 transition-colors">
+                <CardHeader>
+                  <div className="flex items-center justify-between mb-2">
+                    <Badge className={`${getDifficultyColor(topic.difficulty)} text-white`}>
+                      {topic.difficulty}
+                    </Badge>
+                    <Badge variant="outline" className="text-orange-400 border-orange-400">
+                      {topic.questionCount} questions
+                    </Badge>
+                  </div>
+                  <div className="flex items-center gap-3 mt-4">
+                    <img 
+                      src={topicIcons[topic.id] || "/images/biology-icon.svg"} 
+                      alt={topic.title} 
+                      className="h-12 w-12"
+                    />
+                    <CardTitle className="text-xl text-white">
+                      {topic.title}
+                    </CardTitle>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-gray-400 mb-4 text-sm">
+                    {topic.description}
+                  </p>
+                  
+                  <div className="flex items-center gap-4 mb-4 text-sm text-gray-500">
+                    <div className="flex items-center gap-1">
+                      <Clock className="h-4 w-4" />
+                      {topic.estimatedTime}
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <Target className="h-4 w-4" />
+                      Practice Test
+                    </div>
+                  </div>
+
+                  {topic.available ? (
+                    <Link href={`/practice/${topic.id}`} className="block">
+                      <Button className="w-full bg-orange-600 hover:bg-orange-700 text-white">
                         <BookOpen className="mr-2 h-4 w-4" />
                         Start Practice
                       </Button>
