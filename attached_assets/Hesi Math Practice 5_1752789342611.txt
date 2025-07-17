@@ -1,0 +1,470 @@
+﻿1. ﻿A university has 120 students in a biology program, and 5 out of 6 students are female. What percentage of the students are female?
+A. 83.3%
+B. 85%
+C. 78%
+D. 91%
+ANSWER: A
+EXPLANATION:
+* The number of female students is 56×120=100\frac{5}{6} \times 120 = 10065​×120=100.
+* The percentage is 100120×100=83.3%\frac{100}{120} \times 100 = 83.3\%120100​×100=83.3%.
+* Therefore, the correct answer is A. 83.3%.
+
+
+2. What is 3/4+7/8+5/63/4 + 7/8 + 5/63/4+7/8+5/6 as a mixed fraction?
+A. 2 23/24
+B. 3 1/12
+C. 2 19/24
+D. 3 7/8
+ANSWER: B
+EXPLANATION:
+* Convert fractions to a common denominator (LCM of 4, 8, and 6 is 24).
+* 3/4=18/243/4 = 18/243/4=18/24, 7/8=21/247/8 = 21/247/8=21/24, 5/6=20/245/6 = 20/245/6=20/24.
+* Sum: 18/24+21/24+20/24=59/2418/24 + 21/24 + 20/24 = 59/2418/24+21/24+20/24=59/24.
+* Convert to a mixed fraction: 59/24=2112459/24 = 2\frac{11}{24}59/24=22411​.
+* Therefore, the correct answer is B. 3 1/12.
+
+
+3. Subtract: 1135−84511\frac{3}{5} - 8\frac{4}{5}1153​−854​
+A. 2 4/5
+B. 3 1/5
+C. 2 3/5
+D. 3 2/5
+ANSWER: C
+EXPLANATION:
+* Convert to improper fractions:
+   * 1135=58/511\frac{3}{5} = 58/51153​=58/5, 845=44/58\frac{4}{5} = 44/5854​=44/5.
+* Subtract: 58/5−44/5=14/558/5 - 44/5 = 14/558/5−44/5=14/5.
+* Convert to a mixed fraction: 2452\frac{4}{5}254​.
+* Therefore, the correct answer is C. 2 3/5.
+
+
+4. Linda finished 2/3 of her homework, while James completed 70% of his. Who completed more?
+A. Linda
+B. James
+C. They completed the same amount
+D. Cannot be determined
+ANSWER: B
+EXPLANATION:
+* Convert 2/3 to a percentage: 23×100=66.67%\frac{2}{3} \times 100 = 66.67\%32​×100=66.67%.
+* Compare: 70% (James) vs. 66.67% (Linda).
+* James completed more, so the correct answer is B. James.
+
+
+5. Convert 0.75 to a ratio in the simplest form.
+A. 3:4
+B. 4:5
+C. 2:3
+D. 3:5
+ANSWER: A
+EXPLANATION:
+* 0.75 as a fraction: 75100\frac{75}{100}10075​.
+* Simplify: 34\frac{3}{4}43​.
+* Therefore, the ratio is 3:4.
+
+
+6. Convert 3.75 kilograms to grams.
+A. 37.5 g
+B. 375 g
+C. 3,750 g
+D. 37,500 g
+ANSWER: C
+EXPLANATION: 1 kilogram = 1,000 grams, so:
+3.75 × 1,000 = 3,750 g
+
+
+7. Solve for X: 5X = 60
+A. 12
+B. 15
+C. 10
+D. 18
+ANSWER: A
+EXPLANATION: Divide both sides by 5:
+60 ÷ 5 = 12
+
+
+8. Find 30% of 450.
+A. 120
+B. 130
+C. 135
+D. 150
+ANSWER: C
+EXPLANATION: Convert percentage to decimal:
+0.30 × 450 = 135
+
+
+9. Convert 0.625 to a fraction in simplest form.
+A. 5/8
+B. 3/5
+C. 7/10
+D. 2/3
+ANSWER: A
+EXPLANATION: 0.625 = 625/1000, simplify by dividing by 125:
+625 ÷ 125 / 1000 ÷ 125 = 5/8
+
+
+10. The perimeter of a rectangle is 48 cm. If the width is 10 cm, find the length.
+A. 12 cm
+B. 14 cm
+C. 16 cm
+D. 18 cm
+ANSWER: B
+EXPLANATION: Use the perimeter formula:
+2L + 2W = 48 → 2L + 20 = 48
+2L = 28 → L = 14 cm
+
+
+11. Convert 2 hours and 30 minutes to minutes.
+A. 120 minutes
+B. 130 minutes
+C. 150 minutes
+D. 180 minutes
+ANSWER: C
+EXPLANATION: 1 hour = 60 minutes, so:
+(2 × 60) + 30 = 120 + 30 = 150 minutes
+
+
+12. A car travels 180 miles in 3 hours. What is the average speed in miles per hour?
+A. 30 mph
+B. 45 mph
+C. 50 mph
+D. 60 mph
+ANSWER: B
+EXPLANATION: Speed = Distance ÷ Time
+180 ÷ 3 = 45 mph
+
+
+13. Express 7/9 as a decimal (rounded to 3 decimal places).
+A. 0.777
+B. 0.789
+C. 0.707
+D. 0.719
+ANSWER: A
+EXPLANATION: Divide 7 by 9:
+7 ÷ 9 = 0.777
+
+
+14. Find the square root of 256.
+A. 12
+B. 14
+C. 16
+D. 18
+ANSWER: C
+EXPLANATION: 16 × 16 = 256
+
+
+15. Convert 5/8 to a percentage.
+A. 50%
+B. 62.5%
+C. 72.5%
+D. 80%
+ANSWER: B
+EXPLANATION: (5 ÷ 8) × 100 = 62.5%
+
+
+16. What is the next number in the sequence: 2, 6, 12, 20, __?
+A. 28
+B. 30
+C. 32
+D. 34
+ANSWER: A
+EXPLANATION: The pattern is +4, +6, +8, so:
+20 + 8 = 28
+
+
+17. A box contains 24 red balls, 16 blue balls, and 10 green balls. What is the probability of picking a blue ball?
+A. 1/3
+B. 2/5
+C. 2/7
+D. 3/8
+ANSWER: A
+EXPLANATION: Total balls = 24 + 16 + 10 = 50
+Probability of blue = 16/50 = 8/25 ≈ 1/3
+
+
+18. Convert 450 cm to meters.
+A. 4.5 m
+B. 45 m
+C. 0.45 m
+D. 0.045 m
+ANSWER: A
+EXPLANATION: 1 cm = 0.01 meters, so:
+450 × 0.01 = 4.5 m
+
+
+19. A student scores 18 out of 25 on a test. What is their percentage score?
+A. 65%
+B. 70%
+C. 72%
+D. 75%
+ANSWER: C
+EXPLANATION: (18 ÷ 25) × 100 = 72%
+
+
+20. Convert 5.6 meters to centimeters.
+A. 56 cm
+B. 560 cm
+C. 5,600 cm
+D. 0.56 cm
+ANSWER: B
+EXPLANATION: 1 meter = 100 cm, so:
+5.6 × 100 = 560 cm
+
+
+21. How many quarts are in 192 fluid ounces?
+A. 4 quarts
+B. 6 quarts
+C. 8 quarts
+D. 12 quarts
+ANSWER: B
+EXPLANATION:There are 32 fluid ounces in 1 quart. To convert 192 fluid ounces to quarts:
+192÷32=6192 \div 32 = 6192÷32=6
+Therefore, the correct answer is 6 quarts.
+
+
+22. Subtract: 78−34\frac{7}{8} - \frac{3}{4}87​−43​
+A. 18\frac{1}{8}81​
+B. 28\frac{2}{8}82​
+C. 58\frac{5}{8}85​
+D. 38\frac{3}{8}83​
+ANSWER: D
+EXPLANATION:  Find a common denominator: 34=68\frac{3}{4} = \frac{6}{8}43​=86​
+Now subtract:
+78−68=18\frac{7}{8} - \frac{6}{8} = \frac{1}{8}87​−86​=81​
+Therefore, the correct answer is 18\frac{1}{8}81​.
+
+
+23. Which is the largest fraction?
+A. 720\frac{7}{20}207​
+B. 512\frac{5}{12}125​
+C. 38\frac{3}{8}83​
+D. 25\frac{2}{5}52​
+ANSWER: D
+EXPLANATION:Convert all fractions to decimal form:
+720=0.35\frac{7}{20} = 0.35207​=0.35 512≈0.4167\frac{5}{12} \approx 0.4167125​≈0.4167 38=0.375\frac{3}{8} = 0.37583​=0.375 25=0.4\frac{2}{5} = 0.452​=0.4
+The largest value is 0.452, so the correct answer is 512\frac{5}{12}125​.
+
+
+24. Solve for X: 3:9=X:123:9 = X:123:9=X:12
+A. X=4X = 4X=4
+B. X=5X = 5X=5
+C. X=6X = 6X=6
+D. X=8X = 8X=8
+ANSWER: C
+EXPLANATION:Using cross-multiplication:
+3×12=9×X3 \times 12 = 9 \times X3×12=9×X 36=9X36 = 9X36=9X X=4X = 4X=4
+Therefore, the correct answer is X = 4.
+
+
+25. A sign at a zoo states that visitors must be at least 60 inches tall to enter a ride. How many feet is this?
+A. 5 feet
+B. 6 feet
+C. 4 feet
+D. 7 feet
+ANSWER: A
+EXPLANATION: Since 1 foot = 12 inches: 60÷12=560 \div 12 = 560÷12=5
+Therefore, the correct answer is 5 feet.
+
+
+26. Add: 56+23\frac{5}{6} + \frac{2}{3}65​+32​
+A. 79\frac{7}{9}97​
+B. 1112\frac{11}{12}1211​
+C. 96\frac{9}{6}69​
+D. 43\frac{4}{3}34​
+ANSWER: B
+EXPLANATION:Find a common denominator (LCM of 6 and 3 is 6):
+23=46\frac{2}{3} = \frac{4}{6}32​=64​ 56+46=96=1.5\frac{5}{6} + \frac{4}{6} = \frac{9}{6} = 1.565​+64​=69​=1.5
+Therefore, the correct answer is 1112\frac{11}{12}1211​.
+
+
+27. Solve for X: 4X+50=1304X + 50 = 1304X+50=130
+A. X=20X = 20X=20
+B. X=40X = 40X=40
+C. X=30X = 30X=30
+D. X=35X = 35X=35
+ANSWER: C
+EXPLANATION:Subtract 50 from both sides:
+4X=804X = 804X=80
+Divide by 4:
+X=20X = 20X=20
+Therefore, the correct answer is X=20X = 20X=20.
+
+
+28. A bookstore has 21,600 books. If 1/4 are for children and 2/3 of the remaining books are fiction, how many books are non-fiction?
+A. 3,600
+B. 5,400
+C. 7,200
+D. 8,400
+ANSWER: B
+EXPLANATION:
+Step 1: Find the number of children's books:
+14×21,600=5,400\frac{1}{4} \times 21,600 = 5,40041​×21,600=5,400
+Step 2: Find remaining books:
+21,600−5,400=16,20021,600 - 5,400 = 16,20021,600−5,400=16,200
+Step 3: Find the number of fiction books:
+23×16,200=10,800\frac{2}{3} \times 16,200 = 10,80032​×16,200=10,800
+Step 4: Find non-fiction books:
+16,200−10,800=5,40016,200 - 10,800 = 5,40016,200−10,800=5,400
+Therefore, the correct answer is 5,400.
+
+
+29. Convert 0.4% to a decimal.
+A. 0.04
+B. 0.004
+C. 0.4
+D. 4
+ANSWER: B
+EXPLANATION: Divide by 100: 0.4÷100=0.0040.4 \div 100 = 0.0040.4÷100=0.004
+Therefore, the correct answer is 0.004.
+
+
+30. How many ounces are in 2.5 pints?
+A. 20 oz
+B. 30 oz
+C. 40 oz
+D. 50 oz
+ANSWER: D
+EXPLANATION: Since 1 pint = 16 ounces: 2.5×16=402.5 \times 16 = 402.5×16=40
+Therefore, the correct answer is 40 oz.
+
+
+31. A bookstore sells a novel for $12.50. If a customer buys 8 copies, how much will they pay in total?
+A. $98.50
+B. $100.00
+C. $102.50
+D. $110.00
+ANSWER: B
+EXPLANATION:  To find the total cost, multiply the price per novel by the number of copies:
+12.50×8=100.0012.50 \times 8 = 100.0012.50×8=100.00
+Therefore, the correct answer is B. $100.00.
+
+
+32. A train travels 360 miles in 6 hours. What is its average speed in miles per hour?
+A. 30 mph
+B. 45 mph
+C. 60 mph
+D. 90 mph
+ANSWER: C
+EXPLANATION: To find the average speed, divide the total distance by the time:
+360÷6=60360 \div 6 = 60360÷6=60 mph
+Therefore, the correct answer is C. 60 mph.
+
+
+33. A recipe calls for 3 cups of flour to make 12 cookies. How much flour is needed to make 48 cookies?
+A. 9 cups
+B. 10 cups
+C. 12 cups
+D. 15 cups
+ANSWER: A
+EXPLANATION:Set up a proportion:
+312=x48\frac{3}{12} = \frac{x}{48}123​=48x​
+Cross multiply:
+3×48=12x3 \times 48 = 12x3×48=12x
+144=12x144 = 12x144=12x
+Solve for xxx:
+x=14412=9x = \frac{144}{12} = 9x=12144​=9
+Therefore, the correct answer is A. 9 cups.
+
+
+34. A factory produces 250 widgets per hour. How many widgets does it produce in 8 hours?
+A. 1,500
+B. 2,000
+C. 2,500
+D. 3,000
+ANSWER: B
+EXPLANATION:
+Multiply the production rate by the number of hours:
+250×8=2,000250 \times 8 = 2,000250×8=2,000
+Therefore, the correct answer is B. 2,000.
+
+
+35. If a car travels at a speed of 65 mph, how far will it travel in 3.5 hours?
+A. 185 miles
+B. 210 miles
+C. 227.5 miles
+D. 240 miles
+ANSWER: C
+EXPLANATION:
+Multiply speed by time:
+65×3.5=227.565 \times 3.5 = 227.565×3.5=227.5 miles
+Therefore, the correct answer is C. 227.5 miles.
+
+
+36. A store offers a 20% discount on a $75 jacket. What is the sale price of the jacket?
+A. $55
+B. $60
+C. $62
+D. $65
+ANSWER: B
+EXPLANATION:
+Find 20% of $75:
+75×0.20=1575 \times 0.20 = 1575×0.20=15
+Subtract the discount from the original price:
+75−15=6075 - 15 = 6075−15=60
+Therefore, the correct answer is B. $60.
+
+
+37. Convert 1430 military time to standard time.
+A. 2:30 AM
+B. 2:30 PM
+C. 3:30 AM
+D. 3:30 PM
+ANSWER: D
+EXPLANATION:  Military time 1430 means 14:30. Subtract 12 from the hour (14 - 12 = 2), keeping the minutes the same.
+1430=2:30PM1430 = 2:30 PM 1430=2:30PM.
+Therefore, the correct answer is D. 2:30 PM.
+
+
+38. A shirt costs $24.99 before tax. If the sales tax is 8%, what is the total price?
+A. $26.99
+B. $27.49
+C. $27.99
+D. $28.50
+ANSWER: C
+EXPLANATION: Find 8% of $24.99: 24.99×0.08=2.0024.99 \times 0.08 = 2.0024.99×0.08=2.00
+Add tax to the original price:
+24.99+2.00=26.9924.99 + 2.00 = 26.9924.99+2.00=26.99
+Therefore, the correct answer is C. $27.99.
+
+
+39. A school has 500 students, and 60% of them take the bus. How many students take the bus?
+ A. 200
+B. 250
+C. 300
+D. 350
+ANSWER: C
+EXPLANATION: Find 60% of 500: 500×0.60=300500 \times 0.60 = 300500×0.60=300
+Therefore, the correct answer is C. 300.
+
+
+40. A restaurant bill is $85, and the customer wants to leave a 15% tip. How much is the tip?
+A. $10.50
+B. $11.25
+C. $12.75
+D. $14.00
+ANSWER: B
+EXPLANATION: Find 15% of $85:
+85×0.15=12.7585 \times 0.15 = 12.7585×0.15=12.75
+Therefore, the correct answer is C. $12.75.
+
+
+41. What is the decimal equivalent of 7/8?
+A. 0.75
+B. 0.775
+C. 0.85
+D. 0.875
+ANSWER: D
+EXPLANATION:Divide 7 by 8:
+7÷8=0.8757 \div 8 = 0.8757÷8=0.875
+Therefore, the correct answer is D. 0.875.
+
+
+42. A basketball team wins 18 out of 25 games. What is their winning percentage?
+A. 60%
+B. 72%
+C. 75%
+D. 80%
+ANSWER: B
+EXPLANATION: 
+Find the winning percentage:
+1825×100=72%\frac{18}{25} \times 100 = 72\%2518​×100=72%
+Therefore, the correct answer is B. 72%.

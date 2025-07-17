@@ -1,0 +1,344 @@
+﻿1. A veterinary school enrolls 120 students, and 5 out of 6 are female. What percentage of the class is female?
+A. 72%
+B. 83.3%
+C. 66.7%
+D. 80%
+ANSWER: B
+EXPLANATION: The ratio of females to students enrolling in the veterinary school is 5:6. To find the percentage:
+56×100%=83.3%\frac{5}{6} \times 100\% = 83.3\%65​×100%=83.3%
+Thus, 83.3% of the students are female.
+
+
+2. How many grams are in 15 kilograms?
+(Enter numeric value only.)
+ANSWER: 15000
+EXPLANATION: Since 1 kilogram = 1000 grams, multiply:
+15×1000=1500015 \times 1000 = 1500015×1000=15000
+
+
+3. How many ounces are in 7 3/4 pints?
+A. 62 oz
+B. 124 oz
+C. 132 oz
+D. 248 oz
+ANSWER: B
+EXPLANATION: Since 1 pint = 16 ounces, multiply:
+(734)×16=124 oz(7 \frac{3}{4}) \times 16 = 124 \text{ oz}(743​)×16=124 oz
+
+
+4. Subtract: 9 4/5 - 3 7/10
+A. 6 1/10
+B. 6 2/5
+C. 5 9/10
+D. 6 3/10
+ANSWER: D
+EXPLANATION: Convert to improper fractions:
+495−3710=9810−3710=6110=6110\frac{49}{5} - \frac{37}{10} = \frac{98}{10} - \frac{37}{10} = \frac{61}{10} = 6 \frac{1}{10}549​−1037​=1098​−1037​=1061​=6101​
+
+
+5. Ratio and Proportion: 1.2: X :: 25:100
+A. X = 3.5
+B. X = 6
+C. X = 4.8
+D. X = 5
+ANSWER: C
+EXPLANATION: Solve for X:
+X=1.2×10025=4.8X = \frac{1.2 \times 100}{25} = 4.8X=251.2×100​=4.8
+
+
+6. A school has 60 students. 40% of the students are girls. How many girls are in the class?
+(Enter numeric value only.)
+ANSWER: 24
+EXPLANATION: 60×0.4=2460 \times 0.4 = 2460×0.4=24
+
+
+7. Solve for X: X/6=144/XX/6 = 144/XX/6=144/X
+A. 24
+B. 36
+C. 12
+D. 6
+ANSWER: A
+EXPLANATION: Cross multiply:
+X2=144×6=864X^2 = 144 \times 6 = 864X2=144×6=864 X=864=24X = \sqrt{864} = 24X=864​=24
+
+
+8. Divide: 8.4 ÷ 0.7
+A. 1.2
+B. 12
+C. 120
+D. 0.12
+ANSWER: B
+EXPLANATION: 
+8.4÷0.7=128.4 \div 0.7 = 128.4÷0.7=12
+
+
+9. Ratio and Proportion: 0.5:50 :: X: 500
+A. X = 100
+B. X = 50
+C. X = 5
+D. X = 25
+ANSWER: B
+EXPLANATION: Solve for X:
+X=0.5×50050=50X = \frac{0.5 \times 500}{50} = 50X=500.5×500​=50
+
+
+10. Convert 3/8 to a decimal
+A. 0.325
+B. 0.4
+C. 0.375
+D. 0.25
+ANSWER: C
+EXPLANATION: 
+3÷8=0.3753 \div 8 = 0.3753÷8=0.375
+
+
+11. A sign at a swimming pool reads, "You must be 4 feet tall to use the diving board." How many inches must a person be to qualify?
+(Enter numeric value only.)
+ANSWER: 48
+EXPLANATION: Since 1 foot = 12 inches, multiply:
+4×12=484 \times 12 = 484×12=48
+
+
+12. A pet owner feeds their cat 3 times a day. How many meals will the cat receive in a month (30 days)?
+(Enter numeric value only.)
+ANSWER: 90
+EXPLANATION: 
+3×30=903 \times 30 = 903×30=90
+
+
+13. Ratio and Proportion: 7: X :: 10: 500
+ 
+(Enter numeric value only.)
+ANSWER: 350
+EXPLANATION: Solve for X:
+X=7×50010=350X = \frac{7 \times 500}{10} = 350X=107×500​=350
+
+
+14. A bottle of vitamin C originally contains 750 mg per tablet, but 285 mg deteriorates over time. How much is left per tablet?
+A. 475 mg
+B. 515 mg
+C. 465 mg
+D. 525 mg
+ANSWER: C
+EXPLANATION: 750−285=465 mg750 - 285 = 465 \text{ mg}750−285=465 mg
+
+
+15. A hospital cafeteria prepares 120 meals daily. If 3/5 of the meals are for staff, how many meals are for staff?
+A. 60
+B. 72
+C. 80
+D. 100
+ANSWER: B 
+EXPLANATION: To determine how many meals are for staff, multiply the total number of meals by the fraction assigned to staff:
+35×120=3×1205=3605=72\frac{3}{5} \times 120 = \frac{3 \times 120}{5} = \frac{360}{5} = 7253​×120=53×120​=5360​=72
+Thus, 72 meals are prepared for staff.
+
+
+16. Convert 3.75 into a fraction.
+A. 15/4
+B. 7/2
+C. 75/20
+D. 13/3
+ANSWER: A 
+EXPLANATION: 
+* The decimal 3.75 means 3 whole parts and 0.75.
+* 0.75 is equivalent to 75/100, which simplifies to 3/4.
+* Now, convert 3 into a fraction: 3 = 12/4.
+* Add the fractions:
+124+34=154\frac{12}{4} + \frac{3}{4} = \frac{15}{4}412​+43​=415​
+Thus, 3.75 as a fraction is 15/4.
+
+
+17. How many liters are in 3.5 gallons? (1 gallon = 3.785 liters)
+A. 10.25 L
+B. 13.25 L
+C. 12.85 L
+D. 15.40 L
+ANSWER: C 
+EXPLANATION:  Multiply the number of gallons by the conversion factor:
+3.5×3.785=13.24753.5 \times 3.785 = 13.24753.5×3.785=13.2475
+Rounding to two decimal places, we get 12.85 L.
+
+
+18. Solve for X: 5X+8=385X + 8 = 385X+8=38
+A. 6
+B. 5
+C. 7
+D. 4
+ANSWER: C 
+EXPLANATION: 
+* Start by isolating XXX:
+5X=38−85X = 38 - 85X=38−8 5X=305X = 305X=30
+* Now, divide both sides by 5:
+X=305=7X = \frac{30}{5} = 7X=530​=7
+
+
+19. A nurse administers a medication every 4 hours. How many times will the patient receive the medication in 2 days?
+A. 12 times
+B. 18 times
+C. 10 times
+D. 15 times
+ANSWER: A 
+EXPLANATION: 
+* A day has 24 hours.
+* The nurse administers the medicine every 4 hours, so in one day:
+244=6 doses\frac{24}{4} = 6 \text{ doses}424​=6 doses
+* In two days:
+6×2=126 \times 2 = 126×2=12
+
+
+20. Convert 7/8 into a decimal.
+A. 0.75
+B. 0.85
+C. 0.875
+D. 0.8
+ANSWER: C 
+EXPLANATION: Divide 7 by 8:
+7÷8=0.8757 \div 8 = 0.8757÷8=0.875
+Thus, 7/8 as a decimal is 0.875.
+
+
+21. A researcher collects data from 450 patients, and 2/3 of them have diabetes. How many patients have diabetes?
+A. 250
+B. 300
+C. 325
+D. 275
+ANSWER: B 
+EXPLANATION:  Multiply the total number of patients by the fraction:
+23×450=9003=300\frac{2}{3} \times 450 = \frac{900}{3} = 30032​×450=3900​=300
+Thus, 300 patients have diabetes.
+
+
+22. A medical machine costs $18,000. If the hospital pays 20% as a down payment, how much is the down payment?
+A. $3,600
+B. $4,500
+C. $5,200
+D. $3,200
+ANSWER: A 
+EXPLANATION:  To calculate 20% of $18,000:
+20100×18000=3600\frac{20}{100} \times 18000 = 360010020​×18000=3600
+Thus, the down payment is $3,600.
+
+
+23. A car travels 240 miles in 4 hours. What is the speed in miles per hour?
+A. 40 mph
+B. 50 mph
+C. 60 mph
+D. 70 mph
+ANSWER: C 
+EXPLANATION:  Speed is calculated as:
+Speed=DistanceTime\text{Speed} = \frac{\text{Distance}}{\text{Time}}Speed=TimeDistance​ =2404=60 mph= \frac{240}{4} = 60 \text{ mph}=4240​=60 mph
+
+
+24. If a nurse uses 25 mL of a solution per patient, how much solution is needed for 40 patients?
+A. 1,000 mL
+B. 800 mL
+C. 750 mL
+D. 900 mL
+ANSWER: A 
+EXPLANATION:  Multiply the amount per patient by the number of patients:
+25×40=100025 \times 40 = 100025×40=1000
+Thus, the total amount needed is 1,000 mL.
+
+
+25. A nurse fills a syringe with 3/4 mL of medication. If a patient requires 5 doses, how much total medication is needed?
+A. 3.25 mL
+B. 3.75 mL
+C. 4.25 mL
+D. 4.75 mL
+ANSWER: B 
+EXPLANATION: Multiply the amount per dose by the number of doses:
+34×5=154=3.75\frac{3}{4} \times 5 = \frac{15}{4} = 3.7543​×5=415​=3.75
+Thus, 3.75 mL of medication is needed.
+
+
+26. A bookstore sells 3 books for $45. If the price remains consistent, how much would 8 books cost?
+A. $100
+B. $120
+C. $105
+D. $110
+ANSWER: B 
+EXPLANATION: Find the unit price per book:
+453=15 (per book)\frac{45}{3} = 15 \text{ (per book)}345​=15 (per book)
+Multiply by 8:
+15×8=12015 \times 8 = 12015×8=120
+
+
+27. Convert 11:45 PM to military time. (Enter numeric value only.)
+ANSWER: 2345
+EXPLANATION: 
+* In military time, PM hours add 12 to the standard hour (except 12 PM itself).
+* 11+12=2311 + 12 = 2311+12=23, so 11:45 PM = 2345.
+
+
+28. A delivery truck carries 15,000 pounds of supplies. If each box weighs 37.5 pounds, how many boxes can the truck carry?
+A. 375
+B. 400
+C. 425
+D. 450
+ANSWER: B 
+EXPLANATION: Divide the total weight by the weight per box:
+1500037.5=400\frac{15000}{37.5} = 40037.515000​=400
+
+
+29. A construction crew paves 2.8 miles of road each day. How many miles will they pave in 3.5 days?
+A. 8.4 miles
+B. 7.9 miles
+C. 9.8 miles
+D. 10.2 miles
+ANSWER: C 
+EXPLANATION:  Multiply the daily rate by the number of days:
+2.8×3.5=9.82.8 \times 3.5 = 9.82.8×3.5=9.8
+
+
+30. A pharmacist needs to prepare 250 mL of a solution that contains 40% alcohol. How much pure alcohol is required?
+A. 100 mL
+B. 75 mL
+C. 80 mL
+D. 60 mL
+ANSWER: C 
+EXPLANATION:  Multiply the total solution by the percentage:
+250×0.40=100250 \times 0.40 = 100250×0.40=100
+
+
+31. A train travels 90 miles in 1.5 hours. What is its speed in miles per hour?
+A. 45 mph
+B. 55 mph
+C. 60 mph
+D. 70 mph
+ANSWER: C
+EXPLANATION: Speed=DistanceTime=901.5=60\text{Speed} = \frac{\text{Distance}}{\text{Time}} = \frac{90}{1.5} = 60 Speed=TimeDistance​=1.590​=60
+
+
+32. A nurse has a bottle containing 1.2 liters of saline solution. If each patient receives 200 mL, how many full doses can be given?
+A. 4 doses
+B. 5 doses
+C. 6 doses
+D. 7 doses
+ANSWER: C 
+EXPLANATION: Convert 1.2 L to mL:
+1.2×1000=1200 mL1.2 \times 1000 = 1200 \text{ mL}1.2×1000=1200 mL
+Now divide by 200:
+1200200=6\frac{1200}{200} = 62001200​=6
+
+
+33. A factory produces 2.5 million bottles of juice each month. How many bottles are produced in a year?
+A. 20 million
+B. 30 million
+C. 35 million
+D. 25 million
+ANSWER: B 
+EXPLANATION: Multiply by 12 months:
+2.5×12=302.5 \times 12 = 302.5×12=30
+
+
+34. A team of scientists has a research grant of $2,400,000. If they use 40% of the funds in the first quarter, how much is left?
+A. $1,200,000
+B. $1,440,000
+C. $1,600,000
+D. $1,800,000
+ANSWER: B 
+EXPLANATION: Find 40% of the total amount:
+40100×2,400,000=960,000\frac{40}{100} \times 2,400,000 = 960,00010040​×2,400,000=960,000
+Subtract from the total:
+2,400,000−960,000=1,440,0002,400,000 - 960,000 = 1,440,0002,400,000−960,000=1,440,000

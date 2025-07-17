@@ -58,7 +58,13 @@ const topicIcons: { [key: string]: string } = {
   "hesi-a2-biology-practice-1": "/biology-icon.svg",
   "hesi-a2-biology-practice-2": "/biology-icon.svg",
   "hesi-a2-biology-practice-3": "/biology-icon.svg",
-  "hesi-a2-biology-practice-4": "/biology-icon.svg"
+  "hesi-a2-biology-practice-4": "/biology-icon.svg",
+  // HESI A2 Mathematics icons
+  "hesi-a2-mathematics-practice-1": "/math-icon.svg",
+  "hesi-a2-mathematics-practice-2": "/math-icon.svg",
+  "hesi-a2-mathematics-practice-3": "/math-icon.svg",
+  "hesi-a2-mathematics-practice-4": "/math-icon.svg",
+  "hesi-a2-mathematics-practice-5": "/math-icon.svg"
 };
 
 const practiceTopics: PracticeTopic[] = [
@@ -352,37 +358,83 @@ const practiceTopics: PracticeTopic[] = [
   {
     id: "hesi-a2-biology-practice-1",
     title: "HESI A2 Biology Practice 1",
-    description: "Cell Biology, Genetics, Cardiovascular, and Endocrine Systems",
-    questionCount: 20,
-    estimatedTime: "40 min",
+    description: "Inner ear, vision, bone growth, hormones, muscles, blood components, skin layers, respiratory regulation, organ systems",
+    questionCount: 32,
+    estimatedTime: "64 min",
     difficulty: "Medium",
     available: true
   },
   {
     id: "hesi-a2-biology-practice-2",
     title: "HESI A2 Biology Practice 2",
-    description: "Plant Biology, Cell Division, Respiratory, and Digestive Systems",
-    questionCount: 20,
-    estimatedTime: "40 min",
+    description: "Circulatory system, liver function, digestion, hormone regulation, respiratory system, neurons, energy carriers",
+    questionCount: 25,
+    estimatedTime: "50 min",
     difficulty: "Medium",
     available: true
   },
   {
     id: "hesi-a2-biology-practice-3",
     title: "HESI A2 Biology Practice 3",
-    description: "Immune System, Muscular, Nervous, and Evolution",
-    questionCount: 20,
-    estimatedTime: "40 min",
-    difficulty: "Medium",
+    description: "Cell types, taxonomy, biomolecules, homeostasis, genetics, transport mechanisms, cellular processes, immune system",
+    questionCount: 51,
+    estimatedTime: "102 min",
+    difficulty: "Hard",
     available: true
   },
   {
     id: "hesi-a2-biology-practice-4",
     title: "HESI A2 Biology Practice 4",
-    description: "Biochemistry, Sensory Systems, Lymphatic, and Reproductive Systems",
-    questionCount: 20,
-    estimatedTime: "40 min",
+    description: "Nuclear structure, cell membrane functions, cellular transport, mitosis, organelles, biological processes, ATP production",
+    questionCount: 28,
+    estimatedTime: "56 min",
     difficulty: "Medium",
+    available: true
+  },
+  // HESI A2 Mathematics Practice Tests
+  {
+    id: "hesi-a2-mathematics-practice-1",
+    title: "HESI A2 Mathematics Practice 1",
+    description: "Percentages, ratios, proportions, basic algebra, conversions, and word problems",
+    questionCount: 28,
+    estimatedTime: "56 min",
+    difficulty: "Medium",
+    available: true
+  },
+  {
+    id: "hesi-a2-mathematics-practice-2",
+    title: "HESI A2 Mathematics Practice 2",
+    description: "Fractions, decimals, percentages, units of measurement, and practical applications",
+    questionCount: 8,
+    estimatedTime: "16 min",
+    difficulty: "Easy",
+    available: true
+  },
+  {
+    id: "hesi-a2-mathematics-practice-3",
+    title: "HESI A2 Mathematics Practice 3",
+    description: "Ratios, proportions, fractions, division, conversions, and algebraic expressions",
+    questionCount: 30,
+    estimatedTime: "60 min",
+    difficulty: "Medium",
+    available: true
+  },
+  {
+    id: "hesi-a2-mathematics-practice-4",
+    title: "HESI A2 Mathematics Practice 4",
+    description: "Comprehensive review: ratios, decimals, percentages, conversions, geometry, and problem solving",
+    questionCount: 59,
+    estimatedTime: "118 min",
+    difficulty: "Hard",
+    available: true
+  },
+  {
+    id: "hesi-a2-mathematics-practice-5",
+    title: "HESI A2 Mathematics Practice 5",
+    description: "Advanced mathematics: fractions, percentages, conversions, geometry, time calculations, and complex word problems",
+    questionCount: 42,
+    estimatedTime: "84 min",
+    difficulty: "Hard",
     available: true
   }
 ];
@@ -710,6 +762,69 @@ export default function PracticeTopics() {
                   {topic.available ? (
                     <Link href={`/practice/${topic.id}`} className="block">
                       <Button className="w-full bg-orange-600 hover:bg-orange-700 text-white">
+                        <BookOpen className="mr-2 h-4 w-4" />
+                        Start Practice
+                      </Button>
+                    </Link>
+                  ) : (
+                    <Button disabled className="w-full">
+                      Coming Soon
+                    </Button>
+                  )}
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+
+        {/* HESI A2 Mathematics Section */}
+        <div className="mb-12">
+          <h2 className="text-2xl font-bold text-white mb-6 flex items-center">
+            <BookOpen className="mr-3 h-6 w-6 text-cyan-400" />
+            HESI A2 Mathematics Practice Tests
+          </h2>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {practiceTopics.filter(topic => topic.id.includes('hesi-a2-mathematics')).map((topic) => (
+              <Card key={topic.id} className="bg-slate-800 border-slate-700 hover:border-cyan-500 transition-colors">
+                <CardHeader>
+                  <div className="flex items-center justify-between mb-2">
+                    <Badge className={`${getDifficultyColor(topic.difficulty)} text-white`}>
+                      {topic.difficulty}
+                    </Badge>
+                    <Badge variant="outline" className="text-cyan-400 border-cyan-400">
+                      {topic.questionCount} questions
+                    </Badge>
+                  </div>
+                  <div className="flex items-center gap-3 mt-4">
+                    <img 
+                      src={topicIcons[topic.id] || "/images/math-icon.svg"} 
+                      alt={topic.title} 
+                      className="h-12 w-12"
+                    />
+                    <CardTitle className="text-xl text-white">
+                      {topic.title}
+                    </CardTitle>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-gray-400 mb-4 text-sm">
+                    {topic.description}
+                  </p>
+                  
+                  <div className="flex items-center gap-4 mb-4 text-sm text-gray-500">
+                    <div className="flex items-center gap-1">
+                      <Clock className="h-4 w-4" />
+                      {topic.estimatedTime}
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <Target className="h-4 w-4" />
+                      Practice Test
+                    </div>
+                  </div>
+
+                  {topic.available ? (
+                    <Link href={`/practice/${topic.id}`} className="block">
+                      <Button className="w-full bg-cyan-600 hover:bg-cyan-700 text-white">
                         <BookOpen className="mr-2 h-4 w-4" />
                         Start Practice
                       </Button>

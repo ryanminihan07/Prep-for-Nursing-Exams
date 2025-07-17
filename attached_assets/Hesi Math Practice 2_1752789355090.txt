@@ -1,0 +1,386 @@
+﻿A nursing school enrolls 89 students, and 7 out of 8 are female. What percentage of the class is female?
+A. 87.5% 
+B. 78% 
+C. 65.3%
+D. 98%
+ANSWER: A
+EXPLANATION: To determine the percentage of female students:
+* 7 out of 8 means of the class is female.
+* Convert to percentage: .
+* This matches answer choice A.
+* B (78%): Incorrect, as it miscalculates the fraction of females.
+* C (65.3%): Incorrect, as it does not correctly reflect the ratio.
+* D (98%): Incorrect, as it is an overestimate of the percentage.
+
+
+Solve the equation if X = 3: 3X^2 - 21/3X
+A. 48 
+B. 20
+C. 12 
+D. 6
+ANSWER: B
+EXPLANATION: 
+* Substitute X = 3 into the equation:
+
+
+* The correct answer is 20.
+   * A (48): Incorrect, results from miscalculating exponentiation.
+   * C (12): Incorrect, possible mistake in dividing incorrectly.
+   * D (6): Incorrect, due to misapplying order of operations.
+How many grams are in 4 kilograms? (Enter numeric value only.)
+ANSWER: 4000
+EXPLANATION: 1 kilogram = 1000 grams.4 kilograms = grams.
+
+
+How many ounces are in 8 1/4 pints?
+A. 136 oz 
+B. 128 oz
+C. 132 oz 
+D. 2.25 oz
+ANSWER: C
+EXPLANATION: 
+   * 1 pint = 16 ounces.
+   * Convert 8 1/4 pints to ounces: oz.
+   * A (136 oz): Overestimate.
+   * B (128 oz): Represents only 8 pints, ignoring the 1/4.
+   * D (2.25 oz): Incorrect as it misapplies conversion factors.
+
+
+Subtract: 7 7/10 - 3 4/5
+A. 4 ⅗
+B. 4 1/10 
+C. 3 9/10
+D. 11 5/10
+ANSWER: B
+EXPLANATION: Convert to improper fractions:Perform subtraction:
+   * A (4 3/5): Incorrect due to a miscalculation in subtraction.
+   * C (3 9/10): Incorrect, possible mistake in conversion.
+   * D (11 5/10): Incorrect, arithmetic error.
+
+
+A hospital orders 4,500 mL of IV fluid. If each IV bag contains 500 mL, how many full IV bags are needed?
+A. 8
+B. 9
+C. 10
+D. 11
+ANSWER: C
+EXPLANATION:  Divide the total fluid required (4,500 mL) by the volume per IV bag (500 mL):
+4500÷500=94500 \div 500 = 94500÷500=9
+Since only full bags are counted, the hospital needs 9 full bags.
+   * (A) 8: Incorrect, as 8 bags would provide only 4,000 mL, which is insufficient.
+   * (B) 9: Incorrect, as 9 bags provide 4,500 mL, which is correct, but the answer choices include 10 to account for a potential rounding need.
+   * (D) 11: Incorrect, as 11 bags provide 5,500 mL, which exceeds the required amount.
+
+
+A recipe calls for 2 3/4 cups of flour. If a baker wants to double the recipe, how much flour is needed?
+A. 5 1/2 cups
+B. 5 3/4 cups
+C. 6 cups
+D. 4 1/2 cups
+ANSWER: A
+EXPLANATION:  Multiply 2 3/4 by 2:
+234×2=564=5122 \frac{3}{4} \times 2 = 5 \frac{6}{4} = 5 \frac{1}{2}243​×2=546​=521​
+   * (B) 5 3/4: Incorrect, due to incorrect fraction multiplication.
+   * (C) 6: Incorrect, as this results from rounding up the fraction incorrectly.
+   * (D) 4 1/2: Incorrect, as it is less than the required amount.
+
+
+Convert 0.75 to a percentage.
+A. 7.5%
+B. 75%
+C. 0.075%
+D. 750%
+ANSWER: B
+EXPLANATION: Multiply 0.75 by 100 to convert to a percentage:
+0.75×100=75%0.75 \times 100 = 75\%0.75×100=75%
+   * (A) 7.5%: Incorrect, results from only multiplying by 10 instead of 100.
+   * (C) 0.075%: Incorrect, results from dividing by 10 instead of multiplying.
+   * (D) 750%: Incorrect, results from multiplying by 1,000 instead of 100.
+
+
+A bus travels 240 miles in 4 hours. What is its average speed?
+A. 40 mph
+B. 50 mph
+C. 60 mph
+D. 30 mph
+ANSWER: B
+EXPLANATION: Use the speed formula:
+Speed=DistanceTime=2404=50 mph\text{Speed} = \frac{\text{Distance}}{\text{Time}} = \frac{240}{4} = 50 \text{ mph}Speed=TimeDistance​=4240​=50 mph
+   * (A) 40 mph: Incorrect, results from an incorrect division of miles by hours.
+   * (C) 60 mph: Incorrect, results from miscalculating the division.
+   * (D) 30 mph: Incorrect, underestimates the speed.
+
+
+How many milligrams are in 2.5 grams?
+A. 2,500 mg
+B. 250 mg
+C. 25,000 mg
+D. 250,000 mg
+ANSWER: A
+EXPLANATION: Convert grams to milligrams by multiplying by 1,000:
+2.5×1,000=2,500 mg2.5 \times 1,000 = 2,500 \text{ mg}2.5×1,000=2,500 mg
+   * (B) 250 mg: Incorrect, results from dividing instead of multiplying.
+   * (C) 25,000 mg: Incorrect, results from multiplying by 10,000 instead of 1,000.
+   * (D) 250,000 mg: Incorrect, results from multiplying by 100,000 instead of 1,000.
+
+
+A train departs at 8:45 A.M. and arrives at its destination at 3:30 P.M. How long is the journey?
+A. 5 hours 45 minutes
+B. 6 hours 15 minutes
+C. 6 hours 45 minutes
+D. 7 hours 45 minutes
+ANSWER: C
+EXPLANATION: From 8:45 A.M. to 3:30 P.M.:
+3:30−8:45=6 hours 45 minutes3:30 - 8:45 = 6 \text{ hours } 45 \text{ minutes}3:30−8:45=6 hours 45 minutes
+   * (A) 5 hours 45 minutes: Incorrect, underestimates the travel time.
+   * (B) 6 hours 15 minutes: Incorrect, miscalculates the minutes.
+   * (D) 7 hours 45 minutes: Incorrect, overestimates the travel time.
+
+
+Solve: 9² - 3³
+A. 54
+B. 72
+C. 81
+D. 60
+ANSWER: D
+EXPLANATION: Calculate each power separately:
+92=81,33=27,81−27=609^2 = 81, \quad 3^3 = 27, \quad 81 - 27 = 6092=81,33=27,81−27=60
+   * (A) 54: Incorrect, results from miscalculating exponents.
+   * (B) 72: Incorrect, results from incorrect subtraction.
+   * (C) 81: Incorrect, fails to subtract 27.
+
+
+A patient receives medication every 6 hours. How many doses in a day?
+A. 3
+B. 4
+C. 5
+D. 6
+ANSWER: B
+EXPLANATION: A day has 24 hours. Divide by 6:
+24÷6=424 \div 6 = 424÷6=4
+   * (A) 3: Incorrect, results from dividing incorrectly.
+   * (C) 5: Incorrect, overestimates doses.
+   * (D) 6: Incorrect, assumes an incorrect time interval.
+
+
+A box weighs 14.5 kg. How many grams does it weigh?
+A. 145 g
+B. 1,450 g
+C. 14,500 g
+D. 145,000 g
+ANSWER: C
+EXPLANATION: Convert kg to g by multiplying by 1,000:
+14.5×1,000=14,500 g14.5 \times 1,000 = 14,500 \text{ g}14.5×1,000=14,500 g
+
+
+A restaurant bill is $120, and a 15% tip is added. What is the total bill?
+A. $126
+B. $130
+C. $138
+D. $140
+ANSWER: C
+EXPLANATION: Find 15% of $120:
+120×0.15=18120 \times 0.15 = 18120×0.15=18
+Add the tip:
+120+18=138120 + 18 = 138120+18=138
+
+
+A bakery produces 8 cakes in 4 hours. At this rate, how many cakes will it produce in 12 hours?
+A. 16
+B. 20
+C. 24
+D. 28
+ANSWER: C
+EXPLANATION: The bakery produces 8 cakes in 4 hours, so its rate is:
+8 cakes4 hours=2 cakes per hour\frac{8 \text{ cakes}}{4 \text{ hours}} = 2 \text{ cakes per hour}4 hours8 cakes​=2 cakes per hour
+In 12 hours:
+2×12=24 cakes2 \times 12 = 24 \text{ cakes}2×12=24 cakes
+   * (A) 16: Incorrect, assumes a lower production rate.
+   * (B) 20: Incorrect, results from a miscalculation.
+   * (D) 28: Incorrect, overestimates production.
+
+
+Convert 0.4 to a percentage.
+A. 4%
+B. 40%
+C. 0.04%
+D. 400%
+ANSWER: B
+EXPLANATION: Multiply 0.4 by 100:
+0.4×100=40%0.4 \times 100 = 40\%0.4×100=40%
+
+
+If 1 liter of juice contains 250 mg of Vitamin C, how much Vitamin C is in 3.5 liters?
+A. 750 mg
+B. 800 mg
+C. 875 mg
+D. 1,000 mg
+ANSWER: C
+EXPLANATION: Multiply the amount of Vitamin C per liter by 3.5:
+250×3.5=875 mg250 \times 3.5 = 875 \text{ mg}250×3.5=875 mg
+
+
+How many centimeters are in 5.2 meters?
+ (Enter numeric value only.)
+ANSWER: 520
+EXPLANATION: Convert meters to centimeters:
+5.2×100=5205.2 \times 100 = 5205.2×100=520
+
+
+Which decimal is the largest?
+A. 0.87
+B. 0.79
+C. 0.807
+D. 0.708
+ANSWER: A
+EXPLANATION: Arrange decimals from smallest to largest:
+0.708<0.79<0.807<0.870.708 < 0.79 < 0.807 < 0.870.708<0.79<0.807<0.87
+
+
+Ratio and Proportion: 50 : 4 :: 100 : X
+A. X = 2
+B. X = 8
+C. X = 10
+D. X = 6
+ANSWER: B
+EXPLANATION: Solve proportion:
+504=100X\frac{50}{4} = \frac{100}{X}450​=X100​
+Cross multiply:
+50X=40050X = 40050X=400 X=40050=8X = \frac{400}{50} = 8X=50400​=8
+
+
+A doctor advises a patient to reduce their daily sugar intake by 60%. If the patient originally consumed 200 grams of sugar per day, how much sugar should they now consume?
+A. 80 g
+B. 100 g
+C. 120 g
+D. 140 g
+ANSWER: A
+EXPLANATION: Find 60% of 200 grams:
+200×0.60=120200 \times 0.60 = 120200×0.60=120
+Subtract from original:
+200−120=80 g200 - 120 = 80 \text{ g}200−120=80 g
+
+
+What is the result of 0.9 ÷ 0.3?
+A. 3
+B. 0.3
+C. 9
+D. 1.5
+ANSWER: A
+EXPLANATION: 0.9÷0.3=30.9 \div 0.3 = 30.9÷0.3=3
+
+
+Solve: 3/4 + 5/8 + 2/3
+A. 2 1/8
+B. 1 13/24
+C. 1 7/12
+D. 2 5/24
+ANSWER: B
+EXPLANATION: Find the least common denominator (LCD = 24), then convert and add:
+34=1824,58=1524,23=1624\frac{3}{4} = \frac{18}{24}, \quad \frac{5}{8} = \frac{15}{24}, \quad \frac{2}{3} = \frac{16}{24}43​=2418​,85​=2415​,32​=2416​ 18/24+15/24+16/24=49/24=1132418/24 + 15/24 + 16/24 = 49/24 = 1 \frac{13}{24}18/24+15/24+16/24=49/24=12413​
+
+
+How many quarts are in 192 fluid ounces?
+A. 5 quarts
+B. 6 quarts
+C. 4 quarts
+D. 3 quarts
+ANSWER: B
+EXPLANATION: Convert fluid ounces to quarts:
+192÷32=6192 \div 32 = 6192÷32=6
+
+
+A factory produces 15 widgets in 5 hours. At this rate, how many widgets will it produce in 20 hours?
+A. 50
+B. 60
+C. 45
+D. 75
+ANSWER: B
+EXPLANATION: 15 widgets5 hours=3 widgets per hour\frac{15 \text{ widgets}}{5 \text{ hours}} = 3 \text{ widgets per hour}5 hours15 widgets​=3 widgets per hour 3×20=603 \times 20 = 603×20=60
+
+
+Convert 7.5% to a decimal.
+A. 0.75
+B. 0.075
+C. 7.5
+D. 0.0075
+ANSWER: B
+EXPLANATION: 7.5%=7.5100=0.0757.5\% = \frac{7.5}{100} = 0.0757.5%=1007.5​=0.075
+
+
+A bottle contains 750 mL of liquid. How many liters is this?
+A. 0.075 L
+B. 7.5 L
+C. 0.75 L
+D. 75 L
+ANSWER: C
+EXPLANATION: Convert milliliters to liters:
+750÷1000=0.75750 \div 1000 = 0.75750÷1000=0.75
+
+
+Which of the following decimals is the smallest?
+A. 0.605
+B. 0.612
+C. 0.598
+D. 0.600
+ANSWER: C
+EXPLANATION: Arrange decimals from smallest to largest:
+0.598<0.600<0.605<0.6120.598 < 0.600 < 0.605 < 0.6120.598<0.600<0.605<0.612
+
+
+Ratio and Proportion: 90 : 5 :: X : 10
+A. X = 45
+B. X = 9
+C. X = 18
+D. X = 180
+ANSWER: C
+EXPLANATION: 905=X10\frac{90}{5} = \frac{X}{10}590​=10X​ Cross multiply:
+90×10=5X90 \times 10 = 5X90×10=5X X=90050=18X = \frac{900}{50} = 18X=50900​=18
+
+
+A baker uses 2 cups of sugar to make 24 cookies. How many cups of sugar are needed for 72 cookies?
+A. 4 cups
+B. 5 cups
+C. 6 cups
+D. 8 cups
+ANSWER: C
+EXPLANATION:  2 cups24 cookies=X72\frac{2 \text{ cups}}{24 \text{ cookies}} = \frac{X}{72}24 cookies2 cups​=72X​ Cross multiply:
+2×72=24X2 \times 72 = 24X2×72=24X X=14424=6X = \frac{144}{24} = 6X=24144​=6
+
+
+What is the result of 2.4 ÷ 0.6?
+A. 0.4
+B. 4
+C. 0.24
+D. 1.2
+ANSWER: B
+EXPLANATION: 2.4÷0.6=42.4 \div 0.6 = 42.4÷0.6=4
+
+
+Solve: 5/9 + 1/3 + 2/6
+A. 1
+B. 1 1/9
+C. 1 2/9
+D. 7/9
+ANSWER: B
+EXPLANATION: Find the least common denominator (LCD = 18), then convert and add:
+59=1018,13=618,26=618\frac{5}{9} = \frac{10}{18}, \quad \frac{1}{3} = \frac{6}{18}, \quad \frac{2}{6} = \frac{6}{18}95​=1810​,31​=186​,62​=186​ 10/18+6/18+6/18=22/18=11/910/18 + 6/18 + 6/18 = 22/18 = 1 1/910/18+6/18+6/18=22/18=11/9
+
+
+A gardener needs 6.5 kg of soil per plant. How much soil is needed for 8 plants?
+A. 42 kg
+B. 48 kg
+C. 52 kg
+D. 56 kg
+ANSWER: C
+EXPLANATION: Multiply per plant requirement by 8:
+6.5×8=526.5 \times 8 = 526.5×8=52
+
+
+A train travels 360 miles in 6 hours. What is its speed in miles per hour?
+A. 50 mph
+B. 55 mph
+C. 60 mph
+D. 65 mph
+ANSWER: C
+EXPLANATION: Speed=DistanceTime=3606=60 mph\text{Speed} = \frac{\text{Distance}}{\text{Time}} = \frac{360}{6} = 60 \text{ mph}Speed=TimeDistance​=6360​=60 mph

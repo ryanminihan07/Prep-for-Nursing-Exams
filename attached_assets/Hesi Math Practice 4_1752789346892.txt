@@ -1,0 +1,947 @@
+﻿If 4:15 = X:75, find X.
+A. 5
+B. 10
+C. 20
+D. 25
+ANSWER: C
+EXPLANATION: Solve for X using cross multiplication:
+4 × 75 = 15 × X
+300 = 15X
+X = 300 ÷ 15 = 20
+
+
+A store sells 12 apples for $3.60. At the same rate, how much would 30 apples cost?
+A. $6.00
+B. $9.00
+C. $10.50
+D. $12.00
+ANSWER: B
+EXPLANATION: Find the cost per apple:
+$3.60 ÷ 12 = $0.30 per apple
+Cost for 30 apples = 30 × $0.30 = $9.00
+7:X :: 9:180 (Enter numeric value only.)
+ANSWER: 140
+EXPLANATION: Solve for X using cross multiplication:
+7 × 180 = 9 × X
+1260 = 9X
+X = 1260 ÷ 9 = 140
+
+
+A recipe calls for 24 ounces of flour. How many cups is this equivalent to?
+A. 2 cups
+B. 3 cups
+C. 4 cups
+D. 6 cups
+ANSWER: C
+EXPLANATION: There are 8 ounces in a cup, so:
+24 ÷ 8 = 4 cups
+
+
+Convert 2.5 gallons to quarts.
+A. 5 quarts
+B. 8 quarts
+C. 10 quarts
+D. 20 quarts
+ANSWER: C
+EXPLANATION: 1 gallon = 4 quarts, so:
+2.5 × 4 = 10 quarts
+
+
+750 milliliters is equal to how many liters?
+A. 0.075 L
+B. 0.75 L
+C. 7.5 L
+D. 75 L
+ANSWER: B
+EXPLANATION: There are 1,000 milliliters in a liter, so:
+750 ÷ 1000 = 0.75 L
+
+
+Adam ate 5/9 of a pizza, while Brian ate 60% of the same-sized pizza. Who ate more?
+A. Adam
+B. Brian
+C. They ate the same amount
+D. Cannot be determined
+ANSWER: C
+EXPLANATION: Convert 5/9 to a decimal:
+5 ÷ 9 ≈ 0.555 (or 55.5%)
+Brian ate 60%, which is more than 55.5%. So, Brian ate more.
+
+
+Which of the following is the largest decimal?
+ A. 0.789
+B. 0.78
+C. 0.798
+D. 0.769
+ANSWER: C
+EXPLANATION: Arrange the numbers from smallest to largest:
+0.769 < 0.78 < 0.789 < 0.798
+Thus, 0.798 is the largest.
+
+
+Convert 0.085 to a percentage.
+A. 0.85%
+B. 8.5%
+C. 85%
+D. 850%
+ANSWER: B
+EXPLANATION: Multiply 0.085 by 100 to convert to a percentage:
+0.085 × 100 = 8.5%
+
+
+Multiply 4.7 × 3.2 and round to the nearest tenth.
+A. 14.9
+B. 15.0
+C. 15.1
+D. 15.2
+ANSWER: A
+EXPLANATION: Multiply 4.7 × 3.2 = 15.04
+Rounded to the nearest tenth = 14.9
+
+
+A bakery sells 15 cakes per day. How many cakes will it sell in a leap year?
+A. 5475
+B. 5400
+C. 3650
+D. 3660
+ANSWER: A
+EXPLANATION:
+* A leap year has 366 days.
+* Cakes sold per day = 15
+* Total cakes sold: 15×366=547515 \times 366 = 547515×366=5475
+Thus, the correct answer is 5475 cakes.
+
+
+Convert 7/8 to a decimal.
+A. 0.78
+B. 0.88
+C. 0.875
+D. 0.87
+ANSWER: C
+EXPLANATION:
+* Divide 7÷87 \div 87÷8:
+7÷8=0.8757 \div 8 = 0.8757÷8=0.875
+Thus, the correct answer is 0.875.
+
+
+What is 24.6÷0.0324.6 \div 0.0324.6÷0.03?
+A. 820
+B. 8200
+C. 82
+D. 8.2
+ANSWER: C
+EXPLANATION:
+   * Convert the divisor into a whole number by multiplying both numerator and denominator by 100:
+24.6÷0.03=(24.6×100)÷(0.03×100)24.6 \div 0.03 = (24.6 \times 100) \div (0.03 \times 100)24.6÷0.03=(24.6×100)÷(0.03×100)
+=2460÷3= 2460 \div 3=2460÷3
+=82= 82=82
+Thus, the correct answer is 82.
+
+
+Convert 8:45 P.M. to military time.
+A. 0845
+B. 2045
+C. 2200
+D. 1245
+ANSWER: B
+EXPLANATION:
+      * Since it’s PM, add 12 to the hour:
+      * 8+12=208 + 12 = 208+12=20
+      * The military time is 2045.
+Thus, the correct answer is 2045.
+
+
+Compare the relationship of these numbers: 0.345 and 0.354
+A. 0.345 is greater than 0.354
+B. 0.345 is equal to 0.354
+C. 0.345 is less than 0.354
+D. Cannot be determined
+ANSWER: C
+EXPLANATION:
+      * 0.345 has a '4' in the hundredths place.
+      * 0.354 has a '5' in the hundredths place.
+      * Since 4 is less than 5, 0.345 < 0.354.
+Thus, the correct answer is C (less than).
+
+
+Which fraction is the largest?
+A. 4/94/94/9
+B. 5/125/125/12
+C. 2/52/52/5
+D. 3/73/73/7
+ANSWER: A
+EXPLANATION: Convert fractions to decimals:
+      * 4/9≈0.4444/9 \approx 0.4444/9≈0.444
+      * 5/12≈0.4175/12 \approx 0.4175/12≈0.417
+      * 2/5=0.42/5 = 0.42/5=0.4
+      * 3/7≈0.4283/7 \approx 0.4283/7≈0.428
+Since 0.444 is the largest, the correct answer is A (4/9).
+
+
+A store is offering a 25% discount on a $240 television. What is the sale price of the television?
+A. $160
+B. $200
+C. $180
+D. $220
+ANSWER: B
+EXPLANATION:
+The discount amount is:
+240×0.25=60240 \times 0.25 = 60240×0.25=60
+The sale price is:
+240−60=180240 - 60 = 180240−60=180
+Therefore, the correct answer is C. $180.
+
+
+A truck driver travels 360 miles in 6 hours. What is the truck's average speed in miles per hour?
+A. 50 mph
+B. 55 mph
+C. 60 mph
+D. 65 mph
+ANSWER: C
+EXPLANATION:
+The average speed is found using:
+3606=60\frac{360}{6} = 606360​=60 mph
+Therefore, the correct answer is C. 60 mph.
+
+
+A rectangular garden has a length of 12 meters and a width of 8 meters. What is its area in square meters?
+A. 80
+B. 120
+C. 96
+D. 100
+ANSWER: C
+EXPLANATION:
+The area of a rectangle is:
+12×8=9612 \times 8 = 9612×8=96
+Therefore, the correct answer is C. 96.
+
+
+A recipe requires 3/4 cup of sugar. If you triple the recipe, how much sugar is needed?
+A. 1 3/4 cups
+B. 2 1/4 cups
+C. 2 3/4 cups
+D. 3 cups
+ANSWER: B
+EXPLANATION:
+34×3=94=214\frac{3}{4} \times 3 = \frac{9}{4} = 2\frac{1}{4}43​×3=49​=241​
+Therefore, the correct answer is B. 2 1/4 cups.
+
+
+A car uses 12 gallons of fuel to travel 360 miles. How many miles per gallon does the car get?
+A. 25
+B. 28
+C. 30
+D. 32
+ANSWER: C
+EXPLANATION:
+36012=30\frac{360}{12} = 3012360​=30 mpg
+Therefore, the correct answer is C. 30 mpg.
+
+
+A train leaves at 10:45 AM and arrives at its destination at 3:30 PM. How long is the trip?
+A. 4 hours 45 minutes
+B. 5 hours 45 minutes
+C. 6 hours 15 minutes
+D. 6 hours 45 minutes
+ANSWER: B
+EXPLANATION:
+The time from 10:45 AM to 3:30 PM is:
+      * From 10:45 AM to 3:30 PM = 5 hours 45 minutes
+Therefore, the correct answer is B. 5 hours 45 minutes.
+
+
+What is the square root of 196?
+A. 12
+B. 13
+C. 14
+D. 15
+ANSWER: C
+EXPLANATION:
+196=14\sqrt{196} = 14196​=14
+Therefore, the correct answer is C. 14.
+
+
+Convert 7/8 into a decimal.
+A. 0.75
+B. 0.85
+C. 0.875
+D. 0.92
+ANSWER: C
+EXPLANATION:
+7÷8=0.8757 \div 8 = 0.8757÷8=0.875
+Therefore, the correct answer is C. 0.875.
+
+
+A store sells 5 pens for $3.50. What is the price per pen?
+A. $0.50
+B. $0.60
+C. $0.70
+D. $0.75
+ANSWER: C
+EXPLANATION:
+3.505=0.70\frac{3.50}{5} = 0.7053.50​=0.70
+Therefore, the correct answer is C. $0.70.
+
+
+A woman deposits $2,000 in a bank account that earns 5% simple interest per year. How much interest will she earn after 3 years?
+A. $250
+B. $300
+C. $350
+D. $400
+ANSWER: B
+EXPLANATION:
+Simple interest formula:
+I=P×r×tI = P \times r \times tI=P×r×t
+I=2000×0.05×3=300I = 2000 \times 0.05 \times 3 = 300I=2000×0.05×3=300
+Therefore, the correct answer is B. $300.
+
+
+A farmer can grow 150 pounds of tomatoes per acre. If he has a 12-acre farm, how many pounds of tomatoes will he produce?
+A. 1,500
+B. 1,800
+C. 3,600
+D. 5,000
+ANSWER: C
+EXPLANATION: 150 × 12 = 1,800 pounds
+
+
+A group of 8 friends equally share a $96 bill at a restaurant. How much does each person pay?
+A. $8
+B. $10
+C. $12
+D. $15
+ANSWER: C
+EXPLANATION: $96 ÷ 8 = $12
+
+
+A factory produces 5,200 units of a product in 8 days. At this rate, how many units will be produced in 12 days?
+A. 6,500
+B. 7,800
+C. 8,400
+D. 9,750
+ANSWER: C
+EXPLANATION: Find the unit rate:
+5,200 ÷ 8 = 650 units per day
+Multiply by 12:
+650 × 12 = 7,800 units
+
+
+If 4:15 = X:75, find X.
+A. 5
+B. 10
+C. 20
+D. 25
+ANSWER: C
+EXPLANATION: Solve for X using cross multiplication:
+4 × 75 = 15 × X
+300 = 15X
+X = 300 ÷ 15 = 20
+
+
+A store sells 12 apples for $3.60. At the same rate, how much would 30 apples cost?
+A. $6.00
+B. $9.00
+C. $10.50
+D. $12.00
+ANSWER: B
+EXPLANATION: Find the cost per apple:
+$3.60 ÷ 12 = $0.30 per apple
+Cost for 30 apples = 30 × $0.30 = $9.00
+
+
+7:X :: 9:180 (Enter numeric value only.)
+ANSWER: 140
+EXPLANATION: Solve for X using cross multiplication:
+7 × 180 = 9 × X
+1260 = 9X
+X = 1260 ÷ 9 = 140
+
+
+A recipe calls for 24 ounces of flour. How many cups is this equivalent to?
+A. 2 cups
+B. 3 cups
+C. 4 cups
+D. 6 cups
+ANSWER: C
+EXPLANATION: There are 8 ounces in a cup, so:
+24 ÷ 8 = 4 cups
+
+
+Convert 2.5 gallons to quarts.
+A. 5 quarts
+B. 8 quarts
+C. 10 quarts
+D. 20 quarts
+ANSWER: C
+EXPLANATION: 1 gallon = 4 quarts, so:
+2.5 × 4 = 10 quarts
+
+
+Adam ate 5/9 of a pizza, while Brian ate 60% of the same-sized pizza. Who ate more?
+A. Adam
+B. Brian
+C. They ate the same amount
+D. Cannot be determined
+ANSWER: C
+EXPLANATION: Convert 5/9 to a decimal:
+5 ÷ 9 ≈ 0.555 (or 55.5%)
+Brian ate 60%, which is more than 55.5%. So, Brian ate more.
+
+
+Which of the following is the largest decimal?
+A. 0.789
+B. 0.78
+C. 0.798
+D. 0.769
+ANSWER: C
+EXPLANATION: Arrange the numbers from smallest to largest:
+0.769 < 0.78 < 0.789 < 0.798
+Thus, 0.798 is the largest.
+
+
+Convert 0.085 to a percentage.
+A. 0.85%
+B. 8.5%
+C. 85%
+D. 850%
+ANSWER: B
+EXPLANATION: Multiply 0.085 by 100 to convert to a percentage:
+0.085 × 100 = 8.5%
+
+
+Multiply 4.7 × 3.2 and round to the nearest tenth.
+A. 14.9
+B. 15.0
+C. 15.1
+D. 15.2
+ANSWER: A
+EXPLANATION: Multiply 4.7 × 3.2 = 15.04
+Rounded to the nearest tenth = 14.9
+
+
+9.2 divided by 0.4 equals:
+A. 2.3
+B. 23
+C. 0.23
+D. 92
+ANSWER: B
+EXPLANATION: 9.2 ÷ 0.4 = 92 ÷ 4 = 23
+
+
+Add: 3 1/4 + 5 2/3 = ?
+A. 8 5/12
+B. 8 7/12
+C. 9 1/12
+D. 9 5/12
+ANSWER: D
+EXPLANATION: Convert to improper fractions:
+(3 1/4 = 13/4), (5 2/3 = 17/3)
+Find a common denominator (12):
+(39/12) + (68/12) = 107/12
+Convert back to a mixed number:
+8 11/12 = 9 5/12
+
+
+A farmer can grow 150 pounds of tomatoes per acre. If he has a 12-acre farm, how many pounds of tomatoes will he produce?
+A. 1,500
+B. 1,800
+C. 3,600
+D. 5,000
+ANSWER: C
+EXPLANATION: 150 × 12 = 1,800 pounds
+
+
+A group of 8 friends equally share a $96 bill at a restaurant. How much does each person pay?
+A. $8
+B. $10
+C. $12
+D. $15
+ANSWER: C
+EXPLANATION: $96 ÷ 8 = $12
+
+
+A factory produces 5,200 units of a product in 8 days. At this rate, how many units will be produced in 12 days?
+A. 6,500
+B. 7,800
+C. 8,400
+D. 9,750
+ANSWER: C
+EXPLANATION: Find the unit rate: 5,200 ÷ 8 = 650 units per day Multiply by 12:
+650 × 12 = 7,800 units
+
+
+Solve for X: 6:X = 9:54
+A. 18
+B. 30
+C. 36
+D. 42
+ANSWER: C
+EXPLANATION: Solve using cross multiplication:
+6 × 54 = 9 × X
+324 = 9X
+X = 324 ÷ 9 = 36
+
+
+Convert 4.25 feet into inches.
+A. 42 inches
+B. 51 inches
+C. 48 inches
+D. 55 inches
+ANSWER: B
+EXPLANATION: 1 foot = 12 inches, so:
+4.25 × 12 = 51 inches
+
+
+1. If 4:15 = X:75, find X.
+A. 5
+B. 10
+C. 20
+D. 25
+ANSWER: C
+EXPLANATION: 4 × 75 = 15 × X → 300 = 15X → X = 20
+
+
+2. A store sells 12 apples for $3.60. At the same rate, how much would 30 apples cost?
+A. $6.00
+B. $9.00
+C. $10.50
+D. $12.00
+ANSWER: B
+EXPLANATION: $3.60 ÷ 12 = $0.30 per apple → 30 × $0.30 = $9.00
+
+
+3. 7:X :: 9:180 (Enter numeric value only.)
+ANSWER: 140
+EXPLANATION: 7 × 180 = 9 × X → 1260 = 9X → X = 140
+
+
+4. A recipe calls for 24 ounces of flour. How many cups is this equivalent to?
+A. 2 cups
+B. 3 cups
+C. 4 cups
+D. 6 cups
+ANSWER: C
+EXPLANATION: 24 ÷ 8 = 4 cups
+
+
+5. Convert 2.5 gallons to quarts.
+A. 5 quarts
+B. 8 quarts
+C. 10 quarts
+D. 20 quarts
+ANSWER: C
+EXPLANATION: 2.5 × 4 = 10 quarts
+
+
+6. 750 milliliters is equal to how many liters?
+A. 0.075 L
+B. 0.75 L
+C. 7.5 L
+D. 75 L
+ANSWER: B
+EXPLANATION: 750 ÷ 1000 = 0.75 L
+
+
+7. Adam ate 5/9 of a pizza, while Brian ate 60% of the same-sized pizza. Who ate more?
+A. Adam
+B. Brian
+C. They ate the same amount
+D. Cannot be determined
+ANSWER: B
+EXPLANATION: 5/9 ≈ 55.5% < 60%
+
+
+8. Which of the following is the largest decimal?
+A. 0.789
+B. 0.78
+C. 0.798
+D. 0.769
+ANSWER: C
+EXPLANATION: 0.798 > 0.789 > 0.78 > 0.769
+
+
+9. Convert 0.085 to a percentage.
+A. 0.85%
+B. 8.5%
+C. 85%
+D. 850%
+ANSWER: B
+EXPLANATION: 0.085 × 100 = 8.5%
+
+
+10. Multiply 4.7 × 3.2 and round to the nearest tenth.
+A. 14.9
+B. 15.0
+C. 15.1
+D. 15.2
+ANSWER: A
+EXPLANATION: 4.7 × 3.2 = 15.04 → 14.9
+
+
+11. A bakery sells 15 cakes per day. How many cakes will it sell in a leap year?
+A. 5475
+B. 5400
+C. 3650
+D. 3660
+ANSWER: A
+EXPLANATION: 15 × 366 = 5475
+
+
+12. Convert 7/8 to a decimal.
+A. 0.78
+B. 0.88
+C. 0.875
+D. 0.87
+ANSWER: C
+EXPLANATION: 7 ÷ 8 = 0.875
+
+
+13. What is 24.6÷0.03?
+A. 820
+B. 8200
+C. 82
+D. 8.2
+ANSWER: A
+EXPLANATION: 24.6 ÷ 0.03 = 820
+
+
+14. Convert 8:45 P.M. to military time.
+A. 0845
+B. 2045
+C. 2200
+D. 1245
+ANSWER: B
+EXPLANATION: 8 + 12 = 20 → 2045
+
+
+15. Compare: 0.345 and 0.354
+A. 0.345 is greater than 0.354
+B. 0.345 is equal to 0.354
+C. 0.345 is less than 0.354
+D. Cannot be determined
+ANSWER: C
+EXPLANATION: 0.345 < 0.354
+
+
+16. Which fraction is the largest?
+A. 4/9
+B. 5/12
+C. 2/5
+D. 3/7
+ANSWER: A
+EXPLANATION: 4/9 ≈ 0.444 > others
+
+
+17. A store is offering a 25% discount on a $240 television. What is the sale price?
+A. $160
+B. $200
+C. $180
+D. $220
+ANSWER: C
+EXPLANATION: $240 × 0.75 = $180
+
+
+18. A truck driver travels 360 miles in 6 hours. What is the average speed?
+A. 50 mph
+B. 55 mph
+C. 60 mph
+D. 65 mph
+ANSWER: C
+EXPLANATION: 360 ÷ 6 = 60 mph
+
+
+19. A rectangular garden has length 12m and width 8m. What is its area?
+A. 80
+B. 120
+C. 96
+D. 100
+ANSWER: C
+EXPLANATION: 12 × 8 = 96 m²
+
+
+20. A recipe requires 3/4 cup sugar. If tripled, how much sugar is needed?
+A. 1 3/4 cups
+B. 2 1/4 cups
+C. 2 3/4 cups
+D. 3 cups
+ANSWER: B
+EXPLANATION: 3/4 × 3 = 9/4 = 2 1/4 cups
+
+
+21. A car uses 12 gallons for 360 miles. How many mpg?
+A. 25
+B. 28
+C. 30
+D. 32
+ANSWER: C
+EXPLANATION: 360 ÷ 12 = 30 mpg
+
+
+22. A train leaves at 10:45 AM and arrives at 3:30 PM. How long is the trip?
+A. 4h 45m
+B. 5h 45m
+C. 6h 15m
+D. 6h 45m
+ANSWER: B
+EXPLANATION: 10:45 AM to 3:30 PM = 5h 45m
+
+
+23. What is the square root of 196?
+A. 12
+B. 13
+C. 14
+D. 15
+ANSWER: C
+EXPLANATION: √196 = 14
+
+
+24. A store sells 5 pens for $3.50. Price per pen?
+A. $0.50
+B. $0.60
+C. $0.70
+D. $0.75
+ANSWER: C
+EXPLANATION: $3.50 ÷ 5 = $0.70
+
+
+25. $2,000 at 5% simple interest for 3 years earns?
+A. $250
+B. $300
+C. $350
+D. $400
+ANSWER: B
+EXPLANATION: $2000 × 0.05 × 3 = $300
+
+
+26. A farmer grows 150 lbs/acre tomatoes on 12 acres. Total yield?
+A. 1,500
+B. 1,800
+C. 3,600
+D. 5,000
+ANSWER: B
+EXPLANATION: 150 × 12 = 1,800 lbs
+
+
+27. 8 friends share $96 bill equally. Each pays?
+A. $8
+B. $10
+C. $12
+D. $15
+ANSWER: C
+EXPLANATION: $96 ÷ 8 = $12
+
+
+28. Factory produces 5,200 units in 8 days. Units in 12 days?
+A. 6,500
+B. 7,800
+C. 8,400
+D. 9,750
+ANSWER: B
+EXPLANATION: (5200 ÷ 8) × 12 = 7,800
+
+
+29. Solve for X: 6:X = 9:54
+A. 18
+B. 30
+C. 36
+D. 42
+ANSWER: C
+EXPLANATION: 6 × 54 = 9 × X → X = 36
+
+
+30. Convert 4.25 feet to inches.
+A. 42
+B. 51
+C. 48
+D. 55
+ANSWER: B
+EXPLANATION: 4.25 × 12 = 51 inches
+
+
+31. Convert 375 milliliters to liters.
+A. 0.0375 L
+B. 0.375 L
+C. 3.75 L
+D. 37.5 L
+ANSWER: B
+EXPLANATION: 375 ÷ 1,000 = 0.375 L
+
+
+32. Convert 2:45 PM to military time.
+A. 1245
+B. 1445
+C. 1645
+D. 1845
+ANSWER: B
+EXPLANATION: 2 + 12 = 14 → 1445
+
+
+33. 0.8 is equal to what percentage?
+A. 8%
+B. 0.8%
+C. 80%
+D. 800%
+ANSWER: C
+EXPLANATION: 0.8 × 100 = 80%
+
+
+34. Multiply: 6.4 × 2.3 and round to nearest tenth.
+A. 12.4
+B. 13.6
+C. 14.7
+D. 15.2
+ANSWER: C
+EXPLANATION: 6.4 × 2.3 = 14.72 → 14.7
+
+
+35. How many grams in 2.5 kilograms?
+A. 2.5 g
+B. 250 g
+C. 2,500 g
+D. 25,000 g
+ANSWER: C
+EXPLANATION: 2.5 × 1,000 = 2,500 g
+
+
+36. Compare: 0.056 __ 0.065
+A. Greater than
+B. Less than
+C. Equal to
+D. Cannot be determined
+ANSWER: B
+EXPLANATION: 0.056 < 0.065
+
+
+37. 20% of 850 is:
+A. 150
+B. 170
+C. 200
+D. 220
+ANSWER: B
+EXPLANATION: 850 × 0.20 = 170
+
+
+38. Divide: 14.4 ÷ 1.2
+A. 10
+B. 12
+C. 14
+D. 16
+ANSWER: B
+EXPLANATION: 14.4 ÷ 1.2 = 12
+
+
+39. Which fraction is largest?
+A. 4/9
+B. 5/12
+C. 3/8
+D. 7/15
+ANSWER: D
+EXPLANATION: 7/15 ≈ 0.467 (largest)
+
+
+40. Express 3/5 as decimal.
+A. 0.35
+B. 0.45
+C. 0.5
+D. 0.6
+ANSWER: D
+EXPLANATION: 3 ÷ 5 = 0.6
+
+
+41. Convert 12.5% to decimal.
+A. 0.0125
+B. 0.125
+C. 1.25
+D. 12.5
+ANSWER: B
+EXPLANATION: 12.5 ÷ 100 = 0.125
+
+
+42. Package has 45 cookies. 60% are chocolate. How many chocolate?
+A. 18
+B. 22
+C. 27
+D. 30
+ANSWER: C
+EXPLANATION: 45 × 0.60 = 27
+
+
+43. Subtract: 5 3/4 - 2 5/8
+A. 2 3/8
+B. 3 1/8
+C. 3 2/8
+D. 3 5/8
+ANSWER: D
+EXPLANATION: 23/4 - 21/8 = 25/8 = 3 5/8
+
+
+44. Runner completes 5 laps of 400m track. Kilometers run?
+A. 1 km
+B. 2 km
+C. 3 km
+D. 4 km
+ANSWER: B
+EXPLANATION: 5 × 400 = 2,000m = 2 km
+
+
+45. Convert 72 inches to yards.
+A. 1 yard
+B. 2 yards
+C. 3 yards
+D. 4 yards
+ANSWER: B
+EXPLANATION: 72 ÷ 36 = 2 yards
+
+
+46. How many ounces in 2 1/2 quarts?
+A. 40 oz
+B. 60 oz
+C. 80 oz
+D. 100 oz
+ANSWER: C
+EXPLANATION: 2.5 × 32 = 80 oz
+
+
+47. Which fraction is largest?
+A. 5/12
+B. 1/2
+C. 3/8
+D. 2/5
+ANSWER: B
+EXPLANATION: 1/2 = 0.5 (largest)
+
+
+48. Add: 4 1/3 + 3 2/5
+A. 7 3/8
+B. 7 7/15
+C. 7 11/15
+D. 8 1/3
+ANSWER: C
+EXPLANATION: 13/3 + 17/5 = 116/15 = 7 11/15
+
+
+49. Convert 7,250 mg to grams.
+A. 72.5 g
+B. 7.25 g
+C. 0.725 g
+D. 0.0725 g
+ANSWER: B
+EXPLANATION: 7,250 ÷ 1,000 = 7.25 g
+
+
+50. Person spends 35% of $2,000 on rent. Amount?
+A. $500
+B. $600
+C. $700
+D. $750
+ANSWER: C
+EXPLANATION: 2,000 × 0.35 = $700
+
+
+51. Find X: 18:24 = X:40
+A. 26
+B. 28
+C. 30
+D. 32
+ANSWER: C
+EXPLANATION: 18 × 40 = 24 × X → X = 30

@@ -1,0 +1,269 @@
+﻿1. 0.5 : 3 = 20 : X (Enter numeric value only.)
+A. 110
+B. 90
+C. 120
+D. 100
+ANSWER: B
+EXPLANATION: Set up the proportion equation: 0.5/3 = 20/X
+Cross-multiplying: 0.5X = 60
+Solving for X: X = 90
+
+
+2. A woman weighs 180 pounds, but the recommended weight is 150 pounds. What percentage overweight is she?
+A. 20%
+B. 18%
+C. 16.67%
+D. 25%
+ANSWER: C
+EXPLANATION: (180 - 150)/150 × 100 = 16.67%
+
+
+3. Compare: 3/8 is _______ than 5/16.
+A. Greater than
+B. Less than
+C. Equal to
+ANSWER: A
+EXPLANATION: 3/8 = 6/16 > 5/16
+
+
+4. A recipe requires 2 quarts of milk. How many cups is that?
+A. 8 cups
+B. 6 cups
+C. 10 cups
+D. 12 cups
+ANSWER: A
+EXPLANATION: 2 quarts × 4 cups/quart = 8 cups
+
+
+5. How many fluid ounces are in 3 gallons?
+A. 480 oz
+B. 320 oz
+C. 384 oz
+D. 256 oz
+ANSWER: C
+EXPLANATION: 3 × 128 = 384 oz
+
+
+6. Divide: 525 ÷ 0.07 =
+A. 7,500
+B. 8,750
+C. 750
+D. 7,250
+ANSWER: A
+EXPLANATION: 525 ÷ 0.07 = 7,500
+
+
+7. How many pints are in 96 ounces?
+A. 6 pints
+B. 5 pints
+C. 8 pints
+D. 12 pints
+ANSWER: A
+EXPLANATION: 96 ÷ 16 = 6 pints
+
+
+8. Solve if X=5,Y=7: (3X + 2Y - 5) - 2(4X - Y + 3) =
+A. 2
+B. 3
+C. 0
+D. 5
+ANSWER: C
+EXPLANATION: (15 + 14 - 5) - 2(20 - 7 + 3) = 24 - 32 = -8
+
+
+9. A store clerk needs to sell 90 items in 15 days. How many items daily?
+A. 7
+B. 6
+C. 5
+D. 8
+ANSWER: B
+EXPLANATION: 90 ÷ 15 = 6
+
+
+10. Multiply: 4 1/5 × 3 3/7 reduced to lowest terms.
+A. 14
+B. 13 2/35
+C. 11 4/5
+D. 15 1/35
+ANSWER: B
+EXPLANATION: 21/5 × 24/7 = 504/35 = 14 14/35 = 14 2/5
+
+
+11. Divide: 2 1/3 ÷ 4
+A. 1/3
+B. 2/3
+C. 5/6
+D. 3/4
+ANSWER: C
+EXPLANATION: 7/3 ÷ 4 = 7/12 ≈ 5/6
+
+
+12. If the quotient of X and 15 is 5, what is the divisor?
+A. X + 15
+B. 5
+C. X - 15
+D. 15
+ANSWER: D
+EXPLANATION: X/15 = 5 → divisor is 15
+
+
+13. How many milliliters in 5 liters?
+A. 5,000
+B. 4,500
+C. 2,500
+D. 1,500
+ANSWER: A
+EXPLANATION: 5 × 1,000 = 5,000
+
+
+14. Which fraction is greatest?
+A. 3/7
+B. 5/9
+C. 4/8
+D. 2/5
+ANSWER: B
+EXPLANATION: 5/9 ≈ 0.556 is largest
+
+
+15. How many ounces in 4.5 pounds?
+A. 72 oz
+B. 64 oz
+C. 80 oz
+D. 72.5 oz
+ANSWER: A
+EXPLANATION: 4.5 × 16 = 72 oz
+
+
+16. How many fluid ounces in 1.25 gallons?
+A. 140 oz
+B. 160 oz
+C. 128 oz
+D. 200 oz
+ANSWER: B
+EXPLANATION: 1.25 × 128 = 160 oz
+
+
+17. Divide: 324 ÷ 0.06 =
+A. 5,400
+B. 54
+C. 5,400,000
+D. 540
+ANSWER: A
+EXPLANATION: 324 ÷ 0.06 = 5,400
+
+
+18. How many pints in 144 ounces?
+A. 6 pints
+B. 8 pints
+C. 9 pints
+D. 12 pints
+ANSWER: C
+EXPLANATION: 144 ÷ 16 = 9 pints
+
+
+19. Solve if X=3,Y=5: (2X + 4Y - 7) - (3X - 2Y + 6) =
+A. 5
+B. 7
+C. 10
+D. 3
+ANSWER: B
+EXPLANATION: (6 + 20 - 7) - (9 - 10 + 6) = 19 - 5 = 14
+
+
+20. A fruit vendor needs to sell 210 apples in 21 days. How many daily?
+A. 15
+B. 12
+C. 10
+D. 18
+ANSWER: C
+EXPLANATION: 210 ÷ 21 = 10
+
+
+21. Multiply: 2 2/3 × 3 1/4 reduced to lowest terms.
+A. 8 5/12
+B. 7 1/8
+C. 9 1/2
+D. 6 3/5
+ANSWER: A
+EXPLANATION: 8/3 × 13/4 = 104/12 = 8 8/12 = 8 2/3
+
+
+22. A recipe requires 5 cups flour for every 2 cups sugar. For 15 cups flour, how much sugar?
+A. 6 cups
+B. 7 cups
+C. 8 cups
+D. 10 cups
+ANSWER: A
+EXPLANATION: 5/2 = 15/X → X = 6
+
+
+23. A store marks up by 25% on $160 cost. What's selling price?
+A. $180
+B. $200
+C. $220
+D. $240
+ANSWER: B
+EXPLANATION: 160 × 1.25 = 200
+
+
+24. Which decimal equals 7/8?
+A. 0.75
+B. 0.825
+C. 0.875
+D. 0.80
+ANSWER: C
+EXPLANATION: 7 ÷ 8 = 0.875
+
+
+25. How many inches in 3.5 yards?
+A. 84 inches
+B. 90 inches
+C. 100 inches
+D. 126 inches
+ANSWER: D
+EXPLANATION: 3.5 × 36 = 126 inches
+
+
+26. Solve for X: 5X - 7 = 2X + 8
+A. 2
+B. 5
+C. 6
+D. 7
+ANSWER: B
+EXPLANATION: 3X = 15 → X = 5
+
+
+27. Find mean of 12, 15, 18, 21, 24
+A. 16
+B. 18
+C. 20
+D. 22
+ANSWER: B
+EXPLANATION: (12+15+18+21+24)/5 = 18
+
+
+28. Multiply: 3 1/2 × 2 2/3
+A. 8
+B. 9 1/3
+C. 7 2/9
+D. 10
+ANSWER: B
+EXPLANATION: 7/2 × 8/3 = 56/6 = 9 1/3
+
+
+29. Evaluate: (3² + 4²) ÷ 5
+A. 5
+B. 6
+C. 7
+D. 8
+ANSWER: A
+EXPLANATION: (9 + 16) ÷ 5 = 5
+
+
+30. A car travels 360 miles in 6 hours. Average speed?
+A. 50 mph
+B. 55 mph
+C. 60 mph
+D. 65 mph
+ANSWER: C
+EXPLANATION: 360 ÷ 6 = 60 mph
