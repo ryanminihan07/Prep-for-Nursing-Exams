@@ -92,6 +92,15 @@ DATABASE_URL=postgresql://...
 
 ## Recent Changes
 ```
+- July 20, 2025: Added HESI A2 Vocabulary Practice Sessions (1-4) with 175 total questions
+  * Successfully uploaded all 4 HESI A2 Vocabulary Practice sessions from uploaded files
+  * HESI A2 Vocabulary Practice 1: 43 questions (86 min) - Word meanings, opposites, medical terminology, and academic vocabulary in healthcare contexts
+  * HESI A2 Vocabulary Practice 2: 40 questions (80 min) - Medical terms, spelling, root words, prefixes, suffixes, and healthcare vocabulary
+  * HESI A2 Vocabulary Practice 3: 40 questions (80 min) - Complex vocabulary, medical conditions, anatomical terms, and nursing terminology
+  * HESI A2 Vocabulary Practice 4: 52 questions (104 min) - Advanced vocabulary, medical procedures, patient care terminology, and healthcare communication
+  * Total HESI A2 Vocabulary questions: 175 across 4 comprehensive practice sessions
+  * Added dedicated HESI A2 Vocabulary section with emerald theme to practice topics page
+  * Created automated parsing system to extract vocabulary questions with detailed explanations
 - July 20, 2025: Added HESI A2 Grammar Practice Sessions (1-4) with 147 total questions
   * Successfully uploaded all 4 HESI A2 Grammar Practice sessions from uploaded files
   * HESI A2 Grammar Practice 1: 46 questions (92 min) - Sentence structure, verb forms, pronouns, contractions, and basic grammar rules
@@ -151,7 +160,7 @@ DATABASE_URL=postgresql://...
   * Added 19 comprehensive English Practice 4 questions covering direct objects, semicolons, suffixes, modifiers, and sentence types
   * Added 20 comprehensive English Practice 5 questions covering spelling, conjunctions, capitalization, adverbs, and formal language
   * Mathematics maintained at 10 practice tests (307 total questions)
-  * Platform now offers 44 total practice tests with 1,292 total questions (Math: 307, Reading: 153, English: 103, Science: 258, HESI A2 Biology: 136, HESI A2 Mathematics: 184, HESI A2 Grammar: 147)
+  * Platform now offers 48 total practice tests with 1,467 total questions (Math: 307, Reading: 153, English: 103, Science: 258, HESI A2 Biology: 136, HESI A2 Mathematics: 184, HESI A2 Grammar: 147, HESI A2 Vocabulary: 175)
 - July 9, 2025: Professional payment system with direct IntaSend integration - FIXED
   * Fixed iframe embedding issue - IntaSend doesn't allow iframe embedding
   * Implemented direct payment redirect matching industry standards

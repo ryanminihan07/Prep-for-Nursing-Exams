@@ -68,7 +68,11 @@ const topicIcons: { [key: string]: string } = {
   "hesi-a2-grammar-practice-1": "/english-icon.svg",
   "hesi-a2-grammar-practice-2": "/english-icon.svg",
   "hesi-a2-grammar-practice-3": "/english-icon.svg",
-  "hesi-a2-grammar-practice-4": "/english-icon.svg"
+  "hesi-a2-grammar-practice-4": "/english-icon.svg",
+  "hesi-a2-vocabulary-practice-1": "/vocab-icon.svg",
+  "hesi-a2-vocabulary-practice-2": "/vocab-icon.svg",
+  "hesi-a2-vocabulary-practice-3": "/vocab-icon.svg",
+  "hesi-a2-vocabulary-practice-4": "/vocab-icon.svg"
 };
 
 const practiceTopics: PracticeTopic[] = [
@@ -477,6 +481,43 @@ const practiceTopics: PracticeTopic[] = [
     estimatedTime: "70 min",
     difficulty: "Hard",
     available: true
+  },
+  // HESI A2 Vocabulary Practice Tests
+  {
+    id: "hesi-a2-vocabulary-practice-1",
+    title: "HESI A2 Vocabulary Practice 1",
+    description: "Word meanings, opposites, medical terminology, and academic vocabulary in healthcare contexts",
+    questionCount: 43,
+    estimatedTime: "86 min",
+    difficulty: "Medium",
+    available: true
+  },
+  {
+    id: "hesi-a2-vocabulary-practice-2",
+    title: "HESI A2 Vocabulary Practice 2",
+    description: "Medical terms, spelling, root words, prefixes, suffixes, and healthcare vocabulary",
+    questionCount: 40,
+    estimatedTime: "80 min",
+    difficulty: "Medium",
+    available: true
+  },
+  {
+    id: "hesi-a2-vocabulary-practice-3",
+    title: "HESI A2 Vocabulary Practice 3",
+    description: "Complex vocabulary, medical conditions, anatomical terms, and nursing terminology",
+    questionCount: 40,
+    estimatedTime: "80 min",
+    difficulty: "Medium",
+    available: true
+  },
+  {
+    id: "hesi-a2-vocabulary-practice-4",
+    title: "HESI A2 Vocabulary Practice 4",
+    description: "Advanced vocabulary, medical procedures, patient care terminology, and healthcare communication",
+    questionCount: 52,
+    estimatedTime: "104 min",
+    difficulty: "Hard",
+    available: true
   }
 ];
 
@@ -499,7 +540,7 @@ export default function PracticeTopics() {
             Nursing Exam Practice Tests
           </h1>
           <p className="text-xl text-gray-400">
-            Choose a practice test to improve your skills across ATI TEAS 7 and HESI A2 subjects: Mathematics, Reading, English, Science, Biology, and Grammar
+            Choose a practice test to improve your skills across ATI TEAS 7 and HESI A2 subjects: Mathematics, Reading, English, Science, Biology, Grammar, and Vocabulary
           </p>
         </div>
 
@@ -929,6 +970,69 @@ export default function PracticeTopics() {
                   {topic.available ? (
                     <Link href={`/practice/${topic.id}`} className="block">
                       <Button className="w-full bg-violet-600 hover:bg-violet-700 text-white">
+                        <BookOpen className="mr-2 h-4 w-4" />
+                        Start Practice
+                      </Button>
+                    </Link>
+                  ) : (
+                    <Button disabled className="w-full">
+                      Coming Soon
+                    </Button>
+                  )}
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+
+        {/* HESI A2 Vocabulary Section */}
+        <div className="mb-12">
+          <h2 className="text-2xl font-bold text-white mb-6 flex items-center">
+            <BookOpen className="mr-3 h-6 w-6 text-emerald-400" />
+            HESI A2 Vocabulary Practice Tests
+          </h2>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {practiceTopics.filter(topic => topic.id.includes('hesi-a2-vocabulary')).map((topic) => (
+              <Card key={topic.id} className="bg-slate-800 border-slate-700 hover:border-emerald-500 transition-colors">
+                <CardHeader>
+                  <div className="flex items-center justify-between mb-2">
+                    <Badge className={`${getDifficultyColor(topic.difficulty)} text-white`}>
+                      {topic.difficulty}
+                    </Badge>
+                    <Badge variant="outline" className="text-emerald-400 border-emerald-400">
+                      {topic.questionCount} questions
+                    </Badge>
+                  </div>
+                  <div className="flex items-center gap-3 mt-4">
+                    <img 
+                      src={topicIcons[topic.id] || "/vocab-icon.svg"} 
+                      alt={topic.title} 
+                      className="h-12 w-12"
+                    />
+                    <CardTitle className="text-xl text-white">
+                      {topic.title}
+                    </CardTitle>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-gray-400 mb-4 text-sm">
+                    {topic.description}
+                  </p>
+                  
+                  <div className="flex items-center gap-4 mb-4 text-sm text-gray-500">
+                    <div className="flex items-center gap-1">
+                      <Clock className="h-4 w-4" />
+                      {topic.estimatedTime}
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <Target className="h-4 w-4" />
+                      Practice Test
+                    </div>
+                  </div>
+
+                  {topic.available ? (
+                    <Link href={`/practice/${topic.id}`} className="block">
+                      <Button className="w-full bg-emerald-600 hover:bg-emerald-700 text-white">
                         <BookOpen className="mr-2 h-4 w-4" />
                         Start Practice
                       </Button>
