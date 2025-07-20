@@ -64,7 +64,11 @@ const topicIcons: { [key: string]: string } = {
   "hesi-a2-mathematics-practice-2": "/math-icon.svg",
   "hesi-a2-mathematics-practice-3": "/math-icon.svg",
   "hesi-a2-mathematics-practice-4": "/math-icon.svg",
-  "hesi-a2-mathematics-practice-5": "/math-icon.svg"
+  "hesi-a2-mathematics-practice-5": "/math-icon.svg",
+  "hesi-a2-grammar-practice-1": "/english-icon.svg",
+  "hesi-a2-grammar-practice-2": "/english-icon.svg",
+  "hesi-a2-grammar-practice-3": "/english-icon.svg",
+  "hesi-a2-grammar-practice-4": "/english-icon.svg"
 };
 
 const practiceTopics: PracticeTopic[] = [
@@ -436,6 +440,43 @@ const practiceTopics: PracticeTopic[] = [
     estimatedTime: "84 min",
     difficulty: "Hard",
     available: true
+  },
+  // HESI A2 Grammar Practice Tests
+  {
+    id: "hesi-a2-grammar-practice-1",
+    title: "HESI A2 Grammar Practice 1",
+    description: "Sentence structure, verb forms, pronouns, contractions, and basic grammar rules",
+    questionCount: 46,
+    estimatedTime: "92 min",
+    difficulty: "Medium",
+    available: true
+  },
+  {
+    id: "hesi-a2-grammar-practice-2",
+    title: "HESI A2 Grammar Practice 2",
+    description: "Subject-verb agreement, verb tenses, word usage, and pronoun agreement",
+    questionCount: 34,
+    estimatedTime: "68 min",
+    difficulty: "Medium",
+    available: true
+  },
+  {
+    id: "hesi-a2-grammar-practice-3",
+    title: "HESI A2 Grammar Practice 3",
+    description: "Punctuation, contractions, comparative forms, and advanced grammar concepts",
+    questionCount: 32,
+    estimatedTime: "64 min",
+    difficulty: "Medium",
+    available: true
+  },
+  {
+    id: "hesi-a2-grammar-practice-4",
+    title: "HESI A2 Grammar Practice 4",
+    description: "Complex sentence structures, verb usage, prepositions, and advanced grammar applications",
+    questionCount: 35,
+    estimatedTime: "70 min",
+    difficulty: "Hard",
+    available: true
   }
 ];
 
@@ -458,7 +499,7 @@ export default function PracticeTopics() {
             Nursing Exam Practice Tests
           </h1>
           <p className="text-xl text-gray-400">
-            Choose a practice test to improve your skills across ATI TEAS 7 and HESI A2 subjects: Mathematics, Reading, English, Science, and Biology
+            Choose a practice test to improve your skills across ATI TEAS 7 and HESI A2 subjects: Mathematics, Reading, English, Science, Biology, and Grammar
           </p>
         </div>
 
@@ -825,6 +866,69 @@ export default function PracticeTopics() {
                   {topic.available ? (
                     <Link href={`/practice/${topic.id}`} className="block">
                       <Button className="w-full bg-cyan-600 hover:bg-cyan-700 text-white">
+                        <BookOpen className="mr-2 h-4 w-4" />
+                        Start Practice
+                      </Button>
+                    </Link>
+                  ) : (
+                    <Button disabled className="w-full">
+                      Coming Soon
+                    </Button>
+                  )}
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+
+        {/* HESI A2 Grammar Section */}
+        <div className="mb-12">
+          <h2 className="text-2xl font-bold text-white mb-6 flex items-center">
+            <BookOpen className="mr-3 h-6 w-6 text-violet-400" />
+            HESI A2 Grammar Practice Tests
+          </h2>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {practiceTopics.filter(topic => topic.id.includes('hesi-a2-grammar')).map((topic) => (
+              <Card key={topic.id} className="bg-slate-800 border-slate-700 hover:border-violet-500 transition-colors">
+                <CardHeader>
+                  <div className="flex items-center justify-between mb-2">
+                    <Badge className={`${getDifficultyColor(topic.difficulty)} text-white`}>
+                      {topic.difficulty}
+                    </Badge>
+                    <Badge variant="outline" className="text-violet-400 border-violet-400">
+                      {topic.questionCount} questions
+                    </Badge>
+                  </div>
+                  <div className="flex items-center gap-3 mt-4">
+                    <img 
+                      src={topicIcons[topic.id] || "/english-icon.svg"} 
+                      alt={topic.title} 
+                      className="h-12 w-12"
+                    />
+                    <CardTitle className="text-xl text-white">
+                      {topic.title}
+                    </CardTitle>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-gray-400 mb-4 text-sm">
+                    {topic.description}
+                  </p>
+                  
+                  <div className="flex items-center gap-4 mb-4 text-sm text-gray-500">
+                    <div className="flex items-center gap-1">
+                      <Clock className="h-4 w-4" />
+                      {topic.estimatedTime}
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <Target className="h-4 w-4" />
+                      Practice Test
+                    </div>
+                  </div>
+
+                  {topic.available ? (
+                    <Link href={`/practice/${topic.id}`} className="block">
+                      <Button className="w-full bg-violet-600 hover:bg-violet-700 text-white">
                         <BookOpen className="mr-2 h-4 w-4" />
                         Start Practice
                       </Button>

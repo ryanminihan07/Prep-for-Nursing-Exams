@@ -92,6 +92,15 @@ DATABASE_URL=postgresql://...
 
 ## Recent Changes
 ```
+- July 20, 2025: Added HESI A2 Grammar Practice Sessions (1-4) with 147 total questions
+  * Successfully uploaded all 4 HESI A2 Grammar Practice sessions from uploaded files
+  * HESI A2 Grammar Practice 1: 46 questions (92 min) - Sentence structure, verb forms, pronouns, contractions, and basic grammar rules
+  * HESI A2 Grammar Practice 2: 34 questions (68 min) - Subject-verb agreement, verb tenses, word usage, and pronoun agreement
+  * HESI A2 Grammar Practice 3: 32 questions (64 min) - Punctuation, contractions, comparative forms, and advanced grammar concepts
+  * HESI A2 Grammar Practice 4: 35 questions (70 min) - Complex sentence structures, verb usage, prepositions, and advanced grammar applications
+  * Total HESI A2 Grammar questions: 147 across 4 comprehensive practice sessions
+  * Added dedicated HESI A2 Grammar section with violet theme to practice topics page
+  * Created automated parsing system to extract grammar questions with feedback explanations
 - July 17, 2025: Completed comprehensive HESI A2 Mathematics Practice expansion with 184 total questions
   * Successfully uploaded all 5 HESI A2 Mathematics Practice sessions with accurate question counts from source files
   * HESI A2 Mathematics Practice 1: 28 questions (56 min) - Percentages, ratios, proportions, basic algebra, conversions, and word problems
@@ -142,7 +151,7 @@ DATABASE_URL=postgresql://...
   * Added 19 comprehensive English Practice 4 questions covering direct objects, semicolons, suffixes, modifiers, and sentence types
   * Added 20 comprehensive English Practice 5 questions covering spelling, conjunctions, capitalization, adverbs, and formal language
   * Mathematics maintained at 10 practice tests (307 total questions)
-  * Platform now offers 40 total practice tests with 1,145 total questions (Math: 307, Reading: 153, English: 103, Science: 258, HESI A2 Biology: 136, HESI A2 Mathematics: 184)
+  * Platform now offers 44 total practice tests with 1,292 total questions (Math: 307, Reading: 153, English: 103, Science: 258, HESI A2 Biology: 136, HESI A2 Mathematics: 184, HESI A2 Grammar: 147)
 - July 9, 2025: Professional payment system with direct IntaSend integration - FIXED
   * Fixed iframe embedding issue - IntaSend doesn't allow iframe embedding
   * Implemented direct payment redirect matching industry standards

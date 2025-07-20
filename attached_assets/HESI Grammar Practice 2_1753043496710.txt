@@ -1,0 +1,339 @@
+﻿1. ﻿Which sentence is grammatically correct?
+A. My brother and me went to the concert.
+B. The teacher gave the homework to Sarah and I.
+C. Between you and I, this is a secret.
+D. She gave the book to Jake and me.
+ANSWER: D
+FEEDBACK: "Me" is correctly used as the object of the preposition "to."
+* Option A should use "My brother and I" instead of "my brother and me" because "I" is the subject.
+* Option B should use "Sarah and me" instead of "Sarah and I" because "me" is the correct object form.
+* Option C should use "Between you and me" because "me" is the correct object form.
+
+
+2. Choose the sentence with the correct verb tense.
+A. She has went to the store.
+B. We had already ate when he arrived.
+C. They have written their essays.
+D. He seen the movie yesterday.
+ANSWER: C
+FEEDBACK: "Have written" is the correct present perfect form of "write."
+* Option A should use "gone" instead of "went."
+* Option B should use "eaten" instead of "ate."
+* Option D should use "saw" instead of "seen."
+
+
+3. Identify the incorrect word in the sentence:
+"Each of the students have completed their assignments."
+A. Each
+B. have
+C. their
+D. assignments
+ANSWER: B
+FEEDBACK: The singular pronoun "each" requires the singular verb "has" instead of "have." The corrected sentence is: "Each of the students has completed their assignments."
+
+
+4. Which sentence correctly uses "affect" or "effect"?
+A. The new law will have a positive affect on businesses.
+B. The medicine had no effect on my symptoms.
+C. The storm did not effect our travel plans.
+D. His words deeply effect me.
+ANSWER: B
+FEEDBACK: "Effect" is a noun correctly used to describe the result of an action.
+* Option A should use "effect" instead of "affect."
+* Option C should use "affect" instead of "effect."
+* Option D should use "affect" instead of "effect."
+
+
+5. Choose the correct word for the sentence:
+He refused to ______ the award because he felt others deserved it more.
+A. except
+B. accept
+C. expect
+D. access
+ANSWER: B
+FEEDBACK: "Accept" means to receive something willingly.
+* "Except" means "excluding" and does not fit.
+* "Expect" means to anticipate.
+* "Access" refers to gaining entry to something.
+
+
+6. Which sentence is grammatically correct?
+A. The dog wagged it’s tail happily.
+B. The teacher gave the students their assignments.
+C. Its always a pleasure to see old friends.
+D. Their going to the museum tomorrow.
+ANSWER: B
+FEEDBACK: "Their" is correctly used as a possessive pronoun referring to "students."
+* Option A should use "its" instead of "it’s."
+* Option C should use "It’s" instead of "Its."
+* Option D should use "They're" instead of "Their."
+
+
+7. Identify the incorrect word in the sentence:
+"He should of studied more for the exam."
+A. should
+B. of
+C. studied
+D. more
+ANSWER: B
+FEEDBACK: "Should of" is incorrect; the correct phrase is "should have." The corrected sentence is: "He should have studied more for the exam."
+
+
+8. Which sentence is grammatically correct?
+A. The books was on the table.
+B. Neither of the boys are available today.
+C. There is many reasons to be happy.
+D. Either option is acceptable.
+ANSWER: D
+FEEDBACK: "Either" is a singular subject that correctly takes the singular verb "is."
+* Option A should use "were" instead of "was" to match the plural "books."
+* Option B should use "is" instead of "are" because "neither" is singular.
+* Option C should use "are" instead of "is" to match "reasons."
+
+
+9. Choose the correct word to complete the sentence:
+The students ______ in the auditorium when the principal arrived.
+A. was
+B. were
+C. is
+D. has been
+ANSWER: B
+FEEDBACK: "Students" is plural, so "were" is the correct verb form.
+
+
+10. Which sentence is NOT grammatically correct?
+A. He has less patience than his brother.
+B. Fewer people attended the meeting than expected.
+C. She gave me less apples than I wanted.
+D. There are fewer chairs in the room than yesterday.
+ANSWER: C
+FEEDBACK: "Fewer" should be used instead of "less" because "apples" is a countable noun.
+
+
+11. Choose the grammatically correct sentence.
+A. If I was you, I would accept the offer.
+B. If I were you, I would accept the offer.
+C. If she was here, she would have helped.
+D. If he was taller, he could reach the shelf.
+ANSWER: B
+FEEDBACK: The correct form is "If I were you" because the sentence expresses a hypothetical situation using the subjunctive mood.
+
+
+12. Identify the incorrect word in the sentence:
+"Their going to visit us next weekend."
+A. Their
+B. going
+C. visit
+D. next
+ANSWER: A
+FEEDBACK: "Their" should be "They're" because the sentence requires the contraction for "they are."
+
+
+13. Choose the correct verb tense for the sentence:
+By the time she arrived, we ______ dinner.
+A. finished
+B. have finished
+C. had finished
+D. finishing
+ANSWER: C
+FEEDBACK: "Had finished" is the correct past perfect tense to show an action completed before another past event.
+
+
+14. Which sentence uses the correct word choice?
+A. I laid down for a nap after lunch.
+B. The baby lay the toy on the table.
+C. She lay the blanket on the bed.
+D. Yesterday, the book lays on the desk.
+ANSWER: A
+FEEDBACK: "Laid" is the correct past tense of "lay" (which requires an object).
+* Option B should use "laid" instead of "lay."
+* Option C should use "laid" instead of "lay."
+* Option D should use "lay" instead of "lays."
+
+
+15. Select the word that makes the sentence grammatically correct.
+A. Please try not to ___ your backpack while running through the hallway.
+B. drop
+C. drape
+D. drip
+ANSWER: B
+FEEDBACK: "Drop" is the correct choice because it means to let something fall, which fits the context of the sentence.
+
+
+16. In this address, what is the salutation?
+A. Dr. Melissa Carter
+B. 742 Evergreen Terrace, Springfield, IL
+C. Carter
+D. Dr.
+ANSWER: D
+FEEDBACK: A salutation is the form of address used to greet someone formally. In this case, "Dr." is the correct salutation for Melissa Carter.
+
+
+17. Which sentence is not grammatically correct?
+A. The cat sat on the windowsill and watched the birds.
+B. The dog and the puppy wagged his tails excitedly.
+C. She enjoys reading novels in her free time.
+D. The students prepared well for their final exams.
+ANSWER: B
+FEEDBACK: This sentence is incorrect because "his" is singular, while "dog and puppy" are two subjects, requiring "their tails" instead.
+
+
+18. Most people prefer to complete their work by ___ to avoid last-minute stress.
+A. themselves
+B. theirselves
+C. themself
+D. theirself
+ANSWER: A
+FEEDBACK: "Themselves" is the correct reflexive pronoun used when referring to multiple people in this sentence.
+
+
+19. Select the word that is not correct in this sentence.
+A. She could not decide which dress was her’s.
+B. dress
+C. could
+D. decide
+ANSWER: A
+FEEDBACK: "Her’s" is incorrect because possessive pronouns do not require an apostrophe. The correct form is "hers."
+
+
+20. Everyone thought that was the __ puzzle in the entire collection.
+A. most easiest
+B. easiest
+C. easy
+D. most easy
+ANSWER: B
+FEEDBACK: "Easiest" is the correct superlative form of "easy," making "most easiest" redundant and incorrect.
+
+
+21. Select the word or phrase in the sentence that is not used correctly.
+The doctor recommended that he eats plenty of vegetables for better health.
+A. that
+B. eats
+C. plenty
+D. recommended
+ANSWER: B
+FEEDBACK: "Eats" should be "eat" because verbs following "that" in a recommendation clause are typically in the base form.
+
+
+22. Which sentence is grammatically correct?
+A. It is to cold to go outside.
+B. She walked to the store two buy some milk.
+C. I need to know whether you are coming.
+D. They want to go too the park.
+ANSWER: C
+FEEDBACK: "Whether" is used correctly to introduce a choice between alternatives. The other options misuse "to," "too," or "two."
+
+
+23. Select the correct word(s) to make the sentence grammatically correct.
+After leaving the airport, they ___ to the nearest hotel to rest.
+A. drives
+B. drove
+C. had drove
+D. driving
+ANSWER: B
+FEEDBACK: "Drove" is the correct past tense form of "drive," making it the best choice for the sentence.
+
+
+24. Select the word or phrase in the sentence that is not used correctly.
+The students had to finish their assignments do to a strict deadline.
+A. students
+B. had to
+C. do to
+D. finish
+ANSWER: C
+FEEDBACK: The correct phrase is "due to," not "do to," when explaining a reason or cause.
+
+
+25. Select the word that makes the sentence grammatically correct.
+The teacher asked the students to remain ___ until the bell rang.
+A. quite
+B. quiet
+C. quietly
+D. quit
+ANSWER: B
+FEEDBACK: "Quiet" is the correct adjective meaning "silent," which fits the sentence's context.
+
+
+26. Which sentence is not grammatically correct?
+A. The library closes at 8 p.m. every evening.
+B. We was excited to see the new movie.
+C. They arrived at the restaurant early.
+D. She completed her homework before dinner.
+ANSWER: B
+FEEDBACK: "Was" is incorrect because "we" is plural. The correct form is "We were excited to see the new movie."
+
+
+27. Select the correct word(s) to make the sentence grammatically correct.
+She is much ___ at math than her younger brother.
+A. better
+B. best
+C. more better
+D. good
+ANSWER: A
+FEEDBACK: "Better" is the correct comparative form of "good" and should be used when comparing two things.
+
+
+28. Select the word that is not correct in this sentence.
+A. The dog chased it’s tail in circles.
+B. dog
+C. chased
+D. it’s
+ANSWER: D
+FEEDBACK: "It’s" is incorrect because "it's" means "it is." The correct word should be "its," which is the possessive form.
+
+
+29. Which sentence is grammatically correct?
+A. She should of studied harder for the test.
+B. The team has finished their practice early today.
+C. Him and I went to the store together.
+D. I am going to lie down for a short nap.
+ANSWER: D
+FEEDBACK: "Lie" is the correct verb when referring to oneself reclining. The other sentences contain errors in verb usage or pronouns.
+
+
+30. Most of the students finished their projects, but a few still need to work on ___.
+A. theirs
+B. their's
+C. there’s
+D. there's
+ANSWER: A
+FEEDBACK: "Theirs" is the correct possessive pronoun. "Their's" is incorrect because possessive pronouns do not take apostrophes.
+
+
+31. Select the word or phrase in the sentence that is not used correctly.
+She sings so beautiful that everyone stops to listen.
+A. sings
+B. so
+C. beautiful
+D. to
+ANSWER: C
+FEEDBACK: "Beautiful" should be "beautifully" because it is modifying the verb "sings," requiring an adverb.
+
+
+32. Which sentence is grammatically correct?
+A. The book on the shelf belong to me.
+B. She was more happier than her friend.
+C. Neither of the answers is correct.
+D. The dog wagged it’s tail excitedly.
+ANSWER: C
+FEEDBACK: "Neither" is singular, so "is" is the correct verb. The other sentences contain subject-verb agreement errors or incorrect word forms.
+
+
+33. Select the correct word(s) to make the sentence grammatically correct.
+The scientist carefully ___ the data before writing her report.
+A. analyze
+B. analyzed
+C. analyzing
+D. analyzes
+ANSWER: B
+FEEDBACK: "Analyzed" is the correct past tense form of "analyze" and fits the sentence structure.
+
+
+34. Select the word or phrase in the sentence that is not used correctly.
+Him and his friend went to the museum last weekend.
+A. Him
+B. and
+C. to
+D. the
+ANSWER: A
+FEEDBACK: "Him" should be "He" because it is the subject of the sentence.
