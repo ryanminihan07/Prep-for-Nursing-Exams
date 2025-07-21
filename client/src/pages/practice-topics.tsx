@@ -72,7 +72,9 @@ const topicIcons: { [key: string]: string } = {
   "hesi-a2-vocabulary-practice-1": "/vocab-icon.svg",
   "hesi-a2-vocabulary-practice-2": "/vocab-icon.svg",
   "hesi-a2-vocabulary-practice-3": "/vocab-icon.svg",
-  "hesi-a2-vocabulary-practice-4": "/vocab-icon.svg"
+  "hesi-a2-vocabulary-practice-4": "/vocab-icon.svg",
+  "hesi-a2-anatomy-physiology-practice-1": "/anatomy-icon.svg",
+  "hesi-a2-anatomy-physiology-practice-2": "/anatomy-icon.svg"
 };
 
 const practiceTopics: PracticeTopic[] = [
@@ -518,6 +520,25 @@ const practiceTopics: PracticeTopic[] = [
     estimatedTime: "104 min",
     difficulty: "Hard",
     available: true
+  },
+  // HESI A2 Anatomy & Physiology Practice Tests
+  {
+    id: "hesi-a2-anatomy-physiology-practice-1",
+    title: "HESI A2 Anatomy & Physiology Practice 1",
+    description: "Body systems, muscle types, skeletal structure, nervous system, and basic physiological processes",
+    questionCount: 46,
+    estimatedTime: "92 min",
+    difficulty: "Medium",
+    available: true
+  },
+  {
+    id: "hesi-a2-anatomy-physiology-practice-2",
+    title: "HESI A2 Anatomy & Physiology Practice 2",
+    description: "Advanced anatomy, organ functions, cardiovascular system, respiratory system, and cellular processes",
+    questionCount: 55,
+    estimatedTime: "110 min",
+    difficulty: "Hard",
+    available: true
   }
 ];
 
@@ -540,7 +561,7 @@ export default function PracticeTopics() {
             Nursing Exam Practice Tests
           </h1>
           <p className="text-xl text-gray-400">
-            Choose a practice test to improve your skills across ATI TEAS 7 and HESI A2 subjects: Mathematics, Reading, English, Science, Biology, Grammar, and Vocabulary
+            Choose a practice test to improve your skills across ATI TEAS 7 and HESI A2 subjects: Mathematics, Reading, English, Science, Biology, Grammar, Vocabulary, and Anatomy & Physiology
           </p>
         </div>
 
@@ -1033,6 +1054,69 @@ export default function PracticeTopics() {
                   {topic.available ? (
                     <Link href={`/practice/${topic.id}`} className="block">
                       <Button className="w-full bg-emerald-600 hover:bg-emerald-700 text-white">
+                        <BookOpen className="mr-2 h-4 w-4" />
+                        Start Practice
+                      </Button>
+                    </Link>
+                  ) : (
+                    <Button disabled className="w-full">
+                      Coming Soon
+                    </Button>
+                  )}
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+
+        {/* HESI A2 Anatomy & Physiology Section */}
+        <div className="mb-12">
+          <h2 className="text-2xl font-bold text-white mb-6 flex items-center">
+            <BookOpen className="mr-3 h-6 w-6 text-pink-400" />
+            HESI A2 Anatomy & Physiology Practice Tests
+          </h2>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {practiceTopics.filter(topic => topic.id.includes('hesi-a2-anatomy-physiology')).map((topic) => (
+              <Card key={topic.id} className="bg-slate-800 border-slate-700 hover:border-pink-500 transition-colors">
+                <CardHeader>
+                  <div className="flex items-center justify-between mb-2">
+                    <Badge className={`${getDifficultyColor(topic.difficulty)} text-white`}>
+                      {topic.difficulty}
+                    </Badge>
+                    <Badge variant="outline" className="text-pink-400 border-pink-400">
+                      {topic.questionCount} questions
+                    </Badge>
+                  </div>
+                  <div className="flex items-center gap-3 mt-4">
+                    <img 
+                      src={topicIcons[topic.id] || "/anatomy-icon.svg"} 
+                      alt={topic.title} 
+                      className="h-12 w-12"
+                    />
+                    <CardTitle className="text-xl text-white">
+                      {topic.title}
+                    </CardTitle>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-gray-400 mb-4 text-sm">
+                    {topic.description}
+                  </p>
+                  
+                  <div className="flex items-center gap-4 mb-4 text-sm text-gray-500">
+                    <div className="flex items-center gap-1">
+                      <Clock className="h-4 w-4" />
+                      {topic.estimatedTime}
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <Target className="h-4 w-4" />
+                      Practice Test
+                    </div>
+                  </div>
+
+                  {topic.available ? (
+                    <Link href={`/practice/${topic.id}`} className="block">
+                      <Button className="w-full bg-pink-600 hover:bg-pink-700 text-white">
                         <BookOpen className="mr-2 h-4 w-4" />
                         Start Practice
                       </Button>

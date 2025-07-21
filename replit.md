@@ -92,6 +92,13 @@ DATABASE_URL=postgresql://...
 
 ## Recent Changes
 ```
+- July 21, 2025: Added HESI A2 Anatomy & Physiology Practice Sessions (1-2) with 101 total questions
+  * Successfully uploaded 2 HESI A2 Anatomy & Physiology Practice sessions from uploaded files
+  * HESI A2 Anatomy & Physiology Practice 1: 46 questions (92 min) - Body systems, muscle types, skeletal structure, nervous system, and basic physiological processes
+  * HESI A2 Anatomy & Physiology Practice 2: 55 questions (110 min) - Advanced anatomy, organ functions, cardiovascular system, respiratory system, and cellular processes
+  * Total HESI A2 Anatomy & Physiology questions: 101 across 2 comprehensive practice sessions
+  * Added dedicated HESI A2 Anatomy & Physiology section with pink theme to practice topics page
+  * Created automated parsing system to extract anatomy and physiology questions with detailed explanations
 - July 20, 2025: Added HESI A2 Vocabulary Practice Sessions (1-4) with 175 total questions
   * Successfully uploaded all 4 HESI A2 Vocabulary Practice sessions from uploaded files
   * HESI A2 Vocabulary Practice 1: 43 questions (86 min) - Word meanings, opposites, medical terminology, and academic vocabulary in healthcare contexts
@@ -160,7 +167,7 @@ DATABASE_URL=postgresql://...
   * Added 19 comprehensive English Practice 4 questions covering direct objects, semicolons, suffixes, modifiers, and sentence types
   * Added 20 comprehensive English Practice 5 questions covering spelling, conjunctions, capitalization, adverbs, and formal language
   * Mathematics maintained at 10 practice tests (307 total questions)
-  * Platform now offers 48 total practice tests with 1,467 total questions (Math: 307, Reading: 153, English: 103, Science: 258, HESI A2 Biology: 136, HESI A2 Mathematics: 184, HESI A2 Grammar: 147, HESI A2 Vocabulary: 175)
+  * Platform now offers 50 total practice tests with 1,568 total questions (Math: 307, Reading: 153, English: 103, Science: 258, HESI A2 Biology: 136, HESI A2 Mathematics: 184, HESI A2 Grammar: 147, HESI A2 Vocabulary: 175, HESI A2 Anatomy & Physiology: 101)
 - July 9, 2025: Professional payment system with direct IntaSend integration - FIXED
   * Fixed iframe embedding issue - IntaSend doesn't allow iframe embedding
   * Implemented direct payment redirect matching industry standards

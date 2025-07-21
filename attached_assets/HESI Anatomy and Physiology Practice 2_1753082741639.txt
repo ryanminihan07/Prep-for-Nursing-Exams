@@ -1,0 +1,493 @@
+﻿1. ﻿Which type of muscle tissue is involuntary and striated?
+A. Skeletal muscle
+B. Cardiac muscle
+C. Smooth muscle
+D. Ligament
+ANSWER: B
+FEEDBACK: Cardiac muscle is involuntary and striated. It is found only in the heart and is responsible for pumping blood throughout the body. The striations are due to the organized arrangement of actin and myosin filaments, similar to skeletal muscle. However, unlike skeletal muscle, cardiac muscle contracts involuntarily.
+
+
+2. Which layer of the epidermis is responsible for cell division and replacement?
+A. Stratum corneum
+B. Stratum spinosum
+C. Stratum basale
+D. Stratum granulosum
+ANSWER: C
+FEEDBACK: The stratum basale is the deepest layer of the epidermis and is responsible for cell division and replacement. It contains basal cells that continuously undergo mitosis, producing new keratinocytes that migrate upward to replace dead skin cells shed from the surface.
+
+
+3. Which structure in the neuron is responsible for receiving signals from other neurons?
+A. Axon
+B. Dendrites
+C. Myelin sheath
+D. Synaptic terminal
+ANSWER: B
+FEEDBACK: Dendrites are the branch-like extensions of a neuron that receive electrical and chemical signals from other neurons. They play a crucial role in transmitting information to the neuron's cell body, where the signal is processed before being sent down the axon.
+
+
+4. Which type of joint allows for the most range of motion?
+A. Hinge joint
+B. Pivot joint
+C. Saddle joint
+D. Ball and socket joint
+ANSWER: D
+FEEDBACK: A ball and socket joint, such as the shoulder and hip joint, allows for the greatest range of motion. These joints permit movement in multiple directions, including flexion, extension, abduction, adduction, and rotation.
+
+
+5. Which structure of the brain is responsible for maintaining homeostasis, regulating temperature, and controlling thirst and hunger?
+A. Cerebellum
+B. Hypothalamus
+C. Medulla oblongata
+D. Thalamus
+ANSWER: B
+FEEDBACK: The hypothalamus is a small but vital part of the brain that regulates homeostasis. It controls body temperature, thirst, hunger, and various autonomic functions by communicating with the endocrine and nervous systems.
+
+
+6. Which component of blood is responsible for clotting?
+A. Red blood cells
+B. White blood cells
+C. Platelets
+D. Plasma
+ANSWER: C
+FEEDBACK: Platelets (also called thrombocytes) are small cell fragments that play a crucial role in blood clotting. When an injury occurs, platelets aggregate at the site of damage and help form a clot to prevent excessive bleeding.
+
+
+7. Which part of the respiratory system is responsible for gas exchange?
+A. Trachea
+B. Bronchi
+C. Alveoli
+D. Larynx
+ANSWER: C
+FEEDBACK: The alveoli are tiny air sacs in the lungs where gas exchange occurs. Oxygen from inhaled air diffuses into the bloodstream, while carbon dioxide is expelled from the blood into the alveoli to be exhaled.
+
+
+8. Which part of the nephron is responsible for filtering blood?
+A. Loop of Henle
+B. Glomerulus
+C. Distal convoluted tubule
+D. Collecting duct
+ANSWER: B
+FEEDBACK: The glomerulus is a network of capillaries in the nephron that filters blood. It allows water, ions, and small molecules to pass into the nephron while preventing large proteins and blood cells from being filtered. This process is the first step in urine formation.
+
+
+9. What is the primary function of the large intestine?
+A. Digestion of carbohydrates
+B. Absorption of nutrients
+C. Water absorption and feces formation
+D. Breakdown of proteins
+ANSWER: C
+FEEDBACK: The primary function of the large intestine is to absorb water and electrolytes from digested food, forming solid waste (feces). It also houses beneficial bacteria that aid in digestion and produce vitamins such as vitamin K.
+
+
+10. Which hormone lowers blood sugar levels?
+A. Glucagon
+B. Epinephrine
+C. Insulin
+D. Cortisol
+ANSWER: C
+FEEDBACK: Insulin is a hormone produced by the pancreas that lowers blood sugar levels by facilitating the uptake of glucose into cells. It helps regulate metabolism and ensures that glucose is used for energy or stored for future use.
+
+
+11. Which type of bone cell is responsible for breaking down bone tissue?
+A. Osteoblast
+B. Osteocyte
+C. Osteoclast
+D. Chondrocyte
+ANSWER: C
+FEEDBACK: Osteoclasts are bone cells responsible for breaking down bone tissue during bone remodeling and calcium regulation. They resorb bone by dissolving its mineral matrix, allowing for bone turnover and repair.
+
+
+12. What part of the brain controls voluntary muscle movements?
+A. Medulla oblongata
+B. Cerebellum
+C. Motor cortex
+D. Hippocampus
+ANSWER: C
+FEEDBACK: The motor cortex, located in the frontal lobe, controls voluntary muscle movements. It sends signals to the muscles via motor neurons, enabling conscious movement.
+
+
+13. Which chamber of the heart pumps oxygenated blood to the body?
+A. Right atrium
+B. Right ventricle
+C. Left atrium
+D. Left ventricle
+ANSWER: D
+FEEDBACK: The left ventricle pumps oxygenated blood to the body through the aorta. It has the thickest muscular wall of all the heart chambers because it must generate enough pressure to circulate blood throughout the entire body.
+
+
+14. Which structure prevents food from entering the trachea when swallowing?
+A. Larynx
+B. Epiglottis
+C. Soft palate
+D. Uvula
+ANSWER: B
+FEEDBACK: The epiglottis is a flap-like structure that closes over the trachea during swallowing, preventing food and liquids from entering the airway and directing them into the esophagus.
+
+
+15. Which type of joint is found between the vertebrae?
+A. Ball and socket
+B. Pivot
+C. Cartilaginous
+D. Hinge
+ANSWER: C
+FEEDBACK: Cartilaginous joints are found between the vertebrae, allowing for limited movement while providing support and flexibility. These joints contain intervertebral discs that act as cushions to absorb shock.
+
+
+16. Which type of muscle is found in the walls of blood vessels?
+A. Skeletal muscle
+B. Cardiac muscle
+C. Smooth muscle
+D. Ligament
+ANSWER: C
+FEEDBACK: Smooth muscle is found in the walls of blood vessels. It is involuntary and helps regulate blood flow and pressure by contracting and relaxing to change vessel diameter.
+
+
+17. Which structure in the kidney is responsible for filtering blood?
+A. Ureter
+B. Glomerulus
+C. Renal pelvis
+D. Collecting duct
+ANSWER: B
+FEEDBACK: The glomerulus is a network of capillaries in the nephron that filters blood, allowing waste products, ions, and water to pass into the kidney tubules while retaining blood cells and proteins.
+
+
+18. What is the function of the sarcomere in muscle tissue?
+A. Producing red blood cells
+B. Generating electrical impulses
+C. Facilitating muscle contraction
+D. Transporting oxygen
+ANSWER: C
+FEEDBACK: The sarcomere is the basic contractile unit of muscle tissue. It consists of actin and myosin filaments that slide past each other to produce muscle contraction.
+
+
+19. Which cranial nerve is responsible for vision?
+A. Optic nerve (II)
+B. Olfactory nerve (I)
+C. Vagus nerve (X)
+D. Facial nerve (VII)
+ANSWER: A
+FEEDBACK: The optic nerve (cranial nerve II) is responsible for transmitting visual information from the retina to the brain. It plays a crucial role in sight and image processing.
+
+
+20. Which type of connective tissue stores energy and provides insulation?
+A. Cartilage
+B. Bone
+C. Adipose tissue
+D. Ligament
+ANSWER: C
+FEEDBACK: Adipose tissue, or fat tissue, stores energy in the form of lipids and provides insulation to help regulate body temperature. It also serves as a protective cushion for organs.
+
+
+21. What part of the nervous system controls involuntary bodily functions such as heart rate and digestion?
+A. Somatic nervous system
+B. Autonomic nervous system
+C. Central nervous system
+D. Cerebral cortex
+ANSWER: B
+FEEDBACK: The autonomic nervous system controls involuntary functions such as heart rate, digestion, and respiratory rate. It is divided into the sympathetic and parasympathetic nervous systems, which regulate body responses to stress and relaxation.
+
+
+22. Which hormone is responsible for stimulating red blood cell production?
+A. Insulin
+B. Glucagon
+C. Erythropoietin
+D. Cortisol
+ANSWER: C
+FEEDBACK: Erythropoietin (EPO) is a hormone secreted by the kidneys that stimulates the production of red blood cells in the bone marrow. This process helps maintain oxygen levels in the blood.
+
+
+23. What is the main function of the lymphatic system?
+A. Transporting oxygen in the blood
+B. Maintaining electrolyte balance
+C. Defending against infections and returning fluid to circulation
+D. Producing hormones for digestion
+ANSWER: C
+FEEDBACK: The lymphatic system helps defend against infections by transporting immune cells and removing pathogens. It also collects and returns excess interstitial fluid to the bloodstream, preventing fluid buildup in tissues.
+
+
+24. Which part of the digestive system is primarily responsible for nutrient absorption?
+A. Stomach
+B. Small intestine
+C. Large intestine
+D. Pancreas
+ANSWER: B
+FEEDBACK: The small intestine is the primary site of nutrient absorption. Its inner lining contains villi and microvilli that increase surface area for the efficient absorption of nutrients into the bloodstream.
+
+
+25. Which organ produces bile to aid in fat digestion?
+A. Pancreas
+B. Gallbladder
+C. Liver
+D. Small intestine
+ANSWER: C
+FEEDBACK: The liver produces bile, which helps break down fats for easier digestion. The bile is stored in the gallbladder and released into the small intestine when needed.
+
+
+26. Which type of epithelial tissue lines the alveoli of the lungs?
+A. Stratified squamous
+B. Simple squamous
+C. Simple cuboidal
+D. Transitional
+ANSWER: B
+FEEDBACK: Simple squamous epithelium lines the alveoli of the lungs, allowing for efficient gas exchange due to its thin, single-layer structure. This enables oxygen and carbon dioxide to diffuse easily between the air and blood.
+
+
+27. Which bone is the longest and strongest in the human body?
+A. Tibia
+B. Femur
+C. Humerus
+D. Radius
+ANSWER: B
+FEEDBACK: The femur, or thigh bone, is the longest and strongest bone in the human body. It supports the body's weight and plays a crucial role in movement and locomotion.
+
+
+28. Which part of the brain is responsible for balance and coordination?
+A. Hypothalamus
+B. Cerebellum
+C. Pons
+D. Frontal lobe
+ANSWER: B
+FEEDBACK: The cerebellum is responsible for balance, coordination, and fine motor control. It receives sensory input from the inner ear, muscles, and joints to help regulate movement and posture.
+
+
+29. Which organ produces the majority of digestive enzymes?
+A. Liver
+B. Stomach
+C. Pancreas
+D. Gallbladder
+ANSWER: C
+FEEDBACK: The pancreas produces the majority of digestive enzymes, including amylase, lipase, and proteases. These enzymes help break down carbohydrates, fats, and proteins in the small intestine.
+
+
+30. Which type of blood vessel has valves to prevent backflow of blood?
+A. Arteries
+B. Veins
+C. Capillaries
+D. Arterioles
+ANSWER: B
+FEEDBACK: Veins contain valves to prevent the backflow of blood, ensuring it moves toward the heart. This is especially important in the lower extremities, where blood must travel against gravity.
+
+
+31. Which of the following is NOT a function of the liver?
+A. Detoxification of harmful substances
+B. Production of bile
+C. Filtration of blood to remove waste
+D. Storage of glycogen
+ANSWER: C
+FEEDBACK: The liver does not filter blood to remove waste—that is the function of the kidneys. The liver plays a key role in detoxification, bile production, and glycogen storage for energy regulation.
+
+
+32. Which hormone stimulates osteoclast activity, leading to increased blood calcium levels?
+A. Calcitonin
+B. Parathyroid hormone
+C. Growth hormone
+D. Aldosterone
+ANSWER: B
+FEEDBACK: Parathyroid hormone (PTH) stimulates osteoclasts, leading to bone resorption and an increase in blood calcium levels. This process helps maintain calcium homeostasis.
+
+
+33. What type of epithelium lines the lumen of the trachea?
+A. Simple squamous epithelium
+B. Stratified squamous epithelium
+C. Pseudostratified columnar epithelium
+D. Transitional epithelium
+ANSWER: C
+FEEDBACK: The trachea is lined with pseudostratified columnar epithelium with cilia and goblet cells. This epithelium helps trap and move debris-laden mucus out of the respiratory tract.
+
+
+34. What is the primary function of hemoglobin?
+A. Carrying white blood cells
+B. Transporting oxygen
+C. Producing antibodies
+D. Breaking down glucose
+ANSWER: B
+FEEDBACK: Hemoglobin is a protein in red blood cells that binds to oxygen in the lungs and transports it to tissues throughout the body, facilitating cellular respiration.
+
+
+35. Which neurotransmitter is primarily responsible for muscle contraction?
+A. Serotonin
+B. Dopamine
+C. Acetylcholine
+D. GABA
+ANSWER: C
+FEEDBACK: Acetylcholine is the neurotransmitter that stimulates skeletal muscle contraction by binding to receptors on muscle fibers, triggering an action potential.
+
+
+36. What is the role of the hypothalamus in the endocrine system?
+A. Producing digestive enzymes
+B. Regulating metabolic rate
+C. Controlling the pituitary gland
+D. Filtering blood
+ANSWER: C
+FEEDBACK: The hypothalamus regulates the endocrine system by controlling the pituitary gland. It releases hormones that influence the secretion of various hormones from the pituitary, affecting growth, stress response, and metabolism.
+
+
+37. During muscle contraction, which of the following proteins binds to calcium to initiate the process?
+A. Tropomyosin
+B. Troponin
+C. Actin
+D. Myosin
+ANSWER: B
+FEEDBACK: Troponin binds to calcium ions, causing a conformational change that moves tropomyosin, exposing myosin-binding sites on actin, and allowing contraction to occur.
+
+
+38. The electrical conduction system of the heart follows which sequence?
+A. AV node → SA node → Bundle of His → Purkinje fibers
+B. SA node → AV node → Purkinje fibers → Bundle of His
+C. SA node → AV node → Bundle of His → Purkinje fibers
+D. SA node → Bundle of His → AV node → Purkinje fibers
+ANSWER: C
+FEEDBACK: The electrical conduction pathway of the heart follows this sequence: SA node → AV node → Bundle of His → Purkinje fibers, ensuring coordinated contraction of the heart.
+
+
+39. Which type of white blood cell is most involved in allergic reactions?
+A. Neutrophils
+B. Basophils
+C. Monocytes
+D. Lymphocytes
+ANSWER: B
+FEEDBACK: Basophils play a key role in allergic reactions by releasing histamine, which causes inflammation and attracts other immune cells to the site of an allergen exposure.
+
+
+40. Which structure in the ear is responsible for detecting rotational movement?
+A. Cochlea
+B. Eustachian tube
+C. Semicircular canals
+D. Tympanic membrane
+ANSWER: C
+FEEDBACK: The semicircular canals in the inner ear detect rotational movement and help maintain balance. They contain fluid that moves in response to head rotation, sending signals to the brain.
+
+
+41. Which organ is responsible for the production of insulin?
+A. Liver
+B. Pancreas
+C. Thyroid
+D. Adrenal gland
+ANSWER: B
+FEEDBACK: The pancreas produces insulin, a hormone that regulates blood sugar levels by allowing cells to absorb glucose from the bloodstream.
+
+
+42. What is the primary function of the large intestine?
+A. Digesting proteins
+B. Absorbing water and electrolytes
+C. Producing bile
+D. Breaking down fats
+ANSWER: B
+FEEDBACK: The large intestine absorbs water and electrolytes from undigested food material, forming solid waste for excretion.
+
+
+43. Which type of muscle is striated and involuntary?
+A. Skeletal muscle
+B. Cardiac muscle
+C. Smooth muscle
+D. Ligament
+ANSWER: B
+FEEDBACK: Cardiac muscle is striated like skeletal muscle but involuntary like smooth muscle. It contracts rhythmically to pump blood through the heart and circulatory system.
+
+
+44. Which structure carries oxygenated blood from the lungs to the heart?
+A. Pulmonary vein
+B. Pulmonary artery
+C. Aorta
+D. Superior vena cava
+ANSWER: A
+FEEDBACK: The pulmonary veins carry oxygenated blood from the lungs to the left atrium of the heart, unlike most veins, which typically carry deoxygenated blood.
+
+
+45. Which type of joint allows the greatest range of motion?
+A. Hinge joint
+B. Pivot joint
+C. Ball-and-socket joint
+D. Saddle joint
+ANSWER: C
+FEEDBACK: Ball-and-socket joints, such as the shoulder and hip joints, allow for the greatest range of motion, including rotation, flexion, extension, abduction, and adduction.
+
+
+46. What is the primary function of platelets in the blood?
+A. Transporting oxygen
+B. Fighting infections
+C. Aiding in blood clotting
+D. Producing antibodies
+ANSWER: C
+FEEDBACK: Platelets, or thrombocytes, play a crucial role in blood clotting by forming a temporary plug at injury sites and releasing clotting factors to prevent excessive bleeding.
+
+
+47. Which part of the nephron is responsible for reabsorbing glucose, amino acids, and most ions?
+A. Glomerulus
+B. Loop of Henle
+C. Proximal convoluted tubule
+D. Collecting duct
+ANSWER: C
+FEEDBACK: The proximal convoluted tubule reabsorbs glucose, amino acids, and a majority of ions and water from the filtrate, preventing essential nutrients from being lost in urine.
+
+
+48. Which structure in the respiratory system is responsible for voice production?
+A. Trachea
+B. Larynx
+C. Pharynx
+D. Alveoli
+ANSWER: B
+FEEDBACK: The larynx, or voice box, contains the vocal cords, which vibrate when air passes through, producing sound for speech.
+
+
+49. Which part of the autonomic nervous system is responsible for the "fight-or-flight" response?
+A. Parasympathetic nervous system
+B. Sympathetic nervous system
+C. Somatic nervous system
+D. Enteric nervous system
+ANSWER: B
+FEEDBACK: The sympathetic nervous system activates the "fight-or-flight" response, increasing heart rate, dilating pupils, and diverting blood to muscles to prepare the body for rapid action.
+
+
+50. Which of the following structures prevents the backflow of blood into the left atrium?
+A. Tricuspid valve
+B. Pulmonary valve
+C. Aortic valve
+D. Mitral valve
+ANSWER: D
+FEEDBACK: The mitral (bicuspid) valve prevents the backflow of blood from the left ventricle into the left atrium. It ensures unidirectional blood flow in the heart, preventing regurgitation during ventricular contraction.
+
+
+51. Which region of the nephron is primarily responsible for the reabsorption of glucose?
+A. Loop of Henle
+B. Proximal convoluted tubule
+C. Distal convoluted tubule
+D. Collecting duct
+ANSWER: B
+FEEDBACK: The proximal convoluted tubule (PCT) is responsible for glucose reabsorption. Under normal conditions, nearly 100% of glucose is reabsorbed here via sodium-glucose transport proteins (SGLT).
+
+
+52. Which cranial nerve is responsible for facial expression and taste sensation from the anterior two-thirds of the tongue?
+A. Trigeminal nerve (CN V)
+B. Facial nerve (CN VII)
+C. Glossopharyngeal nerve (CN IX)
+D. Hypoglossal nerve (CN XII)
+ANSWER: B
+FEEDBACK: The facial nerve (CN VII) controls muscles of facial expression and carries taste sensations from the anterior two-thirds of the tongue via the chorda tympani branch.
+
+
+53. What is the primary role of surfactant in the lungs?
+A. Increases airway resistance
+B. Reduces alveolar surface tension
+C. Enhances oxygen diffusion
+D. Promotes ciliary movement
+ANSWER: B
+FEEDBACK: Surfactant, secreted by Type II alveolar cells, reduces alveolar surface tension, preventing alveolar collapse (atelectasis) and improving lung compliance.
+
+
+54. Which of the following occurs when blood pressure falls below normal levels?
+A. Decreased secretion of aldosterone
+B. Inhibition of the renin-angiotensin-aldosterone system (RAAS)
+C. Stimulation of baroreceptors in the carotid sinus
+D. Increased secretion of renin from the juxtaglomerular cells
+ANSWER: D
+FEEDBACK: When blood pressure drops, the juxtaglomerular cells of the kidney secrete renin, which activates the RAAS system, leading to vasoconstriction and increased blood pressure.
+
+
+55. Which neurotransmitter is released by motor neurons at the neuromuscular junction?
+A. Dopamine
+B. Glutamate
+C. Acetylcholine
+D. Serotonin
+ANSWER: C
+FEEDBACK: Acetylcholine (ACh) is released at the neuromuscular junction, where it binds to nicotinic receptors on the muscle cell membrane, triggering muscle contraction.
