@@ -39,8 +39,8 @@ export const studyThemes: StudyTheme[] = [
       secondary: '#0f172a',
       background: '#0f172a',
       surface: '#1e293b',
-      text: '#f8fafc',
-      textSecondary: '#cbd5e1',
+      text: '#ffffff',        // Pure white for maximum contrast on dark background
+      textSecondary: '#e2e8f0',  // Light gray for secondary text
       border: '#334155',
       success: '#10b981',
       error: '#ef4444',
@@ -67,8 +67,8 @@ export const studyThemes: StudyTheme[] = [
       secondary: '#1f2937',
       background: '#ffffff',
       surface: '#f8fafc',
-      text: '#1f2937',
-      textSecondary: '#6b7280',
+      text: '#000000',        // Pure black for maximum contrast on white background
+      textSecondary: '#374151',  // Dark gray for secondary text with strong contrast
       border: '#e5e7eb',
       success: '#059669',
       error: '#dc2626',
@@ -151,8 +151,8 @@ export const studyThemes: StudyTheme[] = [
       secondary: '#0f172a',
       background: '#0f172a',
       surface: '#1e293b',
-      text: '#f8fafc',
-      textSecondary: '#cbd5e1',
+      text: '#ffffff',        // Pure white for maximum contrast on dark background
+      textSecondary: '#e2e8f0',  // Light gray for secondary text
       border: '#334155',
       success: '#10b981',
       error: '#ef4444',
@@ -207,8 +207,8 @@ export const studyThemes: StudyTheme[] = [
       secondary: '#ea580c',
       background: '#fff7ed',
       surface: '#ffedd5',
-      text: '#7c2d12',
-      textSecondary: '#9a3412',
+      text: '#000000',        // Pure black for maximum contrast on light peach background
+      textSecondary: '#374151',  // Dark gray for secondary text
       border: '#fed7aa',
       success: '#22c55e',
       error: '#dc2626',
@@ -235,8 +235,8 @@ export const studyThemes: StudyTheme[] = [
       secondary: '#0284c7',
       background: '#f0f9ff',
       surface: '#dbeafe',
-      text: '#0c4a6e',
-      textSecondary: '#0369a1',
+      text: '#000000',        // Pure black for maximum contrast on light blue background
+      textSecondary: '#374151',  // Dark gray for secondary text
       border: '#93c5fd',
       success: '#059669',
       error: '#dc2626',
@@ -263,8 +263,8 @@ export const studyThemes: StudyTheme[] = [
       secondary: '#9d174d',
       background: '#fdf2f8',
       surface: '#fbcfe8',
-      text: '#7c2d12',
-      textSecondary: '#831843',
+      text: '#000000',        // Pure black for maximum contrast on light rose background
+      textSecondary: '#374151',  // Dark gray for secondary text
       border: '#f472b6',
       success: '#059669',
       error: '#dc2626',
@@ -291,8 +291,8 @@ export const studyThemes: StudyTheme[] = [
       secondary: '#1e40af',
       background: '#0c0c0c',
       surface: '#1a1a1a',
-      text: '#f8fafc',
-      textSecondary: '#cbd5e1',
+      text: '#ffffff',        // Pure white for maximum contrast on very dark background
+      textSecondary: '#e2e8f0',  // Light gray for secondary text
       border: '#333333',
       success: '#10b981',
       error: '#ef4444',
