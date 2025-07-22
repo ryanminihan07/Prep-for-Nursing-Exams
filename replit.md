@@ -92,6 +92,13 @@ DATABASE_URL=postgresql://...
 
 ## Recent Changes
 ```
+- July 22, 2025: Simplified homepage to clean green and white design
+  * Reduced homepage colors from 6-7 color families to just 2: green (#16a34a) and white/gray
+  * Removed blue, teal, orange, red, and yellow gradients throughout homepage
+  * Simplified hero section with clean white background instead of color gradients
+  * Updated all accent colors, icons, and highlights to use consistent green theme
+  * Created minimal, professional appearance focused on content over visual complexity
+  * Maintained floating header design with clean rounded navigation
 - July 22, 2025: Added Oakland Community College theme
   * Created new theme matching Oakland CC's brand colors (blue #005a8b and gold #fdb71a)
   * Clean white background with professional styling perfect for focused studying

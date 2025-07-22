@@ -102,45 +102,42 @@ export default function Home() {
 
   return (
     <div className="min-h-screen theme-background">
-      {/* Hero Section - Professional Style */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-blue-50 via-white to-teal-50 px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+      {/* Hero Section - Clean Style */}
+      <section className="relative overflow-hidden bg-white px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
         <div className="max-w-7xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             {/* Left Content */}
             <div className="space-y-8 z-10">
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight">
-                <span className="bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent">NEC is your </span>
-                <span className="bg-gradient-to-r from-orange-500 to-red-500 bg-clip-text text-transparent">key</span>
-                <span className="bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent"> to</span>
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-gray-900">
+                NEC is your <span className="text-green-600">key</span> to
                 <br />
-                <span className="bg-gradient-to-r from-orange-500 to-red-500 bg-clip-text text-transparent animate-pulse">mastering</span>
-                <span className="bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent"> nursing school content</span>
+                <span className="text-green-600">mastering</span> nursing school content
               </h1>
               
-              <p className="text-xl theme-text-secondary font-medium">
+              <p className="text-xl text-gray-600 font-medium">
                 Start with NEC to improve your scores
               </p>
 
               {/* Stats Row */}
               <div className="grid grid-cols-3 gap-4 pt-4">
                 <div className="text-center">
-                  <div className="text-3xl font-bold text-blue-600">95.8%</div>
-                  <div className="text-sm theme-text-secondary">Pass Rate</div>
+                  <div className="text-3xl font-bold text-green-600">95.8%</div>
+                  <div className="text-sm text-gray-600">Pass Rate</div>
                 </div>
                 <div className="text-center">
-                  <div className="text-3xl font-bold text-teal-600">50K+</div>
-                  <div className="text-sm theme-text-secondary">Students</div>
+                  <div className="text-3xl font-bold text-green-600">50K+</div>
+                  <div className="text-sm text-gray-600">Students</div>
                 </div>
                 <div className="text-center">
-                  <div className="text-3xl font-bold text-orange-600">4.9★</div>
-                  <div className="text-sm theme-text-secondary">Rating</div>
+                  <div className="text-3xl font-bold text-green-600">4.9★</div>
+                  <div className="text-sm text-gray-600">Rating</div>
                 </div>
               </div>
 
               {/* Free Trial Button */}
               <div className="flex items-center gap-4 pt-4">
                 <Link href="/free-trial">
-                  <Button size="lg" className="bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white font-semibold shadow-lg hover:shadow-xl transform hover:scale-105 transition-all">
+                  <Button size="lg" className="bg-green-600 hover:bg-green-700 text-white font-semibold shadow-lg hover:shadow-xl transition-all">
                     <Play className="mr-2 h-5 w-5" />
                     Start Free Trial
                   </Button>
@@ -150,18 +147,17 @@ export default function Home() {
             
             {/* Right Hero Image */}
             <div className="relative">
-              <div className="absolute -inset-4 bg-gradient-to-r from-blue-400 via-teal-400 to-orange-400 rounded-2xl opacity-30 blur-2xl animate-pulse"></div>
               <img 
                 src="/images/nursing-hero.svg" 
                 alt="Excellence in Nursing Education" 
-                className="relative w-full h-auto rounded-2xl shadow-2xl border-4 border-white z-10 max-w-lg mx-auto transform hover:scale-105 transition-transform duration-300"
+                className="w-full h-auto rounded-2xl shadow-xl max-w-lg mx-auto"
               />
-              {/* Floating badges */}
-              <div className="absolute -top-4 -right-4 bg-white rounded-full shadow-lg p-3 animate-bounce">
-                <Trophy className="h-8 w-8 text-yellow-500" />
+              {/* Simple floating badges */}
+              <div className="absolute -top-4 -right-4 bg-white rounded-full shadow-lg p-3">
+                <Trophy className="h-8 w-8 text-green-600" />
               </div>
-              <div className="absolute -bottom-4 -left-4 bg-white rounded-full shadow-lg p-3 animate-bounce delay-300">
-                <Star className="h-8 w-8 text-orange-500" />
+              <div className="absolute -bottom-4 -left-4 bg-white rounded-full shadow-lg p-3">
+                <Star className="h-8 w-8 text-green-600" />
               </div>
             </div>
           </div>
@@ -197,17 +193,17 @@ export default function Home() {
                 personalized recommendations, and real-time progress tracking.
               </p>
               <div className="space-y-4">
-                <div className="flex items-center theme-card-hover p-3 rounded-lg transition-all">
-                  <CheckCircle className="h-5 w-5 text-green-500 mr-3 flex-shrink-0" />
-                  <span className="theme-text">Real-time performance analytics</span>
+                <div className="flex items-center p-3 rounded-lg transition-all">
+                  <CheckCircle className="h-5 w-5 text-green-600 mr-3 flex-shrink-0" />
+                  <span className="text-gray-900">Real-time performance analytics</span>
                 </div>
-                <div className="flex items-center theme-card-hover p-3 rounded-lg transition-all">
-                  <CheckCircle className="h-5 w-5 text-green-500 mr-3 flex-shrink-0" />
-                  <span className="theme-text">Personalized study recommendations</span>
+                <div className="flex items-center p-3 rounded-lg transition-all">
+                  <CheckCircle className="h-5 w-5 text-green-600 mr-3 flex-shrink-0" />
+                  <span className="text-gray-900">Personalized study recommendations</span>
                 </div>
-                <div className="flex items-center theme-card-hover p-3 rounded-lg transition-all">
-                  <CheckCircle className="h-5 w-5 text-green-500 mr-3 flex-shrink-0" />
-                  <span className="theme-text">Progress visualization across all topics</span>
+                <div className="flex items-center p-3 rounded-lg transition-all">
+                  <CheckCircle className="h-5 w-5 text-green-600 mr-3 flex-shrink-0" />
+                  <span className="text-gray-900">Progress visualization across all topics</span>
                 </div>
               </div>
             </div>
@@ -223,17 +219,17 @@ export default function Home() {
                 and study guides specifically designed for NCLEX, TEAS, and HESI exams.
               </p>
               <div className="space-y-4">
-                <div className="flex items-center theme-card-hover p-3 rounded-lg transition-all">
-                  <CheckCircle className="h-5 w-5 text-green-500 mr-3 flex-shrink-0" />
-                  <span className="theme-text font-semibold">1,693+ comprehensive practice questions</span>
+                <div className="flex items-center p-3 rounded-lg transition-all">
+                  <CheckCircle className="h-5 w-5 text-green-600 mr-3 flex-shrink-0" />
+                  <span className="text-gray-900 font-semibold">1,693+ comprehensive practice questions</span>
                 </div>
-                <div className="flex items-center theme-card-hover p-3 rounded-lg transition-all">
-                  <CheckCircle className="h-5 w-5 text-green-500 mr-3 flex-shrink-0" />
-                  <span className="theme-text">Detailed answer explanations</span>
+                <div className="flex items-center p-3 rounded-lg transition-all">
+                  <CheckCircle className="h-5 w-5 text-green-600 mr-3 flex-shrink-0" />
+                  <span className="text-gray-900">Detailed answer explanations</span>
                 </div>
-                <div className="flex items-center theme-card-hover p-3 rounded-lg transition-all">
-                  <CheckCircle className="h-5 w-5 text-green-500 mr-3 flex-shrink-0" />
-                  <span className="theme-text">Realistic exam simulations</span>
+                <div className="flex items-center p-3 rounded-lg transition-all">
+                  <CheckCircle className="h-5 w-5 text-green-600 mr-3 flex-shrink-0" />
+                  <span className="text-gray-900">Realistic exam simulations</span>
                 </div>
               </div>
             </div>
@@ -249,7 +245,7 @@ export default function Home() {
       </section>
 
       {/* Success Stories with Photo */}
-      <section className="py-20 bg-gradient-to-br from-blue-50 to-teal-50">
+      <section className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-3xl font-bold theme-text mb-4">
@@ -273,7 +269,7 @@ export default function Home() {
                 <Card key={index} className="theme-card p-6 hover:shadow-lg transition-shadow">
                   <div className="flex items-start space-x-4">
                     <div className="flex-shrink-0">
-                      <div className="w-12 h-12 bg-gradient-to-br from-orange-500 to-red-500 rounded-full flex items-center justify-center text-white font-bold shadow-md">
+                      <div className="w-12 h-12 bg-green-600 rounded-full flex items-center justify-center text-white font-bold shadow-md">
                         {testimonial.name.charAt(0)}
                       </div>
                     </div>
@@ -292,7 +288,7 @@ export default function Home() {
                         </div>
                         <div className="flex items-center">
                           {[...Array(testimonial.rating)].map((_, i) => (
-                            <Star key={i} className="h-4 w-4 text-yellow-400 fill-current" />
+                            <Star key={i} className="h-4 w-4 text-green-600 fill-current" />
                           ))}
                         </div>
                       </div>
@@ -321,7 +317,7 @@ export default function Home() {
             {stats.map((stat, index) => (
               <div key={index} className="text-center">
                 <div className="theme-card rounded-lg p-6 shadow-lg hover:shadow-xl transition-shadow transform hover:scale-105 duration-300">
-                  <p className="text-3xl font-bold bg-gradient-to-r from-orange-500 to-red-500 bg-clip-text text-transparent mb-2">{stat.number}</p>
+                  <p className="text-3xl font-bold text-green-600 mb-2">{stat.number}</p>
                   <p className="text-lg font-semibold theme-text mb-1">{stat.label}</p>
                   <p className="text-sm theme-text-secondary">{stat.sublabel}</p>
                 </div>
