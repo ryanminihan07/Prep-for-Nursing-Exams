@@ -245,13 +245,13 @@ export default function Home() {
       </section>
 
       {/* Success Stories with Photo */}
-      <section className="py-20 bg-gray-50">
+      <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-3xl font-bold theme-text mb-4">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">
               Student Success Stories
             </h2>
-            <p className="text-xl theme-text-secondary">
+            <p className="text-xl text-gray-600">
               Join thousands of nursing students who achieved their goals with our platform
             </p>
           </div>
@@ -266,7 +266,7 @@ export default function Home() {
             </div>
             <div className="space-y-8">
               {testimonials.map((testimonial, index) => (
-                <Card key={index} className="theme-card p-6 hover:shadow-lg transition-shadow">
+                <Card key={index} className="p-6 hover:shadow-lg transition-shadow" style={{ backgroundColor: '#F7EAEA' }}>
                   <div className="flex items-start space-x-4">
                     <div className="flex-shrink-0">
                       <div className="w-12 h-12 bg-green-600 rounded-full flex items-center justify-center text-white font-bold shadow-md">
@@ -275,16 +275,16 @@ export default function Home() {
                     </div>
                     <div className="flex-1">
                       <div className="flex items-center space-x-2 mb-2">
-                        <Badge className="theme-badge">{testimonial.exam}</Badge>
+                        <Badge className="bg-green-600 text-white">{testimonial.exam}</Badge>
                         {testimonial.verified && (
                           <Badge className="bg-green-100 text-green-800">✓ Verified</Badge>
                         )}
                       </div>
-                      <p className="theme-text-secondary mb-3 italic">"{testimonial.content}"</p>
+                      <p className="text-gray-600 mb-3 italic">"{testimonial.content}"</p>
                       <div className="flex items-center justify-between">
                         <div>
-                          <p className="font-semibold theme-text">{testimonial.name}</p>
-                          <p className="text-sm theme-text-secondary">{testimonial.role} • {testimonial.location}</p>
+                          <p className="font-semibold text-gray-900">{testimonial.name}</p>
+                          <p className="text-sm text-gray-600">{testimonial.role} • {testimonial.location}</p>
                         </div>
                         <div className="flex items-center">
                           {[...Array(testimonial.rating)].map((_, i) => (
