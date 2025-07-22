@@ -23,72 +23,62 @@ export default function HeaderNaxlex() {
   };
 
   return (
-    <div className="sticky top-0 z-50">
-      {/* Single Navigation Bar - Theme Aware */}
-      <div className="theme-card shadow-lg border-b">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center h-16">
+    <div className="fixed top-4 left-4 right-4 z-50">
+      {/* Floating Navigation Bar */}
+      <div className="bg-white/95 backdrop-blur-sm shadow-lg rounded-full border border-gray-200">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-10">
+          <div className="flex items-center h-14">
             {/* Logo */}
             <div className="flex items-center">
               <Link href="/">
                 <div className="flex items-center cursor-pointer group">
-                  <div className="bg-gradient-to-br from-green-500 to-green-600 p-1.5 rounded-lg mr-3 group-hover:scale-105 transition-transform shadow-md">
-                    <GraduationCap className="text-white text-lg" />
+                  <div className="bg-green-600 p-2 rounded-full mr-3 group-hover:scale-105 transition-transform">
+                    <GraduationCap className="text-white h-5 w-5" />
                   </div>
-                  <span className="text-xl font-bold text-green-600">NEC</span>
+                  <span className="text-lg font-bold text-gray-900">NEC</span>
                 </div>
               </Link>
             </div>
 
             {/* Desktop Navigation - Centered */}
-            <div className="hidden lg:flex items-center space-x-8 flex-1 justify-center">
+            <div className="hidden lg:flex items-center space-x-6 flex-1 justify-center">
               <Link href="/">
-                <span className={`font-medium transition-colors cursor-pointer ${
+                <span className={`text-sm font-medium transition-colors cursor-pointer px-3 py-1 rounded-full ${
                   isActive("/") 
-                    ? "text-green-600 border-b-2 border-green-600 pb-1 font-semibold" 
-                    : "theme-text hover:text-green-600"
+                    ? "bg-green-600 text-white" 
+                    : "text-gray-700 hover:text-green-600"
                 }`}>
                   Home
                 </span>
               </Link>
 
               <Link href="/teas-test-prep">
-                <span className={`font-medium transition-colors cursor-pointer ${
+                <span className={`text-sm font-medium transition-colors cursor-pointer px-3 py-1 rounded-full ${
                   isActive("/teas-test-prep") 
-                    ? "text-green-600 border-b-2 border-green-600 pb-1 font-semibold" 
-                    : "theme-text hover:text-green-600"
+                    ? "bg-green-600 text-white" 
+                    : "text-gray-700 hover:text-green-600"
                 }`}>
                   TEAS
                 </span>
               </Link>
 
               <Link href="/ngn-nclex-rn">
-                <span className={`font-medium transition-colors cursor-pointer ${
+                <span className={`text-sm font-medium transition-colors cursor-pointer px-3 py-1 rounded-full ${
                   isActive("/ngn-nclex-rn") 
-                    ? "text-green-600 border-b-2 border-green-600 pb-1 font-semibold" 
-                    : "theme-text hover:text-green-600"
+                    ? "bg-green-600 text-white" 
+                    : "text-gray-700 hover:text-green-600"
                 }`}>
                   NCLEX
                 </span>
               </Link>
 
               <Link href="/hesi-test-prep">
-                <span className={`font-medium transition-colors cursor-pointer ${
+                <span className={`text-sm font-medium transition-colors cursor-pointer px-3 py-1 rounded-full ${
                   isActive("/hesi-test-prep") 
-                    ? "text-green-600 border-b-2 border-green-600 pb-1 font-semibold" 
-                    : "theme-text hover:text-green-600"
+                    ? "bg-green-600 text-white" 
+                    : "text-gray-700 hover:text-green-600"
                 }`}>
                   HESI A2
-                </span>
-              </Link>
-
-              <Link href="/free-trial">
-                <span className={`font-medium transition-colors cursor-pointer ${
-                  isActive("/free-trial") 
-                    ? "text-green-600 border-b-2 border-green-600 pb-1 font-semibold" 
-                    : "theme-text hover:text-green-600"
-                } bg-green-600/10 px-3 py-1 rounded-full`}>
-                  Free Trial
                 </span>
               </Link>
             </div>
@@ -99,7 +89,7 @@ export default function HeaderNaxlex() {
                 /* Authenticated User Menu */
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <Button className="theme-button-primary font-medium px-4 py-2 rounded-full flex items-center gap-2">
+                    <Button className="bg-green-600 hover:bg-green-700 text-white font-medium px-4 py-2 rounded-full flex items-center gap-2 text-sm">
                       <User className="h-4 w-4" />
                       {user?.firstName}
                       <ChevronDown className="h-4 w-4" />
@@ -140,7 +130,7 @@ export default function HeaderNaxlex() {
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
                         <Button 
-                          className="theme-button-primary font-medium px-4 py-2 rounded-full flex items-center gap-1"
+                          className="bg-green-600 hover:bg-green-700 text-white font-medium px-4 py-2 rounded-full flex items-center gap-1 text-sm"
                         >
                           Register
                           <ChevronDown className="h-4 w-4" />
@@ -161,15 +151,11 @@ export default function HeaderNaxlex() {
                     </DropdownMenu>
                   </div>
 
-                  {/* Theme Toggle */}
-                  <div className="hidden lg:block">
-                    <QuickThemeToggle />
-                  </div>
 
                   {/* Desktop Login Button */}
                   <div className="hidden lg:block">
                     <Link href="/login">
-                      <Button className="theme-button-primary px-4 py-2 rounded-full">
+                      <Button className="border border-green-600 text-green-600 hover:bg-green-600 hover:text-white px-4 py-2 rounded-full text-sm font-medium bg-transparent">
                         Login
                       </Button>
                     </Link>
@@ -195,39 +181,65 @@ export default function HeaderNaxlex() {
 
         {/* Mobile menu */}
         {mobileMenuOpen && (
-          <div className="lg:hidden theme-card border-t p-4 space-y-2">
+          <div className="lg:hidden bg-white/95 backdrop-blur-sm border-t border-gray-200 rounded-b-xl mt-2 p-4 space-y-2">
             <Link href="/">
-              <Button variant="ghost" className="w-full justify-start text-left">
-                HOME
-              </Button>
+              <div className="w-full text-left py-2 px-3 rounded-lg hover:bg-gray-100 transition-colors text-gray-700">
+                Home
+              </div>
             </Link>
             <Link href="/teas-test-prep">
-              <Button variant="ghost" className="w-full justify-start text-left">
+              <div className="w-full text-left py-2 px-3 rounded-lg hover:bg-gray-100 transition-colors text-gray-700">
                 TEAS
-              </Button>
+              </div>
             </Link>
             <Link href="/ngn-nclex-rn">
-              <Button variant="ghost" className="w-full justify-start text-left">
+              <div className="w-full text-left py-2 px-3 rounded-lg hover:bg-gray-100 transition-colors text-gray-700">
                 NCLEX
-              </Button>
+              </div>
             </Link>
             <Link href="/hesi-test-prep">
-              <Button variant="ghost" className="w-full justify-start text-left">
+              <div className="w-full text-left py-2 px-3 rounded-lg hover:bg-gray-100 transition-colors text-gray-700">
                 HESI A2
-              </Button>
+              </div>
             </Link>
-            <div className="pt-4 space-y-2">
-              <Link href="/register">
-                <Button className="w-full theme-button-primary">
-                  Register
-                </Button>
-              </Link>
-              <Link href="/login">
-                <Button variant="outline" className="w-full theme-border theme-text">
-                  Login
-                </Button>
-              </Link>
-            </div>
+            
+            {!isAuthenticated && (
+              <div className="pt-4 border-t border-gray-200 space-y-2">
+                <Link href="/register?exam=teas-hesi">
+                  <div className="w-full py-2 px-3 rounded-lg bg-green-600 text-white text-center font-medium">
+                    Register
+                  </div>
+                </Link>
+                <Link href="/login">
+                  <div className="w-full py-2 px-3 rounded-lg border border-green-600 text-green-600 text-center font-medium">
+                    Login
+                  </div>
+                </Link>
+              </div>
+            )}
+            
+            {isAuthenticated && (
+              <div className="pt-4 border-t border-gray-200 space-y-2">
+                <Link href="/dashboard">
+                  <div className="w-full text-left py-2 px-3 rounded-lg hover:bg-gray-100 transition-colors text-gray-700">
+                    Dashboard
+                  </div>
+                </Link>
+                <Link href="/ai-mentor">
+                  <div className="w-full text-left py-2 px-3 rounded-lg hover:bg-gray-100 transition-colors text-gray-700 flex items-center">
+                    <Brain className="h-4 w-4 mr-2" />
+                    AI Mentor
+                  </div>
+                </Link>
+                <button 
+                  className="w-full text-left py-2 px-3 rounded-lg hover:bg-gray-100 transition-colors text-red-600 flex items-center"
+                  onClick={logout}
+                >
+                  <LogOut className="h-4 w-4 mr-2" />
+                  Sign Out
+                </button>
+              </div>
+            )}
           </div>
         )}
     </div>
