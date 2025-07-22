@@ -404,45 +404,48 @@ export default function PracticeQuestions({ params }: PracticeQuestionsProps) {
 
               {/* Options */}
               <div className="space-y-3">
-                {(currentQuestion.options as any[]).map((option, index) => (
-                  <button
-                    key={`option-${index}-${option.id}`}
-                    onClick={() => handleAnswerSelect(option.id)}
-                    disabled={currentQuestion.isAnswered}
-                    className={`practice-option w-full text-left p-4 rounded-lg transition-colors ${
-                      !currentQuestion.isAnswered
-                        ? ''
-                        : currentQuestion.userAnswer === option.id
-                        ? currentQuestion.isCorrect
+                {(currentQuestion.options as string[]).map((optionText, index) => {
+                  const optionIndex = index + 1; // Options are numbered 1, 2, 3, 4
+                  return (
+                    <button
+                      key={`option-${index}-${optionIndex}`}
+                      onClick={() => handleAnswerSelect(optionIndex.toString())}
+                      disabled={currentQuestion.isAnswered}
+                      className={`practice-option w-full text-left p-4 rounded-lg transition-colors ${
+                        !currentQuestion.isAnswered
+                          ? ''
+                          : currentQuestion.userAnswer === optionIndex.toString()
+                          ? currentQuestion.isCorrect
+                            ? 'correct'
+                            : 'incorrect'
+                          : currentQuestion.correctAnswer === optionIndex.toString()
                           ? 'correct'
-                          : 'incorrect'
-                        : currentQuestion.correctAnswer === option.id
-                        ? 'correct'
-                        : ''
-                    }${currentQuestion.userAnswer === option.id && !currentQuestion.isAnswered ? ' selected' : ''}`}
-                  >
-                    <div className="flex items-center justify-between">
-                      <span>
-                        <span className="font-semibold mr-2">{option.id}.</span>
-                        {option.text}
-                      </span>
-                      {currentQuestion.isAnswered && (
-                        <>
-                          {currentQuestion.userAnswer === option.id && (
-                            currentQuestion.isCorrect ? (
+                          : ''
+                      }${currentQuestion.userAnswer === optionIndex.toString() && !currentQuestion.isAnswered ? ' selected' : ''}`}
+                    >
+                      <div className="flex items-center justify-between">
+                        <span>
+                          <span className="font-semibold mr-2">{optionIndex}.</span>
+                          {optionText}
+                        </span>
+                        {currentQuestion.isAnswered && (
+                          <>
+                            {currentQuestion.userAnswer === optionIndex.toString() && (
+                              currentQuestion.isCorrect ? (
+                                <CheckCircle className="h-5 w-5 text-green-500" />
+                              ) : (
+                                <XCircle className="h-5 w-5 text-red-500" />
+                              )
+                            )}
+                            {currentQuestion.correctAnswer === optionIndex.toString() && currentQuestion.userAnswer !== optionIndex.toString() && (
                               <CheckCircle className="h-5 w-5 text-green-500" />
-                            ) : (
-                              <XCircle className="h-5 w-5 text-red-500" />
-                            )
-                          )}
-                          {currentQuestion.correctAnswer === option.id && currentQuestion.userAnswer !== option.id && (
-                            <CheckCircle className="h-5 w-5 text-green-500" />
-                          )}
-                        </>
-                      )}
-                    </div>
-                  </button>
-                ))}
+                            )}
+                          </>
+                        )}
+                      </div>
+                    </button>
+                  );
+                })}
               </div>
 
               {/* Result and Explanation */}
@@ -462,7 +465,7 @@ export default function PracticeQuestions({ params }: PracticeQuestionsProps) {
                     )}
                   </div>
                   <p className="theme-text mb-3">
-                    The correct answer is: <strong>{currentQuestion.correctAnswer}</strong>
+                    The correct answer is: <strong>{currentQuestion.correctAnswer}. {(currentQuestion.options as string[])[parseInt(currentQuestion.correctAnswer) - 1]}</strong>
                   </p>
                   
                   {!currentQuestion.showExplanation ? (
