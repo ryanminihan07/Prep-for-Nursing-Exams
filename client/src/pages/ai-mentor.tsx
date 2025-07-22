@@ -32,8 +32,50 @@ export default function AIMentor() {
   const [selectedConversation, setSelectedConversation] = useState<number | null>(null);
   const [message, setMessage] = useState('');
   const [category, setCategory] = useState('general');
+  const [showCommands, setShowCommands] = useState(false);
   const queryClient = useQueryClient();
   const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  // Command system
+  const commands = [
+    { command: '/help', description: 'Show all available commands' },
+    { command: '/study-plan', description: 'Create a personalized study plan' },
+    { command: '/nclex', description: 'Get NCLEX exam help and tips' },
+    { command: '/teas', description: 'TEAS 7 preparation guidance' },
+    { command: '/hesi', description: 'HESI A2 study assistance' },
+    { command: '/pharmacology', description: 'Pharmacology concepts and questions' },
+    { command: '/anatomy', description: 'Anatomy and physiology help' },
+    { command: '/math', description: 'Nursing math problems and calculations' },
+    { command: '/quiz', description: 'Start a practice quiz session' },
+    { command: '/schedule', description: 'Create a 30-day study schedule' },
+    { command: '/clear', description: 'Start a new conversation' }
+  ];
+
+  const handleCommand = (cmd: string) => {
+    const commandMap: { [key: string]: string } = {
+      '/help': 'Show me all available commands and what they do',
+      '/study-plan': 'Help me create a comprehensive study plan for nursing exams',
+      '/nclex': 'I need help preparing for the NCLEX exam. What should I focus on?',
+      '/teas': 'What are the key concepts I should study for the TEAS 7 exam?',
+      '/hesi': 'How should I prepare for the HESI A2 entrance exam?',
+      '/pharmacology': 'Can you help me with nursing pharmacology concepts and calculations?',
+      '/anatomy': 'I need help understanding anatomy and physiology for nursing',
+      '/math': 'Help me with nursing math problems and dosage calculations',
+      '/quiz': 'Can you quiz me on nursing concepts to test my knowledge?',
+      '/schedule': 'Create a detailed 30-day study schedule for my nursing exams',
+      '/clear': 'Let\'s start fresh with a new conversation'
+    };
+    
+    if (cmd === '/clear') {
+      setSelectedConversation(null);
+      setMessage('');
+      return;
+    }
+    
+    const messageText = commandMap[cmd] || cmd;
+    setMessage(messageText);
+    setShowCommands(false);
+  };
 
   // Fetch conversations
   const { data: conversations = [] } = useQuery({
@@ -140,9 +182,36 @@ export default function AIMentor() {
         </div>
 
         <div className="flex-1 grid grid-cols-1 lg:grid-cols-4 gap-6 min-h-0">
-          {/* Sidebar - Conversations */}
-          <div className="lg:col-span-1">
-            <Card className="bg-white border border-gray-200 h-full flex flex-col">
+          {/* Sidebar - Commands & Conversations */}
+          <div className="lg:col-span-1 space-y-4">
+            {/* Quick Commands Panel */}
+            <Card className="bg-white border border-gray-200">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-sm text-black flex items-center gap-2">
+                  <MessageSquare className="h-4 w-4 text-green-600" />
+                  Quick Commands
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="pt-0">
+                <div className="grid grid-cols-2 gap-1">
+                  {commands.slice(0, 8).map((cmd) => (
+                    <Button
+                      key={cmd.command}
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => handleCommand(cmd.command)}
+                      className="justify-start text-left h-auto p-2 hover:bg-green-50 text-xs"
+                      title={cmd.description}
+                    >
+                      <div className="font-mono text-green-600">{cmd.command}</div>
+                    </Button>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Conversations */}
+            <Card className="bg-white border border-gray-200 flex-1 flex flex-col">
               <CardHeader className="pb-3">
                 <CardTitle className="flex items-center justify-between text-lg text-black">
                   <span>Conversations</span>
@@ -210,7 +279,6 @@ export default function AIMentor() {
               </CardContent>
             </Card>
           </div>
-
           {/* Main Chat Area */}
           <div className="lg:col-span-3">
             <Card className="bg-white border border-gray-200 h-full flex flex-col">
@@ -364,21 +432,99 @@ export default function AIMentor() {
 
                 {/* Enhanced Message Input Area */}
                 <div className="space-y-3">
+                  {/* Command help */}
+                  <div className="flex items-center justify-between">
+                    <div className="text-sm text-gray-600">
+                      Type "/" for commands or ask any nursing question
+                    </div>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setShowCommands(!showCommands)}
+                      className="text-xs border-green-200 hover:bg-green-50 text-black"
+                    >
+                      {showCommands ? 'Hide Commands' : 'Show Commands'}
+                    </Button>
+                  </div>
+
+                  {/* Commands dropdown */}
+                  {showCommands && (
+                    <Card className="bg-white border border-green-200">
+                      <CardContent className="p-3">
+                        <h4 className="font-medium text-black mb-2">Available Commands:</h4>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                          {commands.map((cmd) => (
+                            <Button
+                              key={cmd.command}
+                              variant="ghost"
+                              size="sm"
+                              onClick={() => handleCommand(cmd.command)}
+                              className="justify-start text-left h-auto p-2 hover:bg-green-50"
+                            >
+                              <div>
+                                <div className="font-mono text-green-600 text-xs">{cmd.command}</div>
+                                <div className="text-xs text-gray-600">{cmd.description}</div>
+                              </div>
+                            </Button>
+                          ))}
+                        </div>
+                      </CardContent>
+                    </Card>
+                  )}
+
                   <div className="flex gap-3">
-                    <div className="flex-1">
+                    <div className="flex-1 relative">
                       <Textarea
                         value={message}
-                        onChange={(e) => setMessage(e.target.value)}
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          setMessage(val);
+                          
+                          // Auto-show commands when user types "/"
+                          if (val.startsWith('/') && val.length > 1) {
+                            setShowCommands(true);
+                          }
+                        }}
                         onKeyDown={(e) => {
                           if (e.key === 'Enter' && !e.shiftKey) {
                             e.preventDefault();
                             handleSendMessage();
                           }
+                          
+                          // Handle command selection with Tab
+                          if (e.key === 'Tab' && message.startsWith('/')) {
+                            e.preventDefault();
+                            const matching = commands.find(cmd => 
+                              cmd.command.startsWith(message.toLowerCase())
+                            );
+                            if (matching) {
+                              handleCommand(matching.command);
+                            }
+                          }
                         }}
-                        placeholder="Type your nursing exam question here... (Press Enter to send, Shift+Enter for new line)"
+                        placeholder="Type your nursing question or use / for commands... (Press Enter to send, Shift+Enter for new line)"
                         className="resize-none border-gray-200 focus:border-green-500 focus:ring-green-500 text-black placeholder:text-gray-500"
                         rows={3}
                       />
+                      
+                      {/* Command suggestions */}
+                      {message.startsWith('/') && message.length > 1 && !showCommands && (
+                        <div className="absolute top-full left-0 right-0 bg-white border border-gray-200 rounded-md shadow-lg z-10 mt-1">
+                          {commands
+                            .filter(cmd => cmd.command.toLowerCase().includes(message.toLowerCase()))
+                            .slice(0, 5)
+                            .map((cmd) => (
+                              <button
+                                key={cmd.command}
+                                onClick={() => handleCommand(cmd.command)}
+                                className="w-full text-left p-2 hover:bg-green-50 border-b last:border-b-0"
+                              >
+                                <div className="font-mono text-green-600 text-sm">{cmd.command}</div>
+                                <div className="text-xs text-gray-600">{cmd.description}</div>
+                              </button>
+                            ))}
+                        </div>
+                      )}
                     </div>
                     <Button
                       onClick={handleSendMessage}
