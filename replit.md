@@ -92,13 +92,16 @@ DATABASE_URL=postgresql://...
 
 ## Recent Changes
 ```
-- July 22, 2025: Simplified homepage to clean green and white design
-  * Reduced homepage colors from 6-7 color families to just 2: green (#16a34a) and white/gray
-  * Removed blue, teal, orange, red, and yellow gradients throughout homepage
-  * Simplified hero section with clean white background instead of color gradients
-  * Updated all accent colors, icons, and highlights to use consistent green theme
-  * Created minimal, professional appearance focused on content over visual complexity
-  * Maintained floating header design with clean rounded navigation
+- July 22, 2025: Applied clean green and white design across entire website
+  * Simplified entire website to minimal 2-color palette: green (#16a34a) and white/gray
+  * Homepage: Removed all gradients and multiple color families, clean white backgrounds
+  * TEAS page: Updated from multi-color theme to green buttons, checkmarks, and accents
+  * NCLEX page: Converted all blue/teal/coral elements to green and white theme
+  * HESI page: Simplified backgrounds and accent colors to match clean aesthetic
+  * Dashboard: Maintained theme functionality while ensuring green/white compatibility
+  * Floating header: Clean white background with rounded green navigation elements
+  * Created consistent, minimal, professional appearance perfect for focused studying
+  * Removed all gradients, reduced visual complexity, improved readability
 - July 22, 2025: Added Oakland Community College theme
   * Created new theme matching Oakland CC's brand colors (blue #005a8b and gold #fdb71a)
   * Clean white background with professional styling perfect for focused studying

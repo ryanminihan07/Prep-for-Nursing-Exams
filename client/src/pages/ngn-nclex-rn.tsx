@@ -103,10 +103,10 @@ export default function NgnNclexRn() {
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-brand-gray to-white py-20">
+      <section className="relative overflow-hidden bg-white py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-brand-navy mb-6">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-6">
               Qbank just like NCLEX-RN®
             </h1>
             <h2 className="text-2xl text-gray-600 mb-8">
@@ -115,21 +115,21 @@ export default function NgnNclexRn() {
             
             <div className="flex flex-col gap-2 mb-8 max-w-2xl mx-auto">
               <div className="flex items-center gap-2 text-gray-600">
-                <CheckCircle className="h-5 w-5 text-brand-teal" />
+                <CheckCircle className="h-5 w-5 text-green-600" />
                 <span>New questions added weekly. Start practicing now and ace your exam!</span>
               </div>
               <div className="flex items-center gap-2 text-gray-600">
-                <CheckCircle className="h-5 w-5 text-brand-teal" />
+                <CheckCircle className="h-5 w-5 text-green-600" />
                 <span>Free 14-day unlimited access on all resources.</span>
               </div>
               <div className="flex items-center gap-2 text-gray-600">
-                <CheckCircle className="h-5 w-5 text-brand-teal" />
+                <CheckCircle className="h-5 w-5 text-green-600" />
                 <span>Guaranteed pass on the NCLEX Exam.</span>
               </div>
             </div>
 
             <Link href="/register?exam=nclex">
-              <Button size="lg" className="bg-brand-coral hover:bg-brand-coral-alt text-white text-lg px-8 py-6">
+              <Button size="lg" className="bg-green-600 hover:bg-green-700 text-white text-lg px-8 py-6">
                 Get a Free trial for 14 days! Try now
                 <ChevronRight className="ml-2 h-5 w-5" />
               </Button>
@@ -150,29 +150,29 @@ export default function NgnNclexRn() {
       </section>
 
       {/* Pricing Plans Section */}
-      <section className="py-20 bg-brand-gray">
+      <section className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-brand-navy mb-4">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">
               Or Get a plan that grows with you.
             </h2>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8 max-w-7xl mx-auto">
             {plans.map((plan, index) => (
-              <Card key={index} className={`bg-white ${plan.recommended ? 'border-brand-coral relative shadow-lg' : 'border-gray-200'}`}>
+              <Card key={index} className={`bg-white ${plan.recommended ? 'border-green-600 relative shadow-lg' : 'border-gray-200'}`}>
                 {plan.recommended && (
-                  <Badge className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-brand-coral text-white">
+                  <Badge className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-green-600 text-white">
                     MOST POPULAR
                   </Badge>
                 )}
                 <CardHeader className="text-center pb-2">
-                  <CardTitle className="text-xl text-brand-navy">{plan.name}</CardTitle>
+                  <CardTitle className="text-xl text-gray-900">{plan.name}</CardTitle>
                   <CardDescription className="text-gray-600">{plan.description}</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="text-center mb-6">
-                    <span className="text-4xl font-bold text-brand-navy">{plan.price}</span>
+                    <span className="text-4xl font-bold text-gray-900">{plan.price}</span>
                     {plan.originalPrice && (
                       <span className="text-gray-500 line-through ml-2">{plan.originalPrice}</span>
                     )}

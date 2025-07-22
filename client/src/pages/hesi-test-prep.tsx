@@ -85,10 +85,10 @@ export default function HesiTestPrep() {
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-brand-gray to-white py-20">
+      <section className="relative overflow-hidden bg-white py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-brand-navy mb-6">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-6">
               Worried you won't pass your HESI A2 test?
             </h1>
             <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">

@@ -91,10 +91,10 @@ export default function TeasTestPrep() {
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-brand-gray to-white py-20">
+      <section className="relative overflow-hidden bg-white py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-brand-navy mb-6">
+            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-gray-900 mb-6">
               ATI TEAS
             </h1>
             <p className="text-xl sm:text-2xl text-gray-600 mb-8 max-w-3xl mx-auto">
@@ -102,7 +102,7 @@ export default function TeasTestPrep() {
             </p>
             
             <Link href="#pricing">
-              <Button size="lg" className="bg-brand-coral hover:bg-brand-coral-alt text-white text-lg px-8 py-6 mb-4">
+              <Button size="lg" className="bg-green-600 hover:bg-green-700 text-white text-lg px-8 py-6 mb-4">
                 Sign Up Today
                 <ChevronRight className="ml-2 h-5 w-5" />
               </Button>
@@ -125,9 +125,9 @@ export default function TeasTestPrep() {
       </section>
 
       {/* Pass the TEAS Exam First Time Section */}
-      <section className="py-20 bg-brand-gray">
+      <section className="py-20 bg-gray-50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold text-brand-navy mb-8 text-center">
+          <h2 className="text-3xl font-bold text-gray-900 mb-8 text-center">
             Pass the TEAS EXAM the First Time
           </h2>
           
@@ -156,7 +156,7 @@ export default function TeasTestPrep() {
       <section id="pricing" className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-brand-navy mb-4">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">
               Our Premium Packages
             </h2>
             <p className="text-gray-600">
@@ -166,16 +166,16 @@ export default function TeasTestPrep() {
 
           <div className="grid md:grid-cols-3 gap-8 max-w-7xl mx-auto">
             {plans.map((plan, index) => (
-              <Card key={index} className={`bg-white ${plan.popular ? 'border-brand-coral relative shadow-lg' : 'border-gray-200'}`}>
+              <Card key={index} className={`bg-white ${plan.popular ? 'border-green-600 relative shadow-lg' : 'border-gray-200'}`}>
                 {plan.popular && (
-                  <Badge className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-brand-coral text-white">
+                  <Badge className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-green-600 text-white">
                     MOST POPULAR
                   </Badge>
                 )}
                 <CardHeader className="text-center pb-4">
-                  <CardTitle className="text-xl text-brand-navy">{plan.name}</CardTitle>
+                  <CardTitle className="text-xl text-gray-900">{plan.name}</CardTitle>
                   <div className="mt-4">
-                    <span className="text-5xl font-bold text-brand-navy">{plan.price}</span>
+                    <span className="text-5xl font-bold text-gray-900">{plan.price}</span>
                     {plan.originalPrice && (
                       <span className="text-gray-500 line-through ml-2">{plan.originalPrice}</span>
                     )}
@@ -186,14 +186,14 @@ export default function TeasTestPrep() {
                   <div className="space-y-3 mb-6">
                     {plan.features.map((feature, i) => (
                       <div key={i} className="flex items-start gap-3">
-                        <CheckCircle2 className="h-5 w-5 text-brand-teal mt-0.5 flex-shrink-0" />
+                        <CheckCircle2 className="h-5 w-5 text-green-600 mt-0.5 flex-shrink-0" />
                         <span className="text-gray-700">{feature}</span>
                       </div>
                     ))}
                   </div>
                   
                   <Link href={plan.link}>
-                    <Button className="w-full bg-brand-coral hover:bg-brand-coral-alt text-white text-lg py-6">
+                    <Button className="w-full bg-green-600 hover:bg-green-700 text-white text-lg py-6">
                       {plan.buttonText}
                     </Button>
                   </Link>
@@ -205,9 +205,9 @@ export default function TeasTestPrep() {
       </section>
 
       {/* Testimonials Section */}
-      <section className="py-20 bg-brand-gray">
+      <section className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold text-brand-navy mb-12 text-center">
+          <h2 className="text-3xl font-bold text-gray-900 mb-12 text-center">
             What Our Clients Say
           </h2>
 
@@ -216,18 +216,18 @@ export default function TeasTestPrep() {
               <Card key={index} className="bg-white border-gray-200">
                 <CardContent className="p-6">
                   <div className="flex items-center gap-4 mb-4">
-                    <div className="w-12 h-12 bg-brand-teal rounded-full flex items-center justify-center text-white font-semibold">
+                    <div className="w-12 h-12 bg-green-600 rounded-full flex items-center justify-center text-white font-semibold">
                       {testimonial.avatar}
                     </div>
                     <div>
-                      <h4 className="font-semibold text-brand-navy">{testimonial.name}</h4>
+                      <h4 className="font-semibold text-gray-900">{testimonial.name}</h4>
                       <p className="text-sm text-gray-600">{testimonial.role}</p>
                     </div>
                   </div>
                   
                   <div className="flex mb-4">
                     {[...Array(5)].map((_, i) => (
-                      <Star key={i} className="h-4 w-4 text-yellow-400 fill-current" />
+                      <Star key={i} className="h-4 w-4 text-green-600 fill-current" />
                     ))}
                   </div>
                   
@@ -242,9 +242,9 @@ export default function TeasTestPrep() {
           {/* Trust Badge */}
           <div className="mt-12 text-center">
             <div className="inline-flex items-center gap-4 bg-white border border-gray-200 rounded-lg px-6 py-4 shadow-sm">
-              <Shield className="h-8 w-8 text-brand-teal" />
+              <Shield className="h-8 w-8 text-green-600" />
               <div className="text-left">
-                <p className="text-brand-navy font-semibold">Trusted by thousands</p>
+                <p className="text-gray-900 font-semibold">Trusted by thousands</p>
                 <p className="text-sm text-gray-600">Join over 50,000 successful students</p>
               </div>
             </div>
@@ -253,7 +253,7 @@ export default function TeasTestPrep() {
       </section>
 
       {/* Final CTA Section */}
-      <section className="py-20 bg-gradient-to-r from-brand-blue to-brand-teal">
+      <section className="py-20 bg-green-600">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
             Achieve Success in Your TEAS Test With Confidence!
@@ -263,7 +263,7 @@ export default function TeasTestPrep() {
           </p>
           
           <Link href="#pricing">
-            <Button size="lg" className="bg-white text-teal-600 hover:bg-gray-100 text-lg px-8 py-6">
+            <Button size="lg" className="bg-white text-green-600 hover:bg-gray-100 text-lg px-8 py-6">
               Join Us Today
               <ChevronRight className="ml-2 h-5 w-5" />
             </Button>
