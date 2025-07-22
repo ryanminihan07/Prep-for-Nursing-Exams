@@ -212,41 +212,41 @@ export default function NgnNclexRn() {
       </section>
 
       {/* Empower Your NCLEX-RN Prep Journey */}
-      <section className="py-20 bg-slate-900">
+      <section className="py-20 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="flex items-center justify-center gap-2 mb-6">
-            <Zap className="h-6 w-6 text-teal-500" />
-            <span className="text-teal-500 font-semibold">Empower Your NCLEX-RN Prep Journey Today</span>
+            <Zap className="h-6 w-6 text-green-600" />
+            <span className="text-green-600 font-semibold">Empower Your NCLEX-RN Prep Journey Today</span>
           </div>
-          <h2 className="text-4xl sm:text-5xl font-bold text-white mb-6">
+          <h2 className="text-4xl sm:text-5xl font-bold text-black mb-6">
             The #1 NCLEX Prep Platform
           </h2>
-          <p className="text-xl text-gray-300 mb-8">
+          <p className="text-xl text-black mb-8">
             Master NCLEX-RN and achieve exam success with optimized preparation at every step of your journey with NEC.
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <div className="flex items-center gap-2 text-gray-300">
-              <CheckCircle className="h-5 w-5 text-teal-500" />
+            <div className="flex items-center gap-2 text-black">
+              <CheckCircle className="h-5 w-5 text-green-600" />
               <span>Most similar questions to the actual NCLEX-RN exam</span>
             </div>
-            <div className="flex items-center gap-2 text-gray-300">
-              <CheckCircle className="h-5 w-5 text-teal-500" />
+            <div className="flex items-center gap-2 text-black">
+              <CheckCircle className="h-5 w-5 text-green-600" />
               <span>Comparison of peer performance</span>
             </div>
-            <div className="flex items-center gap-2 text-gray-300">
-              <CheckCircle className="h-5 w-5 text-teal-500" />
+            <div className="flex items-center gap-2 text-black">
+              <CheckCircle className="h-5 w-5 text-green-600" />
               <span>Precise pass predictions</span>
             </div>
           </div>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center mt-8">
             <Link href="/register?exam=nclex">
-              <Button size="lg" className="bg-teal-600 hover:bg-teal-700 text-white">
+              <Button size="lg" className="bg-green-600 hover:bg-green-700 text-white">
                 Sign Up Now
               </Button>
             </Link>
-            <Button size="lg" variant="outline" className="text-white border-white hover:bg-white hover:text-slate-900">
+            <Button size="lg" variant="outline" className="text-black border-black hover:bg-black hover:text-white">
               Or Explore Our Plans
             </Button>
           </div>
@@ -254,26 +254,26 @@ export default function NgnNclexRn() {
       </section>
 
       {/* NCLEX-RN Features */}
-      <section className="py-20 bg-slate-800">
+      <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h3 className="text-lg text-teal-500 mb-2">NCLEX-RN</h3>
-            <h2 className="text-3xl font-bold text-white mb-4">
+            <h3 className="text-lg text-green-600 mb-2">NCLEX-RN</h3>
+            <h2 className="text-3xl font-bold text-black mb-4">
               Discover NEC NCLEX's exclusive features designed to enhance your learning journey!
             </h2>
-            <p className="text-gray-400">
+            <p className="text-black">
               Refer friends to get more 15 days of free access!
             </p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
             {features.map((feature, index) => (
-              <div key={index} className="bg-slate-700 rounded-xl p-6 text-center">
-                <div className="w-16 h-16 bg-teal-600 rounded-full flex items-center justify-center mx-auto mb-4">
+              <div key={index} className="rounded-xl p-6 text-center" style={{ backgroundColor: '#F7EAEA' }}>
+                <div className="w-16 h-16 bg-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
                   <feature.icon className="h-8 w-8 text-white" />
                 </div>
-                <h3 className="text-xl font-semibold text-white mb-2">{feature.title}</h3>
-                <p className="text-gray-400">{feature.description}</p>
+                <h3 className="text-xl font-semibold text-black mb-2">{feature.title}</h3>
+                <p className="text-black">{feature.description}</p>
               </div>
             ))}
           </div>
@@ -281,31 +281,31 @@ export default function NgnNclexRn() {
       </section>
 
       {/* Dashboard Highlights Section */}
-      <section className="py-20 bg-slate-900">
+      <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
-              <h3 className="text-lg text-teal-500 mb-2">Dashboard-rich Highlights</h3>
-              <h2 className="text-3xl font-bold text-white mb-6">
+              <h3 className="text-lg text-green-600 mb-2">Dashboard-rich Highlights</h3>
+              <h2 className="text-3xl font-bold text-black mb-6">
                 Study progress & key insights at a glance
               </h2>
               
               <div className="space-y-6">
                 <div>
-                  <h4 className="text-xl font-semibold text-white mb-2">Ease of access</h4>
-                  <p className="text-gray-400">
+                  <h4 className="text-xl font-semibold text-black mb-2">Ease of access</h4>
+                  <p className="text-black">
                     Assess your exam preparedness tests easily from the dashboard.
                   </p>
                 </div>
                 <div>
-                  <h4 className="text-xl font-semibold text-white mb-2">CATs insights</h4>
-                  <p className="text-gray-400">
+                  <h4 className="text-xl font-semibold text-black mb-2">CATs insights</h4>
+                  <p className="text-black">
                     The dashboard provides comprehensive CATs insights.
                   </p>
                 </div>
                 <div>
-                  <h4 className="text-xl font-semibold text-white mb-2">Detailed Performance</h4>
-                  <p className="text-gray-400">
+                  <h4 className="text-xl font-semibold text-black mb-2">Detailed Performance</h4>
+                  <p className="text-black">
                     Stay on track with detailed performance tracking.
                   </p>
                 </div>
@@ -313,18 +313,18 @@ export default function NgnNclexRn() {
 
               <div className="mt-8">
                 <Link href="/register?exam=nclex">
-                  <Button size="lg" className="bg-teal-600 hover:bg-teal-700 text-white">
+                  <Button size="lg" className="bg-green-600 hover:bg-green-700 text-white">
                     Start Studying Now
                   </Button>
                 </Link>
               </div>
             </div>
 
-            <div className="bg-slate-800 rounded-xl p-8">
-              <div className="aspect-video bg-slate-700 rounded-lg flex items-center justify-center">
+            <div className="rounded-xl p-8" style={{ backgroundColor: '#F7EAEA' }}>
+              <div className="aspect-video bg-white rounded-lg flex items-center justify-center shadow-inner">
                 <div className="text-center">
-                  <LineChart className="h-16 w-16 text-teal-500 mx-auto mb-4" />
-                  <p className="text-gray-400">Dashboard Analytics Preview</p>
+                  <LineChart className="h-16 w-16 text-green-600 mx-auto mb-4" />
+                  <p className="text-black">Dashboard Analytics Preview</p>
                 </div>
               </div>
             </div>
@@ -333,36 +333,36 @@ export default function NgnNclexRn() {
       </section>
 
       {/* Practice Questions Section */}
-      <section className="py-20 bg-slate-800">
+      <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="bg-slate-700 rounded-xl p-8">
-              <div className="aspect-video bg-slate-800 rounded-lg flex items-center justify-center">
+            <div className="rounded-xl p-8" style={{ backgroundColor: '#F7EAEA' }}>
+              <div className="aspect-video bg-white rounded-lg flex items-center justify-center shadow-inner">
                 <div className="text-center">
-                  <Brain className="h-16 w-16 text-teal-500 mx-auto mb-4" />
-                  <p className="text-gray-400">Question Interface Preview</p>
+                  <Brain className="h-16 w-16 text-green-600 mx-auto mb-4" />
+                  <p className="text-black">Question Interface Preview</p>
                 </div>
               </div>
             </div>
 
             <div>
-              <h3 className="text-lg text-teal-500 mb-2">Our Questions simulate real NCLEX-RN®</h3>
-              <h2 className="text-3xl font-bold text-white mb-6">
+              <h3 className="text-lg text-green-600 mb-2">Our Questions simulate real NCLEX-RN®</h3>
+              <h2 className="text-3xl font-bold text-black mb-6">
                 Practice with the most relevant and effective questions
               </h2>
               
               <div className="space-y-6">
                 {highlights.map((highlight, index) => (
                   <div key={index}>
-                    <h4 className="text-xl font-semibold text-white mb-2">{highlight.title}</h4>
-                    <p className="text-gray-400">{highlight.description}</p>
+                    <h4 className="text-xl font-semibold text-black mb-2">{highlight.title}</h4>
+                    <p className="text-black">{highlight.description}</p>
                   </div>
                 ))}
               </div>
 
               <div className="mt-8">
                 <Link href="/register?exam=nclex">
-                  <Button size="lg" className="bg-teal-600 hover:bg-teal-700 text-white">
+                  <Button size="lg" className="bg-green-600 hover:bg-green-700 text-white">
                     Start Studying Now
                   </Button>
                 </Link>
@@ -373,31 +373,31 @@ export default function NgnNclexRn() {
       </section>
 
       {/* Cheat Sheets Section */}
-      <section className="py-20 bg-slate-900">
+      <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
-              <h3 className="text-lg text-teal-500 mb-2">we go beyond traditional test prep</h3>
-              <h2 className="text-3xl font-bold text-white mb-6">
+              <h3 className="text-lg text-green-600 mb-2">we go beyond traditional test prep</h3>
+              <h2 className="text-3xl font-bold text-black mb-6">
                 We provide comprehensive cheat sheets for every question
               </h2>
               
               <div className="space-y-6">
                 <div>
-                  <h4 className="text-xl font-semibold text-white mb-2">Understand the Rationale</h4>
-                  <p className="text-gray-400">
+                  <h4 className="text-xl font-semibold text-black mb-2">Understand the Rationale</h4>
+                  <p className="text-black">
                     Each answer is broken down, so you know why it's correct or incorrect.
                   </p>
                 </div>
                 <div>
-                  <h4 className="text-xl font-semibold text-white mb-2">Master Key Concepts</h4>
-                  <p className="text-gray-400">
+                  <h4 className="text-xl font-semibold text-black mb-2">Master Key Concepts</h4>
+                  <p className="text-black">
                     Summarize essential nursing principles relevant to the question.
                   </p>
                 </div>
                 <div>
-                  <h4 className="text-xl font-semibold text-white mb-2">Learn Faster</h4>
-                  <p className="text-gray-400">
+                  <h4 className="text-xl font-semibold text-black mb-2">Learn Faster</h4>
+                  <p className="text-black">
                     Clear, focused explanations make it easier to retain critical information.
                   </p>
                 </div>
@@ -405,23 +405,23 @@ export default function NgnNclexRn() {
 
               <div className="mt-8">
                 <Link href="/register?exam=nclex">
-                  <Button size="lg" className="bg-teal-600 hover:bg-teal-700 text-white">
+                  <Button size="lg" className="bg-green-600 hover:bg-green-700 text-white">
                     Start Studying Now
                   </Button>
                 </Link>
               </div>
             </div>
 
-            <div className="bg-slate-800 rounded-xl p-8">
-              <div className="aspect-video bg-slate-700 rounded-lg p-6">
+            <div className="rounded-xl p-8" style={{ backgroundColor: '#F7EAEA' }}>
+              <div className="aspect-video bg-white rounded-lg p-6 shadow-inner">
                 <div className="space-y-3">
-                  <div className="bg-slate-800 p-4 rounded">
-                    <h5 className="text-white font-semibold mb-2">Cheat Sheet Example</h5>
-                    <p className="text-gray-400 text-sm">Quick reference guide for pharmacology calculations...</p>
+                  <div className="bg-green-100 p-4 rounded">
+                    <h5 className="text-black font-semibold mb-2">Cheat Sheet Example</h5>
+                    <p className="text-black text-sm">Quick reference guide for pharmacology calculations...</p>
                   </div>
-                  <div className="bg-slate-800 p-4 rounded">
-                    <h5 className="text-white font-semibold mb-2">Key Concepts</h5>
-                    <p className="text-gray-400 text-sm">Essential nursing principles and formulas...</p>
+                  <div className="bg-green-100 p-4 rounded">
+                    <h5 className="text-black font-semibold mb-2">Key Concepts</h5>
+                    <p className="text-black text-sm">Essential nursing principles and formulas...</p>
                   </div>
                 </div>
               </div>
@@ -431,40 +431,40 @@ export default function NgnNclexRn() {
       </section>
 
       {/* Performance Tracking Section */}
-      <section className="py-20 bg-slate-800">
+      <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="bg-slate-700 rounded-xl p-8">
-              <div className="aspect-video bg-slate-800 rounded-lg flex items-center justify-center">
+            <div className="rounded-xl p-8" style={{ backgroundColor: '#F7EAEA' }}>
+              <div className="aspect-video bg-white rounded-lg flex items-center justify-center shadow-inner">
                 <div className="text-center">
-                  <BarChart3 className="h-16 w-16 text-teal-500 mx-auto mb-4" />
-                  <p className="text-gray-400">Performance Report Preview</p>
+                  <BarChart3 className="h-16 w-16 text-green-600 mx-auto mb-4" />
+                  <p className="text-black">Performance Report Preview</p>
                 </div>
               </div>
             </div>
 
             <div>
-              <h3 className="text-lg text-teal-500 mb-2">Performance Tracking and Test Analysis</h3>
-              <h2 className="text-3xl font-bold text-white mb-6">
+              <h3 className="text-lg text-green-600 mb-2">Performance Tracking and Test Analysis</h3>
+              <h2 className="text-3xl font-bold text-black mb-6">
                 Estimate your likelihood of passing the NCLEX-RN® before you take the exam
               </h2>
               
               <div className="space-y-6">
                 <div>
-                  <h4 className="text-xl font-semibold text-white mb-2">Precise Pass Predictions</h4>
-                  <p className="text-gray-400">
+                  <h4 className="text-xl font-semibold text-black mb-2">Precise Pass Predictions</h4>
+                  <p className="text-black">
                     Obtain precise pass predictions using our data analysis.
                   </p>
                 </div>
                 <div>
-                  <h4 className="text-xl font-semibold text-white mb-2">Performance Comparison</h4>
-                  <p className="text-gray-400">
+                  <h4 className="text-xl font-semibold text-black mb-2">Performance Comparison</h4>
+                  <p className="text-black">
                     See peer performance comparison.
                   </p>
                 </div>
                 <div>
-                  <h4 className="text-xl font-semibold text-white mb-2">Monitor Your Strengths</h4>
-                  <p className="text-gray-400">
+                  <h4 className="text-xl font-semibold text-black mb-2">Monitor Your Strengths</h4>
+                  <p className="text-black">
                     Monitor your strengths and pinpoint areas of weakness.
                   </p>
                 </div>
@@ -472,7 +472,7 @@ export default function NgnNclexRn() {
 
               <div className="mt-8">
                 <Link href="/register?exam=nclex">
-                  <Button size="lg" className="bg-teal-600 hover:bg-teal-700 text-white">
+                  <Button size="lg" className="bg-green-600 hover:bg-green-700 text-white">
                     Start Studying Now
                   </Button>
                 </Link>
@@ -483,35 +483,35 @@ export default function NgnNclexRn() {
       </section>
 
       {/* Video Explanations Section */}
-      <section className="py-20 bg-slate-900">
+      <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h3 className="text-lg text-teal-500 mb-2">Master NCLEX with Confidence</h3>
-            <h2 className="text-3xl font-bold text-white mb-4">
+            <h3 className="text-lg text-green-600 mb-2">Master NCLEX with Confidence</h3>
+            <h2 className="text-3xl font-bold text-black mb-4">
               Detailed Video Explanations for Every NCLEX Question
             </h2>
           </div>
 
           <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            <Card className="bg-slate-800 border-slate-700">
+            <Card className="border-gray-200" style={{ backgroundColor: '#F7EAEA' }}>
               <CardContent className="p-6">
-                <div className="w-12 h-12 bg-teal-600 rounded-lg flex items-center justify-center mb-4">
+                <div className="w-12 h-12 bg-green-600 rounded-lg flex items-center justify-center mb-4">
                   <Play className="h-6 w-6 text-white" />
                 </div>
-                <h3 className="text-xl font-semibold text-white mb-2">Step-by-Step Guidance</h3>
-                <p className="text-gray-400">
+                <h3 className="text-xl font-semibold text-black mb-2">Step-by-Step Guidance</h3>
+                <p className="text-black">
                   Each question comes with a clear, concise video explanation from experienced tutors, ensuring you understand every concept thoroughly.
                 </p>
               </CardContent>
             </Card>
 
-            <Card className="bg-slate-800 border-slate-700">
+            <Card className="border-gray-200" style={{ backgroundColor: '#F7EAEA' }}>
               <CardContent className="p-6">
-                <div className="w-12 h-12 bg-teal-600 rounded-lg flex items-center justify-center mb-4">
+                <div className="w-12 h-12 bg-green-600 rounded-lg flex items-center justify-center mb-4">
                   <Sparkles className="h-6 w-6 text-white" />
                 </div>
-                <h3 className="text-xl font-semibold text-white mb-2">Visual Learning Advantage</h3>
-                <p className="text-gray-400">
+                <h3 className="text-xl font-semibold text-black mb-2">Visual Learning Advantage</h3>
+                <p className="text-black">
                   Our video explanations enhance retention by breaking down complex topics into easy-to-understand visuals and step-by-step solutions.
                 </p>
               </CardContent>
@@ -520,7 +520,7 @@ export default function NgnNclexRn() {
 
           <div className="text-center mt-12">
             <Link href="/register?exam=nclex">
-              <Button size="lg" className="bg-teal-600 hover:bg-teal-700 text-white">
+              <Button size="lg" className="bg-green-600 hover:bg-green-700 text-white">
                 Start Studying Now
                 <ChevronRight className="ml-2 h-5 w-5" />
               </Button>
