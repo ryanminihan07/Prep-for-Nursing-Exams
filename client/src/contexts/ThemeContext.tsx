@@ -309,6 +309,34 @@ export const studyThemes: StudyTheme[] = [
       cardPadding: '1.5rem',
       questionSpacing: '1.5rem'
     }
+  },
+  {
+    id: 'oakland-cc',
+    name: 'Oakland CC',
+    description: 'Oakland Community College theme with blue and gold',
+    colors: {
+      primary: '#005a8b',
+      secondary: '#003f5c',
+      background: '#ffffff',
+      surface: '#f8f9fa',
+      text: '#212529',
+      textSecondary: '#495057',
+      border: '#dee2e6',
+      success: '#28a745',
+      error: '#dc3545',
+      warning: '#fdb71a',
+      info: '#17a2b8',
+      accent: '#fdb71a'
+    },
+    fonts: {
+      body: 'Inter, system-ui, sans-serif',
+      heading: 'Inter, system-ui, sans-serif'
+    },
+    spacing: {
+      compact: false,
+      cardPadding: '1.5rem',
+      questionSpacing: '1.5rem'
+    }
   }
 ];
 

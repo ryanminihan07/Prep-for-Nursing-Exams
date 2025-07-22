@@ -92,6 +92,16 @@ DATABASE_URL=postgresql://...
 
 ## Recent Changes
 ```
+- July 22, 2025: Added Oakland Community College theme
+  * Created new theme matching Oakland CC's brand colors (blue #005a8b and gold #fdb71a)
+  * Clean white background with professional styling perfect for focused studying
+  * Theme available in theme selector as "Oakland CC" with blue and gold accent colors
+- July 22, 2025: Comprehensive visual accessibility improvements
+  * Fixed text visibility across ALL 19 themes for every page
+  * Added gradient effects and animations throughout the site
+  * Enhanced home page with hero images, floating badges, and gradient text effects
+  * Improved dashboard with theme-aware cards and colorful gradient icons
+  * Fixed header component to work perfectly with all themes
 - July 22, 2025: Expanded HESI A2 Anatomy & Physiology Practice to 5 comprehensive sessions
   * Created 3 additional HESI A2 Anatomy & Physiology Practice sessions (3-5) with original comprehensive content
   * HESI A2 Anatomy & Physiology Practice 1: 46 questions (92 min) - Body systems, muscle types, skeletal structure, nervous system, basic physiological processes, respiratory system, digestive system
