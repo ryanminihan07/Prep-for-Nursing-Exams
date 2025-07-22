@@ -19,7 +19,7 @@ export default function CourseCard({ course }: CourseCardProps) {
   };
 
   return (
-    <Card className="overflow-hidden hover:shadow-xl transition-shadow cursor-pointer group">
+    <Card className="overflow-hidden hover:shadow-xl transition-shadow cursor-pointer group" style={{ backgroundColor: '#F7EAEA' }}>
       <Link href={`/courses/${course.id}`}>
         <div className="relative">
           <img 
@@ -42,7 +42,7 @@ export default function CourseCard({ course }: CourseCardProps) {
       <CardContent className="p-6">
         <div className="mb-4">
           <Link href={`/courses/${course.id}`}>
-            <h3 className="text-xl font-semibold text-neutral-dark mb-2 hover:text-medical-blue transition-colors">
+            <h3 className="text-xl font-semibold text-gray-900 mb-2 hover:text-green-600 transition-colors">
               {course.title}
             </h3>
           </Link>
@@ -61,10 +61,10 @@ export default function CourseCard({ course }: CourseCardProps) {
         </div>
         
         <div className="flex items-center justify-between">
-          <span className="text-2xl font-bold text-success-green">
+          <span className="text-2xl font-bold text-green-600">
             {formatPrice(course.price)}
           </span>
-          <Button className="bg-medical-blue hover:bg-deep-blue">
+          <Button className="bg-green-600 hover:bg-green-700 text-white">
             Enroll Now
           </Button>
         </div>
