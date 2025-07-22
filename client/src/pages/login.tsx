@@ -7,12 +7,14 @@ import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/useAuth";
+import { useTheme } from "@/contexts/ThemeContext";
 import { Eye, EyeOff, GraduationCap, ArrowRight } from "lucide-react";
 
 export default function Login() {
   const [, navigate] = useLocation();
   const { toast } = useToast();
   const { login, isLoading } = useAuth();
+  const { currentTheme } = useTheme();
   const [showPassword, setShowPassword] = useState(false);
   const [formData, setFormData] = useState({
     email: "",
@@ -42,7 +44,7 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen bg-brand-gray py-12">
+    <div className="min-h-screen py-12" style={{ backgroundColor: currentTheme.colors.background }}>
       <div className="container mx-auto px-4">
         <div className="max-w-md mx-auto">
           {/* Login Illustration */}
@@ -60,22 +62,22 @@ export default function Login() {
                 <div className="bg-brand-blue p-3 rounded-lg mr-3">
                   <GraduationCap className="text-white text-2xl" />
                 </div>
-                <span className="text-2xl font-bold text-brand-navy">NEC</span>
+                <span className="text-2xl font-bold theme-text">NEC</span>
               </div>
             </Link>
-            <h1 className="text-3xl font-bold text-brand-navy mb-2">Welcome Back</h1>
-            <p className="text-gray-600">Sign in to continue your nursing exam preparation</p>
+            <h1 className="text-3xl font-bold theme-text mb-2">Welcome Back</h1>
+            <p className="theme-text-secondary">Sign in to continue your nursing exam preparation</p>
           </div>
 
           {/* Login Form */}
           <Card className="shadow-lg border-gray-200">
             <CardHeader>
-              <CardTitle className="text-xl text-brand-navy text-center">Sign In</CardTitle>
+              <CardTitle className="text-xl theme-text text-center">Sign In</CardTitle>
             </CardHeader>
             <CardContent>
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
-                  <Label htmlFor="email" className="text-brand-navy">Email Address</Label>
+                  <Label htmlFor="email" className="theme-text">Email Address</Label>
                   <Input
                     id="email"
                     type="email"
@@ -88,7 +90,7 @@ export default function Login() {
                 </div>
 
                 <div>
-                  <Label htmlFor="password" className="text-brand-navy">Password</Label>
+                  <Label htmlFor="password" className="theme-text">Password</Label>
                   <div className="relative mt-1">
                     <Input
                       id="password"
@@ -117,7 +119,7 @@ export default function Login() {
                 <div className="flex items-center justify-between">
                   <div className="text-sm">
                     <Link href="/forgot-password">
-                      <span className="text-brand-blue hover:text-brand-blue-alt cursor-pointer">
+                      <span className="cursor-pointer" style={{ color: currentTheme.colors.primary }} onMouseEnter={(e) => { e.currentTarget.style.opacity = '0.8'; }} onMouseLeave={(e) => { e.currentTarget.style.opacity = '1'; }}>
                         Forgot your password?
                       </span>
                     </Link>
@@ -126,7 +128,7 @@ export default function Login() {
 
                 <Button
                   type="submit"
-                  className="w-full bg-brand-blue hover:bg-brand-blue-alt text-white"
+                  className="w-full" style={{ backgroundColor: currentTheme.colors.primary, color: currentTheme.colors.background }} onMouseEnter={(e) => { e.currentTarget.style.opacity = '0.9'; }} onMouseLeave={(e) => { e.currentTarget.style.opacity = '1'; }}
                   disabled={isLoading}
                 >
                   {isLoading ? "Signing In..." : (
@@ -141,10 +143,10 @@ export default function Login() {
               <Separator className="my-6" />
 
               <div className="text-center">
-                <p className="text-sm text-gray-600">
+                <p className="text-sm theme-text-secondary">
                   Don't have an account?{" "}
                   <Link href="/register">
-                    <span className="text-brand-blue hover:text-brand-blue-alt font-medium cursor-pointer">
+                    <span className="font-medium cursor-pointer" style={{ color: currentTheme.colors.primary }} onMouseEnter={(e) => { e.currentTarget.style.opacity = '0.8'; }} onMouseLeave={(e) => { e.currentTarget.style.opacity = '1'; }}>
                       Create Account
                     </span>
                   </Link>

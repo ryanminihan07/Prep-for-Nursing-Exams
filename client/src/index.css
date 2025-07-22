@@ -170,6 +170,56 @@
   padding: calc(var(--spacing-card) * 0.75);
 }
 
+/* Universal text visibility enhancements */
+/* Override any hardcoded colors with theme-aware alternatives */
+h1:not([style*="color"]), 
+h2:not([style*="color"]), 
+h3:not([style*="color"]), 
+h4:not([style*="color"]), 
+h5:not([style*="color"]), 
+h6:not([style*="color"]),
+p:not([style*="color"]):not(.theme-text-secondary),
+span:not([style*="color"]):not(.theme-text-secondary),
+div:not([style*="color"]):not(.theme-text-secondary),
+label:not([style*="color"]):not(.theme-text-secondary),
+.text-xl:not([style*="color"]),
+.text-lg:not([style*="color"]),
+.text-base:not([style*="color"]),
+.font-bold:not([style*="color"]),
+.font-semibold:not([style*="color"]),
+.font-medium:not([style*="color"]) {
+  color: var(--color-text) !important;
+}
+
+/* Secondary text elements with proper contrast */
+.text-sm:not([style*="color"]),
+.text-xs:not([style*="color"]),
+.text-gray-600:not([style*="color"]),
+.text-gray-500:not([style*="color"]),
+.text-gray-400:not([style*="color"]),
+.text-slate-600:not([style*="color"]),
+.text-slate-500:not([style*="color"]),
+.text-muted:not([style*="color"]),
+.text-muted-foreground:not([style*="color"]) {
+  color: var(--color-text-secondary) !important;
+}
+
+/* Force text visibility in all containers */
+.card *:not([style*="color"]):not(.btn-primary):not(.theme-button-primary),
+.practice-question-card *:not([style*="color"]):not(.btn-primary):not(.theme-button-primary),
+.theme-card *:not([style*="color"]):not(.btn-primary):not(.theme-button-primary) {
+  color: var(--color-text) !important;
+}
+
+/* Icon theme colors */
+.icon-theme-primary {
+  color: var(--color-primary) !important;
+}
+
+.icon-theme-accent {
+  color: var(--color-accent) !important;
+}
+
 /* Ensure visibility on all background colors */
 body {
   background-color: var(--color-background) !important;

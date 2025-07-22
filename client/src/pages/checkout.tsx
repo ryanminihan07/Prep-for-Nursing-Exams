@@ -61,11 +61,11 @@ const CheckoutForm = ({ courseData }: { courseData: any }) => {
         <CardContent>
           <div className="flex justify-between items-center">
             <div>
-              <h3 className="font-medium text-gray-900">{courseData?.title || 'Course'}</h3>
-              <p className="text-sm text-gray-500">Full access to all materials</p>
+              <h3 className="font-medium theme-text">{courseData?.title || 'Course'}</h3>
+              <p className="text-sm theme-text-secondary">Full access to all materials</p>
             </div>
             <div className="text-right">
-              <div className="text-lg font-bold text-gray-900">
+              <div className="text-lg font-bold theme-text">
                 ${courseData?.price || 0}
               </div>
             </div>
