@@ -579,10 +579,10 @@ export default function PracticeTopics() {
 
   const getDifficultyColor = (difficulty: string) => {
     switch (difficulty) {
-      case 'Easy': return 'bg-green-500';
-      case 'Medium': return 'bg-yellow-500';
-      case 'Hard': return 'bg-red-500';
-      default: return 'bg-gray-500';
+      case 'Easy': return 'badge-difficulty-easy';
+      case 'Medium': return 'badge-difficulty-medium';
+      case 'Hard': return 'badge-difficulty-hard';
+      default: return 'badge-difficulty-medium';
     }
   };
 
@@ -649,7 +649,7 @@ export default function PracticeTopics() {
         {/* Mathematics Section */}
         <div className="mb-12">
           <h2 className="text-2xl font-bold theme-text mb-6 flex items-center">
-            <BookOpen className="mr-3 h-6 w-6 text-teal-400" />
+            <BookOpen className="mr-3 h-6 w-6 icon-theme-accent" />
             Mathematics Practice Tests
           </h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -657,10 +657,10 @@ export default function PracticeTopics() {
               <Card key={topic.id} className="practice-question-card hover:border-teal-500 transition-colors">
                 <CardHeader>
                   <div className="flex items-center justify-between mb-2">
-                    <Badge className={`${getDifficultyColor(topic.difficulty)} text-white`}>
+                    <Badge className={getDifficultyColor(topic.difficulty)}>
                       {topic.difficulty}
                     </Badge>
-                    <Badge variant="outline" className="text-teal-400 border-teal-400">
+                    <Badge variant="outline" className="theme-text border-current">
                       {topic.questionCount} questions
                     </Badge>
                   </div>
@@ -712,7 +712,7 @@ export default function PracticeTopics() {
         {/* Reading Section */}
         <div className="mb-12">
           <h2 className="text-2xl font-bold theme-text mb-6 flex items-center">
-            <BookOpen className="mr-3 h-6 w-6 text-blue-400" />
+            <BookOpen className="mr-3 h-6 w-6 icon-theme-primary" />
             Reading Practice Tests
           </h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -720,10 +720,10 @@ export default function PracticeTopics() {
               <Card key={topic.id} className="practice-question-card hover:border-blue-500 transition-colors">
                 <CardHeader>
                   <div className="flex items-center justify-between mb-2">
-                    <Badge className={`${getDifficultyColor(topic.difficulty)} text-white`}>
+                    <Badge className={getDifficultyColor(topic.difficulty)}>
                       {topic.difficulty}
                     </Badge>
-                    <Badge variant="outline" className="text-blue-400 border-blue-400">
+                    <Badge variant="outline" className="theme-text border-current">
                       {topic.questionCount} questions
                     </Badge>
                   </div>
@@ -775,7 +775,7 @@ export default function PracticeTopics() {
         {/* English Section */}
         <div className="mb-12">
           <h2 className="text-2xl font-bold theme-text mb-6 flex items-center">
-            <BookOpen className="mr-3 h-6 w-6 text-purple-400" />
+            <BookOpen className="mr-3 h-6 w-6 icon-theme-accent" />
             English and Language Usage Practice Tests
           </h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -783,10 +783,10 @@ export default function PracticeTopics() {
               <Card key={topic.id} className="practice-question-card hover:border-purple-500 transition-colors">
                 <CardHeader>
                   <div className="flex items-center justify-between mb-2">
-                    <Badge className={`${getDifficultyColor(topic.difficulty)} text-white`}>
+                    <Badge className={getDifficultyColor(topic.difficulty)}>
                       {topic.difficulty}
                     </Badge>
-                    <Badge variant="outline" className="text-purple-400 border-purple-400">
+                    <Badge variant="outline" className="theme-text border-current">
                       {topic.questionCount} questions
                     </Badge>
                   </div>
@@ -837,19 +837,19 @@ export default function PracticeTopics() {
 
         {/* Science Section */}
         <div className="mb-12">
-          <h2 className="text-2xl font-bold text-white mb-6 flex items-center">
-            <BookOpen className="mr-3 h-6 w-6 text-green-400" />
+          <h2 className="text-2xl font-bold theme-text mb-6 flex items-center">
+            <BookOpen className="mr-3 h-6 w-6 icon-theme-primary" />
             Science Practice Tests
           </h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {practiceTopics.filter(topic => topic.id.includes('science')).map((topic) => (
-              <Card key={topic.id} className="bg-slate-800 border-slate-700 hover:border-green-500 transition-colors">
+              <Card key={topic.id} className="practice-question-card hover:border-green-500 transition-colors">
                 <CardHeader>
                   <div className="flex items-center justify-between mb-2">
-                    <Badge className={`${getDifficultyColor(topic.difficulty)} text-white`}>
+                    <Badge className={getDifficultyColor(topic.difficulty)}>
                       {topic.difficulty}
                     </Badge>
-                    <Badge variant="outline" className="text-green-400 border-green-400">
+                    <Badge variant="outline" className="theme-text border-current">
                       {topic.questionCount} questions
                     </Badge>
                   </div>
@@ -859,17 +859,17 @@ export default function PracticeTopics() {
                       alt={topic.title} 
                       className="h-12 w-12"
                     />
-                    <CardTitle className="text-xl text-white">
+                    <CardTitle className="text-xl theme-text">
                       {topic.title}
                     </CardTitle>
                   </div>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-gray-400 mb-4 text-sm">
+                  <p className="theme-text-secondary mb-4 text-sm">
                     {topic.description}
                   </p>
                   
-                  <div className="flex items-center gap-4 mb-4 text-sm text-gray-500">
+                  <div className="flex items-center gap-4 mb-4 text-sm theme-text-secondary">
                     <div className="flex items-center gap-1">
                       <Clock className="h-4 w-4" />
                       {topic.estimatedTime}
@@ -882,7 +882,7 @@ export default function PracticeTopics() {
 
                   {topic.available ? (
                     <Link href={`/practice/${topic.id}`} className="block">
-                      <Button className="w-full bg-green-600 hover:bg-green-700 text-white">
+                      <Button className="w-full btn-primary">
                         <BookOpen className="mr-2 h-4 w-4" />
                         Start Practice
                       </Button>
@@ -900,19 +900,19 @@ export default function PracticeTopics() {
 
         {/* HESI A2 Biology Section */}
         <div className="mb-12">
-          <h2 className="text-2xl font-bold text-white mb-6 flex items-center">
-            <BookOpen className="mr-3 h-6 w-6 text-orange-400" />
+          <h2 className="text-2xl font-bold theme-text mb-6 flex items-center">
+            <BookOpen className="mr-3 h-6 w-6 icon-theme-accent" />
             HESI A2 Biology Practice Tests
           </h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {practiceTopics.filter(topic => topic.id.includes('hesi-a2-biology')).map((topic) => (
-              <Card key={topic.id} className="bg-slate-800 border-slate-700 hover:border-orange-500 transition-colors">
+              <Card key={topic.id} className="practice-question-card hover:border-orange-500 transition-colors">
                 <CardHeader>
                   <div className="flex items-center justify-between mb-2">
-                    <Badge className={`${getDifficultyColor(topic.difficulty)} text-white`}>
+                    <Badge className={getDifficultyColor(topic.difficulty)}>
                       {topic.difficulty}
                     </Badge>
-                    <Badge variant="outline" className="text-orange-400 border-orange-400">
+                    <Badge variant="outline" className="theme-text border-current">
                       {topic.questionCount} questions
                     </Badge>
                   </div>
@@ -922,17 +922,17 @@ export default function PracticeTopics() {
                       alt={topic.title} 
                       className="h-12 w-12"
                     />
-                    <CardTitle className="text-xl text-white">
+                    <CardTitle className="text-xl theme-text">
                       {topic.title}
                     </CardTitle>
                   </div>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-gray-400 mb-4 text-sm">
+                  <p className="theme-text-secondary mb-4 text-sm">
                     {topic.description}
                   </p>
                   
-                  <div className="flex items-center gap-4 mb-4 text-sm text-gray-500">
+                  <div className="flex items-center gap-4 mb-4 text-sm theme-text-secondary">
                     <div className="flex items-center gap-1">
                       <Clock className="h-4 w-4" />
                       {topic.estimatedTime}
@@ -945,7 +945,7 @@ export default function PracticeTopics() {
 
                   {topic.available ? (
                     <Link href={`/practice/${topic.id}`} className="block">
-                      <Button className="w-full bg-orange-600 hover:bg-orange-700 text-white">
+                      <Button className="w-full btn-primary">
                         <BookOpen className="mr-2 h-4 w-4" />
                         Start Practice
                       </Button>
@@ -963,19 +963,19 @@ export default function PracticeTopics() {
 
         {/* HESI A2 Mathematics Section */}
         <div className="mb-12">
-          <h2 className="text-2xl font-bold text-white mb-6 flex items-center">
-            <BookOpen className="mr-3 h-6 w-6 text-cyan-400" />
+          <h2 className="text-2xl font-bold theme-text mb-6 flex items-center">
+            <BookOpen className="mr-3 h-6 w-6 icon-theme-primary" />
             HESI A2 Mathematics Practice Tests
           </h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {practiceTopics.filter(topic => topic.id.includes('hesi-a2-mathematics')).map((topic) => (
-              <Card key={topic.id} className="bg-slate-800 border-slate-700 hover:border-cyan-500 transition-colors">
+              <Card key={topic.id} className="practice-question-card hover:border-cyan-500 transition-colors">
                 <CardHeader>
                   <div className="flex items-center justify-between mb-2">
-                    <Badge className={`${getDifficultyColor(topic.difficulty)} text-white`}>
+                    <Badge className={getDifficultyColor(topic.difficulty)}>
                       {topic.difficulty}
                     </Badge>
-                    <Badge variant="outline" className="text-cyan-400 border-cyan-400">
+                    <Badge variant="outline" className="theme-text border-current">
                       {topic.questionCount} questions
                     </Badge>
                   </div>
@@ -985,17 +985,17 @@ export default function PracticeTopics() {
                       alt={topic.title} 
                       className="h-12 w-12"
                     />
-                    <CardTitle className="text-xl text-white">
+                    <CardTitle className="text-xl theme-text">
                       {topic.title}
                     </CardTitle>
                   </div>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-gray-400 mb-4 text-sm">
+                  <p className="theme-text-secondary mb-4 text-sm">
                     {topic.description}
                   </p>
                   
-                  <div className="flex items-center gap-4 mb-4 text-sm text-gray-500">
+                  <div className="flex items-center gap-4 mb-4 text-sm theme-text-secondary">
                     <div className="flex items-center gap-1">
                       <Clock className="h-4 w-4" />
                       {topic.estimatedTime}
@@ -1008,7 +1008,7 @@ export default function PracticeTopics() {
 
                   {topic.available ? (
                     <Link href={`/practice/${topic.id}`} className="block">
-                      <Button className="w-full bg-cyan-600 hover:bg-cyan-700 text-white">
+                      <Button className="w-full btn-primary">
                         <BookOpen className="mr-2 h-4 w-4" />
                         Start Practice
                       </Button>
@@ -1026,19 +1026,19 @@ export default function PracticeTopics() {
 
         {/* HESI A2 Grammar Section */}
         <div className="mb-12">
-          <h2 className="text-2xl font-bold text-white mb-6 flex items-center">
-            <BookOpen className="mr-3 h-6 w-6 text-violet-400" />
+          <h2 className="text-2xl font-bold theme-text mb-6 flex items-center">
+            <BookOpen className="mr-3 h-6 w-6 icon-theme-accent" />
             HESI A2 Grammar Practice Tests
           </h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {practiceTopics.filter(topic => topic.id.includes('hesi-a2-grammar')).map((topic) => (
-              <Card key={topic.id} className="bg-slate-800 border-slate-700 hover:border-violet-500 transition-colors">
+              <Card key={topic.id} className="practice-question-card hover:border-violet-500 transition-colors">
                 <CardHeader>
                   <div className="flex items-center justify-between mb-2">
-                    <Badge className={`${getDifficultyColor(topic.difficulty)} text-white`}>
+                    <Badge className={getDifficultyColor(topic.difficulty)}>
                       {topic.difficulty}
                     </Badge>
-                    <Badge variant="outline" className="text-violet-400 border-violet-400">
+                    <Badge variant="outline" className="theme-text border-current">
                       {topic.questionCount} questions
                     </Badge>
                   </div>
@@ -1048,17 +1048,17 @@ export default function PracticeTopics() {
                       alt={topic.title} 
                       className="h-12 w-12"
                     />
-                    <CardTitle className="text-xl text-white">
+                    <CardTitle className="text-xl theme-text">
                       {topic.title}
                     </CardTitle>
                   </div>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-gray-400 mb-4 text-sm">
+                  <p className="theme-text-secondary mb-4 text-sm">
                     {topic.description}
                   </p>
                   
-                  <div className="flex items-center gap-4 mb-4 text-sm text-gray-500">
+                  <div className="flex items-center gap-4 mb-4 text-sm theme-text-secondary">
                     <div className="flex items-center gap-1">
                       <Clock className="h-4 w-4" />
                       {topic.estimatedTime}
@@ -1071,7 +1071,7 @@ export default function PracticeTopics() {
 
                   {topic.available ? (
                     <Link href={`/practice/${topic.id}`} className="block">
-                      <Button className="w-full bg-violet-600 hover:bg-violet-700 text-white">
+                      <Button className="w-full btn-primary">
                         <BookOpen className="mr-2 h-4 w-4" />
                         Start Practice
                       </Button>
@@ -1089,19 +1089,19 @@ export default function PracticeTopics() {
 
         {/* HESI A2 Vocabulary Section */}
         <div className="mb-12">
-          <h2 className="text-2xl font-bold text-white mb-6 flex items-center">
-            <BookOpen className="mr-3 h-6 w-6 text-emerald-400" />
+          <h2 className="text-2xl font-bold theme-text mb-6 flex items-center">
+            <BookOpen className="mr-3 h-6 w-6 icon-theme-primary" />
             HESI A2 Vocabulary Practice Tests
           </h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {practiceTopics.filter(topic => topic.id.includes('hesi-a2-vocabulary')).map((topic) => (
-              <Card key={topic.id} className="bg-slate-800 border-slate-700 hover:border-emerald-500 transition-colors">
+              <Card key={topic.id} className="practice-question-card hover:border-emerald-500 transition-colors">
                 <CardHeader>
                   <div className="flex items-center justify-between mb-2">
-                    <Badge className={`${getDifficultyColor(topic.difficulty)} text-white`}>
+                    <Badge className={getDifficultyColor(topic.difficulty)}>
                       {topic.difficulty}
                     </Badge>
-                    <Badge variant="outline" className="text-emerald-400 border-emerald-400">
+                    <Badge variant="outline" className="theme-text border-current">
                       {topic.questionCount} questions
                     </Badge>
                   </div>
@@ -1111,17 +1111,17 @@ export default function PracticeTopics() {
                       alt={topic.title} 
                       className="h-12 w-12"
                     />
-                    <CardTitle className="text-xl text-white">
+                    <CardTitle className="text-xl theme-text">
                       {topic.title}
                     </CardTitle>
                   </div>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-gray-400 mb-4 text-sm">
+                  <p className="theme-text-secondary mb-4 text-sm">
                     {topic.description}
                   </p>
                   
-                  <div className="flex items-center gap-4 mb-4 text-sm text-gray-500">
+                  <div className="flex items-center gap-4 mb-4 text-sm theme-text-secondary">
                     <div className="flex items-center gap-1">
                       <Clock className="h-4 w-4" />
                       {topic.estimatedTime}
@@ -1134,7 +1134,7 @@ export default function PracticeTopics() {
 
                   {topic.available ? (
                     <Link href={`/practice/${topic.id}`} className="block">
-                      <Button className="w-full bg-emerald-600 hover:bg-emerald-700 text-white">
+                      <Button className="w-full btn-primary">
                         <BookOpen className="mr-2 h-4 w-4" />
                         Start Practice
                       </Button>
@@ -1152,19 +1152,19 @@ export default function PracticeTopics() {
 
         {/* HESI A2 Anatomy & Physiology Section */}
         <div className="mb-12">
-          <h2 className="text-2xl font-bold text-white mb-6 flex items-center">
-            <BookOpen className="mr-3 h-6 w-6 text-pink-400" />
+          <h2 className="text-2xl font-bold theme-text mb-6 flex items-center">
+            <BookOpen className="mr-3 h-6 w-6 icon-theme-accent" />
             HESI A2 Anatomy & Physiology Practice Tests
           </h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {practiceTopics.filter(topic => topic.id.includes('hesi-a2-anatomy-physiology')).map((topic) => (
-              <Card key={topic.id} className="bg-slate-800 border-slate-700 hover:border-pink-500 transition-colors">
+              <Card key={topic.id} className="practice-question-card hover:border-pink-500 transition-colors">
                 <CardHeader>
                   <div className="flex items-center justify-between mb-2">
-                    <Badge className={`${getDifficultyColor(topic.difficulty)} text-white`}>
+                    <Badge className={getDifficultyColor(topic.difficulty)}>
                       {topic.difficulty}
                     </Badge>
-                    <Badge variant="outline" className="text-pink-400 border-pink-400">
+                    <Badge variant="outline" className="theme-text border-current">
                       {topic.questionCount} questions
                     </Badge>
                   </div>
@@ -1174,17 +1174,17 @@ export default function PracticeTopics() {
                       alt={topic.title} 
                       className="h-12 w-12"
                     />
-                    <CardTitle className="text-xl text-white">
+                    <CardTitle className="text-xl theme-text">
                       {topic.title}
                     </CardTitle>
                   </div>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-gray-400 mb-4 text-sm">
+                  <p className="theme-text-secondary mb-4 text-sm">
                     {topic.description}
                   </p>
                   
-                  <div className="flex items-center gap-4 mb-4 text-sm text-gray-500">
+                  <div className="flex items-center gap-4 mb-4 text-sm theme-text-secondary">
                     <div className="flex items-center gap-1">
                       <Clock className="h-4 w-4" />
                       {topic.estimatedTime}
@@ -1197,7 +1197,7 @@ export default function PracticeTopics() {
 
                   {topic.available ? (
                     <Link href={`/practice/${topic.id}`} className="block">
-                      <Button className="w-full bg-pink-600 hover:bg-pink-700 text-white">
+                      <Button className="w-full btn-primary">
                         <BookOpen className="mr-2 h-4 w-4" />
                         Start Practice
                       </Button>
@@ -1216,7 +1216,7 @@ export default function PracticeTopics() {
         {/* Back Button */}
         <div className="mt-8 text-center">
           <Link href="/dashboard">
-            <Button variant="outline" className="text-white border-slate-600 hover:bg-slate-700">
+            <Button variant="outline" className="theme-text theme-border">
               ← Back to Dashboard
             </Button>
           </Link>

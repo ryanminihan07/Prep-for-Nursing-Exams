@@ -181,6 +181,44 @@ button {
   font-weight: 500;
 }
 
+/* Fix hardcoded colors that may not be visible in all themes */
+.text-white-theme {
+  color: var(--color-text) !important;
+}
+
+.text-black-theme {
+  color: var(--color-text) !important;
+}
+
+/* Badge visibility fixes */
+.badge-difficulty-easy {
+  background-color: var(--color-success) !important;
+  color: white !important;
+}
+
+.badge-difficulty-medium {
+  background-color: var(--color-warning) !important;
+  color: white !important;
+}
+
+.badge-difficulty-hard {
+  background-color: var(--color-error) !important;
+  color: white !important;
+}
+
+/* Icon color fixes for theme compatibility */
+.icon-theme-primary {
+  color: var(--color-primary) !important;
+}
+
+.icon-theme-accent {
+  color: var(--color-accent) !important;
+}
+
+.icon-theme-text {
+  color: var(--color-text) !important;
+}
+
 /* High contrast mode overrides */
 .high-contrast .theme-text {
   font-weight: 700;
