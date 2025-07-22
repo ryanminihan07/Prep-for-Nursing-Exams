@@ -197,6 +197,118 @@ export const studyThemes: StudyTheme[] = [
       cardPadding: '1.5rem',
       questionSpacing: '1.5rem'
     }
+  },
+  {
+    id: 'soft-peach',
+    name: 'Soft Peach',
+    description: 'Warm peach theme for comfortable studying',
+    colors: {
+      primary: '#f97316',
+      secondary: '#ea580c',
+      background: '#fff7ed',
+      surface: '#fed7aa',
+      text: '#9a3412',
+      textSecondary: '#c2410c',
+      border: '#fed7aa',
+      success: '#22c55e',
+      error: '#ef4444',
+      warning: '#eab308',
+      info: '#3b82f6',
+      accent: '#ec4899'
+    },
+    fonts: {
+      body: 'Inter, system-ui, sans-serif',
+      heading: 'Inter, system-ui, sans-serif'
+    },
+    spacing: {
+      compact: false,
+      cardPadding: '1.5rem',
+      questionSpacing: '1.5rem'
+    }
+  },
+  {
+    id: 'ocean-blue',
+    name: 'Ocean Blue',
+    description: 'Calming ocean-inspired blue theme',
+    colors: {
+      primary: '#0ea5e9',
+      secondary: '#0284c7',
+      background: '#f0f9ff',
+      surface: '#e0f2fe',
+      text: '#0c4a6e',
+      textSecondary: '#075985',
+      border: '#bae6fd',
+      success: '#10b981',
+      error: '#ef4444',
+      warning: '#f59e0b',
+      info: '#0ea5e9',
+      accent: '#06b6d4'
+    },
+    fonts: {
+      body: 'Inter, system-ui, sans-serif',
+      heading: 'Inter, system-ui, sans-serif'
+    },
+    spacing: {
+      compact: false,
+      cardPadding: '1.5rem',
+      questionSpacing: '1.5rem'
+    }
+  },
+  {
+    id: 'vintage-rose',
+    name: 'Vintage Rose',
+    description: 'Elegant rose theme with vintage charm',
+    colors: {
+      primary: '#be185d',
+      secondary: '#9d174d',
+      background: '#fdf2f8',
+      surface: '#fce7f3',
+      text: '#831843',
+      textSecondary: '#9d174d',
+      border: '#f9a8d4',
+      success: '#10b981',
+      error: '#ef4444',
+      warning: '#f59e0b',
+      info: '#3b82f6',
+      accent: '#f59e0b'
+    },
+    fonts: {
+      body: 'Inter, system-ui, sans-serif',
+      heading: 'Inter, system-ui, sans-serif'
+    },
+    spacing: {
+      compact: false,
+      cardPadding: '1.5rem',
+      questionSpacing: '1.5rem'
+    }
+  },
+  {
+    id: 'midnight-dark',
+    name: 'Midnight Dark',
+    description: 'Deep dark theme for late-night study sessions',
+    colors: {
+      primary: '#3b82f6',
+      secondary: '#1e40af',
+      background: '#0c0c0c',
+      surface: '#1a1a1a',
+      text: '#f8fafc',
+      textSecondary: '#cbd5e1',
+      border: '#333333',
+      success: '#10b981',
+      error: '#ef4444',
+      warning: '#f59e0b',
+      info: '#3b82f6',
+      accent: '#fbbf24'
+    },
+    fonts: {
+      body: 'Inter, system-ui, sans-serif',
+      heading: 'Inter, system-ui, sans-serif'
+    },
+    spacing: {
+      compact: false,
+      cardPadding: '1.5rem',
+      questionSpacing: '1.5rem'
+    }
   }
 ];
 

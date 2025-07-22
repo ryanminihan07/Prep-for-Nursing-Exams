@@ -3,6 +3,8 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { BookOpen, Clock, Target } from "lucide-react";
 import { Link } from "wouter";
+import { ThemeSelector } from "@/components/ThemeSelector";
+import { useTheme } from "@/contexts/ThemeContext";
 
 interface PracticeTopic {
   id: string;
@@ -573,6 +575,8 @@ const practiceTopics: PracticeTopic[] = [
 ];
 
 export default function PracticeTopics() {
+  const { currentTheme } = useTheme();
+
   const getDifficultyColor = (difficulty: string) => {
     switch (difficulty) {
       case 'Easy': return 'bg-green-500';
@@ -583,14 +587,20 @@ export default function PracticeTopics() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-900 p-4">
+    <div 
+      className={`min-h-screen p-4 ${currentTheme.spacing.compact ? 'compact-spacing' : ''}`}
+      style={{ backgroundColor: currentTheme.colors.background }}
+    >
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="mb-8">
-          <h1 className="text-4xl font-bold text-white mb-4">
-            Nursing Exam Practice Tests
-          </h1>
-          <p className="text-xl text-gray-400">
+          <div className="flex items-center justify-between mb-4">
+            <h1 className="text-4xl font-bold theme-text">
+              Nursing Exam Practice Tests
+            </h1>
+            <ThemeSelector />
+          </div>
+          <p className="text-xl theme-text-secondary">
             Choose a practice test to improve your skills across ATI TEAS 7 and HESI A2 subjects: Mathematics, Reading, English, Science, Biology, Grammar, Vocabulary, and Anatomy & Physiology
           </p>
         </div>
@@ -603,7 +613,7 @@ export default function PracticeTopics() {
           </h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {practiceTopics.filter(topic => topic.id.includes('math')).map((topic) => (
-              <Card key={topic.id} className="bg-slate-800 border-slate-700 hover:border-teal-500 transition-colors">
+              <Card key={topic.id} className="practice-question-card hover:border-teal-500 transition-colors">
                 <CardHeader>
                   <div className="flex items-center justify-between mb-2">
                     <Badge className={`${getDifficultyColor(topic.difficulty)} text-white`}>
@@ -619,17 +629,17 @@ export default function PracticeTopics() {
                       alt={topic.title} 
                       className="h-12 w-12"
                     />
-                    <CardTitle className="text-xl text-white">
+                    <CardTitle className="text-xl theme-text">
                       {topic.title}
                     </CardTitle>
                   </div>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-gray-400 mb-4 text-sm">
+                  <p className="theme-text-secondary mb-4 text-sm">
                     {topic.description}
                   </p>
                   
-                  <div className="flex items-center gap-4 mb-4 text-sm text-gray-500">
+                  <div className="flex items-center gap-4 mb-4 text-sm theme-text-secondary">
                     <div className="flex items-center gap-1">
                       <Clock className="h-4 w-4" />
                       {topic.estimatedTime}
@@ -642,7 +652,7 @@ export default function PracticeTopics() {
 
                   {topic.available ? (
                     <Link href={`/practice/${topic.id}`} className="block">
-                      <Button className="w-full bg-teal-600 hover:bg-teal-700 text-white">
+                      <Button className="w-full btn-primary">
                         <BookOpen className="mr-2 h-4 w-4" />
                         Start Practice
                       </Button>
