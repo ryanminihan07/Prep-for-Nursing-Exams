@@ -9,6 +9,8 @@ import { CheckCircle, XCircle, ChevronLeft, ChevronRight, Bookmark, BookmarkChec
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { isUnauthorizedError } from "@/lib/authUtils";
+import { ThemeSelector } from "@/components/ThemeSelector";
+import { useTheme } from "@/contexts/ThemeContext";
 import type { Question } from "@shared/schema";
 
 interface QuestionWithProgress extends Question {
@@ -40,6 +42,7 @@ export default function PracticeQuestions({ params }: PracticeQuestionsProps) {
   const [bookmarkedQuestions, setBookmarkedQuestions] = useState<Set<number>>(new Set());
   const { toast } = useToast();
   const queryClient = useQueryClient();
+  const { currentTheme } = useTheme();
   
   // Check if this is a reading practice (passage-based questions)
   const isReadingPractice = topicId.includes('reading-practice');
@@ -317,13 +320,19 @@ export default function PracticeQuestions({ params }: PracticeQuestionsProps) {
   };
 
   return (
-    <div className="min-h-screen bg-slate-900 p-4">
+    <div 
+      className={`min-h-screen p-4 ${currentTheme.spacing.compact ? 'compact-spacing' : ''}`}
+      style={{ backgroundColor: currentTheme.colors.background }}
+    >
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="mb-6">
-          <h1 className="text-3xl font-bold text-white mb-2">
-            {isReadingPractice ? 'ATI TEAS 7 Reading' : 'ATI TEAS 7 Mathematics'}
-          </h1>
+          <div className="flex items-center justify-between mb-4">
+            <h1 className="text-3xl font-bold" style={{ color: currentTheme.colors.text }}>
+              {isReadingPractice ? 'ATI TEAS 7 Reading' : 'ATI TEAS 7 Mathematics'}
+            </h1>
+            <ThemeSelector />
+          </div>
           <div className="flex items-center gap-4">
             <Badge variant="outline" className="text-teal-400 border-teal-400">
               Question {getCurrentQuestionPosition()} of {questionsWithProgress.length}
@@ -344,14 +353,14 @@ export default function PracticeQuestions({ params }: PracticeQuestionsProps) {
 
         {/* Passage Card (for reading comprehension) */}
         {isReadingPractice && currentPassage && currentPassage.passageText && (
-          <Card className="bg-slate-800 border-slate-700 mb-6">
+          <Card className="practice-question-card mb-6">
             <CardHeader>
-              <CardTitle className="text-xl text-white">
+              <CardTitle className="text-xl theme-text">
                 Reading Passage {currentPassageIndex + 1}
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="text-gray-300 leading-relaxed whitespace-pre-line">
+              <div className="theme-text-secondary leading-relaxed whitespace-pre-line">
                 {currentPassage.passageText}
               </div>
             </CardContent>
@@ -360,11 +369,11 @@ export default function PracticeQuestions({ params }: PracticeQuestionsProps) {
 
         {/* Question Card */}
         {currentQuestion && (
-          <Card className="bg-slate-800 border-slate-700 mb-6">
+          <Card className="practice-question-card mb-6">
             <CardHeader>
               <div className="flex items-start justify-between">
                 <div>
-                  <CardTitle className="text-xl text-white">
+                  <CardTitle className="text-xl theme-text">
                     {isReadingPractice ? `Question ${currentPassageQuestionIndex + 1}` : `Question ${getCurrentQuestionPosition()}`}
                   </CardTitle>
                   <Badge className="w-fit mt-2" variant={
@@ -391,7 +400,7 @@ export default function PracticeQuestions({ params }: PracticeQuestionsProps) {
               </div>
             </CardHeader>
             <CardContent>
-              <p className="text-lg text-white mb-6">{currentQuestion.questionText}</p>
+              <p className="text-lg theme-text mb-6">{currentQuestion.questionText}</p>
 
               {/* Options */}
               <div className="space-y-3">
@@ -400,20 +409,20 @@ export default function PracticeQuestions({ params }: PracticeQuestionsProps) {
                     key={`option-${index}-${option.id}`}
                     onClick={() => handleAnswerSelect(option.id)}
                     disabled={currentQuestion.isAnswered}
-                    className={`w-full text-left p-4 rounded-lg border transition-colors ${
+                    className={`practice-option w-full text-left p-4 rounded-lg transition-colors ${
                       !currentQuestion.isAnswered
-                        ? 'border-slate-600 hover:border-teal-500 hover:bg-slate-700'
+                        ? ''
                         : currentQuestion.userAnswer === option.id
                         ? currentQuestion.isCorrect
-                          ? 'border-green-500 bg-green-500/20'
-                          : 'border-red-500 bg-red-500/20'
+                          ? 'correct'
+                          : 'incorrect'
                         : currentQuestion.correctAnswer === option.id
-                        ? 'border-green-500 bg-green-500/20'
-                        : 'border-slate-600'
-                    }`}
+                        ? 'correct'
+                        : ''
+                    }${currentQuestion.userAnswer === option.id && !currentQuestion.isAnswered ? ' selected' : ''}`}
                   >
                     <div className="flex items-center justify-between">
-                      <span className="text-white">
+                      <span>
                         <span className="font-semibold mr-2">{option.id}.</span>
                         {option.text}
                       </span>
@@ -438,21 +447,21 @@ export default function PracticeQuestions({ params }: PracticeQuestionsProps) {
 
               {/* Result and Explanation */}
               {currentQuestion.isAnswered && (
-                <div className="mt-6 p-4 rounded-lg bg-slate-700">
+                <div className="explanation-card mt-6 rounded-lg">
                   <div className="flex items-center gap-2 mb-3">
                     {currentQuestion.isCorrect ? (
                       <>
-                        <CheckCircle className="h-6 w-6 text-green-500" />
-                        <span className="text-green-500 font-semibold">Correct!</span>
+                        <CheckCircle className="h-6 w-6 theme-success" />
+                        <span className="theme-success font-semibold">Correct!</span>
                       </>
                     ) : (
                       <>
-                        <XCircle className="h-6 w-6 text-red-500" />
-                        <span className="text-red-500 font-semibold">Incorrect</span>
+                        <XCircle className="h-6 w-6 theme-error" />
+                        <span className="theme-error font-semibold">Incorrect</span>
                       </>
                     )}
                   </div>
-                  <p className="text-white mb-3">
+                  <p className="theme-text mb-3">
                     The correct answer is: <strong>{currentQuestion.correctAnswer}</strong>
                   </p>
                   
@@ -460,13 +469,17 @@ export default function PracticeQuestions({ params }: PracticeQuestionsProps) {
                     <Button
                       variant="link"
                       onClick={handleShowExplanation}
-                      className="text-teal-400 hover:text-teal-300 p-0"
+                      className="theme-info p-0"
+                      style={{ color: currentTheme.colors.info }}
                     >
                       Show explanation
                     </Button>
                   ) : (
-                    <div className="mt-3 p-3 bg-slate-800 rounded">
-                      <p className="text-gray-300">{currentQuestion.explanation}</p>
+                    <div 
+                      className="mt-3 p-3 rounded"
+                      style={{ backgroundColor: currentTheme.colors.background }}
+                    >
+                      <p className="theme-text-secondary">{currentQuestion.explanation}</p>
                     </div>
                   )}
                 </div>
@@ -484,7 +497,7 @@ export default function PracticeQuestions({ params }: PracticeQuestionsProps) {
               currentQuestionIndex === 0
             }
             variant="outline"
-            className="text-white border-slate-600 hover:bg-slate-700"
+            className="btn-secondary"
           >
             <ChevronLeft className="mr-1 h-4 w-4" />
             Previous
@@ -496,7 +509,7 @@ export default function PracticeQuestions({ params }: PracticeQuestionsProps) {
                currentPassageQuestionIndex === (passageGroups[currentPassageIndex]?.questions.length || 1) - 1) :
               currentQuestionIndex === questionsWithProgress.length - 1
             }
-            className="bg-teal-600 hover:bg-teal-700"
+            className="btn-primary"
           >
             Next
             <ChevronRight className="ml-1 h-4 w-4" />

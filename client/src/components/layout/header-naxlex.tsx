@@ -9,6 +9,7 @@ import {
 import { GraduationCap, ChevronDown, Menu, User, LogOut } from "lucide-react";
 import { useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
+import { QuickThemeToggle } from "@/components/ThemeSelector";
 
 export default function HeaderNaxlex() {
   const [location] = useLocation();
@@ -153,6 +154,11 @@ export default function HeaderNaxlex() {
                         </DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
+                  </div>
+
+                  {/* Theme Toggle */}
+                  <div className="hidden lg:block">
+                    <QuickThemeToggle />
                   </div>
 
                   {/* Desktop Login Button */}

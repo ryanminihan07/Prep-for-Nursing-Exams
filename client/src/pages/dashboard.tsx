@@ -4,6 +4,8 @@ import { Button } from "@/components/ui/button";
 import ProgressBar from "@/components/progress-bar";
 import { BookOpen, Clock, TrendingUp, Award, Flame, Calendar, ChevronRight, BarChart3, Target, Bookmark, Mail, Star } from "lucide-react";
 import { Link } from "wouter";
+import { ThemeSelector } from "@/components/ThemeSelector";
+import { useTheme } from "@/contexts/ThemeContext";
 import type { Course, Enrollment, QuizAttempt } from "@shared/schema";
 
 interface DashboardStats {
@@ -14,6 +16,8 @@ interface DashboardStats {
 }
 
 export default function Dashboard() {
+  const { currentTheme } = useTheme();
+  
   const { data: stats, isLoading: statsLoading } = useQuery<DashboardStats>({
     queryKey: ["/api/dashboard/stats"],
   });
@@ -37,15 +41,21 @@ export default function Dashboard() {
   }
 
   return (
-    <div className="min-h-screen">
+    <div 
+      className={`min-h-screen ${currentTheme.spacing.compact ? 'compact-spacing' : ''}`}
+      style={{ backgroundColor: currentTheme.colors.background }}
+    >
       {/* Hero Section */}
-      <section className="relative py-16 overflow-hidden bg-brand-gray">
+      <section className="relative py-16 overflow-hidden" style={{ backgroundColor: currentTheme.colors.surface }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <h1 className="text-4xl font-bold text-brand-navy mb-4">
-              My Learning <span className="text-brand-coral">Dashboard</span>
-            </h1>
-            <p className="text-xl text-gray-600 mb-8">
+            <div className="flex items-center justify-center mb-4">
+              <h1 className="text-4xl font-bold theme-text mr-4">
+                My Learning <span style={{ color: currentTheme.colors.accent }}>Dashboard</span>
+              </h1>
+              <ThemeSelector />
+            </div>
+            <p className="text-xl theme-text-secondary mb-8">
               Track your progress and continue your nursing education journey
             </p>
             <img 

@@ -55,6 +55,7 @@ import StudyPlans from "@/pages/study-plans";
 import EmailPreferences from "@/pages/email-preferences";
 import Login from "@/pages/login";
 import { AuthProvider } from "@/components/AuthProvider";
+import { ThemeProvider } from "@/contexts/ThemeContext";
 import AdminNav from "@/components/admin-nav";
 import AdminQuestions from "@/pages/admin-questions";
 import AdminCourseQuestions from "@/pages/admin-course-questions";
@@ -149,11 +150,13 @@ function App() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <Toaster />
-        <Router />
-        <AdminNav />
-      </TooltipProvider>
+      <ThemeProvider>
+        <TooltipProvider>
+          <Toaster />
+          <Router />
+          <AdminNav />
+        </TooltipProvider>
+      </ThemeProvider>
     </QueryClientProvider>
   );
 }
