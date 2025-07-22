@@ -165,13 +165,13 @@ export default function Home() {
       </section>
 
       {/* Features Section with Photos */}
-      <section className="py-20 theme-card">
+      <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-3xl font-bold theme-text mb-4">
+            <h2 className="text-3xl font-bold text-black mb-4">
               Comprehensive Study Experience
             </h2>
-            <p className="text-xl theme-text-secondary max-w-3xl mx-auto">
+            <p className="text-xl text-black max-w-3xl mx-auto">
               Everything you need to succeed on your nursing exams in one platform
             </p>
           </div>
@@ -185,25 +185,25 @@ export default function Home() {
               />
             </div>
             <div className="space-y-6">
-              <h3 className="text-2xl font-bold theme-text">
+              <h3 className="text-2xl font-bold text-black">
                 Track Your Progress Visually
               </h3>
-              <p className="theme-text-secondary text-lg">
+              <p className="text-black text-lg">
                 See your improvement across all exam subjects with detailed analytics, 
                 personalized recommendations, and real-time progress tracking.
               </p>
               <div className="space-y-4">
                 <div className="flex items-center p-3 rounded-lg transition-all">
                   <CheckCircle className="h-5 w-5 text-green-600 mr-3 flex-shrink-0" />
-                  <span className="text-gray-900">Real-time performance analytics</span>
+                  <span className="text-black">Real-time performance analytics</span>
                 </div>
                 <div className="flex items-center p-3 rounded-lg transition-all">
                   <CheckCircle className="h-5 w-5 text-green-600 mr-3 flex-shrink-0" />
-                  <span className="text-gray-900">Personalized study recommendations</span>
+                  <span className="text-black">Personalized study recommendations</span>
                 </div>
                 <div className="flex items-center p-3 rounded-lg transition-all">
                   <CheckCircle className="h-5 w-5 text-green-600 mr-3 flex-shrink-0" />
-                  <span className="text-gray-900">Progress visualization across all topics</span>
+                  <span className="text-black">Progress visualization across all topics</span>
                 </div>
               </div>
             </div>
@@ -211,25 +211,25 @@ export default function Home() {
           
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div className="space-y-6 lg:order-2">
-              <h3 className="text-2xl font-bold theme-text">
+              <h3 className="text-2xl font-bold text-black">
                 Exam-Focused Study Materials
               </h3>
-              <p className="theme-text-secondary text-lg">
+              <p className="text-black text-lg">
                 Access thousands of practice questions, detailed explanations, 
                 and study guides specifically designed for NCLEX, TEAS, and HESI exams.
               </p>
               <div className="space-y-4">
                 <div className="flex items-center p-3 rounded-lg transition-all">
                   <CheckCircle className="h-5 w-5 text-green-600 mr-3 flex-shrink-0" />
-                  <span className="text-gray-900 font-semibold">1,693+ comprehensive practice questions</span>
+                  <span className="text-black font-semibold">1,693+ comprehensive practice questions</span>
                 </div>
                 <div className="flex items-center p-3 rounded-lg transition-all">
                   <CheckCircle className="h-5 w-5 text-green-600 mr-3 flex-shrink-0" />
-                  <span className="text-gray-900">Detailed answer explanations</span>
+                  <span className="text-black">Detailed answer explanations</span>
                 </div>
                 <div className="flex items-center p-3 rounded-lg transition-all">
                   <CheckCircle className="h-5 w-5 text-green-600 mr-3 flex-shrink-0" />
-                  <span className="text-gray-900">Realistic exam simulations</span>
+                  <span className="text-black">Realistic exam simulations</span>
                 </div>
               </div>
             </div>
