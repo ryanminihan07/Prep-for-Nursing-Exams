@@ -86,29 +86,52 @@
   }
 }
 
-/* Theme-aware styles */
+/* Theme-aware styles with high contrast for visibility */
 .theme-card {
   background-color: var(--color-surface);
   border-color: var(--color-border);
   color: var(--color-text);
 }
 
-.theme-text {
+.practice-question-card {
+  background-color: var(--color-surface);
+  border-color: var(--color-border);
   color: var(--color-text);
 }
 
+.theme-text {
+  color: var(--color-text) !important;
+  font-weight: 500;
+}
+
 .theme-text-secondary {
-  color: var(--color-text-secondary);
+  color: var(--color-text-secondary) !important;
+  font-weight: 400;
+}
+
+.btn-primary {
+  background-color: var(--color-primary) !important;
+  color: white !important;
+  border: none;
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary) !important;
+  opacity: 0.9;
+  color: white !important;
 }
 
 .theme-button-primary {
   background-color: var(--color-primary);
-  color: white;
+  color: white !important;
+  font-weight: 600;
 }
 
 .theme-button-primary:hover {
   background-color: var(--color-primary);
   opacity: 0.9;
+  color: white !important;
 }
 
 .theme-border {
@@ -121,6 +144,50 @@
 
 .theme-error {
   color: var(--color-error);
+}
+
+/* Ensure text visibility in Cards */
+.card {
+  background-color: var(--color-surface);
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+
+.card h1, .card h2, .card h3, .card h4, .card h5, .card h6 {
+  color: var(--color-text) !important;
+}
+
+.card p {
+  color: var(--color-text-secondary) !important;
+}
+
+/* Compact spacing */
+.compact-spacing {
+  padding: var(--spacing-card);
+}
+
+.compact-spacing .card {
+  padding: calc(var(--spacing-card) * 0.75);
+}
+
+/* Ensure visibility on all background colors */
+body {
+  background-color: var(--color-background) !important;
+  color: var(--color-text) !important;
+}
+
+/* Button text visibility */
+button {
+  font-weight: 500;
+}
+
+/* High contrast mode overrides */
+.high-contrast .theme-text {
+  font-weight: 700;
+}
+
+.high-contrast .theme-text-secondary {
+  font-weight: 600;
 }
 
 .theme-warning {
