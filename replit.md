@@ -92,13 +92,13 @@ DATABASE_URL=postgresql://...
 
 ## Recent Changes
 ```
-- July 21, 2025: Added HESI A2 Anatomy & Physiology Practice Sessions (1-2) with 101 total questions
-  * Successfully uploaded 2 HESI A2 Anatomy & Physiology Practice sessions from uploaded files
-  * HESI A2 Anatomy & Physiology Practice 1: 46 questions (92 min) - Body systems, muscle types, skeletal structure, nervous system, and basic physiological processes
-  * HESI A2 Anatomy & Physiology Practice 2: 55 questions (110 min) - Advanced anatomy, organ functions, cardiovascular system, respiratory system, and cellular processes
+- July 21, 2025: Updated HESI A2 Anatomy & Physiology Practice Sessions to match "HESI A2 Entrance Exam Prep - Anatomy and Physiology Practice Sessions" format
+  * Successfully updated 2 HESI A2 Anatomy & Physiology Practice sessions with new content files
+  * HESI A2 Anatomy & Physiology Practice 1: 46 questions (92 min) - Body systems, muscle types, skeletal structure, nervous system, basic physiological processes, respiratory system, digestive system
+  * HESI A2 Anatomy & Physiology Practice 2: 55 questions (110 min) - Advanced anatomy, organ functions, cardiovascular system, cellular processes, neuromuscular function, endocrine system
   * Total HESI A2 Anatomy & Physiology questions: 101 across 2 comprehensive practice sessions
-  * Added dedicated HESI A2 Anatomy & Physiology section with pink theme to practice topics page
-  * Created automated parsing system to extract anatomy and physiology questions with detailed explanations
+  * Enhanced content covers: bone structure, muscle types, nervous system functions, circulatory system, respiratory mechanics, endocrine regulation, cellular biology
+  * Maintained pink theme and custom anatomy icon in practice topics display
 - July 20, 2025: Added HESI A2 Vocabulary Practice Sessions (1-4) with 175 total questions
   * Successfully uploaded all 4 HESI A2 Vocabulary Practice sessions from uploaded files
   * HESI A2 Vocabulary Practice 1: 43 questions (86 min) - Word meanings, opposites, medical terminology, and academic vocabulary in healthcare contexts
