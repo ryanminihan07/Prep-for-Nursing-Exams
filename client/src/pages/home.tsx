@@ -302,13 +302,13 @@ export default function Home() {
       </section>
 
       {/* Stats Section */}
-      <section className="py-20 theme-card-alt">
+      <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-3xl font-bold theme-text mb-4">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">
               Proven Results
             </h2>
-            <p className="text-xl theme-text-secondary">
+            <p className="text-xl text-gray-600">
               Join thousands of successful nursing students
             </p>
           </div>
@@ -316,10 +316,10 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {stats.map((stat, index) => (
               <div key={index} className="text-center">
-                <div className="theme-card rounded-lg p-6 shadow-lg hover:shadow-xl transition-shadow transform hover:scale-105 duration-300">
+                <div className="rounded-lg p-6 shadow-lg hover:shadow-xl transition-shadow transform hover:scale-105 duration-300" style={{ backgroundColor: '#F7EAEA' }}>
                   <p className="text-3xl font-bold text-green-600 mb-2">{stat.number}</p>
-                  <p className="text-lg font-semibold theme-text mb-1">{stat.label}</p>
-                  <p className="text-sm theme-text-secondary">{stat.sublabel}</p>
+                  <p className="text-lg font-semibold text-gray-900 mb-1">{stat.label}</p>
+                  <p className="text-sm text-gray-600">{stat.sublabel}</p>
                 </div>
               </div>
             ))}
