@@ -245,6 +245,25 @@ export const freeTrialAccess = pgTable("free_trial_access", {
   convertedToUser: boolean("converted_to_user").default(false),
 });
 
+// AI Chatbot tables
+export const chatConversations = pgTable("chat_conversations", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").references(() => users.id),
+  title: varchar("title").notNull(),
+  category: varchar("category").notNull().default("general"), // general, study-plan, question-help, exam-prep
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const chatMessages = pgTable("chat_messages", {
+  id: serial("id").primaryKey(),
+  conversationId: integer("conversation_id").references(() => chatConversations.id),
+  role: varchar("role").notNull(), // user, assistant
+  content: text("content").notNull(),
+  metadata: jsonb("metadata").default({}), // for storing additional context
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
 // Insert schemas
 export const insertCourseSchema = createInsertSchema(courses).omit({
   id: true,
@@ -338,6 +357,17 @@ export const insertFreeTrialAccessSchema = createInsertSchema(freeTrialAccess).o
   accessedAt: true,
 });
 
+export const insertChatConversationSchema = createInsertSchema(chatConversations).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export const insertChatMessageSchema = createInsertSchema(chatMessages).omit({
+  id: true,
+  createdAt: true,
+});
+
 // Types
 export type UpsertUser = typeof users.$inferInsert;
 export type User = typeof users.$inferSelect;
@@ -377,3 +407,7 @@ export type Testimonial = typeof testimonials.$inferSelect;
 export type InsertTestimonial = z.infer<typeof insertTestimonialSchema>;
 export type FreeTrialAccess = typeof freeTrialAccess.$inferSelect;
 export type InsertFreeTrialAccess = z.infer<typeof insertFreeTrialAccessSchema>;
+export type ChatConversation = typeof chatConversations.$inferSelect;
+export type InsertChatConversation = z.infer<typeof insertChatConversationSchema>;
+export type ChatMessage = typeof chatMessages.$inferSelect;
+export type InsertChatMessage = z.infer<typeof insertChatMessageSchema>;

@@ -18,6 +18,8 @@ import {
   supportMessages,
   testimonials,
   freeTrialAccess,
+  chatConversations,
+  chatMessages,
   type User,
   type UpsertUser,
   type Course,
@@ -56,6 +58,10 @@ import {
   type InsertTestimonial,
   type FreeTrialAccess,
   type InsertFreeTrialAccess,
+  type ChatConversation,
+  type InsertChatConversation,
+  type ChatMessage,
+  type InsertChatMessage,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, and, sql } from "drizzle-orm";
@@ -148,6 +154,15 @@ export interface IStorage {
   createFreeTrialAccess(access: InsertFreeTrialAccess): Promise<FreeTrialAccess>;
   getFreeTrialAccess(email: string): Promise<FreeTrialAccess | undefined>;
   updateFreeTrialAccess(email: string, data: Partial<FreeTrialAccess>): Promise<FreeTrialAccess | undefined>;
+  
+  // AI Chatbot
+  getChatConversations(userId: string): Promise<ChatConversation[]>;
+  getChatConversation(id: number): Promise<ChatConversation | undefined>;
+  createChatConversation(conversation: InsertChatConversation): Promise<ChatConversation>;
+  updateChatConversation(id: number, data: Partial<ChatConversation>): Promise<ChatConversation | undefined>;
+  getChatMessages(conversationId: number): Promise<ChatMessage[]>;
+  createChatMessage(message: InsertChatMessage): Promise<ChatMessage>;
+  deleteChatConversation(id: number, userId: string): Promise<boolean>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -406,24 +421,7 @@ export class DatabaseStorage implements IStorage {
     };
   }
 
-  // Free Trial implementation
-  async createFreeTrialAccess(access: InsertFreeTrialAccess): Promise<FreeTrialAccess> {
-    const [result] = await db.insert(freeTrialAccess).values(access).returning();
-    return result;
-  }
 
-  async getFreeTrialAccess(email: string): Promise<FreeTrialAccess | undefined> {
-    const [result] = await db.select().from(freeTrialAccess).where(eq(freeTrialAccess.email, email));
-    return result;
-  }
-
-  async updateFreeTrialAccess(email: string, data: Partial<FreeTrialAccess>): Promise<FreeTrialAccess | undefined> {
-    const [result] = await db.update(freeTrialAccess)
-      .set(data)
-      .where(eq(freeTrialAccess.email, email))
-      .returning();
-    return result;
-  }
   
   // Helper method to get sample questions for free trial
   async getFreeSampleQuestions(): Promise<Question[]> {
@@ -562,6 +560,83 @@ export class DatabaseStorage implements IStorage {
   async createTestimonial(testimonial: InsertTestimonial): Promise<Testimonial> {
     const [result] = await db.insert(testimonials).values(testimonial).returning();
     return result;
+  }
+
+  async createFreeTrialAccess(access: InsertFreeTrialAccess): Promise<FreeTrialAccess> {
+    const [result] = await db.insert(freeTrialAccess).values(access).returning();
+    return result;
+  }
+
+  async getFreeTrialAccess(email: string): Promise<FreeTrialAccess | undefined> {
+    const [result] = await db.select().from(freeTrialAccess).where(eq(freeTrialAccess.email, email));
+    return result;
+  }
+
+  async updateFreeTrialAccess(email: string, data: Partial<FreeTrialAccess>): Promise<FreeTrialAccess | undefined> {
+    const [result] = await db.update(freeTrialAccess)
+      .set(data)
+      .where(eq(freeTrialAccess.email, email))
+      .returning();
+    return result;
+  }
+
+  // AI Chatbot methods
+  async getChatConversations(userId: string): Promise<ChatConversation[]> {
+    return await db.select()
+      .from(chatConversations)
+      .where(eq(chatConversations.userId, userId))
+      .orderBy(sql`${chatConversations.updatedAt} DESC`);
+  }
+
+  async getChatConversation(id: number): Promise<ChatConversation | undefined> {
+    const [result] = await db.select()
+      .from(chatConversations)
+      .where(eq(chatConversations.id, id));
+    return result;
+  }
+
+  async createChatConversation(conversation: InsertChatConversation): Promise<ChatConversation> {
+    const [result] = await db.insert(chatConversations)
+      .values(conversation)
+      .returning();
+    return result;
+  }
+
+  async updateChatConversation(id: number, data: Partial<ChatConversation>): Promise<ChatConversation | undefined> {
+    const [result] = await db.update(chatConversations)
+      .set({ ...data, updatedAt: new Date() })
+      .where(eq(chatConversations.id, id))
+      .returning();
+    return result;
+  }
+
+  async getChatMessages(conversationId: number): Promise<ChatMessage[]> {
+    return await db.select()
+      .from(chatMessages)
+      .where(eq(chatMessages.conversationId, conversationId))
+      .orderBy(chatMessages.createdAt);
+  }
+
+  async createChatMessage(message: InsertChatMessage): Promise<ChatMessage> {
+    const [result] = await db.insert(chatMessages)
+      .values(message)
+      .returning();
+    return result;
+  }
+
+  async deleteChatConversation(id: number, userId: string): Promise<boolean> {
+    const conversation = await this.getChatConversation(id);
+    if (!conversation || conversation.userId !== userId) {
+      return false;
+    }
+    
+    // Delete messages first
+    await db.delete(chatMessages).where(eq(chatMessages.conversationId, id));
+    
+    // Then delete conversation
+    await db.delete(chatConversations).where(eq(chatConversations.id, id));
+    
+    return true;
   }
 }
 

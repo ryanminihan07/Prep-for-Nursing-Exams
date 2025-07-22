@@ -65,6 +65,7 @@ import AdminUsers from "@/pages/admin-users";
 import AdminAnalytics from "@/pages/admin-analytics";
 import AdminLogin from "@/pages/admin-login";
 import AdminAccess from "@/pages/admin-access";
+import AIMentor from "@/pages/ai-mentor";
 
 function Router() {
   // Track page views when routes change
@@ -88,6 +89,7 @@ function Router() {
           <Route path="/bookmarks" component={Bookmarks} />
           <Route path="/study-plans" component={StudyPlans} />
           <Route path="/email-preferences" component={EmailPreferences} />
+          <Route path="/ai-mentor" component={AIMentor} />
           <Route path="/login" component={Login} />
           <Route path="/admin" component={Admin} />
           <Route path="/admin/courses" component={AdminCourses} />

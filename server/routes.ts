@@ -7,9 +7,10 @@ import { storage } from "./storage";
 import { freeTrialStorage } from "./freeTrialStorage";
 import { setupAuth, isAuthenticated } from "./replitAuth";
 
-import { insertCourseSchema, insertQuizSchema, insertEnrollmentSchema, insertQuizAttemptSchema, insertQuestionSchema, questions } from "@shared/schema";
+import { insertCourseSchema, insertQuizSchema, insertEnrollmentSchema, insertQuizAttemptSchema, insertQuestionSchema, insertChatConversationSchema, insertChatMessageSchema, questions } from "@shared/schema";
 import { db } from "./db";
 import { eq } from "drizzle-orm";
+import { generateChatResponse, generateConversationTitle } from "./openai";
 
 
 // IntaSend configuration
@@ -917,6 +918,198 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error sending test email:", error);
       res.status(500).json({ error: "Failed to send test email" });
+    }
+  });
+
+  // AI Chatbot routes
+  app.get("/api/chat/conversations", isAuthenticated, async (req, res) => {
+    try {
+      const userId = req.user!.id;
+      const conversations = await storage.getChatConversations(userId);
+      res.json(conversations);
+    } catch (error) {
+      console.error("Error fetching chat conversations:", error);
+      res.status(500).json({ error: "Failed to fetch conversations" });
+    }
+  });
+
+  app.post("/api/chat/conversations", isAuthenticated, async (req, res) => {
+    try {
+      const userId = req.user!.id;
+      const { title, category = "general" } = req.body;
+      
+      const conversation = await storage.createChatConversation({
+        userId,
+        title,
+        category,
+      });
+      
+      res.json(conversation);
+    } catch (error) {
+      console.error("Error creating chat conversation:", error);
+      res.status(500).json({ error: "Failed to create conversation" });
+    }
+  });
+
+  app.get("/api/chat/conversations/:id", isAuthenticated, async (req, res) => {
+    try {
+      const conversationId = parseInt(req.params.id);
+      const conversation = await storage.getChatConversation(conversationId);
+      
+      if (!conversation) {
+        return res.status(404).json({ error: "Conversation not found" });
+      }
+      
+      // Check if user owns this conversation
+      if (conversation.userId !== req.user!.id) {
+        return res.status(403).json({ error: "Access denied" });
+      }
+      
+      const messages = await storage.getChatMessages(conversationId);
+      
+      res.json({
+        conversation,
+        messages
+      });
+    } catch (error) {
+      console.error("Error fetching chat conversation:", error);
+      res.status(500).json({ error: "Failed to fetch conversation" });
+    }
+  });
+
+  app.post("/api/chat/conversations/:id/messages", isAuthenticated, async (req, res) => {
+    try {
+      const conversationId = parseInt(req.params.id);
+      const { message, category, userContext } = req.body;
+      const userId = req.user!.id;
+      
+      // Verify user owns the conversation
+      const conversation = await storage.getChatConversation(conversationId);
+      if (!conversation || conversation.userId !== userId) {
+        return res.status(403).json({ error: "Access denied" });
+      }
+      
+      // Get conversation history
+      const messages = await storage.getChatMessages(conversationId);
+      const conversationHistory = messages.map(msg => ({
+        role: msg.role as 'user' | 'assistant',
+        content: msg.content
+      }));
+      
+      // Save user message
+      const userMessage = await storage.createChatMessage({
+        conversationId,
+        role: 'user',
+        content: message,
+        metadata: userContext || {}
+      });
+      
+      // Generate AI response
+      const aiResponse = await generateChatResponse({
+        message,
+        conversationHistory,
+        category: category || conversation.category,
+        userContext
+      });
+      
+      // Save AI response
+      const assistantMessage = await storage.createChatMessage({
+        conversationId,
+        role: 'assistant',
+        content: aiResponse.response,
+        metadata: {
+          category: aiResponse.category,
+          suggestedActions: aiResponse.suggestedActions
+        }
+      });
+      
+      // Update conversation timestamp
+      await storage.updateChatConversation(conversationId, {
+        updatedAt: new Date()
+      });
+      
+      res.json({
+        userMessage,
+        assistantMessage,
+        suggestedActions: aiResponse.suggestedActions
+      });
+      
+    } catch (error) {
+      console.error("Error sending chat message:", error);
+      res.status(500).json({ error: "Failed to send message" });
+    }
+  });
+
+  app.delete("/api/chat/conversations/:id", isAuthenticated, async (req, res) => {
+    try {
+      const conversationId = parseInt(req.params.id);
+      const userId = req.user!.id;
+      
+      const success = await storage.deleteChatConversation(conversationId, userId);
+      
+      if (!success) {
+        return res.status(404).json({ error: "Conversation not found or access denied" });
+      }
+      
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error deleting chat conversation:", error);
+      res.status(500).json({ error: "Failed to delete conversation" });
+    }
+  });
+
+  app.post("/api/chat/quick-chat", isAuthenticated, async (req, res) => {
+    try {
+      const { message, category = "general", userContext } = req.body;
+      const userId = req.user!.id;
+      
+      // Generate conversation title from first message
+      const title = await generateConversationTitle(message);
+      
+      // Create new conversation
+      const conversation = await storage.createChatConversation({
+        userId,
+        title,
+        category,
+      });
+      
+      // Save user message
+      const userMessage = await storage.createChatMessage({
+        conversationId: conversation.id,
+        role: 'user',
+        content: message,
+        metadata: userContext || {}
+      });
+      
+      // Generate AI response
+      const aiResponse = await generateChatResponse({
+        message,
+        conversationHistory: [],
+        category,
+        userContext
+      });
+      
+      // Save AI response
+      const assistantMessage = await storage.createChatMessage({
+        conversationId: conversation.id,
+        role: 'assistant',
+        content: aiResponse.response,
+        metadata: {
+          category: aiResponse.category,
+          suggestedActions: aiResponse.suggestedActions
+        }
+      });
+      
+      res.json({
+        conversationId: conversation.id,
+        userMessage,
+        assistantMessage,
+        suggestedActions: aiResponse.suggestedActions
+      });
+      
+    } catch (error) {
+      console.error("Error processing quick chat:", error);
+      res.status(500).json({ error: "Failed to process message" });
     }
   });
 

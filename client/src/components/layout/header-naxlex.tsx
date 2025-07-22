@@ -6,7 +6,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { GraduationCap, ChevronDown, Menu, User, LogOut } from "lucide-react";
+import { GraduationCap, ChevronDown, Menu, User, LogOut, Brain } from "lucide-react";
 import { useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { QuickThemeToggle } from "@/components/ThemeSelector";
@@ -119,6 +119,11 @@ export default function HeaderNaxlex() {
                     <DropdownMenuItem asChild>
                       <Link href="/bookmarks" className="w-full">
                         Bookmarks
+                      </Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
+                      <Link href="/ai-mentor" className="w-full">
+                        AI Mentor
                       </Link>
                     </DropdownMenuItem>
                     <DropdownMenuItem onClick={logout} className="text-red-600">
