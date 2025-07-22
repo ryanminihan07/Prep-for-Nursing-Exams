@@ -74,7 +74,10 @@ const topicIcons: { [key: string]: string } = {
   "hesi-a2-vocabulary-practice-3": "/vocab-icon.svg",
   "hesi-a2-vocabulary-practice-4": "/vocab-icon.svg",
   "hesi-a2-anatomy-physiology-practice-1": "/anatomy-icon.svg",
-  "hesi-a2-anatomy-physiology-practice-2": "/anatomy-icon.svg"
+  "hesi-a2-anatomy-physiology-practice-2": "/anatomy-icon.svg",
+  "hesi-a2-anatomy-physiology-practice-3": "/anatomy-icon.svg",
+  "hesi-a2-anatomy-physiology-practice-4": "/anatomy-icon.svg",
+  "hesi-a2-anatomy-physiology-practice-5": "/anatomy-icon.svg"
 };
 
 const practiceTopics: PracticeTopic[] = [
@@ -537,6 +540,33 @@ const practiceTopics: PracticeTopic[] = [
     description: "Advanced anatomy, organ functions, cardiovascular system, respiratory system, and cellular processes",
     questionCount: 55,
     estimatedTime: "110 min",
+    difficulty: "Hard",
+    available: true
+  },
+  {
+    id: "hesi-a2-anatomy-physiology-practice-3",
+    title: "HESI A2 Anatomy & Physiology Practice 3",
+    description: "Integumentary system, immune system, sensory organs, skin layers, and specialized cell functions",
+    questionCount: 42,
+    estimatedTime: "84 min",
+    difficulty: "Medium",
+    available: true
+  },
+  {
+    id: "hesi-a2-anatomy-physiology-practice-4",
+    title: "HESI A2 Anatomy & Physiology Practice 4",
+    description: "Reproductive system, urinary system, endocrine system, hormonal regulation, and organ interactions",
+    questionCount: 42,
+    estimatedTime: "84 min",
+    difficulty: "Hard",
+    available: true
+  },
+  {
+    id: "hesi-a2-anatomy-physiology-practice-5",
+    title: "HESI A2 Anatomy & Physiology Practice 5",
+    description: "Advanced integration, clinical applications, physiological mechanisms, and complex system interactions",
+    questionCount: 43,
+    estimatedTime: "86 min",
     difficulty: "Hard",
     available: true
   }
