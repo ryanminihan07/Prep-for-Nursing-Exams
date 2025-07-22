@@ -349,7 +349,9 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [currentTheme, setCurrentTheme] = useState<StudyTheme>(studyThemes[0]);
+  // Set Oakland CC theme as default
+  const oaklandTheme = studyThemes.find(theme => theme.id === 'oakland-cc') || studyThemes[0];
+  const [currentTheme, setCurrentTheme] = useState<StudyTheme>(oaklandTheme);
 
   useEffect(() => {
     // Load saved theme from localStorage

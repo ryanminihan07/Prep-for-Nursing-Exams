@@ -23,19 +23,19 @@ const MedicalBookLogo = ({ className = "w-8 h-8" }: { className?: string }) => {
       xmlns="http://www.w3.org/2000/svg"
     >
       {/* Book base */}
-      <rect x="20" y="30" width="60" height="45" fill="#3B82F6" rx="3"/>
+      <rect x="20" y="30" width="60" height="45" fill="#005a8b" rx="3"/>
       <rect x="22" y="32" width="56" height="41" fill="#E5F3FF" rx="2"/>
       
       {/* Medical Cross on book */}
-      <rect x="46" y="40" width="8" height="25" fill="#3B82F6" rx="1"/>
-      <rect x="37" y="49" width="26" height="8" fill="#3B82F6" rx="1"/>
+      <rect x="46" y="40" width="8" height="25" fill="#005a8b" rx="1"/>
+      <rect x="37" y="49" width="26" height="8" fill="#005a8b" rx="1"/>
       
       {/* Pages effect */}
-      <rect x="25" y="27" width="50" height="3" fill="#10B981" rx="1"/>
-      <rect x="27" y="24" width="46" height="3" fill="#F59E0B" rx="1"/>
+      <rect x="25" y="27" width="50" height="3" fill="#fdb71a" rx="1"/>
+      <rect x="27" y="24" width="46" height="3" fill="#fdb71a" rx="1"/>
       
       {/* Book spine line */}
-      <rect x="49" y="32" width="2" height="41" fill="#2563EB" rx="1"/>
+      <rect x="49" y="32" width="2" height="41" fill="#003f5c" rx="1"/>
     </svg>
   );
 };
@@ -44,9 +44,9 @@ import { Input } from "@/components/ui/input";
 
 export default function Footer() {
   return (
-    <footer className="bg-gray-900 text-white">
+    <footer className="bg-[#005a8b] text-white">
       {/* Newsletter Section */}
-      <div className="bg-gradient-to-r from-blue-600 to-purple-600 py-12">
+      <div className="bg-gradient-to-r from-[#005a8b] to-[#003f5c] py-12">
         <div className="container mx-auto px-4 text-center">
           <h3 className="text-2xl font-bold mb-2">Stay Updated with NCLEX Tips</h3>
           <p className="text-blue-100 mb-6 max-w-2xl mx-auto">
@@ -57,7 +57,7 @@ export default function Footer() {
               placeholder="Enter your email address" 
               className="bg-white text-gray-900 border-0 flex-1"
             />
-            <Button className="bg-white text-blue-600 hover:bg-gray-100 font-semibold">
+            <Button className="bg-[#fdb71a] text-[#005a8b] hover:bg-[#fdc838] font-semibold">
               Subscribe
               <ArrowRight className="h-4 w-4 ml-2" />
             </Button>
@@ -75,8 +75,8 @@ export default function Footer() {
                   <MedicalBookLogo className="w-10 h-10" />
                 </div>
                 <div>
-                  <span className="text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">Prep for Nursing Exams</span>
-                  <div className="text-xs text-gray-400">Your Path to NCLEX Success</div>
+                  <span className="text-2xl font-bold text-[#fdb71a]">Prep for Nursing Exams</span>
+                  <div className="text-xs text-gray-300">Your Path to NCLEX Success</div>
                 </div>
               </div>
               <p className="text-gray-300 mb-6 leading-relaxed">
@@ -84,16 +84,16 @@ export default function Footer() {
                 Our AI-powered adaptive learning helps you pass on your first try with a 95.8% success rate.
               </p>
               <div className="flex space-x-4">
-                <div className="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-blue-600 transition-colors cursor-pointer">
+                <div className="w-10 h-10 bg-[#003f5c] rounded-lg flex items-center justify-center hover:bg-[#fdb71a] hover:text-[#005a8b] transition-colors cursor-pointer">
                   <Facebook className="h-5 w-5" />
                 </div>
-                <div className="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-blue-600 transition-colors cursor-pointer">
+                <div className="w-10 h-10 bg-[#003f5c] rounded-lg flex items-center justify-center hover:bg-[#fdb71a] hover:text-[#005a8b] transition-colors cursor-pointer">
                   <Twitter className="h-5 w-5" />
                 </div>
-                <div className="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-blue-600 transition-colors cursor-pointer">
+                <div className="w-10 h-10 bg-[#003f5c] rounded-lg flex items-center justify-center hover:bg-[#fdb71a] hover:text-[#005a8b] transition-colors cursor-pointer">
                   <Instagram className="h-5 w-5" />
                 </div>
-                <div className="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-blue-600 transition-colors cursor-pointer">
+                <div className="w-10 h-10 bg-[#003f5c] rounded-lg flex items-center justify-center hover:bg-[#fdb71a] hover:text-[#005a8b] transition-colors cursor-pointer">
                   <Linkedin className="h-5 w-5" />
                 </div>
               </div>
@@ -102,33 +102,33 @@ export default function Footer() {
             {/* Exam Preparation */}
             <div>
               <h3 className="text-lg font-semibold mb-6 flex items-center">
-                <BookOpen className="h-5 w-5 mr-2 text-blue-400" />
+                <BookOpen className="h-5 w-5 mr-2 text-[#fdb71a]" />
                 Exam Prep
               </h3>
               <ul className="space-y-3">
                 <li>
                   <Link href="/courses?category=NCLEX-RN">
-                    <span className="text-gray-300 hover:text-blue-400 transition-colors cursor-pointer">NCLEX-RN</span>
+                    <span className="text-gray-300 hover:text-[#fdb71a] transition-colors cursor-pointer">NCLEX-RN</span>
                   </Link>
                 </li>
                 <li>
                   <Link href="/courses?category=NCLEX-PN">
-                    <span className="text-gray-300 hover:text-blue-400 transition-colors cursor-pointer">NCLEX-PN</span>
+                    <span className="text-gray-300 hover:text-[#fdb71a] transition-colors cursor-pointer">NCLEX-PN</span>
                   </Link>
                 </li>
                 <li>
                   <Link href="/courses?category=Fundamentals">
-                    <span className="text-gray-300 hover:text-blue-400 transition-colors cursor-pointer">Fundamentals</span>
+                    <span className="text-gray-300 hover:text-[#fdb71a] transition-colors cursor-pointer">Fundamentals</span>
                   </Link>
                 </li>
                 <li>
                   <Link href="/courses?category=Medical-Surgical">
-                    <span className="text-gray-300 hover:text-blue-400 transition-colors cursor-pointer">Med-Surg</span>
+                    <span className="text-gray-300 hover:text-[#fdb71a] transition-colors cursor-pointer">Med-Surg</span>
                   </Link>
                 </li>
                 <li>
                   <Link href="/courses?category=Pediatrics">
-                    <span className="text-gray-300 hover:text-blue-400 transition-colors cursor-pointer">Pediatrics</span>
+                    <span className="text-gray-300 hover:text-[#fdb71a] transition-colors cursor-pointer">Pediatrics</span>
                   </Link>
                 </li>
               </ul>
@@ -137,32 +137,32 @@ export default function Footer() {
             {/* Practice Tests */}
             <div>
               <h3 className="text-lg font-semibold mb-6 flex items-center">
-                <FileText className="h-5 w-5 mr-2 text-purple-400" />
+                <FileText className="h-5 w-5 mr-2 text-[#fdb71a]" />
                 Practice Tests
               </h3>
               <ul className="space-y-3">
                 <li>
                   <Link href="/quiz/1">
-                    <span className="text-gray-300 hover:text-purple-400 transition-colors cursor-pointer">Quick Practice</span>
+                    <span className="text-gray-300 hover:text-[#fdb71a] transition-colors cursor-pointer">Quick Practice</span>
                   </Link>
                 </li>
                 <li>
                   <Link href="/quiz/2">
-                    <span className="text-gray-300 hover:text-purple-400 transition-colors cursor-pointer">Timed Practice</span>
+                    <span className="text-gray-300 hover:text-[#fdb71a] transition-colors cursor-pointer">Timed Practice</span>
                   </Link>
                 </li>
                 <li>
                   <Link href="/quiz/3">
-                    <span className="text-gray-300 hover:text-purple-400 transition-colors cursor-pointer">Subject Review</span>
+                    <span className="text-gray-300 hover:text-[#fdb71a] transition-colors cursor-pointer">Subject Review</span>
                   </Link>
                 </li>
                 <li>
                   <Link href="/dashboard">
-                    <span className="text-gray-300 hover:text-purple-400 transition-colors cursor-pointer">Performance Analytics</span>
+                    <span className="text-gray-300 hover:text-[#fdb71a] transition-colors cursor-pointer">Performance Analytics</span>
                   </Link>
                 </li>
                 <li>
-                  <span className="text-gray-300 hover:text-purple-400 transition-colors cursor-pointer">Custom Tests</span>
+                  <span className="text-gray-300 hover:text-[#fdb71a] transition-colors cursor-pointer">Custom Tests</span>
                 </li>
               </ul>
             </div>
@@ -170,36 +170,36 @@ export default function Footer() {
             {/* Support & Resources */}
             <div>
               <h3 className="text-lg font-semibold mb-6 flex items-center">
-                <Users className="h-5 w-5 mr-2 text-green-400" />
+                <Users className="h-5 w-5 mr-2 text-[#fdb71a]" />
                 Support
               </h3>
               <ul className="space-y-3">
                 <li>
-                  <span className="text-gray-300 hover:text-green-400 transition-colors cursor-pointer">Help Center</span>
+                  <span className="text-gray-300 hover:text-[#fdb71a] transition-colors cursor-pointer">Help Center</span>
                 </li>
                 <li>
-                  <span className="text-gray-300 hover:text-green-400 transition-colors cursor-pointer">Live Chat</span>
+                  <span className="text-gray-300 hover:text-[#fdb71a] transition-colors cursor-pointer">Live Chat</span>
                 </li>
                 <li>
                   <Link href="/contact">
-                    <span className="text-gray-300 hover:text-green-400 transition-colors cursor-pointer">Contact Us</span>
+                    <span className="text-gray-300 hover:text-[#fdb71a] transition-colors cursor-pointer">Contact Us</span>
                   </Link>
                 </li>
                 <li>
-                  <span className="text-gray-300 hover:text-green-400 transition-colors cursor-pointer">Study Groups</span>
+                  <span className="text-gray-300 hover:text-[#fdb71a] transition-colors cursor-pointer">Study Groups</span>
                 </li>
                 <li>
-                  <span className="text-gray-300 hover:text-green-400 transition-colors cursor-pointer">Student Forums</span>
+                  <span className="text-gray-300 hover:text-[#fdb71a] transition-colors cursor-pointer">Student Forums</span>
                 </li>
               </ul>
             </div>
           </div>
 
           {/* Contact Info */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 py-8 border-t border-gray-800 justify-center">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 py-8 border-t border-[#003f5c] justify-center">
             <div className="flex items-center justify-center">
-              <div className="w-12 h-12 bg-purple-600/20 rounded-lg flex items-center justify-center mr-4">
-                <Mail className="h-6 w-6 text-purple-400" />
+              <div className="w-12 h-12 bg-[#fdb71a]/20 rounded-lg flex items-center justify-center mr-4">
+                <Mail className="h-6 w-6 text-[#fdb71a]" />
               </div>
               <div>
                 <div className="text-sm text-gray-400">Email Us</div>
@@ -207,8 +207,8 @@ export default function Footer() {
               </div>
             </div>
             <div className="flex items-center justify-center">
-              <div className="w-12 h-12 bg-green-600/20 rounded-lg flex items-center justify-center mr-4">
-                <MessageCircle className="h-6 w-6 text-green-400" />
+              <div className="w-12 h-12 bg-[#fdb71a]/20 rounded-lg flex items-center justify-center mr-4">
+                <MessageCircle className="h-6 w-6 text-[#fdb71a]" />
               </div>
               <div>
                 <div className="text-sm text-gray-400">Online Support</div>
@@ -218,37 +218,37 @@ export default function Footer() {
           </div>
 
           {/* Achievement Stats */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 py-8 border-t border-gray-800">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 py-8 border-t border-[#003f5c]">
             <div className="text-center">
-              <div className="text-2xl font-bold text-blue-400 mb-1">95.8%</div>
-              <div className="text-sm text-gray-400">Pass Rate</div>
+              <div className="text-2xl font-bold text-[#fdb71a] mb-1">95.8%</div>
+              <div className="text-sm text-gray-300">Pass Rate</div>
             </div>
             <div className="text-center">
-              <div className="text-2xl font-bold text-purple-400 mb-1">50K+</div>
-              <div className="text-sm text-gray-400">Students</div>
+              <div className="text-2xl font-bold text-[#fdb71a] mb-1">50K+</div>
+              <div className="text-sm text-gray-300">Students</div>
             </div>
             <div className="text-center">
-              <div className="text-2xl font-bold text-green-400 mb-1">15K+</div>
-              <div className="text-sm text-gray-400">Questions</div>
+              <div className="text-2xl font-bold text-[#fdb71a] mb-1">15K+</div>
+              <div className="text-sm text-gray-300">Questions</div>
             </div>
             <div className="text-center">
-              <div className="text-2xl font-bold text-yellow-400 mb-1">4.9★</div>
-              <div className="text-sm text-gray-400">Rating</div>
+              <div className="text-2xl font-bold text-[#fdb71a] mb-1">4.9★</div>
+              <div className="text-sm text-gray-300">Rating</div>
             </div>
           </div>
 
           {/* Bottom */}
-          <div className="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center">
-            <div className="text-gray-400 text-sm mb-4 md:mb-0">
+          <div className="border-t border-[#003f5c] pt-8 flex flex-col md:flex-row justify-between items-center">
+            <div className="text-gray-300 text-sm mb-4 md:mb-0">
               © 2024 KeyStudy NCLEX Prep Platform. All rights reserved.
             </div>
             <div className="flex flex-wrap gap-6 text-sm">
-              <span className="text-gray-400 hover:text-blue-400 transition-colors cursor-pointer">Privacy Policy</span>
-              <span className="text-gray-400 hover:text-blue-400 transition-colors cursor-pointer">Terms of Service</span>
-              <span className="text-gray-400 hover:text-blue-400 transition-colors cursor-pointer">Cookie Policy</span>
-              <span className="text-gray-400 hover:text-blue-400 transition-colors cursor-pointer">Accessibility</span>
+              <span className="text-gray-300 hover:text-[#fdb71a] transition-colors cursor-pointer">Privacy Policy</span>
+              <span className="text-gray-300 hover:text-[#fdb71a] transition-colors cursor-pointer">Terms of Service</span>
+              <span className="text-gray-300 hover:text-[#fdb71a] transition-colors cursor-pointer">Cookie Policy</span>
+              <span className="text-gray-300 hover:text-[#fdb71a] transition-colors cursor-pointer">Accessibility</span>
               <Link href="/admin">
-                <span className="text-gray-400 hover:text-blue-400 transition-colors cursor-pointer">Admin Portal</span>
+                <span className="text-gray-300 hover:text-[#fdb71a] transition-colors cursor-pointer">Admin Portal</span>
               </Link>
             </div>
           </div>
