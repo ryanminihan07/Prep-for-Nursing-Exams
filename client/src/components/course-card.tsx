@@ -3,7 +3,6 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Clock, Users, Star } from "lucide-react";
-import { useTheme } from "@/contexts/ThemeContext";
 import type { Course } from "@shared/schema";
 
 interface CourseCardProps {
@@ -11,8 +10,6 @@ interface CourseCardProps {
 }
 
 export default function CourseCard({ course }: CourseCardProps) {
-  const { currentTheme } = useTheme();
-  
   const formatPrice = (priceInCents: number) => {
     return `$${(priceInCents / 100).toFixed(0)}/month`;
   };
@@ -45,14 +42,14 @@ export default function CourseCard({ course }: CourseCardProps) {
       <CardContent className="p-6">
         <div className="mb-4">
           <Link href={`/courses/${course.id}`}>
-            <h3 className="text-xl font-semibold theme-text mb-2 hover:text-medical-blue transition-colors">
+            <h3 className="text-xl font-semibold text-neutral-dark mb-2 hover:text-medical-blue transition-colors">
               {course.title}
             </h3>
           </Link>
-          <p className="theme-text-secondary text-sm line-clamp-2">{course.shortDescription}</p>
+          <p className="text-gray-600 text-sm line-clamp-2">{course.shortDescription}</p>
         </div>
         
-        <div className="flex items-center justify-between mb-4 text-sm theme-text-secondary">
+        <div className="flex items-center justify-between mb-4 text-sm text-gray-500">
           <div className="flex items-center">
             <Clock className="h-4 w-4 mr-1" />
             <span>{course.duration} hours</span>

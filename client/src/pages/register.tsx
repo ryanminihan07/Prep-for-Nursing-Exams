@@ -145,14 +145,14 @@ export default function Register() {
             {courseData && (
               <div className="form-card p-3 rounded-lg mt-2" style={{ backgroundColor: currentTheme.colors.surface, border: `1px solid ${currentTheme.colors.border}` }}>
                 <p className="theme-text font-medium">{courseData.title}</p>
-                <p className="theme-text-secondary text-sm">Price: ${courseData.price}</p>
+                <p className="price-display text-sm">Price: ${courseData.price}</p>
               </div>
             )}
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <Label htmlFor="name" className="theme-text">Name</Label>
+                <Label htmlFor="name" className="form-label">Name</Label>
                 <Input
                   id="name"
                   type="text"
@@ -165,7 +165,7 @@ export default function Register() {
               </div>
 
               <div>
-                <Label htmlFor="email" className="theme-text">Email</Label>
+                <Label htmlFor="email" className="form-label">Email</Label>
                 <Input
                   id="email"
                   type="email"
@@ -178,7 +178,7 @@ export default function Register() {
               </div>
 
               <div>
-                <Label htmlFor="phone" className="theme-text">Phone</Label>
+                <Label htmlFor="phone" className="form-label">Phone</Label>
                 <div className="flex mt-1">
                   <Select value={formData.countryCode} onValueChange={(value) => setFormData({ ...formData, countryCode: value })}>
                     <SelectTrigger className="form-select-trigger w-24">
@@ -214,7 +214,7 @@ export default function Register() {
               </div>
 
               <div>
-                <Label htmlFor="password" className="theme-text">Password</Label>
+                <Label htmlFor="password" className="form-label">Password</Label>
                 <Input
                   id="password"
                   type="password"
@@ -227,7 +227,7 @@ export default function Register() {
               </div>
 
               <div>
-                <Label htmlFor="confirmPassword" className="theme-text">Confirm Password</Label>
+                <Label htmlFor="confirmPassword" className="form-label">Confirm Password</Label>
                 <Input
                   id="confirmPassword"
                   type="password"
@@ -240,7 +240,7 @@ export default function Register() {
               </div>
 
               <div>
-                <Label htmlFor="captcha" className="theme-text">Solve: {captchaAnswer.question}</Label>
+                <Label htmlFor="captcha" className="form-label">Solve: {captchaAnswer.question}</Label>
                 <Input
                   id="captcha"
                   type="number"
@@ -261,7 +261,7 @@ export default function Register() {
                   }
                   className="form-checkbox"
                 />
-                <Label htmlFor="mailingList" className="theme-text text-sm">
+                <Label htmlFor="mailingList" className="form-label text-sm">
                   Join our mailing list
                 </Label>
               </div>

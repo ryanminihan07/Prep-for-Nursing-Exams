@@ -3,7 +3,6 @@ import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { useTheme } from "@/contexts/ThemeContext";
 import CourseCard from "@/components/course-card";
 import { 
   Brain, 
@@ -35,7 +34,6 @@ const studyFeaturesSvg = "/study-features.svg";
 const performanceChartSvg = "/performance-chart.svg";
 
 export default function Home() {
-  const { currentTheme } = useTheme();
   const { data: courses = [], isLoading } = useQuery<Course[]>({
     queryKey: ["/api/courses"],
   });
@@ -103,9 +101,9 @@ export default function Home() {
   ];
 
   return (
-    <div className="min-h-screen" style={{ backgroundColor: currentTheme.colors.background }}>
+    <div className="min-h-screen bg-white">
       {/* Hero Section - Professional Style */}
-      <section className="relative overflow-hidden px-4 sm:px-6 lg:px-8 py-16 sm:py-24" style={{ background: `linear-gradient(135deg, ${currentTheme.colors.surface} 0%, ${currentTheme.colors.background} 50%, ${currentTheme.colors.surface} 100%)` }}>
+      <section className="relative overflow-hidden bg-gradient-to-br from-brand-gray via-white to-brand-gray px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
         <div className="max-w-7xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             {/* Left Content */}
@@ -119,7 +117,7 @@ export default function Home() {
                 <span className="text-brand-navy"> nursing school content</span>
               </h1>
               
-              <p className="text-xl theme-text-secondary">
+              <p className="text-xl text-gray-600">
                 Start with NEC to improve your scores
               </p>
 
@@ -228,13 +226,13 @@ export default function Home() {
       </section>
 
       {/* Success Stories with Photo */}
-      <section className="py-20" style={{ backgroundColor: currentTheme.colors.surface }}>
+      <section className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-3xl font-bold text-brand-navy mb-4">
               Student Success Stories
             </h2>
-            <p className="text-xl theme-text-secondary">
+            <p className="text-xl text-gray-600">
               Join thousands of nursing students who achieved their goals with our platform
             </p>
           </div>
@@ -263,11 +261,11 @@ export default function Home() {
                           <Badge className="bg-green-100 text-green-800">Verified</Badge>
                         )}
                       </div>
-                      <p className="theme-text-secondary mb-3">"{testimonial.content}"</p>
+                      <p className="text-gray-600 mb-3">"{testimonial.content}"</p>
                       <div className="flex items-center justify-between">
                         <div>
                           <p className="font-semibold text-brand-navy">{testimonial.name}</p>
-                          <p className="text-sm theme-text-secondary">{testimonial.role} • {testimonial.location}</p>
+                          <p className="text-sm text-gray-500">{testimonial.role} • {testimonial.location}</p>
                         </div>
                         <div className="flex items-center">
                           {[...Array(testimonial.rating)].map((_, i) => (
@@ -291,7 +289,7 @@ export default function Home() {
             <h2 className="text-3xl font-bold text-brand-navy mb-4">
               Proven Results
             </h2>
-            <p className="text-xl theme-text-secondary">
+            <p className="text-xl text-gray-600">
               Join thousands of successful nursing students
             </p>
           </div>
@@ -302,7 +300,7 @@ export default function Home() {
                 <div className="bg-white rounded-lg p-6 shadow-lg">
                   <p className="text-3xl font-bold text-brand-coral mb-2">{stat.number}</p>
                   <p className="text-lg font-semibold text-brand-navy mb-1">{stat.label}</p>
-                  <p className="text-sm theme-text-secondary">{stat.sublabel}</p>
+                  <p className="text-sm text-gray-600">{stat.sublabel}</p>
                 </div>
               </div>
             ))}
@@ -311,13 +309,13 @@ export default function Home() {
       </section>
 
       {/* Featured Courses */}
-      <section className="py-20" style={{ backgroundColor: currentTheme.colors.background }}>
+      <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-3xl font-bold text-brand-navy mb-4">
               Featured Courses
             </h2>
-            <p className="text-xl theme-text-secondary">
+            <p className="text-xl text-gray-600">
               Expert-crafted content for nursing exam success
             </p>
           </div>
@@ -352,13 +350,13 @@ export default function Home() {
       </section>
 
       {/* Features Grid */}
-      <section className="py-20" style={{ backgroundColor: currentTheme.colors.surface }}>
+      <section className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-3xl font-bold text-brand-navy mb-4">
               Why Choose NEC?
             </h2>
-            <p className="text-xl theme-text-secondary">
+            <p className="text-xl text-gray-600">
               Advanced features designed for nursing exam success
             </p>
           </div>
@@ -375,7 +373,7 @@ export default function Home() {
                   <h3 className="text-xl font-semibold text-brand-navy mb-2">
                     {feature.title}
                   </h3>
-                  <p className="theme-text-secondary">
+                  <p className="text-gray-600">
                     {feature.description}
                   </p>
                 </div>
@@ -391,7 +389,7 @@ export default function Home() {
           <h2 className="text-3xl font-bold text-white mb-4">
             Ready to Pass Your Nursing Exam?
           </h2>
-          <p className="text-xl theme-text-secondary mb-8">
+          <p className="text-xl text-gray-300 mb-8">
             Join thousands of successful students who achieved their nursing goals with our platform
           </p>
           
