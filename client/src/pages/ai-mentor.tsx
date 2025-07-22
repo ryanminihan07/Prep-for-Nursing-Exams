@@ -124,17 +124,17 @@ export default function AIMentor() {
   };
 
   return (
-    <div className="theme-container min-h-screen">
+    <div className="min-h-screen bg-white">
       <div className="container mx-auto p-4 h-screen flex flex-col">
         {/* Header */}
         <div className="mb-6">
           <div className="flex items-center gap-3 mb-2">
-            <div className="p-2 rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 text-white">
-              <Brain className="h-6 w-6" />
+            <div className="p-3 rounded-lg bg-green-600 text-white">
+              <Brain className="h-8 w-8" />
             </div>
             <div>
-              <h1 className="text-2xl font-bold theme-text">AI Study Mentor</h1>
-              <p className="theme-text-secondary">Your personal nursing exam tutor</p>
+              <h1 className="text-3xl font-bold text-black">AI Study Mentor</h1>
+              <p className="text-black">Your personal nursing exam tutor - ask me anything!</p>
             </div>
           </div>
         </div>
@@ -142,14 +142,14 @@ export default function AIMentor() {
         <div className="flex-1 grid grid-cols-1 lg:grid-cols-4 gap-6 min-h-0">
           {/* Sidebar - Conversations */}
           <div className="lg:col-span-1">
-            <Card className="theme-card h-full flex flex-col">
+            <Card className="bg-white border border-gray-200 h-full flex flex-col">
               <CardHeader className="pb-3">
-                <CardTitle className="flex items-center justify-between text-lg">
+                <CardTitle className="flex items-center justify-between text-lg text-black">
                   <span>Conversations</span>
                   <Button
                     onClick={() => setSelectedConversation(null)}
                     size="sm"
-                    className="theme-button-primary h-8 w-8 p-0"
+                    className="bg-green-600 hover:bg-green-700 text-white h-8 w-8 p-0"
                   >
                     <Plus className="h-4 w-4" />
                   </Button>
@@ -159,7 +159,7 @@ export default function AIMentor() {
                 <ScrollArea className="h-full">
                   <div className="space-y-2">
                     {conversations.length === 0 ? (
-                      <p className="theme-text-secondary text-sm text-center py-4">
+                      <p className="text-black text-sm text-center py-4">
                         No conversations yet. Start chatting below!
                       </p>
                     ) : (
@@ -168,23 +168,25 @@ export default function AIMentor() {
                           key={conv.id}
                           className={`p-3 rounded-lg cursor-pointer transition-colors group ${
                             selectedConversation === conv.id
-                              ? 'theme-card-selected'
-                              : 'hover:theme-card-hover'
+                              ? 'bg-green-100 border border-green-200'
+                              : 'hover:bg-gray-50'
                           }`}
                           onClick={() => setSelectedConversation(conv.id)}
                         >
                           <div className="flex items-start justify-between">
                             <div className="flex-1 min-w-0">
                               <div className="flex items-center gap-2 mb-1">
-                                {categoryIcons[conv.category as keyof typeof categoryIcons]}
-                                <Badge className={`text-xs ${categoryColors[conv.category as keyof typeof categoryColors]}`}>
+                                <div className="text-green-600">
+                                  {categoryIcons[conv.category as keyof typeof categoryIcons]}
+                                </div>
+                                <Badge className="text-xs bg-green-100 text-green-800">
                                   {conv.category.replace('-', ' ')}
                                 </Badge>
                               </div>
-                              <h3 className="font-medium theme-text text-sm truncate">
+                              <h3 className="font-medium text-black text-sm truncate">
                                 {conv.title}
                               </h3>
-                              <p className="theme-text-secondary text-xs">
+                              <p className="text-gray-600 text-xs">
                                 {new Date(conv.updatedAt).toLocaleDateString()}
                               </p>
                             </div>
@@ -211,18 +213,18 @@ export default function AIMentor() {
 
           {/* Main Chat Area */}
           <div className="lg:col-span-3">
-            <Card className="theme-card h-full flex flex-col">
-              <CardHeader className="pb-3">
+            <Card className="bg-white border border-gray-200 h-full flex flex-col">
+              <CardHeader className="pb-3 border-b border-gray-100">
                 <div className="flex items-center justify-between">
-                  <CardTitle className="text-lg">
+                  <CardTitle className="text-lg text-black">
                     {selectedConversation ? conversationData?.conversation?.title : 'New Conversation'}
                   </CardTitle>
                   <Tabs value={category} onValueChange={setCategory} className="w-auto">
-                    <TabsList className="grid w-full grid-cols-4">
-                      <TabsTrigger value="general" className="text-xs">General</TabsTrigger>
-                      <TabsTrigger value="study-plan" className="text-xs">Study Plan</TabsTrigger>
-                      <TabsTrigger value="question-help" className="text-xs">Q&A Help</TabsTrigger>
-                      <TabsTrigger value="exam-prep" className="text-xs">Exam Prep</TabsTrigger>
+                    <TabsList className="grid w-full grid-cols-4 bg-gray-100">
+                      <TabsTrigger value="general" className="text-xs data-[state=active]:bg-green-600 data-[state=active]:text-white">General</TabsTrigger>
+                      <TabsTrigger value="study-plan" className="text-xs data-[state=active]:bg-green-600 data-[state=active]:text-white">Study Plan</TabsTrigger>
+                      <TabsTrigger value="question-help" className="text-xs data-[state=active]:bg-green-600 data-[state=active]:text-white">Q&A Help</TabsTrigger>
+                      <TabsTrigger value="exam-prep" className="text-xs data-[state=active]:bg-green-600 data-[state=active]:text-white">Exam Prep</TabsTrigger>
                     </TabsList>
                   </Tabs>
                 </div>
@@ -233,73 +235,85 @@ export default function AIMentor() {
                 <ScrollArea className="flex-1 pr-4">
                   <div className="space-y-4">
                     {!selectedConversation ? (
-                      <div className="text-center py-12">
-                        <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
-                          <Brain className="h-8 w-8 text-white" />
+                      <div className="text-center py-16">
+                        <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-green-600 flex items-center justify-center">
+                          <Brain className="h-10 w-10 text-white" />
                         </div>
-                        <h3 className="text-lg font-semibold theme-text mb-2">Welcome to your AI Study Mentor!</h3>
-                        <p className="theme-text-secondary mb-4 max-w-md mx-auto">
+                        <h3 className="text-2xl font-bold text-black mb-3">Welcome to your AI Study Mentor!</h3>
+                        <p className="text-gray-600 mb-8 max-w-md mx-auto text-lg">
                           Ask me anything about nursing exams, study strategies, or specific topics you're struggling with.
                         </p>
-                        <div className="grid grid-cols-2 gap-3 max-w-lg mx-auto">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-2xl mx-auto">
                           <Button
                             variant="outline"
                             onClick={() => setMessage("Help me create a study plan for NCLEX")}
-                            className="h-auto p-3 text-left"
+                            className="h-auto p-4 text-left border-green-200 hover:bg-green-50 hover:border-green-300"
                           >
-                            <Target className="h-4 w-4 mr-2" />
-                            <span className="text-sm">Create Study Plan</span>
+                            <Target className="h-5 w-5 mr-3 text-green-600" />
+                            <div>
+                              <div className="font-medium text-black">Create Study Plan</div>
+                              <div className="text-sm text-gray-600">Get a personalized study schedule</div>
+                            </div>
                           </Button>
                           <Button
                             variant="outline"
                             onClick={() => setMessage("Explain cardiac nursing concepts")}
-                            className="h-auto p-3 text-left"
+                            className="h-auto p-4 text-left border-green-200 hover:bg-green-50 hover:border-green-300"
                           >
-                            <BookOpen className="h-4 w-4 mr-2" />
-                            <span className="text-sm">Learn Concepts</span>
+                            <BookOpen className="h-5 w-5 mr-3 text-green-600" />
+                            <div>
+                              <div className="font-medium text-black">Learn Concepts</div>
+                              <div className="text-sm text-gray-600">Understand complex nursing topics</div>
+                            </div>
                           </Button>
                           <Button
                             variant="outline"
                             onClick={() => setMessage("What should I expect on exam day?")}
-                            className="h-auto p-3 text-left"
+                            className="h-auto p-4 text-left border-green-200 hover:bg-green-50 hover:border-green-300"
                           >
-                            <GraduationCap className="h-4 w-4 mr-2" />
-                            <span className="text-sm">Exam Tips</span>
+                            <GraduationCap className="h-5 w-5 mr-3 text-green-600" />
+                            <div>
+                              <div className="font-medium text-black">Exam Tips</div>
+                              <div className="text-sm text-gray-600">Prepare for test day success</div>
+                            </div>
                           </Button>
                           <Button
                             variant="outline"
                             onClick={() => setMessage("Help me understand this question")}
-                            className="h-auto p-3 text-left"
+                            className="h-auto p-4 text-left border-green-200 hover:bg-green-50 hover:border-green-300"
                           >
-                            <HelpCircle className="h-4 w-4 mr-2" />
-                            <span className="text-sm">Question Help</span>
+                            <HelpCircle className="h-5 w-5 mr-3 text-green-600" />
+                            <div>
+                              <div className="font-medium text-black">Question Help</div>
+                              <div className="text-sm text-gray-600">Get help with specific questions</div>
+                            </div>
                           </Button>
                         </div>
                       </div>
                     ) : isLoadingConversation ? (
                       <div className="flex items-center justify-center py-12">
-                        <Loader2 className="h-6 w-6 animate-spin theme-text" />
-                        <span className="ml-2 theme-text">Loading conversation...</span>
+                        <Loader2 className="h-6 w-6 animate-spin text-green-600" />
+                        <span className="ml-2 text-black">Loading conversation...</span>
                       </div>
                     ) : (
                       conversationData?.messages?.map((msg: ChatMessage) => (
                         <div key={msg.id} className={`flex gap-3 ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
                           {msg.role === 'assistant' && (
-                            <Avatar className="h-8 w-8 mt-1">
-                              <AvatarFallback className="bg-gradient-to-br from-blue-500 to-purple-600 text-white text-xs">
+                            <Avatar className="h-10 w-10 mt-1">
+                              <AvatarFallback className="bg-green-600 text-white text-sm">
                                 AI
                               </AvatarFallback>
                             </Avatar>
                           )}
                           <div className={`max-w-xs lg:max-w-md xl:max-w-lg ${msg.role === 'user' ? 'order-first' : ''}`}>
                             <div
-                              className={`rounded-lg p-3 ${
+                              className={`rounded-lg p-4 ${
                                 msg.role === 'user'
-                                  ? 'bg-blue-500 text-white ml-auto'
-                                  : 'theme-card border'
+                                  ? 'bg-green-600 text-white ml-auto'
+                                  : 'bg-gray-50 border border-gray-200 text-black'
                               }`}
                             >
-                              <p className="text-sm whitespace-pre-wrap">{msg.content}</p>
+                              <p className="text-sm whitespace-pre-wrap leading-relaxed">{msg.content}</p>
                             </div>
                             {msg.metadata?.suggestedActions && (
                               <div className="mt-2 flex flex-wrap gap-1">
@@ -309,20 +323,20 @@ export default function AIMentor() {
                                     variant="outline"
                                     size="sm"
                                     onClick={() => setMessage(action)}
-                                    className="text-xs h-6"
+                                    className="text-xs h-7 border-green-200 hover:bg-green-50"
                                   >
                                     {action}
                                   </Button>
                                 ))}
                               </div>
                             )}
-                            <p className="text-xs theme-text-secondary mt-1">
+                            <p className="text-xs text-gray-500 mt-2">
                               {new Date(msg.createdAt).toLocaleTimeString()}
                             </p>
                           </div>
                           {msg.role === 'user' && (
-                            <Avatar className="h-8 w-8 mt-1">
-                              <AvatarFallback className="bg-green-500 text-white text-xs">
+                            <Avatar className="h-10 w-10 mt-1">
+                              <AvatarFallback className="bg-blue-600 text-white text-sm">
                                 ME
                               </AvatarFallback>
                             </Avatar>
@@ -336,27 +350,72 @@ export default function AIMentor() {
 
                 <Separator className="my-4" />
 
-                {/* Message Input */}
-                <div className="flex gap-2">
-                  <Textarea
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                    onKeyPress={handleKeyPress}
-                    placeholder="Ask me anything about nursing exams..."
-                    className="theme-input resize-none"
-                    rows={2}
-                  />
-                  <Button
-                    onClick={handleSendMessage}
-                    disabled={!message.trim() || quickChatMutation.isPending || sendMessageMutation.isPending}
-                    className="theme-button-primary self-end"
-                  >
-                    {(quickChatMutation.isPending || sendMessageMutation.isPending) ? (
-                      <Loader2 className="h-4 w-4 animate-spin" />
-                    ) : (
-                      <Send className="h-4 w-4" />
-                    )}
-                  </Button>
+                {/* Enhanced Message Input Area */}
+                <div className="space-y-3">
+                  <div className="flex gap-3">
+                    <div className="flex-1">
+                      <Textarea
+                        value={message}
+                        onChange={(e) => setMessage(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' && !e.shiftKey) {
+                            e.preventDefault();
+                            handleSendMessage();
+                          }
+                        }}
+                        placeholder="Type your nursing exam question here... (Press Enter to send, Shift+Enter for new line)"
+                        className="resize-none border-gray-200 focus:border-green-500 focus:ring-green-500 text-black placeholder:text-gray-500"
+                        rows={3}
+                      />
+                    </div>
+                    <Button
+                      onClick={handleSendMessage}
+                      disabled={!message.trim() || quickChatMutation.isPending || sendMessageMutation.isPending}
+                      className="bg-green-600 hover:bg-green-700 text-white self-end h-12 px-6"
+                    >
+                      {(quickChatMutation.isPending || sendMessageMutation.isPending) ? (
+                        <Loader2 className="h-5 w-5 animate-spin" />
+                      ) : (
+                        <Send className="h-5 w-5" />
+                      )}
+                    </Button>
+                  </div>
+                  
+                  {/* Quick action buttons */}
+                  <div className="flex flex-wrap gap-2">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setMessage("Can you help me with NCLEX pharmacology questions?")}
+                      className="text-xs border-green-200 hover:bg-green-50 text-black"
+                    >
+                      Pharmacology Help
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setMessage("What are the key concepts I should focus on for TEAS science?")}
+                      className="text-xs border-green-200 hover:bg-green-50 text-black"
+                    >
+                      TEAS Science
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setMessage("How should I prepare for HESI A2 anatomy and physiology?")}
+                      className="text-xs border-green-200 hover:bg-green-50 text-black"
+                    >
+                      HESI A2 Prep
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setMessage("Can you create a 30-day study schedule for me?")}
+                      className="text-xs border-green-200 hover:bg-green-50 text-black"
+                    >
+                      Study Schedule
+                    </Button>
+                  </div>
                 </div>
               </CardContent>
             </Card>
