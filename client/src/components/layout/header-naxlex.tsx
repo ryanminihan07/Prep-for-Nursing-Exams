@@ -24,18 +24,18 @@ export default function HeaderNaxlex() {
 
   return (
     <div className="sticky top-0 z-50">
-      {/* Single Navigation Bar - Exact Naxlex Style */}
-      <div className="bg-slate-800 text-white">
+      {/* Single Navigation Bar - Theme Aware */}
+      <div className="theme-card shadow-lg border-b">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center h-16">
             {/* Logo */}
             <div className="flex items-center">
               <Link href="/">
                 <div className="flex items-center cursor-pointer group">
-                  <div className="bg-white p-1.5 rounded-lg mr-3 group-hover:scale-105 transition-transform">
-                    <GraduationCap className="text-slate-800 text-lg" />
+                  <div className="bg-gradient-to-br from-blue-500 to-teal-500 p-1.5 rounded-lg mr-3 group-hover:scale-105 transition-transform shadow-md">
+                    <GraduationCap className="text-white text-lg" />
                   </div>
-                  <span className="text-xl font-bold text-white">NEC</span>
+                  <span className="text-xl font-bold theme-text bg-gradient-to-r from-blue-600 to-teal-600 bg-clip-text text-transparent">NEC</span>
                 </div>
               </Link>
             </div>
@@ -45,8 +45,8 @@ export default function HeaderNaxlex() {
               <Link href="/">
                 <span className={`font-medium transition-colors cursor-pointer ${
                   isActive("/") 
-                    ? "text-yellow-400 border-b-2 border-yellow-400 pb-1" 
-                    : "text-white hover:text-yellow-400"
+                    ? "text-blue-600 border-b-2 border-blue-600 pb-1 font-semibold" 
+                    : "theme-text hover:text-blue-600"
                 }`}>
                   Home
                 </span>
@@ -55,8 +55,8 @@ export default function HeaderNaxlex() {
               <Link href="/teas-test-prep">
                 <span className={`font-medium transition-colors cursor-pointer ${
                   isActive("/teas-test-prep") 
-                    ? "text-yellow-400 border-b-2 border-yellow-400 pb-1" 
-                    : "text-white hover:text-yellow-400"
+                    ? "text-blue-600 border-b-2 border-blue-600 pb-1 font-semibold" 
+                    : "theme-text hover:text-blue-600"
                 }`}>
                   TEAS
                 </span>
@@ -65,8 +65,8 @@ export default function HeaderNaxlex() {
               <Link href="/ngn-nclex-rn">
                 <span className={`font-medium transition-colors cursor-pointer ${
                   isActive("/ngn-nclex-rn") 
-                    ? "text-yellow-400 border-b-2 border-yellow-400 pb-1" 
-                    : "text-white hover:text-yellow-400"
+                    ? "text-blue-600 border-b-2 border-blue-600 pb-1 font-semibold" 
+                    : "theme-text hover:text-blue-600"
                 }`}>
                   NCLEX
                 </span>
@@ -75,8 +75,8 @@ export default function HeaderNaxlex() {
               <Link href="/hesi-test-prep">
                 <span className={`font-medium transition-colors cursor-pointer ${
                   isActive("/hesi-test-prep") 
-                    ? "text-yellow-400 border-b-2 border-yellow-400 pb-1" 
-                    : "text-white hover:text-yellow-400"
+                    ? "text-blue-600 border-b-2 border-blue-600 pb-1 font-semibold" 
+                    : "theme-text hover:text-blue-600"
                 }`}>
                   HESI A2
                 </span>
@@ -85,9 +85,9 @@ export default function HeaderNaxlex() {
               <Link href="/free-trial">
                 <span className={`font-medium transition-colors cursor-pointer ${
                   isActive("/free-trial") 
-                    ? "text-yellow-400 border-b-2 border-yellow-400 pb-1" 
-                    : "text-white hover:text-yellow-400"
-                } bg-yellow-400/10 px-3 py-1 rounded-full`}>
+                    ? "text-blue-600 border-b-2 border-blue-600 pb-1 font-semibold" 
+                    : "theme-text hover:text-blue-600"
+                } bg-blue-600/10 px-3 py-1 rounded-full`}>
                   Free Trial
                 </span>
               </Link>
@@ -99,7 +99,7 @@ export default function HeaderNaxlex() {
                 /* Authenticated User Menu */
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <Button className="bg-transparent border-2 border-teal-400 text-teal-400 hover:bg-teal-400 hover:text-slate-800 font-medium px-4 py-2 rounded-full flex items-center gap-2">
+                    <Button className="theme-button-primary font-medium px-4 py-2 rounded-full flex items-center gap-2">
                       <User className="h-4 w-4" />
                       {user?.firstName}
                       <ChevronDown className="h-4 w-4" />
@@ -135,7 +135,7 @@ export default function HeaderNaxlex() {
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
                         <Button 
-                          className="bg-transparent border-2 border-yellow-400 text-yellow-400 hover:bg-yellow-400 hover:text-slate-800 font-medium px-4 py-2 rounded-full flex items-center gap-1"
+                          className="theme-button-primary font-medium px-4 py-2 rounded-full flex items-center gap-1"
                         >
                           Register
                           <ChevronDown className="h-4 w-4" />
@@ -164,7 +164,7 @@ export default function HeaderNaxlex() {
                   {/* Desktop Login Button */}
                   <div className="hidden lg:block">
                     <Link href="/login">
-                      <Button className="bg-teal-600 hover:bg-teal-700 text-white px-4 py-2 rounded-full">
+                      <Button className="theme-button-primary px-4 py-2 rounded-full">
                         Login
                       </Button>
                     </Link>
@@ -178,7 +178,7 @@ export default function HeaderNaxlex() {
                   variant="ghost"
                   size="sm"
                   onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                  className="p-2 text-white hover:bg-slate-700"
+                  className="p-2 theme-text"
                 >
                   <Menu className="h-6 w-6" />
                 </Button>
@@ -190,7 +190,7 @@ export default function HeaderNaxlex() {
 
         {/* Mobile menu */}
         {mobileMenuOpen && (
-          <div className="lg:hidden bg-white border-t border-gray-200 p-4 space-y-2">
+          <div className="lg:hidden theme-card border-t p-4 space-y-2">
             <Link href="/">
               <Button variant="ghost" className="w-full justify-start text-left">
                 HOME
@@ -213,12 +213,12 @@ export default function HeaderNaxlex() {
             </Link>
             <div className="pt-4 space-y-2">
               <Link href="/register">
-                <Button className="w-full bg-red-600 hover:bg-red-700 text-white">
+                <Button className="w-full theme-button-primary">
                   Register
                 </Button>
               </Link>
               <Link href="/login">
-                <Button variant="outline" className="w-full border-blue-600 text-blue-600">
+                <Button variant="outline" className="w-full theme-border theme-text">
                   Login
                 </Button>
               </Link>

@@ -101,30 +101,46 @@ export default function Home() {
   ];
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen theme-background">
       {/* Hero Section - Professional Style */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-brand-gray via-white to-brand-gray px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+      <section className="relative overflow-hidden bg-gradient-to-br from-blue-50 via-white to-teal-50 px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
         <div className="max-w-7xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             {/* Left Content */}
             <div className="space-y-8 z-10">
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight">
-                <span className="text-brand-navy">NEC is your </span>
-                <span className="text-brand-coral">key</span>
-                <span className="text-brand-navy"> to</span>
+                <span className="bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent">NEC is your </span>
+                <span className="bg-gradient-to-r from-orange-500 to-red-500 bg-clip-text text-transparent">key</span>
+                <span className="bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent"> to</span>
                 <br />
-                <span className="text-brand-coral">mastering</span>
-                <span className="text-brand-navy"> nursing school content</span>
+                <span className="bg-gradient-to-r from-orange-500 to-red-500 bg-clip-text text-transparent animate-pulse">mastering</span>
+                <span className="bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent"> nursing school content</span>
               </h1>
               
-              <p className="text-xl text-gray-600">
+              <p className="text-xl theme-text-secondary font-medium">
                 Start with NEC to improve your scores
               </p>
+
+              {/* Stats Row */}
+              <div className="grid grid-cols-3 gap-4 pt-4">
+                <div className="text-center">
+                  <div className="text-3xl font-bold text-blue-600">95.8%</div>
+                  <div className="text-sm theme-text-secondary">Pass Rate</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-3xl font-bold text-teal-600">50K+</div>
+                  <div className="text-sm theme-text-secondary">Students</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-3xl font-bold text-orange-600">4.9★</div>
+                  <div className="text-sm theme-text-secondary">Rating</div>
+                </div>
+              </div>
 
               {/* Free Trial Button */}
               <div className="flex items-center gap-4 pt-4">
                 <Link href="/free-trial">
-                  <Button size="lg" className="bg-brand-coral hover:bg-brand-coral/90 text-white font-semibold">
+                  <Button size="lg" className="bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white font-semibold shadow-lg hover:shadow-xl transform hover:scale-105 transition-all">
                     <Play className="mr-2 h-5 w-5" />
                     Start Free Trial
                   </Button>
@@ -133,26 +149,33 @@ export default function Home() {
             </div>
             
             {/* Right Hero Image */}
-            <div className="relative lg:block hidden">
-              <div className="absolute -inset-4 bg-gradient-to-r from-brand-coral via-brand-teal to-brand-blue rounded-2xl opacity-20 blur-lg"></div>
+            <div className="relative">
+              <div className="absolute -inset-4 bg-gradient-to-r from-blue-400 via-teal-400 to-orange-400 rounded-2xl opacity-30 blur-2xl animate-pulse"></div>
               <img 
                 src="/images/nursing-hero.svg" 
                 alt="Excellence in Nursing Education" 
-                className="relative w-full h-auto rounded-2xl shadow-xl border-4 border-white z-10 max-w-md mx-auto"
+                className="relative w-full h-auto rounded-2xl shadow-2xl border-4 border-white z-10 max-w-lg mx-auto transform hover:scale-105 transition-transform duration-300"
               />
+              {/* Floating badges */}
+              <div className="absolute -top-4 -right-4 bg-white rounded-full shadow-lg p-3 animate-bounce">
+                <Trophy className="h-8 w-8 text-yellow-500" />
+              </div>
+              <div className="absolute -bottom-4 -left-4 bg-white rounded-full shadow-lg p-3 animate-bounce delay-300">
+                <Star className="h-8 w-8 text-orange-500" />
+              </div>
             </div>
           </div>
         </div>
       </section>
 
       {/* Features Section with Photos */}
-      <section className="py-20 bg-white">
+      <section className="py-20 theme-card">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-3xl font-bold text-brand-navy mb-4">
+            <h2 className="text-3xl font-bold theme-text mb-4">
               Comprehensive Study Experience
             </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+            <p className="text-xl theme-text-secondary max-w-3xl mx-auto">
               Everything you need to succeed on your nursing exams in one platform
             </p>
           </div>
@@ -166,25 +189,25 @@ export default function Home() {
               />
             </div>
             <div className="space-y-6">
-              <h3 className="text-2xl font-bold text-brand-navy">
+              <h3 className="text-2xl font-bold theme-text">
                 Track Your Progress Visually
               </h3>
-              <p className="text-gray-600 text-lg">
+              <p className="theme-text-secondary text-lg">
                 See your improvement across all exam subjects with detailed analytics, 
                 personalized recommendations, and real-time progress tracking.
               </p>
               <div className="space-y-4">
-                <div className="flex items-center">
-                  <CheckCircle className="h-5 w-5 text-green-500 mr-3" />
-                  <span>Real-time performance analytics</span>
+                <div className="flex items-center theme-card-hover p-3 rounded-lg transition-all">
+                  <CheckCircle className="h-5 w-5 text-green-500 mr-3 flex-shrink-0" />
+                  <span className="theme-text">Real-time performance analytics</span>
                 </div>
-                <div className="flex items-center">
-                  <CheckCircle className="h-5 w-5 text-green-500 mr-3" />
-                  <span>Personalized study recommendations</span>
+                <div className="flex items-center theme-card-hover p-3 rounded-lg transition-all">
+                  <CheckCircle className="h-5 w-5 text-green-500 mr-3 flex-shrink-0" />
+                  <span className="theme-text">Personalized study recommendations</span>
                 </div>
-                <div className="flex items-center">
-                  <CheckCircle className="h-5 w-5 text-green-500 mr-3" />
-                  <span>Progress visualization across all topics</span>
+                <div className="flex items-center theme-card-hover p-3 rounded-lg transition-all">
+                  <CheckCircle className="h-5 w-5 text-green-500 mr-3 flex-shrink-0" />
+                  <span className="theme-text">Progress visualization across all topics</span>
                 </div>
               </div>
             </div>
@@ -192,25 +215,25 @@ export default function Home() {
           
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div className="space-y-6 lg:order-2">
-              <h3 className="text-2xl font-bold text-brand-navy">
+              <h3 className="text-2xl font-bold theme-text">
                 Exam-Focused Study Materials
               </h3>
-              <p className="text-gray-600 text-lg">
+              <p className="theme-text-secondary text-lg">
                 Access thousands of practice questions, detailed explanations, 
                 and study guides specifically designed for NCLEX, TEAS, and HESI exams.
               </p>
               <div className="space-y-4">
-                <div className="flex items-center">
-                  <CheckCircle className="h-5 w-5 text-green-500 mr-3" />
-                  <span>1,693+ comprehensive practice questions</span>
+                <div className="flex items-center theme-card-hover p-3 rounded-lg transition-all">
+                  <CheckCircle className="h-5 w-5 text-green-500 mr-3 flex-shrink-0" />
+                  <span className="theme-text font-semibold">1,693+ comprehensive practice questions</span>
                 </div>
-                <div className="flex items-center">
-                  <CheckCircle className="h-5 w-5 text-green-500 mr-3" />
-                  <span>Detailed answer explanations</span>
+                <div className="flex items-center theme-card-hover p-3 rounded-lg transition-all">
+                  <CheckCircle className="h-5 w-5 text-green-500 mr-3 flex-shrink-0" />
+                  <span className="theme-text">Detailed answer explanations</span>
                 </div>
-                <div className="flex items-center">
-                  <CheckCircle className="h-5 w-5 text-green-500 mr-3" />
-                  <span>Realistic exam simulations</span>
+                <div className="flex items-center theme-card-hover p-3 rounded-lg transition-all">
+                  <CheckCircle className="h-5 w-5 text-green-500 mr-3 flex-shrink-0" />
+                  <span className="theme-text">Realistic exam simulations</span>
                 </div>
               </div>
             </div>
@@ -226,13 +249,13 @@ export default function Home() {
       </section>
 
       {/* Success Stories with Photo */}
-      <section className="py-20 bg-gray-50">
+      <section className="py-20 bg-gradient-to-br from-blue-50 to-teal-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-3xl font-bold text-brand-navy mb-4">
+            <h2 className="text-3xl font-bold theme-text mb-4">
               Student Success Stories
             </h2>
-            <p className="text-xl text-gray-600">
+            <p className="text-xl theme-text-secondary">
               Join thousands of nursing students who achieved their goals with our platform
             </p>
           </div>
@@ -247,25 +270,25 @@ export default function Home() {
             </div>
             <div className="space-y-8">
               {testimonials.map((testimonial, index) => (
-                <Card key={index} className="p-6">
+                <Card key={index} className="theme-card p-6 hover:shadow-lg transition-shadow">
                   <div className="flex items-start space-x-4">
                     <div className="flex-shrink-0">
-                      <div className="w-12 h-12 bg-brand-coral rounded-full flex items-center justify-center text-white font-bold">
+                      <div className="w-12 h-12 bg-gradient-to-br from-orange-500 to-red-500 rounded-full flex items-center justify-center text-white font-bold shadow-md">
                         {testimonial.name.charAt(0)}
                       </div>
                     </div>
                     <div className="flex-1">
                       <div className="flex items-center space-x-2 mb-2">
-                        <Badge variant="secondary">{testimonial.exam}</Badge>
+                        <Badge className="theme-badge">{testimonial.exam}</Badge>
                         {testimonial.verified && (
-                          <Badge className="bg-green-100 text-green-800">Verified</Badge>
+                          <Badge className="bg-green-100 text-green-800">✓ Verified</Badge>
                         )}
                       </div>
-                      <p className="text-gray-600 mb-3">"{testimonial.content}"</p>
+                      <p className="theme-text-secondary mb-3 italic">"{testimonial.content}"</p>
                       <div className="flex items-center justify-between">
                         <div>
-                          <p className="font-semibold text-brand-navy">{testimonial.name}</p>
-                          <p className="text-sm text-gray-500">{testimonial.role} • {testimonial.location}</p>
+                          <p className="font-semibold theme-text">{testimonial.name}</p>
+                          <p className="text-sm theme-text-secondary">{testimonial.role} • {testimonial.location}</p>
                         </div>
                         <div className="flex items-center">
                           {[...Array(testimonial.rating)].map((_, i) => (
@@ -283,13 +306,13 @@ export default function Home() {
       </section>
 
       {/* Stats Section */}
-      <section className="py-20 bg-brand-gray">
+      <section className="py-20 theme-card-alt">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-3xl font-bold text-brand-navy mb-4">
+            <h2 className="text-3xl font-bold theme-text mb-4">
               Proven Results
             </h2>
-            <p className="text-xl text-gray-600">
+            <p className="text-xl theme-text-secondary">
               Join thousands of successful nursing students
             </p>
           </div>
@@ -297,10 +320,10 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {stats.map((stat, index) => (
               <div key={index} className="text-center">
-                <div className="bg-white rounded-lg p-6 shadow-lg">
-                  <p className="text-3xl font-bold text-brand-coral mb-2">{stat.number}</p>
-                  <p className="text-lg font-semibold text-brand-navy mb-1">{stat.label}</p>
-                  <p className="text-sm text-gray-600">{stat.sublabel}</p>
+                <div className="theme-card rounded-lg p-6 shadow-lg hover:shadow-xl transition-shadow transform hover:scale-105 duration-300">
+                  <p className="text-3xl font-bold bg-gradient-to-r from-orange-500 to-red-500 bg-clip-text text-transparent mb-2">{stat.number}</p>
+                  <p className="text-lg font-semibold theme-text mb-1">{stat.label}</p>
+                  <p className="text-sm theme-text-secondary">{stat.sublabel}</p>
                 </div>
               </div>
             ))}
@@ -309,13 +332,13 @@ export default function Home() {
       </section>
 
       {/* Featured Courses */}
-      <section className="py-20 bg-white">
+      <section className="py-20 theme-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-3xl font-bold text-brand-navy mb-4">
+            <h2 className="text-3xl font-bold theme-text mb-4">
               Featured Courses
             </h2>
-            <p className="text-xl text-gray-600">
+            <p className="text-xl theme-text-secondary">
               Expert-crafted content for nursing exam success
             </p>
           </div>
@@ -340,7 +363,7 @@ export default function Home() {
           
           <div className="text-center mt-12">
             <Link href="/courses">
-              <Button size="lg" className="bg-brand-coral hover:bg-brand-coral/90 text-white">
+              <Button size="lg" className="bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700 text-white shadow-lg">
                 View All Courses
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Button>

@@ -71,57 +71,57 @@ export default function Dashboard() {
 
         {/* Stats Overview */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-          <Card>
+          <Card className="theme-card hover:shadow-lg transition-all">
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium text-gray-600">Courses Enrolled</p>
-                  <p className="text-2xl font-bold text-neutral-dark">{stats?.coursesEnrolled || 0}</p>
+                  <p className="text-sm font-medium theme-text-secondary">Courses Enrolled</p>
+                  <p className="text-2xl font-bold theme-text">{stats?.coursesEnrolled || 0}</p>
                 </div>
-                <div className="bg-medical-blue/10 p-3 rounded-full">
-                  <BookOpen className="h-6 w-6 text-medical-blue" />
+                <div className="bg-gradient-to-br from-blue-500 to-blue-600 p-3 rounded-full shadow-md">
+                  <BookOpen className="h-6 w-6 text-white" />
                 </div>
               </div>
             </CardContent>
           </Card>
           
-          <Card>
+          <Card className="theme-card hover:shadow-lg transition-all">
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium text-gray-600">Study Hours</p>
-                  <p className="text-2xl font-bold text-neutral-dark">{Math.round(stats?.studyHours || 0)}</p>
+                  <p className="text-sm font-medium theme-text-secondary">Study Hours</p>
+                  <p className="text-2xl font-bold theme-text">{Math.round(stats?.studyHours || 0)}</p>
                 </div>
-                <div className="bg-success-green/10 p-3 rounded-full">
-                  <Clock className="h-6 w-6 text-success-green" />
+                <div className="bg-gradient-to-br from-green-500 to-emerald-600 p-3 rounded-full shadow-md">
+                  <Clock className="h-6 w-6 text-white" />
                 </div>
               </div>
             </CardContent>
           </Card>
           
-          <Card>
+          <Card className="theme-card hover:shadow-lg transition-all">
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium text-gray-600">Quiz Average</p>
-                  <p className="text-2xl font-bold text-neutral-dark">{stats?.averageQuizScore || 0}%</p>
+                  <p className="text-sm font-medium theme-text-secondary">Quiz Average</p>
+                  <p className="text-2xl font-bold theme-text">{stats?.averageQuizScore || 0}%</p>
                 </div>
-                <div className="bg-purple-100 p-3 rounded-full">
-                  <TrendingUp className="h-6 w-6 text-purple-600" />
+                <div className="bg-gradient-to-br from-purple-500 to-pink-600 p-3 rounded-full shadow-md">
+                  <TrendingUp className="h-6 w-6 text-white" />
                 </div>
               </div>
             </CardContent>
           </Card>
           
-          <Card>
+          <Card className="theme-card hover:shadow-lg transition-all">
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium text-gray-600">Certificates</p>
-                  <p className="text-2xl font-bold text-neutral-dark">{stats?.certificates || 0}</p>
+                  <p className="text-sm font-medium theme-text-secondary">Certificates</p>
+                  <p className="text-2xl font-bold theme-text">{stats?.certificates || 0}</p>
                 </div>
-                <div className="bg-yellow-100 p-3 rounded-full">
-                  <Award className="h-6 w-6 text-yellow-600" />
+                <div className="bg-gradient-to-br from-yellow-500 to-orange-600 p-3 rounded-full shadow-md">
+                  <Award className="h-6 w-6 text-white" />
                 </div>
               </div>
             </CardContent>
@@ -130,39 +130,39 @@ export default function Dashboard() {
 
         {/* Achievement Section */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-          <Card className="border-2 border-yellow-400 bg-yellow-50">
+          <Card className="theme-card border-2 border-yellow-400 hover:shadow-lg transition-all">
             <CardContent className="p-6 text-center">
               <img 
                 src="/achievement-badge.svg" 
                 alt="Achievement Badge" 
-                className="h-32 w-auto mx-auto mb-4"
+                className="h-32 w-auto mx-auto mb-4 drop-shadow-lg"
               />
-              <h3 className="text-lg font-bold text-brand-navy">Master Achiever</h3>
-              <p className="text-sm text-gray-600 mt-2">Complete 5 practice tests</p>
+              <h3 className="text-lg font-bold theme-text">Master Achiever</h3>
+              <p className="text-sm theme-text-secondary mt-2">Complete 5 practice tests</p>
             </CardContent>
           </Card>
           
-          <Card className="border-2 border-orange-400 bg-orange-50">
+          <Card className="theme-card border-2 border-orange-400 hover:shadow-lg transition-all">
             <CardContent className="p-6 text-center">
               <img 
                 src="/study-streak.svg" 
                 alt="Study Streak" 
-                className="h-32 w-auto mx-auto mb-4"
+                className="h-32 w-auto mx-auto mb-4 drop-shadow-lg"
               />
-              <h3 className="text-lg font-bold text-brand-navy">Study Streak</h3>
-              <p className="text-sm text-gray-600 mt-2">7 days of consistent learning!</p>
+              <h3 className="text-lg font-bold theme-text">Study Streak</h3>
+              <p className="text-sm theme-text-secondary mt-2">7 days of consistent learning!</p>
             </CardContent>
           </Card>
           
-          <Card className="border-2 border-green-400 bg-green-50">
+          <Card className="theme-card border-2 border-green-400 hover:shadow-lg transition-all">
             <CardContent className="p-6 text-center">
               <img 
                 src="/quiz-success.svg" 
                 alt="Quiz Success" 
-                className="h-32 w-auto mx-auto mb-4"
+                className="h-32 w-auto mx-auto mb-4 drop-shadow-lg"
               />
-              <h3 className="text-lg font-bold text-brand-navy">Quiz Master</h3>
-              <p className="text-sm text-gray-600 mt-2">Score 90%+ on 3 quizzes</p>
+              <h3 className="text-lg font-bold theme-text">Quiz Master</h3>
+              <p className="text-sm theme-text-secondary mt-2">Score 90%+ on 3 quizzes</p>
             </CardContent>
           </Card>
         </div>
@@ -170,16 +170,16 @@ export default function Dashboard() {
         {/* Quick Actions */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
           <Link href="/performance">
-            <Card className="hover:shadow-lg transition-shadow cursor-pointer border-gray-200">
+            <Card className="theme-card hover:shadow-lg transition-all cursor-pointer">
               <CardHeader>
                 <div className="flex items-center justify-between">
-                  <CardTitle className="text-lg text-brand-navy">Performance Analytics</CardTitle>
-                  <BarChart3 className="h-5 w-5 text-brand-blue" />
+                  <CardTitle className="text-lg theme-text">Performance Analytics</CardTitle>
+                  <BarChart3 className="h-5 w-5 text-blue-500" />
                 </div>
               </CardHeader>
               <CardContent>
-                <p className="text-sm text-gray-600 mb-3">View detailed insights into your progress</p>
-                <Button className="w-full bg-brand-blue hover:bg-brand-blue-alt text-white">
+                <p className="text-sm theme-text-secondary mb-3">View detailed insights into your progress</p>
+                <Button className="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white">
                   View Analytics
                   <ChevronRight className="h-4 w-4 ml-2" />
                 </Button>
@@ -188,16 +188,16 @@ export default function Dashboard() {
           </Link>
 
           <Link href="/practice-topics">
-            <Card className="hover:shadow-lg transition-shadow cursor-pointer border-gray-200">
+            <Card className="theme-card hover:shadow-lg transition-all cursor-pointer">
               <CardHeader>
                 <div className="flex items-center justify-between">
-                  <CardTitle className="text-lg text-brand-navy">Practice Questions</CardTitle>
-                  <Target className="h-5 w-5 text-brand-teal" />
+                  <CardTitle className="text-lg theme-text">Practice Questions</CardTitle>
+                  <Target className="h-5 w-5 text-teal-500" />
                 </div>
               </CardHeader>
               <CardContent>
-                <p className="text-sm text-gray-600 mb-3">Access thousands of practice questions</p>
-                <Button className="w-full bg-brand-teal hover:bg-brand-teal-alt text-white">
+                <p className="text-sm theme-text-secondary mb-3">Access thousands of practice questions</p>
+                <Button className="w-full bg-gradient-to-r from-teal-600 to-teal-700 hover:from-teal-700 hover:to-teal-800 text-white">
                   Start Practicing
                   <ChevronRight className="h-4 w-4 ml-2" />
                 </Button>
@@ -206,16 +206,16 @@ export default function Dashboard() {
           </Link>
 
           <Link href="/bookmarks">
-            <Card className="hover:shadow-lg transition-shadow cursor-pointer border-gray-200">
+            <Card className="theme-card hover:shadow-lg transition-all cursor-pointer">
               <CardHeader>
                 <div className="flex items-center justify-between">
-                  <CardTitle className="text-lg text-brand-navy">Bookmarked Questions</CardTitle>
+                  <CardTitle className="text-lg theme-text">Bookmarked Questions</CardTitle>
                   <Bookmark className="h-5 w-5 text-yellow-500" />
                 </div>
               </CardHeader>
               <CardContent>
-                <p className="text-sm text-gray-600 mb-3">Review your saved questions</p>
-                <Button className="w-full bg-yellow-500 hover:bg-yellow-600 text-white">
+                <p className="text-sm theme-text-secondary mb-3">Review your saved questions</p>
+                <Button className="w-full bg-gradient-to-r from-yellow-500 to-orange-500 hover:from-yellow-600 hover:to-orange-600 text-white">
                   View Bookmarks
                   <ChevronRight className="h-4 w-4 ml-2" />
                 </Button>
@@ -226,23 +226,23 @@ export default function Dashboard() {
 
         {/* Practice Questions Section */}
         <div className="mb-8">
-          <Card className="bg-brand-gray border-gray-200 shadow-lg">
+          <Card className="theme-card shadow-xl">
             <CardHeader>
-              <CardTitle className="text-2xl text-brand-navy">Practice Questions</CardTitle>
+              <CardTitle className="text-2xl theme-text">Practice Questions</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="grid md:grid-cols-3 gap-4">
                 <Link href="/practice-topics" className="block">
-                  <Card className="bg-white border-gray-200 hover:border-brand-teal transition-colors cursor-pointer shadow-md">
+                  <Card className="theme-card hover:shadow-lg transition-all cursor-pointer">
                     <CardHeader>
                       <div className="flex items-center gap-3 mb-2">
                         <img src="/math-icon.svg" alt="Math" className="h-10 w-10" />
-                        <CardTitle className="text-lg text-brand-navy">ATI TEAS 7 Mathematics</CardTitle>
+                        <CardTitle className="text-lg theme-text">ATI TEAS 7 Mathematics</CardTitle>
                       </div>
                     </CardHeader>
                     <CardContent>
-                      <p className="text-gray-600 text-sm mb-2">10 comprehensive practice tests covering all math concepts</p>
-                      <Button className="w-full bg-brand-teal hover:bg-brand-teal-alt text-white">
+                      <p className="theme-text-secondary text-sm mb-2">10 comprehensive practice tests covering all math concepts</p>
+                      <Button className="w-full bg-gradient-to-r from-teal-600 to-teal-700 hover:from-teal-700 hover:to-teal-800 text-white">
                         View Practice Tests
                       </Button>
                     </CardContent>
@@ -250,13 +250,13 @@ export default function Dashboard() {
                 </Link>
                 
                 <Link href="/free-trial" className="block">
-                  <Card className="bg-white border-gray-200 hover:border-brand-coral transition-colors cursor-pointer shadow-md">
+                  <Card className="theme-card hover:shadow-lg transition-all cursor-pointer">
                     <CardHeader>
-                      <CardTitle className="text-lg text-brand-navy">Free Trial Questions</CardTitle>
+                      <CardTitle className="text-lg theme-text">Free Trial Questions</CardTitle>
                     </CardHeader>
                     <CardContent>
-                      <p className="text-gray-600 text-sm mb-2">Try 10 sample questions - No credit card required</p>
-                      <Button className="w-full bg-brand-coral hover:bg-brand-coral-alt text-white">
+                      <p className="theme-text-secondary text-sm mb-2">Try 10 sample questions - No credit card required</p>
+                      <Button className="w-full bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white">
                         Start Free Trial
                       </Button>
                     </CardContent>
@@ -264,12 +264,12 @@ export default function Dashboard() {
                 </Link>
                 
                 {/* Placeholder for more topics */}
-                <Card className="bg-gray-100 border-gray-200">
+                <Card className="theme-card opacity-60">
                   <CardHeader>
-                    <CardTitle className="text-lg text-gray-500">More Topics Coming Soon</CardTitle>
+                    <CardTitle className="text-lg theme-text-secondary">More Topics Coming Soon</CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-gray-500 text-sm">Additional practice topics will be added regularly</p>
+                    <p className="theme-text-secondary text-sm">Additional practice topics will be added regularly</p>
                   </CardContent>
                 </Card>
               </div>
@@ -280,37 +280,37 @@ export default function Dashboard() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Current Courses */}
           <div className="lg:col-span-2">
-            <Card>
+            <Card className="theme-card">
               <CardHeader>
-                <CardTitle>Current Courses</CardTitle>
+                <CardTitle className="theme-text">Current Courses</CardTitle>
               </CardHeader>
               <CardContent>
                 {enrollments.length === 0 ? (
                   <div className="text-center py-8">
                     <BookOpen className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-                    <h3 className="text-lg font-semibold text-gray-600 mb-2">No courses enrolled</h3>
-                    <p className="text-gray-500 mb-4">Start your learning journey by enrolling in a course.</p>
-                    <Button className="bg-medical-blue hover:bg-deep-blue">Browse Courses</Button>
+                    <h3 className="text-lg font-semibold theme-text mb-2">No courses enrolled</h3>
+                    <p className="theme-text-secondary mb-4">Start your learning journey by enrolling in a course.</p>
+                    <Button className="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white">Browse Courses</Button>
                   </div>
                 ) : (
                   <div className="space-y-6">
                     {enrollments.map((enrollment) => (
-                      <div key={enrollment.id} className="flex items-center justify-between p-4 border border-gray-200 rounded-lg hover:shadow-md transition-shadow">
+                      <div key={enrollment.id} className="flex items-center justify-between p-4 theme-border rounded-lg hover:shadow-md transition-shadow">
                         <div className="flex items-center space-x-4">
-                          <div className="w-12 h-12 bg-medical-blue rounded-lg flex items-center justify-center">
+                          <div className="w-12 h-12 bg-gradient-to-br from-blue-600 to-blue-700 rounded-lg flex items-center justify-center shadow-md">
                             <BookOpen className="h-6 w-6 text-white" />
                           </div>
                           <div>
-                            <h3 className="font-semibold text-neutral-dark">{enrollment.course.title}</h3>
-                            <p className="text-sm text-gray-600">{enrollment.course.category}</p>
+                            <h3 className="font-semibold theme-text">{enrollment.course.title}</h3>
+                            <p className="text-sm theme-text-secondary">{enrollment.course.category}</p>
                           </div>
                         </div>
                         <div className="text-right">
                           <div className="flex items-center space-x-2 mb-2">
                             <ProgressBar progress={enrollment.progress} className="w-32" />
-                            <span className="text-sm font-medium text-gray-600">{enrollment.progress}%</span>
+                            <span className="text-sm font-medium theme-text-secondary">{enrollment.progress}%</span>
                           </div>
-                          <Button size="sm" variant="ghost" className="text-medical-blue hover:text-deep-blue">
+                          <Button size="sm" variant="ghost" className="theme-text hover:text-blue-600">
                             Continue →
                           </Button>
                         </div>
@@ -323,24 +323,24 @@ export default function Dashboard() {
 
             {/* Recent Quiz Results */}
             {recentQuizzes.length > 0 && (
-              <Card className="mt-8">
+              <Card className="mt-8 theme-card">
                 <CardHeader>
-                  <CardTitle>Recent Quiz Results</CardTitle>
+                  <CardTitle className="theme-text">Recent Quiz Results</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-4">
                     {recentQuizzes.map((attempt) => (
-                      <div key={attempt.id} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                      <div key={attempt.id} className="flex items-center justify-between p-3 theme-card-hover rounded-lg">
                         <div>
-                          <h3 className="font-medium text-neutral-dark">{attempt.quiz?.title || "Quiz"}</h3>
-                          <p className="text-sm text-gray-600">
+                          <h3 className="font-medium theme-text">{attempt.quiz?.title || "Quiz"}</h3>
+                          <p className="text-sm theme-text-secondary">
                             Completed {new Date(attempt.completedAt!).toLocaleDateString()}
                           </p>
                         </div>
                         <div className="text-right">
                           <div className={`text-lg font-bold ${
-                            attempt.score >= 80 ? 'text-success-green' : 
-                            attempt.score >= 60 ? 'text-yellow-600' : 'text-red-600'
+                            attempt.score >= 80 ? 'text-green-500' : 
+                            attempt.score >= 60 ? 'text-yellow-500' : 'text-red-500'
                           }`}>
                             {attempt.score}%
                           </div>
@@ -356,45 +356,45 @@ export default function Dashboard() {
           {/* Sidebar */}
           <div className="lg:col-span-1 space-y-6">
             {/* Study Streak */}
-            <Card>
+            <Card className="theme-card hover:shadow-lg transition-all">
               <CardContent className="p-6">
                 <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-lg font-semibold text-neutral-dark">Study Streak</h3>
-                  <Flame className="h-6 w-6 text-orange-500" />
+                  <h3 className="text-lg font-semibold theme-text">Study Streak</h3>
+                  <Flame className="h-6 w-6 text-orange-500 animate-pulse" />
                 </div>
                 <div className="text-center">
                   <div className="text-3xl font-bold text-orange-500 mb-2">7</div>
-                  <p className="text-sm text-gray-600">days in a row</p>
+                  <p className="text-sm theme-text-secondary">days in a row</p>
                 </div>
                 <div className="mt-4 grid grid-cols-7 gap-1">
                   {Array.from({ length: 7 }, (_, i) => (
-                    <div key={i} className="w-6 h-6 bg-orange-500 rounded-sm" />
+                    <div key={i} className="w-6 h-6 bg-gradient-to-br from-orange-400 to-orange-500 rounded-sm shadow-sm" />
                   ))}
                 </div>
               </CardContent>
             </Card>
 
             {/* Upcoming Deadlines */}
-            <Card>
+            <Card className="theme-card hover:shadow-lg transition-all">
               <CardContent className="p-6">
-                <h3 className="text-lg font-semibold text-neutral-dark mb-4">Upcoming Deadlines</h3>
+                <h3 className="text-lg font-semibold theme-text mb-4">Upcoming Deadlines</h3>
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between p-3 bg-red-50 rounded-lg">
+                  <div className="flex items-center justify-between p-3 bg-red-50 dark:bg-red-900/20 rounded-lg">
                     <div>
-                      <p className="font-medium text-neutral-dark text-sm">Module 3 Quiz</p>
-                      <p className="text-xs text-gray-600">NCLEX-RN Prep</p>
+                      <p className="font-medium theme-text text-sm">Module 3 Quiz</p>
+                      <p className="text-xs theme-text-secondary">NCLEX-RN Prep</p>
                     </div>
                     <div className="text-right">
-                      <p className="text-sm font-medium text-red-600">Due Tomorrow</p>
+                      <p className="text-sm font-medium text-red-600 dark:text-red-400">Due Tomorrow</p>
                     </div>
                   </div>
-                  <div className="flex items-center justify-between p-3 bg-yellow-50 rounded-lg">
+                  <div className="flex items-center justify-between p-3 bg-yellow-50 dark:bg-yellow-900/20 rounded-lg">
                     <div>
-                      <p className="font-medium text-neutral-dark text-sm">Case Study</p>
-                      <p className="text-xs text-gray-600">Critical Care</p>
+                      <p className="font-medium theme-text text-sm">Case Study</p>
+                      <p className="text-xs theme-text-secondary">Critical Care</p>
                     </div>
                     <div className="text-right">
-                      <p className="text-sm font-medium text-yellow-600">Due in 3 days</p>
+                      <p className="text-sm font-medium text-yellow-600 dark:text-yellow-400">Due in 3 days</p>
                     </div>
                   </div>
                 </div>
@@ -402,28 +402,28 @@ export default function Dashboard() {
             </Card>
 
             {/* Study Goals */}
-            <Card>
+            <Card className="theme-card hover:shadow-lg transition-all">
               <CardContent className="p-6">
-                <h3 className="text-lg font-semibold text-neutral-dark mb-4">This Week's Goals</h3>
+                <h3 className="text-lg font-semibold theme-text mb-4">This Week's Goals</h3>
                 <div className="space-y-4">
                   <div>
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-sm font-medium text-gray-700">Study Hours</span>
-                      <span className="text-sm font-medium text-gray-600">8/10</span>
+                      <span className="text-sm font-medium theme-text">Study Hours</span>
+                      <span className="text-sm font-medium theme-text-secondary">8/10</span>
                     </div>
                     <ProgressBar progress={80} />
                   </div>
                   <div>
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-sm font-medium text-gray-700">Quiz Completion</span>
-                      <span className="text-sm font-medium text-gray-600">3/5</span>
+                      <span className="text-sm font-medium theme-text">Quiz Completion</span>
+                      <span className="text-sm font-medium theme-text-secondary">3/5</span>
                     </div>
                     <ProgressBar progress={60} />
                   </div>
                   <div>
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-sm font-medium text-gray-700">Practice Questions</span>
-                      <span className="text-sm font-medium text-gray-600">45/50</span>
+                      <span className="text-sm font-medium theme-text">Practice Questions</span>
+                      <span className="text-sm font-medium theme-text-secondary">45/50</span>
                     </div>
                     <ProgressBar progress={90} />
                   </div>
