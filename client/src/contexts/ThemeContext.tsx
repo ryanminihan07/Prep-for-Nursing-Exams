@@ -31,6 +31,34 @@ export interface StudyTheme {
 
 export const studyThemes: StudyTheme[] = [
   {
+    id: 'green-white',
+    name: 'Green & White',
+    description: 'Fresh green and white theme for focused studying',
+    colors: {
+      primary: '#16a34a',
+      secondary: '#15803d',
+      background: '#ffffff',
+      surface: '#f8fafc',
+      text: '#1f2937',
+      textSecondary: '#6b7280',
+      border: '#e5e7eb',
+      success: '#16a34a',
+      error: '#dc2626',
+      warning: '#d97706',
+      info: '#2563eb',
+      accent: '#22c55e'
+    },
+    fonts: {
+      body: 'Inter, system-ui, sans-serif',
+      heading: 'Inter, system-ui, sans-serif'
+    },
+    spacing: {
+      compact: false,
+      cardPadding: '1.5rem',
+      questionSpacing: '1.5rem'
+    }
+  },
+  {
     id: 'default',
     name: 'Professional Blue',
     description: 'Clean and professional theme optimized for focus',
@@ -349,9 +377,9 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  // Set Oakland CC theme as default
-  const oaklandTheme = studyThemes.find(theme => theme.id === 'oakland-cc') || studyThemes[0];
-  const [currentTheme, setCurrentTheme] = useState<StudyTheme>(oaklandTheme);
+  // Set Green & White theme as default
+  const greenWhiteTheme = studyThemes.find(theme => theme.id === 'green-white') || studyThemes[0];
+  const [currentTheme, setCurrentTheme] = useState<StudyTheme>(greenWhiteTheme);
 
   useEffect(() => {
     // Load saved theme from localStorage

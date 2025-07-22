@@ -23,19 +23,19 @@ const MedicalBookLogo = ({ className = "w-8 h-8" }: { className?: string }) => {
       xmlns="http://www.w3.org/2000/svg"
     >
       {/* Book base */}
-      <rect x="20" y="30" width="60" height="45" fill="#005a8b" rx="3"/>
-      <rect x="22" y="32" width="56" height="41" fill="#E5F3FF" rx="2"/>
+      <rect x="20" y="30" width="60" height="45" fill="#16a34a" rx="3"/>
+      <rect x="22" y="32" width="56" height="41" fill="#f0fdf4" rx="2"/>
       
       {/* Medical Cross on book */}
-      <rect x="46" y="40" width="8" height="25" fill="#005a8b" rx="1"/>
-      <rect x="37" y="49" width="26" height="8" fill="#005a8b" rx="1"/>
+      <rect x="46" y="40" width="8" height="25" fill="#16a34a" rx="1"/>
+      <rect x="37" y="49" width="26" height="8" fill="#16a34a" rx="1"/>
       
       {/* Pages effect */}
-      <rect x="25" y="27" width="50" height="3" fill="#fdb71a" rx="1"/>
-      <rect x="27" y="24" width="46" height="3" fill="#fdb71a" rx="1"/>
+      <rect x="25" y="27" width="50" height="3" fill="#22c55e" rx="1"/>
+      <rect x="27" y="24" width="46" height="3" fill="#22c55e" rx="1"/>
       
       {/* Book spine line */}
-      <rect x="49" y="32" width="2" height="41" fill="#003f5c" rx="1"/>
+      <rect x="49" y="32" width="2" height="41" fill="#15803d" rx="1"/>
     </svg>
   );
 };
@@ -44,12 +44,12 @@ import { Input } from "@/components/ui/input";
 
 export default function Footer() {
   return (
-    <footer className="bg-[#005a8b] text-white">
+    <footer className="bg-green-600 text-white">
       {/* Newsletter Section */}
-      <div className="bg-gradient-to-r from-[#005a8b] to-[#003f5c] py-12">
+      <div className="bg-gradient-to-r from-green-600 to-green-700 py-12">
         <div className="container mx-auto px-4 text-center">
           <h3 className="text-2xl font-bold mb-2">Stay Updated with NCLEX Tips</h3>
-          <p className="text-blue-100 mb-6 max-w-2xl mx-auto">
+          <p className="text-green-100 mb-6 max-w-2xl mx-auto">
             Get weekly study tips, practice questions, and exclusive content delivered to your inbox.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
@@ -57,7 +57,7 @@ export default function Footer() {
               placeholder="Enter your email address" 
               className="bg-white text-gray-900 border-0 flex-1"
             />
-            <Button className="bg-[#fdb71a] text-[#005a8b] hover:bg-[#fdc838] font-semibold">
+            <Button className="bg-white text-green-600 hover:bg-gray-100 font-semibold">
               Subscribe
               <ArrowRight className="h-4 w-4 ml-2" />
             </Button>
