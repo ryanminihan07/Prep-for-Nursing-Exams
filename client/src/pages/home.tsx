@@ -369,13 +369,13 @@ export default function Home() {
       </section>
 
       {/* Features Grid */}
-      <section className="py-20 bg-gray-50">
+      <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-3xl font-bold text-brand-navy mb-4">
+            <h2 className="text-3xl font-bold text-black mb-4">
               Why Choose NEC?
             </h2>
-            <p className="text-xl text-gray-600">
+            <p className="text-xl text-black">
               Advanced features designed for nursing exam success
             </p>
           </div>
@@ -384,15 +384,15 @@ export default function Home() {
             {features.map((feature, index) => (
               <div key={index} className="flex items-start space-x-4">
                 <div className="flex-shrink-0">
-                  <div className="w-12 h-12 bg-brand-coral rounded-lg flex items-center justify-center">
+                  <div className="w-12 h-12 bg-green-600 rounded-lg flex items-center justify-center">
                     <feature.icon className="h-6 w-6 text-white" />
                   </div>
                 </div>
                 <div>
-                  <h3 className="text-xl font-semibold text-brand-navy mb-2">
+                  <h3 className="text-xl font-semibold text-black mb-2">
                     {feature.title}
                   </h3>
-                  <p className="text-gray-600">
+                  <p className="text-black">
                     {feature.description}
                   </p>
                 </div>
@@ -403,24 +403,24 @@ export default function Home() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 bg-brand-navy">
+      <section className="py-20 bg-white">
         <div className="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold text-white mb-4">
+          <h2 className="text-3xl font-bold text-black mb-4">
             Ready to Pass Your Nursing Exam?
           </h2>
-          <p className="text-xl text-gray-300 mb-8">
+          <p className="text-xl text-black mb-8">
             Join thousands of successful students who achieved their nursing goals with our platform
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/free-trial">
-              <Button size="lg" className="bg-brand-coral hover:bg-brand-coral/90 text-white">
+              <Button size="lg" className="bg-green-600 hover:bg-green-700 text-white">
                 <Play className="mr-2 h-5 w-5" />
                 Start Free Trial
               </Button>
             </Link>
             <Link href="/courses">
-              <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-brand-navy">
+              <Button size="lg" variant="outline" className="border-black text-black hover:bg-black hover:text-white">
                 View Courses
               </Button>
             </Link>
