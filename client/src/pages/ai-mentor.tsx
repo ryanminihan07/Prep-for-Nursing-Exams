@@ -246,7 +246,10 @@ export default function AIMentor() {
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-2xl mx-auto">
                           <Button
                             variant="outline"
-                            onClick={() => setMessage("Help me create a study plan for NCLEX")}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              setMessage("Help me create a study plan for NCLEX");
+                            }}
                             className="h-auto p-4 text-left border-green-200 hover:bg-green-50 hover:border-green-300"
                           >
                             <Target className="h-5 w-5 mr-3 text-green-600" />
@@ -257,7 +260,10 @@ export default function AIMentor() {
                           </Button>
                           <Button
                             variant="outline"
-                            onClick={() => setMessage("Explain cardiac nursing concepts")}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              setMessage("Explain cardiac nursing concepts");
+                            }}
                             className="h-auto p-4 text-left border-green-200 hover:bg-green-50 hover:border-green-300"
                           >
                             <BookOpen className="h-5 w-5 mr-3 text-green-600" />
@@ -268,7 +274,10 @@ export default function AIMentor() {
                           </Button>
                           <Button
                             variant="outline"
-                            onClick={() => setMessage("What should I expect on exam day?")}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              setMessage("What should I expect on exam day?");
+                            }}
                             className="h-auto p-4 text-left border-green-200 hover:bg-green-50 hover:border-green-300"
                           >
                             <GraduationCap className="h-5 w-5 mr-3 text-green-600" />
@@ -279,7 +288,10 @@ export default function AIMentor() {
                           </Button>
                           <Button
                             variant="outline"
-                            onClick={() => setMessage("Help me understand this question")}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              setMessage("Help me understand this question");
+                            }}
                             className="h-auto p-4 text-left border-green-200 hover:bg-green-50 hover:border-green-300"
                           >
                             <HelpCircle className="h-5 w-5 mr-3 text-green-600" />
@@ -386,7 +398,10 @@ export default function AIMentor() {
                     <Button
                       variant="outline"
                       size="sm"
-                      onClick={() => setMessage("Can you help me with NCLEX pharmacology questions?")}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        setMessage("Can you help me with NCLEX pharmacology questions?");
+                      }}
                       className="text-xs border-green-200 hover:bg-green-50 text-black"
                     >
                       Pharmacology Help
@@ -394,7 +409,10 @@ export default function AIMentor() {
                     <Button
                       variant="outline"
                       size="sm"
-                      onClick={() => setMessage("What are the key concepts I should focus on for TEAS science?")}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        setMessage("What are the key concepts I should focus on for TEAS science?");
+                      }}
                       className="text-xs border-green-200 hover:bg-green-50 text-black"
                     >
                       TEAS Science
@@ -402,7 +420,10 @@ export default function AIMentor() {
                     <Button
                       variant="outline"
                       size="sm"
-                      onClick={() => setMessage("How should I prepare for HESI A2 anatomy and physiology?")}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        setMessage("How should I prepare for HESI A2 anatomy and physiology?");
+                      }}
                       className="text-xs border-green-200 hover:bg-green-50 text-black"
                     >
                       HESI A2 Prep
@@ -410,7 +431,10 @@ export default function AIMentor() {
                     <Button
                       variant="outline"
                       size="sm"
-                      onClick={() => setMessage("Can you create a 30-day study schedule for me?")}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        setMessage("Can you create a 30-day study schedule for me?");
+                      }}
                       className="text-xs border-green-200 hover:bg-green-50 text-black"
                     >
                       Study Schedule
