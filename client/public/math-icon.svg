@@ -1,32 +1,61 @@
-<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="mathGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#2C7BE5;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#00BFA6;stop-opacity:1" />
+    <linearGradient id="mathGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#06B6D4"/>
+      <stop offset="100%" style="stop-color:#0891B2"/>
     </linearGradient>
   </defs>
   
-  <!-- Background Circle -->
-  <circle cx="50" cy="50" r="45" fill="url(#mathGrad)"/>
+  <rect width="64" height="64" fill="url(#mathGradient)" rx="12"/>
   
-  <!-- Math Symbols -->
-  <!-- Plus -->
-  <path d="M25 30 L25 20 M20 25 L30 25" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <!-- Calculator outline -->
+  <rect x="12" y="8" width="40" height="48" fill="white" rx="4" stroke="#0891B2" stroke-width="2"/>
   
-  <!-- Minus -->
-  <path d="M70 25 L80 25" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <!-- Display -->
+  <rect x="16" y="12" width="32" height="8" fill="#0891B2" rx="2"/>
+  <text x="32" y="18" text-anchor="middle" font-family="monospace" font-size="6" fill="white">123.45</text>
   
-  <!-- Multiply -->
-  <path d="M20 45 L30 55 M30 45 L20 55" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <!-- Buttons grid -->
+  <g fill="#E5E7EB">
+    <!-- Row 1 -->
+    <rect x="18" y="24" width="6" height="6" rx="1"/>
+    <rect x="26" y="24" width="6" height="6" rx="1"/>
+    <rect x="34" y="24" width="6" height="6" rx="1"/>
+    <rect x="42" y="24" width="6" height="6" rx="1"/>
+    
+    <!-- Row 2 -->
+    <rect x="18" y="32" width="6" height="6" rx="1"/>
+    <rect x="26" y="32" width="6" height="6" rx="1"/>
+    <rect x="34" y="32" width="6" height="6" rx="1"/>
+    <rect x="42" y="32" width="6" height="6" rx="1"/>
+    
+    <!-- Row 3 -->
+    <rect x="18" y="40" width="6" height="6" rx="1"/>
+    <rect x="26" y="40" width="6" height="6" rx="1"/>
+    <rect x="34" y="40" width="6" height="6" rx="1"/>
+    <rect x="42" y="40" width="6" height="6" rx="1"/>
+    
+    <!-- Row 4 -->
+    <rect x="18" y="48" width="14" height="6" rx="1"/>
+    <rect x="34" y="48" width="6" height="6" rx="1"/>
+    <rect x="42" y="48" width="6" height="6" rx="1"/>
+  </g>
   
-  <!-- Divide -->
-  <circle cx="75" cy="47" r="2" fill="#ffffff"/>
-  <path d="M70 50 L80 50" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
-  <circle cx="75" cy="53" r="2" fill="#ffffff"/>
+  <!-- Special button colors -->
+  <rect x="42" y="24" width="6" height="6" fill="#EF4444" rx="1"/>
+  <rect x="42" y="32" width="6" height="6" fill="#10B981" rx="1"/>
   
-  <!-- Pi Symbol -->
-  <path d="M40 70 L60 70 M45 70 L45 80 M55 70 L55 80" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <!-- Button labels -->
+  <text x="21" y="28" text-anchor="middle" font-family="Arial" font-size="4" fill="#374151">7</text>
+  <text x="29" y="28" text-anchor="middle" font-family="Arial" font-size="4" fill="#374151">8</text>
+  <text x="37" y="28" text-anchor="middle" font-family="Arial" font-size="4" fill="#374151">9</text>
+  <text x="45" y="28" text-anchor="middle" font-family="Arial" font-size="4" fill="white">÷</text>
   
-  <!-- Equals -->
-  <path d="M40 35 L60 35 M40 40 L60 40" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <!-- Math symbols floating around -->
+  <text x="8" y="16" font-family="Arial" font-size="8" fill="white" opacity="0.8">+</text>
+  <text x="56" y="20" font-family="Arial" font-size="8" fill="white" opacity="0.8">-</text>
+  <text x="4" y="40" font-family="Arial" font-size="8" fill="white" opacity="0.8">×</text>
+  <text x="56" y="44" font-family="Arial" font-size="8" fill="white" opacity="0.8">÷</text>
+  <text x="8" y="60" font-family="Arial" font-size="8" fill="white" opacity="0.8">=</text>
 </svg>

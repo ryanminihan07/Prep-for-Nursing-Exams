@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="400" height="300" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bookGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#3B82F6"/>
+      <stop offset="100%" style="stop-color:#1E40AF"/>
+    </linearGradient>
+    <linearGradient id="paperGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFFFFF"/>
+      <stop offset="100%" style="stop-color:#F8FAFC"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="400" height="300" fill="#F8FAFC"/>
+  
+  <!-- Desk surface -->
+  <ellipse cx="200" cy="280" rx="180" ry="15" fill="#E5E7EB" opacity="0.5"/>
+  
+  <!-- Books stack -->
+  <g transform="translate(50, 150)">
+    <!-- Book 1 -->
+    <rect x="0" y="40" width="120" height="15" fill="#DC2626" rx="2"/>
+    <rect x="5" y="45" width="110" height="8" fill="white" opacity="0.3"/>
+    <text x="60" y="52" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" fill="white">NCLEX Review</text>
+    
+    <!-- Book 2 -->
+    <rect x="0" y="25" width="120" height="15" fill="url(#bookGradient)" rx="2"/>
+    <rect x="5" y="30" width="110" height="8" fill="white" opacity="0.3"/>
+    <text x="60" y="37" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" fill="white">TEAS Prep Guide</text>
+    
+    <!-- Book 3 -->
+    <rect x="0" y="10" width="120" height="15" fill="#10B981" rx="2"/>
+    <rect x="5" y="15" width="110" height="8" fill="white" opacity="0.3"/>
+    <text x="60" y="22" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" fill="white">HESI A2 Manual</text>
+    
+    <!-- Book 4 (top) -->
+    <rect x="0" y="-5" width="120" height="15" fill="#F59E0B" rx="2"/>
+    <rect x="5" y="0" width="110" height="8" fill="white" opacity="0.3"/>
+    <text x="60" y="7" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" fill="white">Study Notes</text>
+  </g>
+  
+  <!-- Open notebook -->
+  <g transform="translate(200, 100)">
+    <!-- Left page -->
+    <rect x="0" y="0" width="80" height="100" fill="url(#paperGradient)" stroke="#E5E7EB" rx="3"/>
+    <line x1="10" y1="15" x2="70" y2="15" stroke="#3B82F6" stroke-width="1"/>
+    <line x1="10" y1="25" x2="65" y2="25" stroke="#6B7280" stroke-width="0.5"/>
+    <line x1="10" y1="35" x2="70" y2="35" stroke="#6B7280" stroke-width="0.5"/>
+    <line x1="10" y1="45" x2="60" y2="45" stroke="#6B7280" stroke-width="0.5"/>
+    <line x1="10" y1="55" x2="65" y2="55" stroke="#6B7280" stroke-width="0.5"/>
+    
+    <!-- Checkboxes with checks -->
+    <rect x="12" y="22" width="6" height="6" fill="none" stroke="#10B981" stroke-width="1"/>
+    <path d="M 14 25 L 16 27 L 19 23" stroke="#10B981" stroke-width="1.5" fill="none"/>
+    
+    <rect x="12" y="32" width="6" height="6" fill="none" stroke="#10B981" stroke-width="1"/>
+    <path d="M 14 35 L 16 37 L 19 33" stroke="#10B981" stroke-width="1.5" fill="none"/>
+    
+    <rect x="12" y="42" width="6" height="6" fill="none" stroke="#6B7280" stroke-width="1"/>
+    
+    <!-- Right page -->
+    <rect x="85" y="0" width="80" height="100" fill="url(#paperGradient)" stroke="#E5E7EB" rx="3"/>
+    <line x1="95" y1="15" x2="155" y2="15" stroke="#DC2626" stroke-width="1"/>
+    <line x1="95" y1="25" x2="150" y2="25" stroke="#6B7280" stroke-width="0.5"/>
+    <line x1="95" y1="35" x2="155" y2="35" stroke="#6B7280" stroke-width="0.5"/>
+    <line x1="95" y1="45" x2="145" y2="45" stroke="#6B7280" stroke-width="0.5"/>
+    
+    <!-- Spiral binding -->
+    <circle cx="82.5" cy="20" r="2" fill="none" stroke="#6B7280" stroke-width="1"/>
+    <circle cx="82.5" cy="40" r="2" fill="none" stroke="#6B7280" stroke-width="1"/>
+    <circle cx="82.5" cy="60" r="2" fill="none" stroke="#6B7280" stroke-width="1"/>
+    <circle cx="82.5" cy="80" r="2" fill="none" stroke="#6B7280" stroke-width="1"/>
+  </g>
+  
+  <!-- Pen -->
+  <g transform="translate(320, 140) rotate(25)">
+    <rect x="0" y="0" width="8" height="60" fill="#1F2937" rx="4"/>
+    <rect x="1" y="1" width="6" height="25" fill="#3B82F6" rx="3"/>
+    <rect x="2" y="26" width="4" height="15" fill="#6B7280"/>
+    <rect x="2.5" y="55" width="3" height="5" fill="#374151"/>
+  </g>
+  
+  <!-- Highlighter -->
+  <g transform="translate(280, 180)">
+    <rect x="0" y="0" width="50" height="8" fill="#F59E0B" rx="4"/>
+    <rect x="45" y="2" width="8" height="4" fill="#374151" rx="2"/>
+    <rect x="50" y="3" width="3" height="2" fill="#FCD34D"/>
+  </g>
+  
+  <!-- Coffee cup -->
+  <g transform="translate(310, 200)">
+    <ellipse cx="20" cy="35" rx="18" ry="3" fill="#E5E7EB"/>
+    <rect x="2" y="15" width="36" height="20" fill="white" stroke="#E5E7EB" rx="2"/>
+    <rect x="4" y="17" width="32" height="10" fill="#92400E" rx="1"/>
+    
+    <!-- Handle -->
+    <path d="M 38 20 Q 45 20 45 27 Q 45 34 38 34" stroke="#E5E7EB" stroke-width="2" fill="none"/>
+    
+    <!-- Steam -->
+    <path d="M 15 10 Q 16 5 15 0" stroke="#E5E7EB" stroke-width="1" fill="none" opacity="0.6"/>
+    <path d="M 20 12 Q 21 7 20 2" stroke="#E5E7EB" stroke-width="1" fill="none" opacity="0.6"/>
+    <path d="M 25 10 Q 26 5 25 0" stroke="#E5E7EB" stroke-width="1" fill="none" opacity="0.6"/>
+  </g>
+  
+  <!-- Calculator -->
+  <g transform="translate(100, 200)">
+    <rect x="0" y="0" width="40" height="50" fill="#374151" rx="3"/>
+    <rect x="3" y="3" width="34" height="12" fill="#1F2937" rx="1"/>
+    <text x="20" y="12" text-anchor="middle" font-family="monospace" font-size="8" fill="#10B981">142.5</text>
+    
+    <!-- Buttons -->
+    <rect x="5" y="18" width="6" height="5" fill="#6B7280" rx="1"/>
+    <rect x="13" y="18" width="6" height="5" fill="#6B7280" rx="1"/>
+    <rect x="21" y="18" width="6" height="5" fill="#6B7280" rx="1"/>
+    <rect x="29" y="18" width="6" height="5" fill="#EF4444" rx="1"/>
+    
+    <rect x="5" y="25" width="6" height="5" fill="#6B7280" rx="1"/>
+    <rect x="13" y="25" width="6" height="5" fill="#6B7280" rx="1"/>
+    <rect x="21" y="25" width="6" height="5" fill="#6B7280" rx="1"/>
+    <rect x="29" y="25" width="6" height="5" fill="#3B82F6" rx="1"/>
+    
+    <rect x="5" y="32" width="6" height="5" fill="#6B7280" rx="1"/>
+    <rect x="13" y="32" width="6" height="5" fill="#6B7280" rx="1"/>
+    <rect x="21" y="32" width="6" height="5" fill="#6B7280" rx="1"/>
+    <rect x="29" y="32" width="6" height="5" fill="#3B82F6" rx="1"/>
+    
+    <rect x="5" y="39" width="14" height="5" fill="#6B7280" rx="1"/>
+    <rect x="21" y="39" width="6" height="5" fill="#6B7280" rx="1"/>
+    <rect x="29" y="39" width="6" height="5" fill="#10B981" rx="1"/>
+  </g>
+  
+  <!-- Sticky notes -->
+  <g transform="translate(360, 80)">
+    <rect x="0" y="0" width="30" height="30" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1" stroke-dasharray="2,2"/>
+    <text x="15" y="12" text-anchor="middle" font-family="Arial, sans-serif" font-size="6" fill="#92400E">Test</text>
+    <text x="15" y="20" text-anchor="middle" font-family="Arial, sans-serif" font-size="6" fill="#92400E">Friday</text>
+    <text x="15" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-size="6" fill="#92400E">9 AM</text>
+  </g>
+</svg>

@@ -592,17 +592,58 @@ export default function PracticeTopics() {
       style={{ backgroundColor: currentTheme.colors.background }}
     >
       <div className="max-w-6xl mx-auto">
-        {/* Header */}
-        <div className="mb-8">
-          <div className="flex items-center justify-between mb-4">
-            <h1 className="text-4xl font-bold theme-text">
-              Nursing Exam Practice Tests
-            </h1>
-            <ThemeSelector />
+        {/* Hero Header with Photo */}
+        <div className="mb-12">
+          <div className="grid lg:grid-cols-2 gap-12 items-center mb-8">
+            <div>
+              <div className="flex items-center justify-start mb-4">
+                <h1 className="text-4xl font-bold theme-text mr-4">
+                  Practice <span style={{ color: currentTheme.colors.accent }}>Topics</span>
+                </h1>
+                <ThemeSelector />
+              </div>
+              <p className="text-xl theme-text-secondary mb-8">
+                Choose from 1,693+ comprehensive practice questions covering all nursing exam subjects. 
+                Perfect your skills with realistic exam simulations for ATI TEAS 7 and HESI A2.
+              </p>
+              <div className="grid grid-cols-2 gap-4 mb-8">
+                <div className="bg-white/10 p-4 rounded-lg backdrop-blur-sm">
+                  <p className="text-2xl font-bold theme-text">53</p>
+                  <p className="theme-text-secondary">Practice Tests</p>
+                </div>
+                <div className="bg-white/10 p-4 rounded-lg backdrop-blur-sm">
+                  <p className="text-2xl font-bold theme-text">1,693+</p>
+                  <p className="theme-text-secondary">Questions</p>
+                </div>
+              </div>
+              <div className="space-y-2">
+                <div className="flex items-center space-x-4">
+                  <div className="w-6 h-6 bg-cyan-500 rounded-full"></div>
+                  <span className="theme-text-secondary">Mathematics (10 tests)</span>
+                </div>
+                <div className="flex items-center space-x-4">
+                  <div className="w-6 h-6 bg-blue-500 rounded-full"></div>
+                  <span className="theme-text-secondary">Reading (7 tests)</span>
+                </div>
+                <div className="flex items-center space-x-4">
+                  <div className="w-6 h-6 bg-purple-500 rounded-full"></div>
+                  <span className="theme-text-secondary">English (5 tests)</span>
+                </div>
+                <div className="flex items-center space-x-4">
+                  <div className="w-6 h-6 bg-green-500 rounded-full"></div>
+                  <span className="theme-text-secondary">Science (9 tests)</span>
+                </div>
+              </div>
+            </div>
+            
+            <div className="relative lg:block hidden">
+              <img 
+                src="/images/exam-prep.svg" 
+                alt="Comprehensive Exam Preparation Materials" 
+                className="w-full h-auto max-w-lg mx-auto"
+              />
+            </div>
           </div>
-          <p className="text-xl theme-text-secondary">
-            Choose a practice test to improve your skills across ATI TEAS 7 and HESI A2 subjects: Mathematics, Reading, English, Science, Biology, Grammar, Vocabulary, and Anatomy & Physiology
-          </p>
         </div>
 
         {/* Mathematics Section */}

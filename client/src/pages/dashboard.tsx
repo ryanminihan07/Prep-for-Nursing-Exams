@@ -59,9 +59,9 @@ export default function Dashboard() {
               Track your progress and continue your nursing education journey
             </p>
             <img 
-              src="/study-progress.svg" 
-              alt="Study Progress" 
-              className="mx-auto h-48 w-auto"
+              src="/images/study-dashboard.svg" 
+              alt="Study Progress Dashboard" 
+              className="mx-auto h-64 w-auto"
             />
           </div>
         </div>

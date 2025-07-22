@@ -1,31 +1,58 @@
-<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="scienceGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#00BFA6;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#2C7BE5;stop-opacity:1" />
+    <linearGradient id="scienceGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#10B981"/>
+      <stop offset="100%" style="stop-color:#059669"/>
     </linearGradient>
   </defs>
   
-  <!-- Background Circle -->
-  <circle cx="50" cy="50" r="45" fill="url(#scienceGrad)"/>
+  <rect width="64" height="64" fill="url(#scienceGradient)" rx="12"/>
   
   <!-- Flask -->
-  <g transform="translate(50, 50)">
-    <!-- Flask Neck -->
-    <rect x="-5" y="-25" width="10" height="20" fill="#ffffff"/>
-    
-    <!-- Flask Body -->
-    <path d="M-5 -5 L-15 25 L15 25 L5 -5 Z" fill="#ffffff"/>
-    
+  <g transform="translate(20, 8)">
+    <!-- Neck -->
+    <rect x="10" y="0" width="4" height="16" fill="white"/>
+    <!-- Body -->
+    <path d="M 8 16 L 16 16 L 20 32 L 4 32 Z" fill="white"/>
     <!-- Liquid -->
-    <path d="M-10 15 L10 15 L12 20 L-12 20 Z" fill="#FF6B6B" opacity="0.8"/>
-    
+    <path d="M 8.5 16 L 15.5 16 L 19 30 L 5 30 Z" fill="#3B82F6"/>
     <!-- Bubbles -->
-    <circle cx="-3" cy="17" r="2" fill="#ffffff" opacity="0.6"/>
-    <circle cx="4" cy="18" r="1.5" fill="#ffffff" opacity="0.6"/>
-    <circle cx="0" cy="16" r="1" fill="#ffffff" opacity="0.6"/>
-    
-    <!-- Cork -->
-    <rect x="-7" y="-30" width="14" height="5" rx="2" fill="#8B6914"/>
+    <circle cx="12" cy="24" r="1" fill="white" opacity="0.7"/>
+    <circle cx="9" cy="28" r="0.5" fill="white" opacity="0.7"/>
+    <circle cx="15" cy="26" r="0.8" fill="white" opacity="0.7"/>
+  </g>
+  
+  <!-- Microscope -->
+  <g transform="translate(8, 36)">
+    <!-- Base -->
+    <rect x="0" y="16" width="16" height="4" fill="white" rx="2"/>
+    <!-- Arm -->
+    <rect x="7" y="8" width="2" height="12" fill="white"/>
+    <!-- Eyepiece -->
+    <circle cx="8" cy="6" r="3" fill="white"/>
+    <!-- Objective -->
+    <rect x="6" y="14" width="4" height="2" fill="white"/>
+  </g>
+  
+  <!-- DNA Helix -->
+  <g transform="translate(44, 12)">
+    <path d="M 0 0 Q 4 4 0 8 Q -4 12 0 16 Q 4 20 0 24" stroke="white" stroke-width="2" fill="none"/>
+    <path d="M 8 0 Q 4 4 8 8 Q 12 12 8 16 Q 4 20 8 24" stroke="white" stroke-width="2" fill="none"/>
+    <!-- Cross bars -->
+    <line x1="2" y1="2" x2="6" y2="2" stroke="white" stroke-width="1"/>
+    <line x1="2" y1="6" x2="6" y2="6" stroke="white" stroke-width="1"/>
+    <line x1="2" y1="10" x2="6" y2="10" stroke="white" stroke-width="1"/>
+    <line x1="2" y1="14" x2="6" y2="14" stroke="white" stroke-width="1"/>
+    <line x1="2" y1="18" x2="6" y2="18" stroke="white" stroke-width="1"/>
+    <line x1="2" y1="22" x2="6" y2="22" stroke="white" stroke-width="1"/>
+  </g>
+  
+  <!-- Atom symbol -->
+  <g transform="translate(44, 44)">
+    <circle cx="8" cy="8" r="2" fill="white"/>
+    <ellipse cx="8" cy="8" rx="8" ry="3" fill="none" stroke="white" stroke-width="1.5"/>
+    <ellipse cx="8" cy="8" rx="8" ry="3" fill="none" stroke="white" stroke-width="1.5" transform="rotate(60 8 8)"/>
+    <ellipse cx="8" cy="8" rx="8" ry="3" fill="none" stroke="white" stroke-width="1.5" transform="rotate(-60 8 8)"/>
   </g>
 </svg>
