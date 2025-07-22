@@ -38,20 +38,20 @@ export default function AIMentor() {
   // Fetch conversations
   const { data: conversations = [] } = useQuery({
     queryKey: ['/api/chat/conversations'],
-    queryFn: () => apiRequest('/api/chat/conversations')
+    queryFn: () => apiRequest('GET', '/api/chat/conversations').then(res => res.json())
   });
 
   // Fetch conversation details
   const { data: conversationData, isLoading: isLoadingConversation } = useQuery({
     queryKey: ['/api/chat/conversations', selectedConversation],
-    queryFn: () => apiRequest(`/api/chat/conversations/${selectedConversation}`),
+    queryFn: () => apiRequest('GET', `/api/chat/conversations/${selectedConversation}`).then(res => res.json()),
     enabled: !!selectedConversation
   });
 
   // Quick chat mutation
   const quickChatMutation = useMutation({
     mutationFn: (data: { message: string; category: string; userContext?: any }) =>
-      apiRequest('/api/chat/quick-chat', { method: 'POST', body: data }),
+      apiRequest('POST', '/api/chat/quick-chat', data).then(res => res.json()),
     onSuccess: (data) => {
       setSelectedConversation(data.conversationId);
       setMessage('');
@@ -62,10 +62,8 @@ export default function AIMentor() {
   // Send message mutation
   const sendMessageMutation = useMutation({
     mutationFn: (data: { conversationId: number; message: string; category?: string; userContext?: any }) =>
-      apiRequest(`/api/chat/conversations/${data.conversationId}/messages`, {
-        method: 'POST',
-        body: { message: data.message, category: data.category, userContext: data.userContext }
-      }),
+      apiRequest('POST', `/api/chat/conversations/${data.conversationId}/messages`, 
+        { message: data.message, category: data.category, userContext: data.userContext }).then(res => res.json()),
     onSuccess: () => {
       setMessage('');
       queryClient.invalidateQueries({ queryKey: ['/api/chat/conversations', selectedConversation] });
@@ -75,7 +73,7 @@ export default function AIMentor() {
   // Delete conversation mutation
   const deleteConversationMutation = useMutation({
     mutationFn: (conversationId: number) =>
-      apiRequest(`/api/chat/conversations/${conversationId}`, { method: 'DELETE' }),
+      apiRequest('DELETE', `/api/chat/conversations/${conversationId}`),
     onSuccess: () => {
       setSelectedConversation(null);
       queryClient.invalidateQueries({ queryKey: ['/api/chat/conversations'] });
