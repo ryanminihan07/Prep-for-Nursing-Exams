@@ -16,8 +16,6 @@ interface QuestionWithProgress extends Question {
   isAnswered?: boolean;
   isCorrect?: boolean;
   showExplanation?: boolean;
-  passageText?: string;
-  passageId?: string;
 }
 
 interface PassageGroup {
@@ -133,7 +131,7 @@ export default function PracticeQuestions({ params }: PracticeQuestionsProps) {
       
       // If this is reading practice, group questions by passage
       if (isReadingPractice) {
-        const grouped = questionsWithDefaults.reduce((acc: { [key: string]: PassageGroup }, question) => {
+        const grouped = questionsWithDefaults.reduce((acc: { [key: string]: PassageGroup }, question: QuestionWithProgress) => {
           if (question.passageId && question.passageText) {
             if (!acc[question.passageId]) {
               acc[question.passageId] = {
@@ -164,7 +162,7 @@ export default function PracticeQuestions({ params }: PracticeQuestionsProps) {
           const response = await fetch(`/api/bookmarks/${q.id}/status`);
           const { isBookmarked } = await response.json();
           if (isBookmarked) {
-            setBookmarkedQuestions(prev => new Set([...prev, q.id]));
+            setBookmarkedQuestions(prev => new Set(Array.from(prev).concat([q.id])));
           }
         } catch (error) {
           console.error('Failed to check bookmark status:', error);
@@ -397,9 +395,9 @@ export default function PracticeQuestions({ params }: PracticeQuestionsProps) {
 
               {/* Options */}
               <div className="space-y-3">
-                {(currentQuestion.options as any[]).map((option) => (
+                {(currentQuestion.options as any[]).map((option, index) => (
                   <button
-                    key={option.id}
+                    key={`option-${index}-${option.id}`}
                     onClick={() => handleAnswerSelect(option.id)}
                     disabled={currentQuestion.isAnswered}
                     className={`w-full text-left p-4 rounded-lg border transition-colors ${
