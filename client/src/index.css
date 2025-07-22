@@ -123,16 +123,16 @@
 }
 
 .theme-button-primary {
-  background-color: #fdb71a;
-  color: #005a8b !important;
+  background-color: #10b981;
+  color: white !important;
   font-weight: 600;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .theme-button-primary:hover {
-  background-color: #fdc838;
+  background-color: #059669;
   opacity: 1;
-  color: #005a8b !important;
+  color: white !important;
 }
 
 .theme-border {

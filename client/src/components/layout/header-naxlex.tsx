@@ -32,10 +32,10 @@ export default function HeaderNaxlex() {
             <div className="flex items-center">
               <Link href="/">
                 <div className="flex items-center cursor-pointer group">
-                  <div className="bg-gradient-to-br from-[#005a8b] to-[#003f5c] p-1.5 rounded-lg mr-3 group-hover:scale-105 transition-transform shadow-md">
+                  <div className="bg-gradient-to-br from-green-500 to-green-600 p-1.5 rounded-lg mr-3 group-hover:scale-105 transition-transform shadow-md">
                     <GraduationCap className="text-white text-lg" />
                   </div>
-                  <span className="text-xl font-bold text-[#fdb71a]">NEC</span>
+                  <span className="text-xl font-bold text-green-600">NEC</span>
                 </div>
               </Link>
             </div>
@@ -45,8 +45,8 @@ export default function HeaderNaxlex() {
               <Link href="/">
                 <span className={`font-medium transition-colors cursor-pointer ${
                   isActive("/") 
-                    ? "text-[#fdb71a] border-b-2 border-[#fdb71a] pb-1 font-semibold" 
-                    : "theme-text hover:text-[#fdb71a]"
+                    ? "text-green-600 border-b-2 border-green-600 pb-1 font-semibold" 
+                    : "theme-text hover:text-green-600"
                 }`}>
                   Home
                 </span>
@@ -55,8 +55,8 @@ export default function HeaderNaxlex() {
               <Link href="/teas-test-prep">
                 <span className={`font-medium transition-colors cursor-pointer ${
                   isActive("/teas-test-prep") 
-                    ? "text-[#fdb71a] border-b-2 border-[#fdb71a] pb-1 font-semibold" 
-                    : "theme-text hover:text-[#fdb71a]"
+                    ? "text-green-600 border-b-2 border-green-600 pb-1 font-semibold" 
+                    : "theme-text hover:text-green-600"
                 }`}>
                   TEAS
                 </span>
@@ -65,8 +65,8 @@ export default function HeaderNaxlex() {
               <Link href="/ngn-nclex-rn">
                 <span className={`font-medium transition-colors cursor-pointer ${
                   isActive("/ngn-nclex-rn") 
-                    ? "text-[#fdb71a] border-b-2 border-[#fdb71a] pb-1 font-semibold" 
-                    : "theme-text hover:text-[#fdb71a]"
+                    ? "text-green-600 border-b-2 border-green-600 pb-1 font-semibold" 
+                    : "theme-text hover:text-green-600"
                 }`}>
                   NCLEX
                 </span>
@@ -75,8 +75,8 @@ export default function HeaderNaxlex() {
               <Link href="/hesi-test-prep">
                 <span className={`font-medium transition-colors cursor-pointer ${
                   isActive("/hesi-test-prep") 
-                    ? "text-[#fdb71a] border-b-2 border-[#fdb71a] pb-1 font-semibold" 
-                    : "theme-text hover:text-[#fdb71a]"
+                    ? "text-green-600 border-b-2 border-green-600 pb-1 font-semibold" 
+                    : "theme-text hover:text-green-600"
                 }`}>
                   HESI A2
                 </span>
@@ -85,9 +85,9 @@ export default function HeaderNaxlex() {
               <Link href="/free-trial">
                 <span className={`font-medium transition-colors cursor-pointer ${
                   isActive("/free-trial") 
-                    ? "text-[#fdb71a] border-b-2 border-[#fdb71a] pb-1 font-semibold" 
-                    : "theme-text hover:text-[#fdb71a]"
-                } bg-[#fdb71a]/10 px-3 py-1 rounded-full`}>
+                    ? "text-green-600 border-b-2 border-green-600 pb-1 font-semibold" 
+                    : "theme-text hover:text-green-600"
+                } bg-green-600/10 px-3 py-1 rounded-full`}>
                   Free Trial
                 </span>
               </Link>
