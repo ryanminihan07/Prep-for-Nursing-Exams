@@ -274,6 +274,136 @@ button {
   font-weight: bold;
 }
 
+/* Form styling to ensure text visibility */
+.form-container {
+  background-color: var(--color-background);
+  color: var(--color-text);
+}
+
+.form-card {
+  background-color: var(--color-surface) !important;
+  border: 1px solid var(--color-border) !important;
+  color: var(--color-text) !important;
+}
+
+.form-card h1, .form-card h2, .form-card h3, .form-card h4, .form-card h5, .form-card h6 {
+  color: var(--color-text) !important;
+  font-weight: 600;
+}
+
+.form-card p, .form-card div, .form-card span {
+  color: var(--color-text) !important;
+}
+
+.form-label {
+  color: var(--color-text) !important;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.form-input {
+  background-color: var(--color-background) !important;
+  border: 1px solid var(--color-border) !important;
+  color: var(--color-text) !important;
+  padding: 0.5rem 1rem;
+}
+
+.form-input:focus {
+  border-color: var(--color-primary) !important;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(var(--color-primary), 0.2);
+}
+
+.form-input::placeholder {
+  color: var(--color-text-secondary) !important;
+  opacity: 0.7;
+}
+
+.form-button {
+  background-color: var(--color-primary) !important;
+  color: white !important;
+  border: none !important;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+}
+
+.form-button:hover {
+  background-color: var(--color-primary) !important;
+  opacity: 0.9;
+  color: white !important;
+}
+
+.form-button:disabled {
+  background-color: var(--color-border) !important;
+  color: var(--color-text-secondary) !important;
+  opacity: 0.6;
+}
+
+/* Select components */
+.form-select {
+  background-color: var(--color-background) !important;
+  border: 1px solid var(--color-border) !important;
+  color: var(--color-text) !important;
+}
+
+.form-select-trigger {
+  background-color: var(--color-background) !important;
+  border: 1px solid var(--color-border) !important;
+  color: var(--color-text) !important;
+}
+
+.form-select-content {
+  background-color: var(--color-surface) !important;
+  border: 1px solid var(--color-border) !important;
+  color: var(--color-text) !important;
+}
+
+.form-select-item {
+  color: var(--color-text) !important;
+}
+
+.form-select-item:hover {
+  background-color: var(--color-primary) !important;
+  color: white !important;
+}
+
+/* Checkbox styling */
+.form-checkbox {
+  border: 1px solid var(--color-border) !important;
+  background-color: var(--color-background) !important;
+}
+
+.form-checkbox:checked {
+  background-color: var(--color-primary) !important;
+  border-color: var(--color-primary) !important;
+}
+
+/* Link styling */
+.form-link {
+  color: var(--color-primary) !important;
+  text-decoration: underline;
+}
+
+.form-link:hover {
+  color: var(--color-accent) !important;
+}
+
+/* Price display */
+.price-display {
+  color: var(--color-primary) !important;
+  font-weight: bold;
+}
+
+/* Error text */
+.form-error {
+  color: var(--color-error) !important;
+}
+
+/* Success text */
+.form-success {
+  color: var(--color-success) !important;
+}
+
 /* Navigation theming */
 .nav-link {
   color: var(--color-text-secondary);

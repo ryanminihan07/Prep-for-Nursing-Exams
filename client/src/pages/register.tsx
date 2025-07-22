@@ -7,8 +7,11 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Checkbox } from "@/components/ui/checkbox";
 import { useToast } from "@/hooks/use-toast";
 import { Link } from "wouter";
+import { ThemeSelector } from "@/components/ThemeSelector";
+import { useTheme } from "@/contexts/ThemeContext";
 
 export default function Register() {
+  const { currentTheme } = useTheme();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -123,29 +126,33 @@ export default function Register() {
   };
 
   return (
-    <div className="min-h-screen bg-brand-gray py-12">
+    <div className="form-container min-h-screen py-12" style={{ backgroundColor: currentTheme.colors.background }}>
       <div className="container mx-auto px-4 max-w-md">
         <div className="mb-8 text-center">
+          <div className="flex items-center justify-center mb-4">
+            <h1 className="text-3xl font-bold theme-text mr-4">Create Account</h1>
+            <ThemeSelector />
+          </div>
           <img 
             src="/register-welcome.svg" 
             alt="Welcome to Nursing Exam Prep" 
-            className="mx-auto h-64 w-auto mb-4"
+            className="mx-auto h-48 w-auto mb-4"
           />
         </div>
-        <Card className="shadow-lg border-gray-200">
+        <Card className="form-card shadow-lg">
           <CardHeader className="text-center">
-            <CardTitle className="text-2xl font-bold text-brand-navy">Create an Account</CardTitle>
+            <CardTitle className="text-2xl font-bold theme-text">Get Started Today</CardTitle>
             {courseData && (
-              <div className="bg-blue-50 p-3 rounded-lg border border-brand-blue/20 mt-2">
-                <p className="text-brand-navy font-medium">{courseData.title}</p>
-                <p className="text-brand-blue text-sm">Price: ${courseData.price}</p>
+              <div className="form-card p-3 rounded-lg mt-2" style={{ backgroundColor: currentTheme.colors.surface, border: `1px solid ${currentTheme.colors.border}` }}>
+                <p className="theme-text font-medium">{courseData.title}</p>
+                <p className="price-display text-sm">Price: ${courseData.price}</p>
               </div>
             )}
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <Label htmlFor="name">Name</Label>
+                <Label htmlFor="name" className="form-label">Name</Label>
                 <Input
                   id="name"
                   type="text"
@@ -153,12 +160,12 @@ export default function Register() {
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   required
-                  className="mt-1"
+                  className="form-input mt-1"
                 />
               </div>
 
               <div>
-                <Label htmlFor="email">Email</Label>
+                <Label htmlFor="email" className="form-label">Email</Label>
                 <Input
                   id="email"
                   type="email"
@@ -166,32 +173,32 @@ export default function Register() {
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   required
-                  className="mt-1"
+                  className="form-input mt-1"
                 />
               </div>
 
               <div>
-                <Label htmlFor="phone">Phone</Label>
+                <Label htmlFor="phone" className="form-label">Phone</Label>
                 <div className="flex mt-1">
                   <Select value={formData.countryCode} onValueChange={(value) => setFormData({ ...formData, countryCode: value })}>
-                    <SelectTrigger className="w-24">
+                    <SelectTrigger className="form-select-trigger w-24">
                       <SelectValue />
                     </SelectTrigger>
-                    <SelectContent className="max-h-[200px]">
-                      <SelectItem value="+1">🇺🇸 +1</SelectItem>
-                      <SelectItem value="+1-ca">🇨🇦 +1</SelectItem>
-                      <SelectItem value="+44">🇬🇧 +44</SelectItem>
-                      <SelectItem value="+254">🇰🇪 +254</SelectItem>
-                      <SelectItem value="+234">🇳🇬 +234</SelectItem>
-                      <SelectItem value="+27">🇿🇦 +27</SelectItem>
-                      <SelectItem value="+49">🇩🇪 +49</SelectItem>
-                      <SelectItem value="+33">🇫🇷 +33</SelectItem>
-                      <SelectItem value="+39">🇮🇹 +39</SelectItem>
-                      <SelectItem value="+34">🇪🇸 +34</SelectItem>
-                      <SelectItem value="+91">🇮🇳 +91</SelectItem>
-                      <SelectItem value="+86">🇨🇳 +86</SelectItem>
-                      <SelectItem value="+81">🇯🇵 +81</SelectItem>
-                      <SelectItem value="+61">🇦🇺 +61</SelectItem>
+                    <SelectContent className="form-select-content max-h-[200px]">
+                      <SelectItem value="+1" className="form-select-item">🇺🇸 +1</SelectItem>
+                      <SelectItem value="+1-ca" className="form-select-item">🇨🇦 +1</SelectItem>
+                      <SelectItem value="+44" className="form-select-item">🇬🇧 +44</SelectItem>
+                      <SelectItem value="+254" className="form-select-item">🇰🇪 +254</SelectItem>
+                      <SelectItem value="+234" className="form-select-item">🇳🇬 +234</SelectItem>
+                      <SelectItem value="+27" className="form-select-item">🇿🇦 +27</SelectItem>
+                      <SelectItem value="+49" className="form-select-item">🇩🇪 +49</SelectItem>
+                      <SelectItem value="+33" className="form-select-item">🇫🇷 +33</SelectItem>
+                      <SelectItem value="+39" className="form-select-item">🇮🇹 +39</SelectItem>
+                      <SelectItem value="+34" className="form-select-item">🇪🇸 +34</SelectItem>
+                      <SelectItem value="+91" className="form-select-item">🇮🇳 +91</SelectItem>
+                      <SelectItem value="+86" className="form-select-item">🇨🇳 +86</SelectItem>
+                      <SelectItem value="+81" className="form-select-item">🇯🇵 +81</SelectItem>
+                      <SelectItem value="+61" className="form-select-item">🇦🇺 +61</SelectItem>
                     </SelectContent>
                   </Select>
                   <Input
@@ -201,13 +208,13 @@ export default function Register() {
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                     required
-                    className="ml-2 flex-1"
+                    className="form-input ml-2 flex-1"
                   />
                 </div>
               </div>
 
               <div>
-                <Label htmlFor="password">Password</Label>
+                <Label htmlFor="password" className="form-label">Password</Label>
                 <Input
                   id="password"
                   type="password"
@@ -215,12 +222,12 @@ export default function Register() {
                   value={formData.password}
                   onChange={(e) => setFormData({ ...formData, password: e.target.value })}
                   required
-                  className="mt-1"
+                  className="form-input mt-1"
                 />
               </div>
 
               <div>
-                <Label htmlFor="confirmPassword">Confirm Password</Label>
+                <Label htmlFor="confirmPassword" className="form-label">Confirm Password</Label>
                 <Input
                   id="confirmPassword"
                   type="password"
@@ -228,12 +235,12 @@ export default function Register() {
                   value={formData.confirmPassword}
                   onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
                   required
-                  className="mt-1"
+                  className="form-input mt-1"
                 />
               </div>
 
               <div>
-                <Label htmlFor="captcha">Solve: {captchaAnswer.question}</Label>
+                <Label htmlFor="captcha" className="form-label">Solve: {captchaAnswer.question}</Label>
                 <Input
                   id="captcha"
                   type="number"
@@ -241,7 +248,7 @@ export default function Register() {
                   value={formData.captcha}
                   onChange={(e) => setFormData({ ...formData, captcha: e.target.value })}
                   required
-                  className="mt-1"
+                  className="form-input mt-1"
                 />
               </div>
 
@@ -252,15 +259,16 @@ export default function Register() {
                   onCheckedChange={(checked) => 
                     setFormData({ ...formData, joinMailingList: checked as boolean })
                   }
+                  className="form-checkbox"
                 />
-                <Label htmlFor="mailingList" className="text-sm">
+                <Label htmlFor="mailingList" className="form-label text-sm">
                   Join our mailing list
                 </Label>
               </div>
 
               <Button 
                 type="submit" 
-                className="w-full bg-brand-coral hover:bg-brand-coral-alt py-3"
+                className="form-button w-full py-3"
                 disabled={loading}
               >
                 {loading ? "Creating Account..." : `Get ${courseData?.id === '1-month' ? '1 Month' : courseData?.id === '3-month' ? '3 Months' : '6 Months'} of Access`}
@@ -268,9 +276,9 @@ export default function Register() {
             </form>
 
             <div className="mt-4 text-center">
-              <p className="text-sm text-gray-600">
+              <p className="theme-text-secondary text-sm">
                 Already have an account?{" "}
-                <Link href="/login" className="text-blue-600 hover:underline font-medium">
+                <Link href="/login" className="form-link font-medium">
                   Login now
                 </Link>
               </p>
