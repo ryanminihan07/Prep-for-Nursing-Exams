@@ -28,11 +28,26 @@ interface ChatConversation {
   updatedAt: string;
 }
 
+interface StudyPlan {
+  title: string;
+  examType: string;
+  targetDate: string;
+  weeklyHours: number;
+  goals: string[];
+  schedule: Array<{
+    week: number;
+    topics: string[];
+    practiceQuestions: number;
+    goals: string[];
+  }>;
+}
+
 export default function AIMentor() {
   const [selectedConversation, setSelectedConversation] = useState<number | null>(null);
   const [message, setMessage] = useState('');
   const [category, setCategory] = useState('general');
   const [showCommands, setShowCommands] = useState(false);
+  const [createdStudyPlan, setCreatedStudyPlan] = useState<StudyPlan | null>(null);
   const queryClient = useQueryClient();
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
@@ -77,6 +92,29 @@ export default function AIMentor() {
     setShowCommands(false);
   };
 
+  // Handle study plan creation
+  const handleStudyPlanCreated = (studyPlan: StudyPlan) => {
+    setCreatedStudyPlan(studyPlan);
+  };
+
+  const saveStudyPlan = useMutation({
+    mutationFn: async (plan: StudyPlan) => {
+      const startDate = new Date();
+      const duration = Math.ceil((new Date(plan.targetDate).getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24));
+      
+      return apiRequest('/api/study-plans', 'POST', {
+        title: plan.title,
+        examType: plan.examType,
+        duration: Math.max(7, duration), // Minimum 7 days
+        startDate: startDate.toISOString().split('T')[0]
+      });
+    },
+    onSuccess: () => {
+      setCreatedStudyPlan(null);
+      queryClient.invalidateQueries({ queryKey: ['/api/study-plans'] });
+    }
+  });
+
   // Fetch conversations
   const { data: conversations = [] } = useQuery({
     queryKey: ['/api/chat/conversations'],
@@ -98,6 +136,11 @@ export default function AIMentor() {
       setSelectedConversation(data.conversationId);
       setMessage('');
       queryClient.invalidateQueries({ queryKey: ['/api/chat/conversations'] });
+      
+      // Handle study plan creation from AI response
+      if (data.studyPlan) {
+        handleStudyPlanCreated(data.studyPlan);
+      }
     }
   });
 
@@ -106,9 +149,14 @@ export default function AIMentor() {
     mutationFn: (data: { conversationId: number; message: string; category?: string; userContext?: any }) =>
       apiRequest('POST', `/api/chat/conversations/${data.conversationId}/messages`, 
         { message: data.message, category: data.category, userContext: data.userContext }).then(res => res.json()),
-    onSuccess: () => {
+    onSuccess: (data) => {
       setMessage('');
       queryClient.invalidateQueries({ queryKey: ['/api/chat/conversations', selectedConversation] });
+      
+      // Handle study plan creation from conversation messages
+      if (data.assistantMessage?.metadata?.studyPlan) {
+        handleStudyPlanCreated(data.assistantMessage.metadata.studyPlan);
+      }
     }
   });
 
@@ -591,6 +639,110 @@ export default function AIMentor() {
             </Card>
           </div>
         </div>
+        
+        {/* Study Plan Modal */}
+        {createdStudyPlan && (
+          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+            <Card className="bg-white max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+              <CardHeader>
+                <CardTitle className="text-xl text-black flex items-center gap-2">
+                  <Target className="h-6 w-6 text-green-600" />
+                  Study Plan Created!
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  <div>
+                    <h3 className="text-lg font-semibold text-black mb-2">{createdStudyPlan.title}</h3>
+                    <div className="grid grid-cols-2 gap-4 text-sm">
+                      <div>
+                        <span className="font-medium text-gray-600">Exam Type:</span>
+                        <span className="ml-2 text-black">{createdStudyPlan.examType}</span>
+                      </div>
+                      <div>
+                        <span className="font-medium text-gray-600">Target Date:</span>
+                        <span className="ml-2 text-black">{createdStudyPlan.targetDate}</span>
+                      </div>
+                      <div>
+                        <span className="font-medium text-gray-600">Weekly Hours:</span>
+                        <span className="ml-2 text-black">{createdStudyPlan.weeklyHours} hours</span>
+                      </div>
+                      <div>
+                        <span className="font-medium text-gray-600">Duration:</span>
+                        <span className="ml-2 text-black">{createdStudyPlan.schedule.length} weeks</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <h4 className="font-medium text-black mb-2">Study Goals:</h4>
+                    <ul className="list-disc list-inside space-y-1">
+                      {createdStudyPlan.goals.map((goal, index) => (
+                        <li key={index} className="text-sm text-gray-700">{goal}</li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div>
+                    <h4 className="font-medium text-black mb-3">Weekly Schedule:</h4>
+                    <div className="space-y-3 max-h-60 overflow-y-auto">
+                      {createdStudyPlan.schedule.map((week, index) => (
+                        <div key={index} className="border border-green-200 rounded-lg p-3">
+                          <h5 className="font-medium text-green-800 mb-2">Week {week.week}</h5>
+                          <div className="text-sm space-y-1">
+                            <div>
+                              <span className="font-medium text-gray-600">Topics:</span>
+                              <span className="ml-2 text-black">{week.topics.join(', ')}</span>
+                            </div>
+                            <div>
+                              <span className="font-medium text-gray-600">Practice Questions:</span>
+                              <span className="ml-2 text-black">{week.practiceQuestions}</span>
+                            </div>
+                            <div>
+                              <span className="font-medium text-gray-600">Goals:</span>
+                              <ul className="ml-4 list-disc list-inside">
+                                {week.goals.map((goal, goalIndex) => (
+                                  <li key={goalIndex} className="text-gray-700">{goal}</li>
+                                ))}
+                              </ul>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="flex gap-3 pt-4">
+                    <Button
+                      onClick={() => saveStudyPlan.mutate(createdStudyPlan)}
+                      disabled={saveStudyPlan.isPending}
+                      className="flex-1 bg-green-600 hover:bg-green-700 text-white"
+                    >
+                      {saveStudyPlan.isPending ? (
+                        <>
+                          <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                          Saving Plan...
+                        </>
+                      ) : (
+                        <>
+                          <Target className="h-4 w-4 mr-2" />
+                          Save Study Plan
+                        </>
+                      )}
+                    </Button>
+                    <Button
+                      variant="outline"
+                      onClick={() => setCreatedStudyPlan(null)}
+                      className="border-gray-300 hover:bg-gray-50"
+                    >
+                      Cancel
+                    </Button>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        )}
       </div>
     </div>
   );

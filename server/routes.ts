@@ -7,9 +7,9 @@ import { storage } from "./storage";
 import { freeTrialStorage } from "./freeTrialStorage";
 import { setupAuth, isAuthenticated } from "./replitAuth";
 
-import { insertCourseSchema, insertQuizSchema, insertEnrollmentSchema, insertQuizAttemptSchema, insertQuestionSchema, insertChatConversationSchema, insertChatMessageSchema, questions } from "@shared/schema";
+import { insertCourseSchema, insertQuizSchema, insertEnrollmentSchema, insertQuizAttemptSchema, insertQuestionSchema, insertChatConversationSchema, insertChatMessageSchema, questions, studyPlans, studyPlanTasks } from "@shared/schema";
 import { db } from "./db";
-import { eq } from "drizzle-orm";
+import { eq, and } from "drizzle-orm";
 import { generateChatResponse, generateConversationTitle } from "./openai";
 
 
@@ -1104,7 +1104,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         conversationId: conversation.id,
         userMessage,
         assistantMessage,
-        suggestedActions: aiResponse.suggestedActions
+        suggestedActions: aiResponse.suggestedActions,
+        studyPlan: aiResponse.studyPlan
       });
       
     } catch (error) {
@@ -1112,6 +1113,146 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(500).json({ error: "Failed to process message" });
     }
   });
+
+  // Study Plan API Routes
+  app.get("/api/study-plans", isAuthenticated, async (req, res) => {
+    try {
+      const userId = req.user!.id;
+      const plans = await storage.getStudyPlans(userId);
+      res.json(plans);
+    } catch (error) {
+      console.error("Error fetching study plans:", error);
+      res.status(500).json({ error: "Failed to fetch study plans" });
+    }
+  });
+
+  app.get("/api/study-plans/active", isAuthenticated, async (req, res) => {
+    try {
+      const userId = req.user!.id;
+      const plan = await storage.getActiveStudyPlan(userId);
+      if (!plan) {
+        return res.json({ plan: null });
+      }
+      const tasks = await storage.getStudyPlanTasks(plan.id);
+      res.json({ plan, tasks });
+    } catch (error) {
+      console.error("Error fetching active study plan:", error);
+      res.status(500).json({ error: "Failed to fetch active study plan" });
+    }
+  });
+
+  app.post("/api/study-plans", isAuthenticated, async (req, res) => {
+    try {
+      const userId = req.user!.id;
+      const { title, examType, duration, startDate } = req.body;
+      
+      // Deactivate any existing active study plans
+      const existingPlans = await storage.getStudyPlans(userId);
+      for (const plan of existingPlans) {
+        if (plan.isActive) {
+          await db.update(studyPlans).set({ isActive: false }).where(eq(studyPlans.id, plan.id));
+        }
+      }
+
+      // Create new study plan
+      const endDate = new Date(startDate);
+      endDate.setDate(endDate.getDate() + duration);
+
+      const newPlan = await storage.createStudyPlan({
+        userId,
+        title,
+        examType,
+        duration,
+        startDate: new Date(startDate),
+        endDate,
+        isActive: true
+      });
+
+      // Generate study plan tasks based on exam type and duration
+      await generateStudyPlanTasks(newPlan.id, examType, duration);
+
+      res.json(newPlan);
+    } catch (error) {
+      console.error("Error creating study plan:", error);
+      res.status(500).json({ error: "Failed to create study plan" });
+    }
+  });
+
+  app.put("/api/study-plans/:id/tasks/:taskId/complete", isAuthenticated, async (req, res) => {
+    try {
+      const taskId = parseInt(req.params.taskId);
+      const { completedQuestions } = req.body;
+      
+      const task = await storage.updateStudyPlanTask(taskId, {
+        completedQuestions,
+        isCompleted: true,
+        completedAt: new Date()
+      });
+
+      res.json(task);
+    } catch (error) {
+      console.error("Error updating study plan task:", error);
+      res.status(500).json({ error: "Failed to update task" });
+    }
+  });
+
+  // Helper function to generate study plan tasks
+  async function generateStudyPlanTasks(planId: number, examType: string, duration: number) {
+    const tasks: Array<{
+      studyPlanId: number;
+      day: number;
+      topicId: string;
+      taskType: string;
+      targetQuestions: number;
+    }> = [];
+
+    const topics = getTopicsByExamType(examType);
+    const questionsPerDay = Math.ceil(100 / duration); // Distribute practice questions
+
+    for (let day = 1; day <= duration; day++) {
+      const topicIndex = (day - 1) % topics.length;
+      const topic = topics[topicIndex];
+      
+      tasks.push({
+        studyPlanId: planId,
+        day,
+        topicId: topic.id,
+        taskType: day % 7 === 0 ? 'exam' : 'practice',
+        targetQuestions: day % 7 === 0 ? 50 : questionsPerDay
+      });
+    }
+
+    // Insert tasks in batches
+    await db.insert(studyPlanTasks).values(tasks);
+  }
+
+  function getTopicsByExamType(examType: string) {
+    const topicMaps: { [key: string]: Array<{ id: string; name: string }> } = {
+      'NCLEX-RN': [
+        { id: 'nclex-pharmacology', name: 'Pharmacology' },
+        { id: 'nclex-safety', name: 'Safety and Infection Control' },
+        { id: 'nclex-management', name: 'Management of Care' },
+        { id: 'nclex-health-promotion', name: 'Health Promotion' },
+        { id: 'nclex-psychosocial', name: 'Psychosocial Integrity' },
+        { id: 'nclex-physiological', name: 'Physiological Integrity' }
+      ],
+      'TEAS-7': [
+        { id: 'ati-teas-7-mathematics', name: 'Mathematics' },
+        { id: 'ati-teas-7-science', name: 'Science' },
+        { id: 'ati-teas-7-reading', name: 'Reading' },
+        { id: 'ati-teas-7-english', name: 'English and Language Usage' }
+      ],
+      'HESI-A2': [
+        { id: 'hesi-a2-mathematics', name: 'Mathematics' },
+        { id: 'hesi-a2-biology', name: 'Biology' },
+        { id: 'hesi-a2-anatomy-physiology', name: 'Anatomy & Physiology' },
+        { id: 'hesi-a2-grammar', name: 'Grammar' },
+        { id: 'hesi-a2-vocabulary', name: 'Vocabulary' }
+      ]
+    };
+
+    return topicMaps[examType] || topicMaps['TEAS-7'];
+  }
 
   const httpServer = createServer(app);
   return httpServer;

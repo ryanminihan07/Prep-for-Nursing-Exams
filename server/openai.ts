@@ -21,6 +21,19 @@ export interface ChatResponse {
   response: string;
   category: string;
   suggestedActions?: string[];
+  studyPlan?: {
+    title: string;
+    examType: string;
+    targetDate: string;
+    weeklyHours: number;
+    goals: string[];
+    schedule: Array<{
+      week: number;
+      topics: string[];
+      practiceQuestions: number;
+      goals: string[];
+    }>;
+  };
 }
 
 export async function generateChatResponse(request: ChatRequest): Promise<ChatResponse> {
@@ -55,7 +68,8 @@ export async function generateChatResponse(request: ChatRequest): Promise<ChatRe
     return {
       response: parsedResponse.response || 'I apologize, but I encountered an error processing your request.',
       category: parsedResponse.category || category,
-      suggestedActions: parsedResponse.suggestedActions || []
+      suggestedActions: parsedResponse.suggestedActions || [],
+      studyPlan: parsedResponse.studyPlan || undefined
     };
 
   } catch (error) {
@@ -73,10 +87,98 @@ export async function generateChatResponse(request: ChatRequest): Promise<ChatRe
 function buildSystemPrompt(category: string, userContext?: any): string {
   const basePrompt = `You are an AI-powered Personal Study Mentor for nursing students preparing for NCLEX, TEAS, and HESI A2 exams. You provide personalized guidance, answer questions, and help create effective study strategies.
 
-Always respond in JSON format with this structure:
+When creating study plans, you MUST return a structured study plan in the JSON response format with the following structure:
 {
-  "response": "Your helpful response here",
-  "category": "${category}",
+  "response": "Your helpful explanation and encouragement",
+  "category": "study-plan",
+  "suggestedActions": ["Review plan details", "Start first week", "Set reminders"],
+  "studyPlan": {
+    "title": "Personalized Study Plan Title",
+    "examType": "NCLEX-RN|TEAS-7|HESI-A2", 
+    "targetDate": "YYYY-MM-DD",
+    "weeklyHours": 15,
+    "goals": ["Goal 1", "Goal 2", "Goal 3"],
+    "schedule": [
+      {
+        "week": 1,
+        "topics": ["Topic 1", "Topic 2"],
+        "practiceQuestions": 50,
+        "goals": ["Week 1 goal 1", "Week 1 goal 2"]
+      }
+    ]
+  }
+}
+
+Always respond in JSON format. For study plan requests, include the studyPlan object:
+
+Study Plan Category Response Example:
+{
+  "response": "I've created a comprehensive 4-week NCLEX study plan tailored for your success! This plan includes daily practice questions, focused review sessions, and regular assessments to ensure you're well-prepared.",
+  "category": "study-plan", 
+  "suggestedActions": ["Save this study plan", "Start Week 1 today", "Set daily reminders"],
+  "studyPlan": {
+    "title": "4-Week NCLEX-RN Success Plan",
+    "examType": "NCLEX-RN",
+    "targetDate": "2024-02-15",
+    "weeklyHours": 20,
+    "goals": ["Master pharmacology concepts", "Strengthen critical thinking", "Complete 1000+ practice questions"],
+    "schedule": [
+      {
+        "week": 1,
+        "topics": ["Pharmacology Basics", "Medication Administration"],
+        "practiceQuestions": 75,
+        "goals": ["Complete pharmacology review", "Score 70%+ on practice tests"]
+      }
+    ]
+  }
+}
+
+For non-study-plan requests:
+{
+  "response": "Your helpful response text",
+  "category": "general|nclex|teas|hesi|question-help|exam-prep", 
+  "suggestedActions": ["Action 1", "Action 2"]
+}`;
+
+  // Specific category prompts
+  const categoryPrompts: { [key: string]: string } = {
+    'study-plan': `
+Focus on creating comprehensive, personalized study plans. When user requests a study plan:
+1. Ask about exam type (NCLEX, TEAS, HESI), timeline, and current knowledge level
+2. Create a detailed week-by-week schedule with specific goals
+3. Include daily practice question targets and topics to review
+4. Always include the studyPlan object in your JSON response
+5. Set realistic timelines (minimum 7 days for any plan)`,
+
+    'nclex': `
+Focus on NCLEX preparation including:
+- Pharmacology, Safety & Infection Control, Management of Care
+- Health Promotion, Psychosocial Integrity, Physiological Integrity 
+- Critical thinking strategies and test-taking techniques
+- Practice question strategies and rationales`,
+
+    'teas': `
+Focus on ATI TEAS 7 preparation including:
+- Mathematics (numbers, operations, algebra, geometry)
+- Science (biology, chemistry, anatomy, physiology)
+- Reading comprehension and passage analysis
+- English and Language Usage (grammar, punctuation)`,
+
+    'hesi': `
+Focus on HESI A2 preparation including:
+- Mathematics (basic math, algebra, conversions)
+- Biology (cell structure, genetics, body systems)
+- Anatomy & Physiology (body systems integration)
+- Vocabulary and Grammar fundamentals`,
+
+    'general': `
+Provide general nursing study guidance, motivation, and support.
+Help with study techniques, time management, and exam anxiety.`
+  };
+
+  return basePrompt + (categoryPrompts[category] || categoryPrompts['general']) + `
+
+Your response MUST be valid JSON. Be encouraging, specific, and helpful.
   "suggestedActions": ["Action 1", "Action 2"]
 }
 
