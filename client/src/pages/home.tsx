@@ -28,7 +28,7 @@ import {
 import type { Course } from "@shared/schema";
 // Using public directory paths for images
 const nursingHeroSvg = "/nursing-hero.svg";
-const dashboardMockupSvg = "/dashboard-mockup.svg";
+const dashboardMockupSvg = "/nursing-dashboard-mockup.svg";
 const examTypesSvg = "/exam-types.svg";
 const studyFeaturesSvg = "/study-features.svg";
 const performanceChartSvg = "/performance-chart.svg";
@@ -179,31 +179,35 @@ export default function Home() {
           <div className="grid lg:grid-cols-2 gap-12 items-center mb-16">
             <div>
               <img 
-                src="/images/study-dashboard.svg" 
-                alt="Interactive Study Dashboard" 
+                src={dashboardMockupSvg} 
+                alt="Nursing Exams Centre - Student Dashboard with Performance Analytics" 
                 className="w-full h-auto rounded-lg shadow-lg"
               />
             </div>
             <div className="space-y-6">
               <h3 className="text-2xl font-bold text-black">
-                Track Your Progress Visually
+                Professional Analytics Dashboard
               </h3>
               <p className="text-black text-lg">
-                See your improvement across all exam subjects with detailed analytics, 
-                personalized recommendations, and real-time progress tracking.
+                Track your TEAS, NCLEX, and HESI preparation progress with detailed analytics, 
+                personalized recommendations, and comprehensive performance tracking across all subjects.
               </p>
               <div className="space-y-4">
                 <div className="flex items-center p-3 rounded-lg transition-all">
                   <CheckCircle className="h-5 w-5 text-green-600 mr-3 flex-shrink-0" />
-                  <span className="text-black">Real-time performance analytics</span>
+                  <span className="text-black">Real-time performance analytics across all exam types</span>
                 </div>
                 <div className="flex items-center p-3 rounded-lg transition-all">
                   <CheckCircle className="h-5 w-5 text-green-600 mr-3 flex-shrink-0" />
-                  <span className="text-black">Personalized study recommendations</span>
+                  <span className="text-black">Mobile and desktop progress tracking</span>
                 </div>
                 <div className="flex items-center p-3 rounded-lg transition-all">
                   <CheckCircle className="h-5 w-5 text-green-600 mr-3 flex-shrink-0" />
-                  <span className="text-black">Progress visualization across all topics</span>
+                  <span className="text-black">Detailed subject-by-subject progress visualization</span>
+                </div>
+                <div className="flex items-center p-3 rounded-lg transition-all">
+                  <CheckCircle className="h-5 w-5 text-green-600 mr-3 flex-shrink-0" />
+                  <span className="text-black">Achievement badges and study streak tracking</span>
                 </div>
               </div>
             </div>
