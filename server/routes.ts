@@ -29,7 +29,92 @@ if (process.env.INTASEND_TOKEN && process.env.INTASEND_PUBLIC_KEY) {
   }
 }
 
+// Course access verification helper function
+async function checkUserCourseAccess(userId: string, topicId: string): Promise<boolean> {
+  try {
+    // Map topic IDs to course IDs based on your course structure
+    const topicToCourseMap: Record<string, number> = {
+      // ATI TEAS 7 topics
+      'ati-teas-7-mathematics-practice-1': 1,
+      'ati-teas-7-mathematics-practice-2': 1,
+      'ati-teas-7-mathematics-practice-3': 1,
+      'ati-teas-7-mathematics-practice-4': 1,
+      'ati-teas-7-mathematics-practice-5': 1,
+      'ati-teas-7-mathematics-practice-6': 1,
+      'ati-teas-7-mathematics-practice-7': 1,
+      'ati-teas-7-mathematics-practice-8': 1,
+      'ati-teas-7-mathematics-practice-9': 1,
+      'ati-teas-7-mathematics-practice-10': 1,
+      'ati-teas-7-reading-practice-1': 1,
+      'ati-teas-7-reading-practice-2': 1,
+      'ati-teas-7-reading-practice-3': 1,
+      'ati-teas-7-reading-practice-4': 1,
+      'ati-teas-7-reading-practice-5': 1,
+      'ati-teas-7-reading-practice-6': 1,
+      'ati-teas-7-reading-practice-7': 1,
+      'ati-teas-7-english-practice-1': 1,
+      'ati-teas-7-english-practice-2': 1,
+      'ati-teas-7-english-practice-3': 1,
+      'ati-teas-7-english-practice-4': 1,
+      'ati-teas-7-english-practice-5': 1,
+      'ati-teas-7-science-practice-1': 1,
+      'ati-teas-7-science-practice-2': 1,
+      'ati-teas-7-science-practice-3': 1,
+      'ati-teas-7-science-practice-4': 1,
+      'ati-teas-7-science-practice-5': 1,
+      'ati-teas-7-science-practice-6': 1,
+      'ati-teas-7-science-practice-7': 1,
+      'ati-teas-7-science-practice-8': 1,
+      'ati-teas-7-science-practice-9': 1,
+      // NCLEX topics  
+      'nclex-rn-practice-1': 2,
+      'nclex-rn-practice-2': 2,
+      'nclex-pn-practice-1': 4,
+      'nclex-pn-practice-2': 4,
+      // HESI A2 topics
+      'hesi-a2-mathematics-practice-1': 3,
+      'hesi-a2-mathematics-practice-2': 3,
+      'hesi-a2-mathematics-practice-3': 3,
+      'hesi-a2-mathematics-practice-4': 3,
+      'hesi-a2-mathematics-practice-5': 3,
+      'hesi-a2-biology-practice-1': 3,
+      'hesi-a2-biology-practice-2': 3,
+      'hesi-a2-biology-practice-3': 3,
+      'hesi-a2-biology-practice-4': 3,
+      'hesi-a2-grammar-practice-1': 3,
+      'hesi-a2-grammar-practice-2': 3,
+      'hesi-a2-grammar-practice-3': 3,
+      'hesi-a2-grammar-practice-4': 3,
+      'hesi-a2-vocabulary-practice-1': 3,
+      'hesi-a2-vocabulary-practice-2': 3,
+      'hesi-a2-vocabulary-practice-3': 3,
+      'hesi-a2-vocabulary-practice-4': 3,
+      'hesi-a2-anatomy-physiology-practice-1': 3,
+      'hesi-a2-anatomy-physiology-practice-2': 3,
+      'hesi-a2-anatomy-physiology-practice-3': 3,
+      'hesi-a2-anatomy-physiology-practice-4': 3,
+      'hesi-a2-anatomy-physiology-practice-5': 3,
+      // Nursing Fundamentals
+      'nursing-fundamentals-practice-1': 5,
+      'nursing-fundamentals-practice-2': 5,
+    };
 
+    const courseId = topicToCourseMap[topicId];
+    if (!courseId) {
+      console.warn(`No course mapping found for topic: ${topicId}`);
+      return false; // Deny access if topic is not mapped to a course
+    }
+
+    // Check if user has an active enrollment for this course
+    const enrollments = await storage.getUserEnrollments(userId);
+    const hasEnrollment = enrollments.some(enrollment => enrollment.courseId === courseId);
+    
+    return hasEnrollment;
+  } catch (error) {
+    console.error('Error checking course access:', error);
+    return false; // Deny access on error
+  }
+}
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Serve static files from client/public directory
@@ -651,21 +736,34 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Questions endpoints
-  // Get questions by topic (temporarily bypass auth for testing)
+  // Questions endpoints - PROTECTED: Requires enrollment verification
   app.get("/api/questions/:topicId", async (req: any, res) => {
     try {
       const topicId = req.params.topicId;
       
-      // For testing, allow access without authentication
-      const questions = await storage.getQuestionsByTopic(topicId);
-      
-      // If user is authenticated, get their progress
-      let progress = { total: questions.length, attempted: 0, correct: 0 };
-      if (req.user && req.user.claims) {
-        const userId = req.user.claims.sub;
-        progress = await storage.getUserTopicProgress(userId, topicId);
+      // Require authentication
+      if (!req.isAuthenticated()) {
+        return res.status(401).json({ 
+          message: "Authentication required", 
+          action: "redirect_to_login" 
+        });
       }
+      
+      const userId = req.user.id;
+      
+      // Check if user has paid enrollment for this topic's course
+      const hasAccess = await checkUserCourseAccess(userId, topicId);
+      if (!hasAccess) {
+        return res.status(403).json({ 
+          message: "Payment required. Please enroll in a course to access practice questions.", 
+          action: "redirect_to_payment",
+          topicId: topicId
+        });
+      }
+      
+      // User has paid access - provide questions
+      const questions = await storage.getQuestionsByTopic(topicId);
+      const progress = await storage.getUserTopicProgress(userId, topicId);
       
       res.json({ questions, progress });
     } catch (error) {
@@ -674,16 +772,36 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Save user's answer to a question (bypass auth for admin testing)
+  // Save user's answer to a question - PROTECTED: Requires enrollment verification
   app.post("/api/questions/:questionId/answer", async (req: any, res) => {
     try {
       const questionId = parseInt(req.params.questionId);
       const { selectedAnswer } = req.body;
       
+      // Require authentication
+      if (!req.isAuthenticated()) {
+        return res.status(401).json({ 
+          message: "Authentication required", 
+          action: "redirect_to_login" 
+        });
+      }
+      
       // Get the question to check if answer is correct
       const question = await storage.getQuestion(questionId);
       if (!question) {
         return res.status(404).json({ message: "Question not found" });
+      }
+      
+      const userId = req.user.id;
+      
+      // Check if user has paid enrollment for this question's topic
+      const hasAccess = await checkUserCourseAccess(userId, question.topicId);
+      if (!hasAccess) {
+        return res.status(403).json({ 
+          message: "Payment required. Please enroll in a course to answer questions.", 
+          action: "redirect_to_payment",
+          topicId: question.topicId
+        });
       }
       
       // Normalize answers to handle different formats (A/B/C/D vs 1/2/3/4 vs 0/1/2/3)
@@ -701,18 +819,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const normalizedCorrect = normalizeAnswer(question.correctAnswer);
       const isCorrect = normalizedSelected === normalizedCorrect;
       
-      // For admin testing, use a mock user ID or skip progress saving
-      let progress = null;
-      if (req.user && req.user.claims) {
-        const userId = req.user.claims.sub;
-        progress = await storage.saveUserQuestionProgress({
-          userId,
-          questionId,
-          selectedAnswer,
-          isCorrect,
-          viewedExplanation: false,
-        });
-      }
+      // Save user's progress (user has paid access)
+      const progress = await storage.saveUserQuestionProgress({
+        userId,
+        questionId,
+        selectedAnswer,
+        isCorrect,
+        viewedExplanation: false,
+      });
       
       res.json({ 
         progress, 
@@ -725,17 +839,37 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Mark explanation as viewed (bypass auth for admin testing)
+  // Mark explanation as viewed - PROTECTED: Requires enrollment verification
   app.post("/api/questions/:questionId/explanation-viewed", async (req: any, res) => {
     try {
       const questionId = parseInt(req.params.questionId);
       
-      // For admin testing, just return success without requiring authentication
-      if (!req.user || !req.user.claims) {
-        return res.json({ progress: { viewedExplanation: true } });
+      // Require authentication
+      if (!req.isAuthenticated()) {
+        return res.status(401).json({ 
+          message: "Authentication required", 
+          action: "redirect_to_login" 
+        });
       }
       
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
+      
+      // Get the question to verify access
+      const question = await storage.getQuestion(questionId);
+      if (!question) {
+        return res.status(404).json({ message: "Question not found" });
+      }
+      
+      // Check if user has paid enrollment for this question's topic
+      const hasAccess = await checkUserCourseAccess(userId, question.topicId);
+      if (!hasAccess) {
+        return res.status(403).json({ 
+          message: "Payment required. Please enroll in a course to view explanations.", 
+          action: "redirect_to_payment",
+          topicId: question.topicId
+        });
+      }
+      
       const existingProgress = await storage.getUserQuestionProgress(userId, questionId);
       if (!existingProgress) {
         return res.status(400).json({ message: "Answer the question first" });

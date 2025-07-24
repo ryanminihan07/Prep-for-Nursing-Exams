@@ -52,6 +52,15 @@ export default function PracticeQuestions({ params }: PracticeQuestionsProps) {
     queryKey: ['/api/questions', topicId],
     queryFn: async () => {
       const response = await apiRequest('GET', `/api/questions/${topicId}`);
+      if (!response.ok) {
+        const errorData = await response.json();
+        if (response.status === 401) {
+          throw new Error('Authentication required');
+        } else if (response.status === 403) {
+          throw new Error(`Payment required: ${errorData.message}`);
+        }
+        throw new Error(errorData.message || 'Failed to load questions');
+      }
       return response.json();
     },
   });
@@ -65,15 +74,24 @@ export default function PracticeQuestions({ params }: PracticeQuestionsProps) {
       return response.json();
     },
     onError: (error: Error) => {
-      if (isUnauthorizedError(error)) {
+      if (error.message.includes('Authentication required')) {
         toast({
-          title: "Unauthorized",
-          description: "You are logged out. Logging in again...",
+          title: "Login Required",
+          description: "Please log in to continue",
           variant: "destructive",
         });
         setTimeout(() => {
-          window.location.href = "/api/login";
-        }, 500);
+          window.location.href = "/login";
+        }, 1500);
+      } else if (error.message.includes('Payment required')) {
+        toast({
+          title: "Payment Required",
+          description: "Please enroll in a course to access practice questions",
+          variant: "destructive",
+        });
+        setTimeout(() => {
+          window.location.href = "/register?package=3-month";
+        }, 2000);
       } else {
         toast({
           title: "Error",
