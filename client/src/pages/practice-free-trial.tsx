@@ -221,6 +221,9 @@ export default function PracticeFreeTrial() {
                 const optionId = String(index);
                 const isSelected = selectedAnswer === optionId;
                 
+                // Handle both string options and object options {id, text}
+                const optionText = typeof option === 'string' ? option : option.text || option;
+                
                 // Normalize correctAnswer to handle different formats (A/B/C/D, 0/1/2/3, a/b/c/d)
                 let normalizedCorrectAnswer = currentQuestion.correctAnswer.toString();
                 if (normalizedCorrectAnswer.match(/^[A-D]$/i)) {
@@ -252,7 +255,7 @@ export default function PracticeFreeTrial() {
                     <div className="flex items-center justify-between">
                       <span className="flex items-center gap-3">
                         <span className="font-semibold text-gray-900">{String.fromCharCode(65 + index)}.</span>
-                        <span>{option}</span>
+                        <span>{optionText}</span>
                       </span>
                       {showResult && (
                         <>
