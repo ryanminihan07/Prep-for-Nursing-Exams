@@ -177,7 +177,7 @@ export default function PracticeFreeTrial() {
   }
 
   return (
-    <div className="min-h-screen bg-brand-gray py-8">
+    <div className="min-h-screen bg-white py-8">
       <div className="container mx-auto px-4 max-w-4xl">
         {/* Header */}
         <div className="mb-6">
@@ -209,28 +209,36 @@ export default function PracticeFreeTrial() {
               </div>
               <div className="text-right">
                 <p className="text-sm text-gray-600">Time</p>
-                <p className="font-mono text-brand-navy">{getTimeSpent()}</p>
+                <p className="font-mono text-gray-900">{getTimeSpent()}</p>
               </div>
             </div>
           </CardHeader>
           <CardContent className="space-y-4">
-            <p className="text-lg text-brand-navy">{currentQuestion.questionText}</p>
+            <p className="text-lg text-gray-900">{currentQuestion.questionText}</p>
 
             <div className="space-y-3">
-              {currentQuestion.options.map((option) => {
-                const isSelected = selectedAnswer === option.id;
-                const isCorrect = option.id === currentQuestion.correctAnswer;
+              {currentQuestion.options.map((option, index) => {
+                const optionId = String(index);
+                const isSelected = selectedAnswer === optionId;
+                
+                // Normalize correctAnswer to handle different formats (A/B/C/D, 0/1/2/3, a/b/c/d)
+                let normalizedCorrectAnswer = currentQuestion.correctAnswer.toString();
+                if (normalizedCorrectAnswer.match(/^[A-D]$/i)) {
+                  normalizedCorrectAnswer = String(normalizedCorrectAnswer.toUpperCase().charCodeAt(0) - 65);
+                }
+                
+                const isCorrect = optionId === normalizedCorrectAnswer;
                 const showResult = selectedAnswer !== null;
 
                 return (
                   <button
-                    key={option.id}
-                    onClick={() => handleAnswerSelect(option.id)}
+                    key={`${currentQuestion.id}-option-${index}`}
+                    onClick={() => handleAnswerSelect(optionId)}
                     disabled={selectedAnswer !== null}
                     className={`w-full text-left p-4 rounded-lg border-2 transition-all ${
                       !showResult
                         ? isSelected
-                          ? 'border-brand-blue bg-blue-50'
+                          ? 'border-green-600 bg-green-50'
                           : 'border-gray-200 hover:border-gray-300 hover:bg-gray-50'
                         : isSelected
                           ? isCorrect
@@ -243,8 +251,8 @@ export default function PracticeFreeTrial() {
                   >
                     <div className="flex items-center justify-between">
                       <span className="flex items-center gap-3">
-                        <span className="font-semibold text-brand-navy">{option.id}.</span>
-                        <span>{option.text}</span>
+                        <span className="font-semibold text-gray-900">{String.fromCharCode(65 + index)}.</span>
+                        <span>{option}</span>
                       </span>
                       {showResult && (
                         <>
@@ -263,7 +271,7 @@ export default function PracticeFreeTrial() {
                 <Button
                   onClick={() => setShowExplanation(true)}
                   variant="link"
-                  className="text-brand-blue"
+                  className="text-green-600"
                 >
                   Show Explanation
                 </Button>
@@ -271,8 +279,8 @@ export default function PracticeFreeTrial() {
             )}
 
             {showExplanation && (
-              <div className="mt-6 p-4 bg-blue-50 rounded-lg border border-brand-blue/20">
-                <h4 className="font-semibold text-brand-navy mb-2">Explanation:</h4>
+              <div className="mt-6 p-4 bg-green-50 rounded-lg border border-green-200">
+                <h4 className="font-semibold text-gray-900 mb-2">Explanation:</h4>
                 <p className="text-gray-700">{currentQuestion.explanation}</p>
               </div>
             )}
