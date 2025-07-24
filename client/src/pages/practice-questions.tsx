@@ -455,11 +455,8 @@ export default function PracticeQuestions({ params }: PracticeQuestionsProps) {
 
               {/* Options */}
               <div className="space-y-3">
-                {(currentQuestion.options as string[]).map((optionText, index) => {
-                  const optionIndex = index + 1; // Options are numbered 1, 2, 3, 4
-                  const optionLetter = String.fromCharCode(65 + index); // A, B, C, D
-                  
-                  // Normalize answers for comparison - convert letters to numbers and vice versa
+                {(() => {
+                  // Normalize answers for comparison - declare outside map
                   const normalizeAnswer = (answer: string) => {
                     if (answer.match(/^[A-D]$/i)) {
                       return String(answer.toUpperCase().charCodeAt(0) - 64); // A->1, B->2, etc.
@@ -473,46 +470,50 @@ export default function PracticeQuestions({ params }: PracticeQuestionsProps) {
                   const normalizedCorrectAnswer = normalizeAnswer(currentQuestion.correctAnswer);
                   const normalizedUserAnswer = currentQuestion.userAnswer ? normalizeAnswer(currentQuestion.userAnswer) : '';
                   
-                  return (
-                    <button
-                      key={`option-${index}-${optionIndex}`}
-                      onClick={() => handleAnswerSelect(optionIndex.toString())}
-                      disabled={currentQuestion.isAnswered}
-                      className={`practice-option w-full text-left p-4 rounded-lg transition-colors ${
-                        !currentQuestion.isAnswered
-                          ? ''
-                          : normalizedUserAnswer === optionIndex.toString()
-                          ? currentQuestion.isCorrect
+                  return (currentQuestion.options as string[]).map((optionText, index) => {
+                    const optionIndex = index + 1; // Options are numbered 1, 2, 3, 4
+                    
+                    return (
+                      <button
+                        key={`option-${index}-${optionIndex}`}
+                        onClick={() => handleAnswerSelect(optionIndex.toString())}
+                        disabled={currentQuestion.isAnswered}
+                        className={`practice-option w-full text-left p-4 rounded-lg transition-colors ${
+                          !currentQuestion.isAnswered
+                            ? ''
+                            : normalizedUserAnswer === optionIndex.toString()
+                            ? currentQuestion.isCorrect
+                              ? 'correct'
+                              : 'incorrect'
+                            : normalizedCorrectAnswer === optionIndex.toString()
                             ? 'correct'
-                            : 'incorrect'
-                          : normalizedCorrectAnswer === optionIndex.toString()
-                          ? 'correct'
-                          : ''
-                      }${normalizedUserAnswer === optionIndex.toString() && !currentQuestion.isAnswered ? ' selected' : ''}`}
-                    >
-                      <div className="flex items-center justify-between">
-                        <span>
-                          <span className="font-semibold mr-2">{optionIndex}.</span>
-                          {optionText}
-                        </span>
-                        {currentQuestion.isAnswered && (
-                          <>
-                            {normalizedUserAnswer === optionIndex.toString() && (
-                              currentQuestion.isCorrect ? (
+                            : ''
+                        }${normalizedUserAnswer === optionIndex.toString() && !currentQuestion.isAnswered ? ' selected' : ''}`}
+                      >
+                        <div className="flex items-center justify-between">
+                          <span>
+                            <span className="font-semibold mr-2">{optionIndex}.</span>
+                            {optionText}
+                          </span>
+                          {currentQuestion.isAnswered && (
+                            <>
+                              {normalizedUserAnswer === optionIndex.toString() && (
+                                currentQuestion.isCorrect ? (
+                                  <CheckCircle className="h-5 w-5 text-green-500" />
+                                ) : (
+                                  <XCircle className="h-5 w-5 text-red-500" />
+                                )
+                              )}
+                              {normalizedCorrectAnswer === optionIndex.toString() && normalizedUserAnswer !== optionIndex.toString() && (
                                 <CheckCircle className="h-5 w-5 text-green-500" />
-                              ) : (
-                                <XCircle className="h-5 w-5 text-red-500" />
-                              )
-                            )}
-                            {normalizedCorrectAnswer === optionIndex.toString() && normalizedUserAnswer !== optionIndex.toString() && (
-                              <CheckCircle className="h-5 w-5 text-green-500" />
-                            )}
-                          </>
-                        )}
-                      </div>
-                    </button>
-                  );
-                })}
+                              )}
+                            </>
+                          )}
+                        </div>
+                      </button>
+                    );
+                  });
+                })()}
               </div>
 
               {/* Result and Explanation */}
@@ -532,7 +533,23 @@ export default function PracticeQuestions({ params }: PracticeQuestionsProps) {
                     )}
                   </div>
                   <p className="theme-text mb-3">
-                    The correct answer is: <strong>{normalizedCorrectAnswer}. {(currentQuestion.options as string[])[parseInt(normalizedCorrectAnswer) - 1]}</strong>
+                    {(() => {
+                      const normalizeAnswer = (answer: string) => {
+                        if (answer.match(/^[A-D]$/i)) {
+                          return String(answer.toUpperCase().charCodeAt(0) - 64);
+                        }
+                        if (answer.match(/^[0-3]$/)) {
+                          return String(parseInt(answer) + 1);
+                        }
+                        return answer;
+                      };
+                      const normalizedCorrectAnswer = normalizeAnswer(currentQuestion.correctAnswer);
+                      return (
+                        <>
+                          The correct answer is: <strong>{normalizedCorrectAnswer}. {(currentQuestion.options as string[])[parseInt(normalizedCorrectAnswer) - 1]}</strong>
+                        </>
+                      );
+                    })()}
                   </p>
                   
                   {!currentQuestion.showExplanation ? (
