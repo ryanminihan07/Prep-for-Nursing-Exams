@@ -92,6 +92,13 @@ DATABASE_URL=postgresql://...
 
 ## Recent Changes
 ```
+- July 24, 2025: Added professional dashboard mockup to homepage hero section
+  * Created custom SVG dashboard mockup showing desktop and mobile analytics interfaces
+  * Features nursing-specific progress tracking for TEAS, NCLEX, and HESI exams
+  * Matches clean green and white theme with professional design elements
+  * Shows performance charts, study streaks, achievement badges, and subject-specific progress
+  * Replaced generic hero image with professional analytics dashboard visualization
+  * Updated hero text to highlight professional analytics dashboard capabilities
 - July 24, 2025: Updated HESI A2 page to match clean green and white theme
   * Converted all brand colors (brand-navy, brand-teal, brand-coral) to green (#16a34a) and gray
   * Updated hero section with clean white background and green buttons

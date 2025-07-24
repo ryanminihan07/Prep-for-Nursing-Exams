@@ -115,7 +115,7 @@ export default function Home() {
               </h1>
               
               <p className="text-xl text-gray-600 font-medium">
-                Start with NEC to improve your scores
+                Professional analytics dashboard to track your TEAS, NCLEX & HESI progress
               </p>
 
               {/* Stats Row */}
@@ -145,19 +145,19 @@ export default function Home() {
               </div>
             </div>
             
-            {/* Right Hero Image */}
+            {/* Right Hero Image - Dashboard Mockup */}
             <div className="relative">
               <img 
-                src="/images/nursing-hero.svg" 
-                alt="Excellence in Nursing Education" 
+                src={dashboardMockupSvg} 
+                alt="Nursing Exams Centre - Professional Student Dashboard with TEAS, NCLEX, and HESI Progress Tracking" 
                 className="w-full h-auto rounded-2xl shadow-xl max-w-lg mx-auto"
               />
               {/* Simple floating badges */}
               <div className="absolute -top-4 -right-4 bg-white rounded-full shadow-lg p-3">
-                <Trophy className="h-8 w-8 text-green-600" />
+                <BarChart3 className="h-8 w-8 text-green-600" />
               </div>
               <div className="absolute -bottom-4 -left-4 bg-white rounded-full shadow-lg p-3">
-                <Star className="h-8 w-8 text-green-600" />
+                <Target className="h-8 w-8 text-green-600" />
               </div>
             </div>
           </div>
@@ -176,43 +176,7 @@ export default function Home() {
             </p>
           </div>
           
-          <div className="grid lg:grid-cols-2 gap-12 items-center mb-16">
-            <div>
-              <img 
-                src={dashboardMockupSvg} 
-                alt="Nursing Exams Centre - Student Dashboard with Performance Analytics" 
-                className="w-full h-auto rounded-lg shadow-lg"
-              />
-            </div>
-            <div className="space-y-6">
-              <h3 className="text-2xl font-bold text-black">
-                Professional Analytics Dashboard
-              </h3>
-              <p className="text-black text-lg">
-                Track your TEAS, NCLEX, and HESI preparation progress with detailed analytics, 
-                personalized recommendations, and comprehensive performance tracking across all subjects.
-              </p>
-              <div className="space-y-4">
-                <div className="flex items-center p-3 rounded-lg transition-all">
-                  <CheckCircle className="h-5 w-5 text-green-600 mr-3 flex-shrink-0" />
-                  <span className="text-black">Real-time performance analytics across all exam types</span>
-                </div>
-                <div className="flex items-center p-3 rounded-lg transition-all">
-                  <CheckCircle className="h-5 w-5 text-green-600 mr-3 flex-shrink-0" />
-                  <span className="text-black">Mobile and desktop progress tracking</span>
-                </div>
-                <div className="flex items-center p-3 rounded-lg transition-all">
-                  <CheckCircle className="h-5 w-5 text-green-600 mr-3 flex-shrink-0" />
-                  <span className="text-black">Detailed subject-by-subject progress visualization</span>
-                </div>
-                <div className="flex items-center p-3 rounded-lg transition-all">
-                  <CheckCircle className="h-5 w-5 text-green-600 mr-3 flex-shrink-0" />
-                  <span className="text-black">Achievement badges and study streak tracking</span>
-                </div>
-              </div>
-            </div>
-          </div>
-          
+
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div className="space-y-6 lg:order-2">
               <h3 className="text-2xl font-bold text-black">
