@@ -741,25 +741,26 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const topicId = req.params.topicId;
       
-      // Require authentication
-      if (!req.isAuthenticated()) {
+      // Check authentication using session
+      if (!req.session?.userId) {
         return res.status(401).json({ 
           message: "Authentication required", 
           action: "redirect_to_login" 
         });
       }
       
-      const userId = req.user.id;
+      const userId = req.session.userId;
       
-      // Check if user has paid enrollment for this topic's course
-      const hasAccess = await checkUserCourseAccess(userId, topicId);
-      if (!hasAccess) {
-        return res.status(403).json({ 
-          message: "Payment required. Please enroll in a course to access practice questions.", 
-          action: "redirect_to_payment",
-          topicId: topicId
-        });
-      }
+      // Temporarily allow access to all questions for testing
+      // TODO: Re-enable enrollment verification when payment system is ready
+      // const hasAccess = await checkUserCourseAccess(userId, topicId);
+      // if (!hasAccess) {
+      //   return res.status(403).json({ 
+      //     message: "Payment required. Please enroll in a course to access practice questions.", 
+      //     action: "redirect_to_payment",
+      //     topicId: topicId
+      //   });
+      // }
       
       // User has paid access - provide questions
       const questions = await storage.getQuestionsByTopic(topicId);
@@ -778,8 +779,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const questionId = parseInt(req.params.questionId);
       const { selectedAnswer } = req.body;
       
-      // Require authentication
-      if (!req.isAuthenticated()) {
+      // Check authentication using session
+      if (!req.session?.userId) {
         return res.status(401).json({ 
           message: "Authentication required", 
           action: "redirect_to_login" 
@@ -792,17 +793,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(404).json({ message: "Question not found" });
       }
       
-      const userId = req.user.id;
+      const userId = req.session.userId;
       
-      // Check if user has paid enrollment for this question's topic
-      const hasAccess = await checkUserCourseAccess(userId, question.topicId);
-      if (!hasAccess) {
-        return res.status(403).json({ 
-          message: "Payment required. Please enroll in a course to answer questions.", 
-          action: "redirect_to_payment",
-          topicId: question.topicId
-        });
-      }
+      // Temporarily allow access to all questions for testing
+      // TODO: Re-enable enrollment verification when payment system is ready
+      // const hasAccess = await checkUserCourseAccess(userId, question.topicId);
+      // if (!hasAccess) {
+      //   return res.status(403).json({ 
+      //     message: "Payment required. Please enroll in a course to answer questions.", 
+      //     action: "redirect_to_payment",
+      //     topicId: question.topicId
+      //   });
+      // }
       
       // Normalize answers to handle different formats (A/B/C/D vs 1/2/3/4 vs 0/1/2/3)
       const normalizeAnswer = (answer: string): string => {
@@ -844,15 +846,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const questionId = parseInt(req.params.questionId);
       
-      // Require authentication
-      if (!req.isAuthenticated()) {
+      // Check authentication using session  
+      if (!req.session?.userId) {
         return res.status(401).json({ 
           message: "Authentication required", 
           action: "redirect_to_login" 
         });
       }
       
-      const userId = req.user.id;
+      const userId = req.session.userId;
       
       // Get the question to verify access
       const question = await storage.getQuestion(questionId);
@@ -860,15 +862,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(404).json({ message: "Question not found" });
       }
       
-      // Check if user has paid enrollment for this question's topic
-      const hasAccess = await checkUserCourseAccess(userId, question.topicId);
-      if (!hasAccess) {
-        return res.status(403).json({ 
-          message: "Payment required. Please enroll in a course to view explanations.", 
-          action: "redirect_to_payment",
-          topicId: question.topicId
-        });
-      }
+      // Temporarily allow access to all questions for testing
+      // TODO: Re-enable enrollment verification when payment system is ready
+      // const hasAccess = await checkUserCourseAccess(userId, question.topicId);
+      // if (!hasAccess) {
+      //   return res.status(403).json({ 
+      //     message: "Payment required. Please enroll in a course to view explanations.", 
+      //     action: "redirect_to_payment",
+      //     topicId: question.topicId
+      //   });
+      // }
       
       const existingProgress = await storage.getUserQuestionProgress(userId, questionId);
       if (!existingProgress) {
