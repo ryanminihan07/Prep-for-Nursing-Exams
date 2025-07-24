@@ -48,44 +48,49 @@ export default function CourseDetail() {
   return (
     <div className="bg-white">
       {/* Course Header */}
-      <div className="medical-gradient text-white py-12">
+      <div className="bg-gradient-to-r from-green-600 to-green-700 text-white py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
             <div className="lg:col-span-2">
-              <nav className="flex items-center text-blue-200 mb-4">
-                <Link href="/courses">
-                  <a className="hover:text-white">Courses</a>
+              <nav className="flex items-center text-green-200 mb-4">
+                <Link href="/courses" className="hover:text-white">
+                  Courses
                 </Link>
                 <ChevronRight className="mx-2 h-4 w-4" />
                 <span>{course.category}</span>
               </nav>
               <h1 className="text-4xl font-bold mb-4">{course.title}</h1>
-              <p className="text-xl text-blue-100 mb-6">{course.description}</p>
+              <p className="text-xl text-green-100 mb-6">{course.description}</p>
               <div className="flex items-center space-x-6 mb-6">
                 <div className="flex items-center">
                   <Star className="h-5 w-5 text-yellow-400 mr-1" />
                   <span className="font-semibold">{formatRating(course.rating)}</span>
-                  <span className="text-blue-200 ml-2">({course.studentCount.toLocaleString()} students)</span>
+                  <span className="text-green-200 ml-2">({course.studentCount.toLocaleString()} students)</span>
                 </div>
-                <div className="flex items-center text-blue-200">
+                <div className="flex items-center text-green-200">
                   <Clock className="h-4 w-4 mr-1" />
                   <span>{course.duration} hours of content</span>
                 </div>
               </div>
               <div className="flex items-center space-x-4">
-                <Button size="lg" variant="secondary" className="bg-white text-medical-blue hover:bg-gray-50">
-                  Start Free Trial
-                </Button>
-                <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-medical-blue">
-                  Preview Course
-                </Button>
+                <Link href="/practice-free-trial">
+                  <Button size="lg" variant="secondary" className="bg-white text-green-600 hover:bg-gray-50">
+                    Start Free Trial
+                  </Button>
+                </Link>
+                <Link href="/practice-topics">
+                  <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-green-600">
+                    View Practice Questions
+                  </Button>
+                </Link>
               </div>
             </div>
             <div className="lg:col-span-1">
               <div className="bg-black/20 rounded-xl aspect-video flex items-center justify-center">
                 <div className="text-center">
-                  <Play className="h-16 w-16 text-white/80 mb-4 mx-auto" />
-                  <p className="text-white/80">Course Preview</p>
+                  <FileText className="h-16 w-16 text-white/80 mb-4 mx-auto" />
+                  <p className="text-white/80">Practice Questions Available</p>
+                  <p className="text-sm text-white/60 mt-2">Over 1,600+ Questions</p>
                 </div>
               </div>
             </div>
@@ -110,21 +115,21 @@ export default function CourseDetail() {
               </div>
             </div>
 
-            {/* Course Curriculum */}
+            {/* Practice Content */}
             <div className="mb-12">
-              <h2 className="text-2xl font-bold text-neutral-dark mb-6">Course Curriculum</h2>
+              <h2 className="text-2xl font-bold text-neutral-dark mb-6">Practice Content</h2>
               <div className="space-y-4">
                 {course.modules.map((module: any, index) => (
-                  <Collapsible key={module.id}>
+                  <Collapsible key={`${module.id}-${index}`}>
                     <CollapsibleTrigger asChild>
                       <Card className="cursor-pointer hover:shadow-md transition-shadow">
                         <CardContent className="p-4">
                           <div className="flex items-center justify-between">
                             <div className="flex items-center">
-                              <Play className="h-5 w-5 text-medical-blue mr-3" />
+                              <FileText className="h-5 w-5 text-green-600 mr-3" />
                               <div>
-                                <h3 className="font-semibold text-neutral-dark">Module {index + 1}: {module.title}</h3>
-                                <p className="text-sm text-gray-600">{module.lessons} lessons • {module.duration} hours</p>
+                                <h3 className="font-semibold text-neutral-dark">Topic {index + 1}: {module.title}</h3>
+                                <p className="text-sm text-gray-600">Practice questions with detailed explanations</p>
                               </div>
                             </div>
                             <ChevronDown className="h-4 w-4 text-gray-400" />
@@ -136,21 +141,26 @@ export default function CourseDetail() {
                       <div className="p-4 border-t border-gray-200 bg-gray-50">
                         <p className="text-sm text-gray-600 mb-3">{module.description}</p>
                         <div className="space-y-2">
-                          {Array.from({ length: 3 }, (_, i) => (
-                            <div key={i} className="flex items-center justify-between p-2 hover:bg-white rounded">
-                              <div className="flex items-center">
-                                <Play className="h-4 w-4 text-medical-blue mr-3" />
-                                <span className="text-sm">Lesson {i + 1}</span>
-                              </div>
-                              <span className="text-xs text-gray-500">15 min</span>
-                            </div>
-                          ))}
                           <div className="flex items-center justify-between p-2 hover:bg-white rounded">
                             <div className="flex items-center">
-                              <FileText className="h-4 w-4 text-gray-400 mr-3" />
-                              <span className="text-sm">Practice Quiz</span>
+                              <FileText className="h-4 w-4 text-green-600 mr-3" />
+                              <span className="text-sm">Practice Questions</span>
                             </div>
-                            <span className="text-xs text-gray-500">20 questions</span>
+                            <span className="text-xs text-gray-500">50+ questions</span>
+                          </div>
+                          <div className="flex items-center justify-between p-2 hover:bg-white rounded">
+                            <div className="flex items-center">
+                              <Award className="h-4 w-4 text-green-600 mr-3" />
+                              <span className="text-sm">Detailed Explanations</span>
+                            </div>
+                            <span className="text-xs text-gray-500">Every question</span>
+                          </div>
+                          <div className="flex items-center justify-between p-2 hover:bg-white rounded">
+                            <div className="flex items-center">
+                              <Smartphone className="h-4 w-4 text-green-600 mr-3" />
+                              <span className="text-sm">Mobile Friendly</span>
+                            </div>
+                            <span className="text-xs text-gray-500">Study anywhere</span>
                           </div>
                         </div>
                       </div>
@@ -171,7 +181,7 @@ export default function CourseDetail() {
                 />
                 <div>
                   <h3 className="text-xl font-semibold text-neutral-dark mb-2">{course.instructorName}</h3>
-                  <p className="text-medical-blue font-medium mb-2">{course.instructorTitle}</p>
+                  <p className="text-green-600 font-medium mb-2">{course.instructorTitle}</p>
                   <p className="text-gray-600 mb-4">{course.instructorBio}</p>
                   <div className="flex items-center space-x-4 text-sm text-gray-600">
                     <div className="flex items-center">
@@ -201,7 +211,7 @@ export default function CourseDetail() {
                 </div>
                 
                 <Button 
-                  className="w-full bg-blue-600 hover:bg-blue-700 mb-2" 
+                  className="w-full bg-green-600 hover:bg-green-700 mb-2" 
                   size="lg"
                   onClick={() => {
                     // Pass course data via URL parameters instead of sessionStorage
@@ -213,31 +223,33 @@ export default function CourseDetail() {
                 >
                   Get 1 Month of Access
                 </Button>
-                <div className="bg-blue-50 p-3 rounded-lg border border-blue-200 mb-2">
-                  <p className="text-blue-800 text-sm text-center">
+                <div className="bg-green-50 p-3 rounded-lg border border-green-200 mb-2">
+                  <p className="text-green-800 text-sm text-center">
                     <strong>Simple Process:</strong> Register → Pay securely → Access immediately
                   </p>
                 </div>
-                <Button variant="outline" className="w-full border-gray-300 text-gray-600 hover:bg-gray-50 hover:text-gray-700 mb-6">
-                  Start Free Trial
-                </Button>
+                <Link href="/practice-free-trial">
+                  <Button variant="outline" className="w-full border-gray-300 text-gray-600 hover:bg-gray-50 hover:text-gray-700 mb-6">
+                    Start Free Trial
+                  </Button>
+                </Link>
 
                 <div className="space-y-4 mb-6">
                   <div className="flex items-center">
-                    <Infinity className="h-5 w-5 text-medical-blue mr-3" />
-                    <span className="text-sm">Lifetime access</span>
+                    <FileText className="h-5 w-5 text-green-600 mr-3" />
+                    <span className="text-sm">1,600+ Practice questions</span>
                   </div>
                   <div className="flex items-center">
-                    <Smartphone className="h-5 w-5 text-medical-blue mr-3" />
+                    <Smartphone className="h-5 w-5 text-green-600 mr-3" />
                     <span className="text-sm">Mobile and desktop</span>
                   </div>
                   <div className="flex items-center">
-                    <Award className="h-5 w-5 text-medical-blue mr-3" />
-                    <span className="text-sm">Certificate of completion</span>
+                    <Award className="h-5 w-5 text-green-600 mr-3" />
+                    <span className="text-sm">Detailed explanations</span>
                   </div>
                   <div className="flex items-center">
-                    <Headphones className="h-5 w-5 text-medical-blue mr-3" />
-                    <span className="text-sm">24/7 support</span>
+                    <Clock className="h-5 w-5 text-green-600 mr-3" />
+                    <span className="text-sm">Instant feedback</span>
                   </div>
                 </div>
 
