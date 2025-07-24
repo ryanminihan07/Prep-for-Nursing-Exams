@@ -108,6 +108,60 @@ export const userQuestionProgress = pgTable("user_question_progress", {
   timeSpent: integer("time_spent"), // in seconds
 });
 
+// Gamification system tables
+export const userAchievements = pgTable("user_achievements", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").references(() => users.id),
+  achievementId: text("achievement_id").notNull(), // e.g., "first_correct", "streak_5", "perfectionist"
+  achievementName: text("achievement_name").notNull(),
+  achievementDescription: text("achievement_description").notNull(),
+  badgeIcon: text("badge_icon").notNull(), // Lucide icon name
+  badgeColor: text("badge_color").notNull(), // Color for the badge
+  pointsAwarded: integer("points_awarded").notNull().default(0),
+  unlockedAt: timestamp("unlocked_at").defaultNow(),
+});
+
+export const userProgress = pgTable("user_progress", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").references(() => users.id),
+  totalPoints: integer("total_points").notNull().default(0),
+  currentLevel: integer("current_level").notNull().default(1),
+  currentStreak: integer("current_streak").notNull().default(0),
+  longestStreak: integer("longest_streak").notNull().default(0),
+  questionsAnswered: integer("questions_answered").notNull().default(0),
+  correctAnswers: integer("correct_answers").notNull().default(0),
+  studyTimeMinutes: integer("study_time_minutes").notNull().default(0),
+  lastActivityAt: timestamp("last_activity_at"),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const learningMilestones = pgTable("learning_milestones", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").references(() => users.id),
+  milestoneType: text("milestone_type").notNull(), // "daily_goal", "weekly_goal", "accuracy_target"
+  milestoneName: text("milestone_name").notNull(),
+  milestoneDescription: text("milestone_description").notNull(),
+  targetValue: integer("target_value").notNull(), // e.g., 20 questions, 80% accuracy
+  currentValue: integer("current_value").notNull().default(0),
+  isCompleted: boolean("is_completed").notNull().default(false),
+  completedAt: timestamp("completed_at"),
+  dueDate: timestamp("due_date"),
+  rewardPoints: integer("reward_points").notNull().default(0),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const virtualRewards = pgTable("virtual_rewards", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").references(() => users.id),
+  rewardType: text("reward_type").notNull(), // "badge", "title", "avatar_item", "study_boost"
+  rewardName: text("reward_name").notNull(),
+  rewardDescription: text("reward_description").notNull(),
+  rewardIcon: text("reward_icon").notNull(),
+  rewardRarity: text("reward_rarity").notNull(), // "common", "rare", "epic", "legendary"
+  isEquipped: boolean("is_equipped").notNull().default(false),
+  earnedAt: timestamp("earned_at").defaultNow(),
+});
+
 // Bookmarked questions for review
 export const bookmarkedQuestions = pgTable("bookmarked_questions", {
   id: serial("id").primaryKey(),
@@ -368,6 +422,28 @@ export const insertChatMessageSchema = createInsertSchema(chatMessages).omit({
   createdAt: true,
 });
 
+// Gamification schemas
+export const insertUserAchievementSchema = createInsertSchema(userAchievements).omit({
+  id: true,
+  unlockedAt: true,
+});
+
+export const insertUserProgressSchema = createInsertSchema(userProgress).omit({
+  id: true,
+  updatedAt: true,
+});
+
+export const insertLearningMilestoneSchema = createInsertSchema(learningMilestones).omit({
+  id: true,
+  createdAt: true,
+  completedAt: true,
+});
+
+export const insertVirtualRewardSchema = createInsertSchema(virtualRewards).omit({
+  id: true,
+  earnedAt: true,
+});
+
 // Types
 export type UpsertUser = typeof users.$inferInsert;
 export type User = typeof users.$inferSelect;
@@ -411,3 +487,13 @@ export type ChatConversation = typeof chatConversations.$inferSelect;
 export type InsertChatConversation = z.infer<typeof insertChatConversationSchema>;
 export type ChatMessage = typeof chatMessages.$inferSelect;
 export type InsertChatMessage = z.infer<typeof insertChatMessageSchema>;
+
+// Gamification types
+export type UserAchievement = typeof userAchievements.$inferSelect;
+export type InsertUserAchievement = z.infer<typeof insertUserAchievementSchema>;
+export type UserProgress = typeof userProgress.$inferSelect;
+export type InsertUserProgress = z.infer<typeof insertUserProgressSchema>;
+export type LearningMilestone = typeof learningMilestones.$inferSelect;
+export type InsertLearningMilestone = z.infer<typeof insertLearningMilestoneSchema>;
+export type VirtualReward = typeof virtualRewards.$inferSelect;
+export type InsertVirtualReward = z.infer<typeof insertVirtualRewardSchema>;

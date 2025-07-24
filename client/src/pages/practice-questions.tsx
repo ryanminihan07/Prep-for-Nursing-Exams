@@ -186,11 +186,25 @@ export default function PracticeQuestions({ params }: PracticeQuestionsProps) {
   const handleAnswerSelect = async (answer: string) => {
     if (!currentQuestion || currentQuestion.isAnswered) return;
 
+    const startTime = Date.now();
+
     // Submit answer to server
     const result = await submitAnswerMutation.mutateAsync({
       questionId: currentQuestion.id,
       selectedAnswer: answer,
     });
+
+    const timeSpent = Date.now() - startTime;
+
+    // Update gamification progress
+    try {
+      await apiRequest('POST', '/api/gamification/question-progress', {
+        isCorrect: result.isCorrect,
+        timeSpent: timeSpent
+      });
+    } catch (error) {
+      console.warn('Failed to update gamification progress:', error);
+    }
 
     // Update local state
     const updatedQuestions = [...questionsWithProgress];

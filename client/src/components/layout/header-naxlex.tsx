@@ -116,6 +116,11 @@ export default function HeaderNaxlex() {
                         AI Mentor
                       </Link>
                     </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
+                      <Link href="/gamification" className="w-full">
+                        Progress & Achievements
+                      </Link>
+                    </DropdownMenuItem>
                     <DropdownMenuItem onClick={logout} className="text-red-600">
                       <LogOut className="h-4 w-4 mr-2" />
                       Sign Out

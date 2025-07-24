@@ -11,6 +11,7 @@ import { insertCourseSchema, insertQuizSchema, insertEnrollmentSchema, insertQui
 import { db } from "./db";
 import { eq, and } from "drizzle-orm";
 import { generateChatResponse, generateConversationTitle } from "./openai";
+import { gamificationService } from "./gamification";
 
 
 // IntaSend configuration
@@ -1072,21 +1073,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
         title,
         category,
       });
-      
-      // Save user message
-      const userMessage = await storage.createChatMessage({
-        conversationId: conversation.id,
-        role: 'user',
-        content: message,
-        metadata: userContext || {}
-      });
-      
+
       // Generate AI response
       const aiResponse = await generateChatResponse({
         message,
         conversationHistory: [],
         category,
         userContext
+      });
+      
+      // Save user message
+      await storage.createChatMessage({
+        conversationId: conversation.id,
+        role: 'user',
+        content: message,
+        metadata: userContext || {}
       });
       
       // Save AI response
@@ -1101,16 +1102,115 @@ export async function registerRoutes(app: Express): Promise<Server> {
       });
       
       res.json({
-        conversationId: conversation.id,
-        userMessage,
+        conversation,
         assistantMessage,
-        suggestedActions: aiResponse.suggestedActions,
-        studyPlan: aiResponse.studyPlan
+        suggestedActions: aiResponse.suggestedActions
       });
       
     } catch (error) {
-      console.error("Error processing quick chat:", error);
-      res.status(500).json({ error: "Failed to process message" });
+      console.error("Error in quick chat:", error);
+      res.status(500).json({ error: "Failed to process quick chat" });
+    }
+  });
+
+  // ===================
+  // GAMIFICATION ROUTES
+  // ===================
+
+  // Get user's gamification dashboard data
+  app.get("/api/gamification/dashboard", isAuthenticated, async (req, res) => {
+    try {
+      const userId = req.user!.id;
+      const dashboardData = await gamificationService.getUserGamificationData(userId);
+      res.json(dashboardData);
+    } catch (error) {
+      console.error("Error fetching gamification dashboard:", error);
+      res.status(500).json({ error: "Failed to fetch gamification data" });
+    }
+  });
+
+  // Get user progress
+  app.get("/api/gamification/progress", isAuthenticated, async (req, res) => {
+    try {
+      const userId = req.user!.id;
+      const progress = await storage.getUserProgress(userId);
+      res.json(progress);
+    } catch (error) {
+      console.error("Error fetching user progress:", error);
+      res.status(500).json({ error: "Failed to fetch progress" });
+    }
+  });
+
+  // Get user achievements
+  app.get("/api/gamification/achievements", isAuthenticated, async (req, res) => {
+    try {
+      const userId = req.user!.id;
+      const achievements = await storage.getUserAchievements(userId);
+      res.json(achievements);
+    } catch (error) {
+      console.error("Error fetching achievements:", error);
+      res.status(500).json({ error: "Failed to fetch achievements" });
+    }
+  });
+
+  // Get user milestones
+  app.get("/api/gamification/milestones", isAuthenticated, async (req, res) => {
+    try {
+      const userId = req.user!.id;
+      const milestones = await storage.getUserMilestones(userId);
+      res.json(milestones);
+    } catch (error) {
+      console.error("Error fetching milestones:", error);
+      res.status(500).json({ error: "Failed to fetch milestones" });
+    }
+  });
+
+  // Create daily milestones for user
+  app.post("/api/gamification/milestones/daily", isAuthenticated, async (req, res) => {
+    try {
+      const userId = req.user!.id;
+      const milestones = await gamificationService.createDailyMilestones(userId);
+      res.json(milestones);
+    } catch (error) {
+      console.error("Error creating daily milestones:", error);
+      res.status(500).json({ error: "Failed to create daily milestones" });
+    }
+  });
+
+  // Get user virtual rewards
+  app.get("/api/gamification/rewards", isAuthenticated, async (req, res) => {
+    try {
+      const userId = req.user!.id;
+      const rewards = await storage.getUserRewards(userId);
+      res.json(rewards);
+    } catch (error) {
+      console.error("Error fetching rewards:", error);
+      res.status(500).json({ error: "Failed to fetch rewards" });
+    }
+  });
+
+  // Update question progress and trigger gamification
+  app.post("/api/gamification/question-progress", isAuthenticated, async (req, res) => {
+    try {
+      const userId = req.user!.id;
+      const { isCorrect, timeSpent } = req.body;
+      
+      // Update gamification progress
+      await gamificationService.updateQuestionProgress(userId, isCorrect, timeSpent);
+      
+      // Update milestone progress
+      await gamificationService.updateMilestoneProgress(userId);
+      
+      // Get updated dashboard data
+      const dashboardData = await gamificationService.getUserGamificationData(userId);
+      
+      res.json({ 
+        success: true, 
+        dashboardData
+      });
+    } catch (error) {
+      console.error("Error updating question progress:", error);
+      res.status(500).json({ error: "Failed to update progress" });
     }
   });
 

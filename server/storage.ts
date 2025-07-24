@@ -20,6 +20,10 @@ import {
   freeTrialAccess,
   chatConversations,
   chatMessages,
+  userAchievements,
+  userProgress,
+  learningMilestones,
+  virtualRewards,
   type User,
   type UpsertUser,
   type Course,
@@ -62,6 +66,14 @@ import {
   type InsertChatConversation,
   type ChatMessage,
   type InsertChatMessage,
+  type UserAchievement,
+  type InsertUserAchievement,
+  type UserProgress,
+  type InsertUserProgress,
+  type LearningMilestone,
+  type InsertLearningMilestone,
+  type VirtualReward,
+  type InsertVirtualReward,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, and, sql } from "drizzle-orm";
@@ -163,6 +175,17 @@ export interface IStorage {
   getChatMessages(conversationId: number): Promise<ChatMessage[]>;
   createChatMessage(message: InsertChatMessage): Promise<ChatMessage>;
   deleteChatConversation(id: number, userId: string): Promise<boolean>;
+
+  // Gamification operations
+  getUserProgress(userId: string): Promise<UserProgress | undefined>;
+  updateUserProgress(userId: string, progress: Partial<UserProgress>): Promise<UserProgress>;
+  getUserAchievements(userId: string): Promise<UserAchievement[]>;
+  unlockAchievement(achievement: InsertUserAchievement): Promise<UserAchievement>;
+  getUserMilestones(userId: string): Promise<LearningMilestone[]>;
+  createMilestone(milestone: InsertLearningMilestone): Promise<LearningMilestone>;
+  updateMilestone(id: number, updates: Partial<LearningMilestone>): Promise<LearningMilestone | undefined>;
+  getUserRewards(userId: string): Promise<VirtualReward[]>;
+  awardReward(reward: InsertVirtualReward): Promise<VirtualReward>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -637,6 +660,102 @@ export class DatabaseStorage implements IStorage {
     await db.delete(chatConversations).where(eq(chatConversations.id, id));
     
     return true;
+  }
+
+  // Gamification operations
+  async getUserProgress(userId: string): Promise<UserProgress | undefined> {
+    const [progress] = await db.select().from(userProgress).where(eq(userProgress.userId, userId));
+    if (!progress) {
+      // Create initial progress for new users
+      const [newProgress] = await db.insert(userProgress)
+        .values({ userId })
+        .returning();
+      return newProgress;
+    }
+    return progress;
+  }
+
+  async updateUserProgress(userId: string, updates: Partial<UserProgress>): Promise<UserProgress> {
+    const existing = await this.getUserProgress(userId);
+    if (!existing) {
+      const [newProgress] = await db.insert(userProgress)
+        .values({ userId, ...updates })
+        .returning();
+      return newProgress;
+    }
+
+    const [updatedProgress] = await db.update(userProgress)
+      .set({ ...updates, updatedAt: new Date() })
+      .where(eq(userProgress.userId, userId))
+      .returning();
+    
+    return updatedProgress;
+  }
+
+  async getUserAchievements(userId: string): Promise<UserAchievement[]> {
+    return await db.select()
+      .from(userAchievements)
+      .where(eq(userAchievements.userId, userId))
+      .orderBy(userAchievements.unlockedAt);
+  }
+
+  async unlockAchievement(achievement: InsertUserAchievement): Promise<UserAchievement> {
+    // Check if achievement already exists
+    const existing = await db.select()
+      .from(userAchievements)
+      .where(and(
+        eq(userAchievements.userId, achievement.userId!),
+        eq(userAchievements.achievementId, achievement.achievementId)
+      ));
+
+    if (existing.length > 0) {
+      return existing[0];
+    }
+
+    const [newAchievement] = await db.insert(userAchievements)
+      .values(achievement)
+      .returning();
+    
+    return newAchievement;
+  }
+
+  async getUserMilestones(userId: string): Promise<LearningMilestone[]> {
+    return await db.select()
+      .from(learningMilestones)
+      .where(eq(learningMilestones.userId, userId))
+      .orderBy(learningMilestones.createdAt);
+  }
+
+  async createMilestone(milestone: InsertLearningMilestone): Promise<LearningMilestone> {
+    const [newMilestone] = await db.insert(learningMilestones)
+      .values(milestone)
+      .returning();
+    
+    return newMilestone;
+  }
+
+  async updateMilestone(id: number, updates: Partial<LearningMilestone>): Promise<LearningMilestone | undefined> {
+    const [updatedMilestone] = await db.update(learningMilestones)
+      .set(updates)
+      .where(eq(learningMilestones.id, id))
+      .returning();
+    
+    return updatedMilestone;
+  }
+
+  async getUserRewards(userId: string): Promise<VirtualReward[]> {
+    return await db.select()
+      .from(virtualRewards)
+      .where(eq(virtualRewards.userId, userId))
+      .orderBy(virtualRewards.earnedAt);
+  }
+
+  async awardReward(reward: InsertVirtualReward): Promise<VirtualReward> {
+    const [newReward] = await db.insert(virtualRewards)
+      .values(reward)
+      .returning();
+    
+    return newReward;
   }
 }
 
