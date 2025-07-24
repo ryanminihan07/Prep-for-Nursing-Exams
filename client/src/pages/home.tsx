@@ -419,9 +419,9 @@ export default function Home() {
                 Start Free Trial
               </Button>
             </Link>
-            <Link href="/courses">
-              <Button size="lg" variant="outline" className="border-black text-black hover:bg-black hover:text-white">
-                View Courses
+            <Link href="/register?package=3-month&exam=all">
+              <Button size="lg" variant="outline" className="border-green-600 text-green-600 hover:bg-green-600 hover:text-white">
+                Get Full Access
               </Button>
             </Link>
           </div>

@@ -92,6 +92,12 @@ DATABASE_URL=postgresql://...
 
 ## Recent Changes
 ```
+- July 24, 2025: Updated enrollment flow to direct users to payment packages
+  * Modified course cards on homepage to redirect to registration with payment packages instead of direct enrollment
+  * Added exam-type detection for NCLEX, TEAS, and HESI courses to route to appropriate packages
+  * Updated enrollment buttons to use /register?package=3-month&exam=<type> format
+  * Ensured all "Enroll Now" buttons follow proper payment flow through registration → payment → course access
+  * Enhanced AI mentor with comprehensive study plan creation and database storage capabilities
 - July 22, 2025: Applied clean green and white design across entire website
   * Simplified entire website to minimal 2-color palette: green (#16a34a) and white/gray
   * Homepage: Removed all gradients and multiple color families, clean white backgrounds

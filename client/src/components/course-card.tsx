@@ -18,6 +18,16 @@ export default function CourseCard({ course }: CourseCardProps) {
     return (rating / 10).toFixed(1);
   };
 
+  // Determine the exam type for package selection
+  const getExamType = (courseTitle: string) => {
+    if (courseTitle.toLowerCase().includes('nclex')) return 'nclex';
+    if (courseTitle.toLowerCase().includes('teas')) return 'teas-hesi';
+    if (courseTitle.toLowerCase().includes('hesi')) return 'teas-hesi';
+    return 'all';
+  };
+
+  const examType = getExamType(course.title);
+
   return (
     <Card className="overflow-hidden hover:shadow-xl transition-shadow cursor-pointer group" style={{ backgroundColor: '#F7EAEA' }}>
       <Link href={`/courses/${course.id}`}>
@@ -64,9 +74,11 @@ export default function CourseCard({ course }: CourseCardProps) {
           <span className="text-2xl font-bold text-green-600">
             {formatPrice(course.price)}
           </span>
-          <Button className="bg-green-600 hover:bg-green-700 text-white">
-            Enroll Now
-          </Button>
+          <Link href={`/register?package=3-month&exam=${examType}`}>
+            <Button className="bg-green-600 hover:bg-green-700 text-white">
+              Enroll Now
+            </Button>
+          </Link>
         </div>
       </CardContent>
     </Card>
