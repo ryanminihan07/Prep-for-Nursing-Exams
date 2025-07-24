@@ -686,7 +686,20 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(404).json({ message: "Question not found" });
       }
       
-      const isCorrect = selectedAnswer === question.correctAnswer;
+      // Normalize answers to handle different formats (A/B/C/D vs 1/2/3/4 vs 0/1/2/3)
+      const normalizeAnswer = (answer: string): string => {
+        if (answer.match(/^[A-D]$/i)) {
+          return String(answer.toUpperCase().charCodeAt(0) - 64); // A->1, B->2, etc.
+        }
+        if (answer.match(/^[0-3]$/)) {
+          return String(parseInt(answer) + 1); // 0->1, 1->2, etc.
+        }
+        return answer;
+      };
+      
+      const normalizedSelected = normalizeAnswer(selectedAnswer);
+      const normalizedCorrect = normalizeAnswer(question.correctAnswer);
+      const isCorrect = normalizedSelected === normalizedCorrect;
       
       // For admin testing, use a mock user ID or skip progress saving
       let progress = null;
