@@ -72,22 +72,22 @@ export default function HesiA2TestPrep() {
 
   const features = [
     {
-      icon: <BookOpen className="h-8 w-8 text-brand-blue" />,
+      icon: <BookOpen className="h-8 w-8 text-green-600" />,
       title: "Comprehensive Coverage",
       description: "Master all 8 HESI A2 subject areas including Mathematics, Reading, Vocabulary, Grammar, Biology, Chemistry, Anatomy & Physiology, and Physics."
     },
     {
-      icon: <BarChart3 className="h-8 w-8 text-brand-teal" />,
+      icon: <BarChart3 className="h-8 w-8 text-green-600" />,
       title: "Performance Analytics",
       description: "Track your progress with detailed analytics and identify areas that need improvement to maximize your HESI A2 score."
     },
     {
-      icon: <Shield className="h-8 w-8 text-brand-coral" />,
+      icon: <Shield className="h-8 w-8 text-green-600" />,
       title: "Proven Success",
       description: "Join thousands of students who have successfully passed their HESI A2 exam with our comprehensive preparation system."
     },
     {
-      icon: <Users className="h-8 w-8 text-brand-blue" />,
+      icon: <Users className="h-8 w-8 text-green-600" />,
       title: "Expert Support",
       description: "Get help from our team of nursing education experts who understand the HESI A2 exam inside and out."
     }
@@ -112,23 +112,23 @@ export default function HesiA2TestPrep() {
   ];
 
   const subjects = [
-    { name: "Mathematics", questions: "300+", color: "bg-brand-blue" },
-    { name: "Reading Comprehension", questions: "250+", color: "bg-brand-teal" },
-    { name: "Vocabulary", questions: "400+", color: "bg-brand-coral" },
-    { name: "Grammar", questions: "200+", color: "bg-purple-500" },
-    { name: "Biology", questions: "350+", color: "bg-green-500" },
-    { name: "Chemistry", questions: "300+", color: "bg-red-500" },
-    { name: "Anatomy & Physiology", questions: "450+", color: "bg-indigo-500" },
-    { name: "Physics", questions: "250+", color: "bg-gray-600" }
+    { name: "Mathematics", questions: "300+", color: "bg-green-600" },
+    { name: "Reading Comprehension", questions: "250+", color: "bg-green-600" },
+    { name: "Vocabulary", questions: "400+", color: "bg-green-600" },
+    { name: "Grammar", questions: "200+", color: "bg-green-600" },
+    { name: "Biology", questions: "350+", color: "bg-green-600" },
+    { name: "Chemistry", questions: "300+", color: "bg-green-600" },
+    { name: "Anatomy & Physiology", questions: "450+", color: "bg-green-600" },
+    { name: "Physics", questions: "250+", color: "bg-green-600" }
   ];
 
   return (
-    <div className="min-h-screen bg-brand-gray">
+    <div className="min-h-screen bg-white">
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-brand-gray to-white py-16 sm:py-24">
+      <section className="bg-white py-16 sm:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-brand-navy mb-6">
+            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-gray-900 mb-6">
               HESI A2
             </h1>
             <p className="text-xl sm:text-2xl text-gray-600 mb-8 max-w-3xl mx-auto">
@@ -136,7 +136,7 @@ export default function HesiA2TestPrep() {
             </p>
             
             <Link href="#pricing">
-              <Button size="lg" className="bg-brand-coral hover:bg-brand-coral-alt text-white text-lg px-8 py-6 mb-4">
+              <Button size="lg" className="bg-green-600 hover:bg-green-700 text-white text-lg px-8 py-6 mb-4">
                 Sign Up Today
                 <ChevronRight className="ml-2 h-5 w-5" />
               </Button>
@@ -147,7 +147,7 @@ export default function HesiA2TestPrep() {
 
           {/* HESI Hero Image */}
           <div className="mt-16 relative">
-            <div className="bg-white rounded-xl shadow-2xl p-4 border border-gray-200">
+            <div className="bg-white rounded-xl shadow-lg p-4 border border-gray-200">
               <img 
                 src={hesiHeroSvg} 
                 alt="HESI A2 exam preparation covering all 8 subject areas with comprehensive study materials and success tracking" 
@@ -162,7 +162,7 @@ export default function HesiA2TestPrep() {
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-brand-navy mb-4">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
               Complete HESI A2 Subject Coverage
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
@@ -177,11 +177,11 @@ export default function HesiA2TestPrep() {
                   <div className={`w-12 h-12 ${subject.color} rounded-lg flex items-center justify-center mb-3`}>
                     <BookOpen className="h-6 w-6 text-white" />
                   </div>
-                  <CardTitle className="text-lg font-semibold text-brand-navy">{subject.name}</CardTitle>
+                  <CardTitle className="text-lg font-semibold text-gray-900">{subject.name}</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <p className="text-gray-600 mb-2">{subject.questions} Practice Questions</p>
-                  <div className="flex items-center text-sm text-brand-teal">
+                  <div className="flex items-center text-sm text-green-600">
                     <CheckCircle className="h-4 w-4 mr-1" />
                     <span>Detailed Explanations</span>
                   </div>
@@ -193,10 +193,10 @@ export default function HesiA2TestPrep() {
       </section>
 
       {/* Features Section */}
-      <section className="py-16 bg-brand-gray">
+      <section className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-brand-navy mb-4">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
               Why Choose Our HESI A2 Prep?
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
@@ -206,12 +206,12 @@ export default function HesiA2TestPrep() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {features.map((feature, index) => (
-              <Card key={index} className="border-2 border-gray-200 hover:shadow-lg transition-shadow">
+              <Card key={index} className="border-2 border-gray-200 hover:shadow-lg transition-shadow bg-white">
                 <CardHeader className="pb-3">
                   <div className="mb-3">
                     {feature.icon}
                   </div>
-                  <CardTitle className="text-lg font-semibold text-brand-navy">{feature.title}</CardTitle>
+                  <CardTitle className="text-lg font-semibold text-gray-900">{feature.title}</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <p className="text-gray-600">{feature.description}</p>
@@ -226,7 +226,7 @@ export default function HesiA2TestPrep() {
       <section id="pricing" className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-brand-navy mb-4">
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
               Choose Your HESI A2 Prep Plan
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
@@ -236,18 +236,18 @@ export default function HesiA2TestPrep() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
             {plans.map((plan, index) => (
-              <Card key={index} className={`relative border-2 ${plan.popular ? 'border-brand-coral shadow-2xl transform scale-105' : 'border-gray-200'} hover:shadow-lg transition-all`}>
+              <Card key={index} className={`relative border-2 ${plan.popular ? 'border-green-600 shadow-2xl transform scale-105' : 'border-gray-200'} hover:shadow-lg transition-all`}>
                 {plan.popular && (
                   <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
-                    <Badge className="bg-brand-coral text-white px-4 py-2 text-sm font-medium">
+                    <Badge className="bg-green-600 text-white px-4 py-2 text-sm font-medium">
                       Most Popular
                     </Badge>
                   </div>
                 )}
                 <CardHeader className="text-center pb-8">
-                  <CardTitle className="text-2xl font-bold text-brand-navy mb-2">{plan.name}</CardTitle>
+                  <CardTitle className="text-2xl font-bold text-gray-900 mb-2">{plan.name}</CardTitle>
                   <div className="mb-4">
-                    <span className="text-5xl font-bold text-brand-navy">{plan.price}</span>
+                    <span className="text-5xl font-bold text-gray-900">{plan.price}</span>
                     <span className="text-lg text-gray-500 line-through ml-2">{plan.originalPrice}</span>
                   </div>
                   <CardDescription className="text-gray-600">
@@ -258,19 +258,13 @@ export default function HesiA2TestPrep() {
                   <ul className="space-y-4 mb-8">
                     {plan.features.map((feature, featureIndex) => (
                       <li key={featureIndex} className="flex items-start">
-                        <CheckCircle className="h-5 w-5 text-brand-teal mr-3 mt-0.5 flex-shrink-0" />
+                        <CheckCircle className="h-5 w-5 text-green-600 mr-3 mt-0.5 flex-shrink-0" />
                         <span className="text-gray-700">{feature}</span>
                       </li>
                     ))}
                   </ul>
                   <Link href={`/register?plan=${plan.name.toLowerCase().replace(/\s+/g, '-')}&price=${plan.price.replace('$', '')}`}>
-                    <Button 
-                      className={`w-full py-6 text-lg font-semibold ${
-                        plan.popular 
-                          ? 'bg-brand-coral hover:bg-brand-coral-alt text-white' 
-                          : 'bg-brand-blue hover:bg-brand-blue-alt text-white'
-                      }`}
-                    >
+                    <Button className="w-full py-6 text-lg font-semibold bg-green-600 hover:bg-green-700 text-white">
                       Get {plan.name}
                     </Button>
                   </Link>
@@ -282,10 +276,10 @@ export default function HesiA2TestPrep() {
       </section>
 
       {/* Testimonials Section */}
-      <section className="py-16 bg-brand-gray">
+      <section className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-brand-navy mb-4">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
               Student Success Stories
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
@@ -295,7 +289,7 @@ export default function HesiA2TestPrep() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {testimonials.map((testimonial, index) => (
-              <Card key={index} className="border-2 border-gray-200 hover:shadow-lg transition-shadow">
+              <Card key={index} className="border-2 border-gray-200 hover:shadow-lg transition-shadow bg-white">
                 <CardHeader>
                   <div className="flex items-center mb-3">
                     <div className="flex text-yellow-400">
@@ -303,11 +297,11 @@ export default function HesiA2TestPrep() {
                         <Star key={i} className="h-5 w-5 fill-current" />
                       ))}
                     </div>
-                    <Badge className="ml-3 bg-brand-teal text-white">
+                    <Badge className="ml-3 bg-green-600 text-white">
                       {testimonial.score}
                     </Badge>
                   </div>
-                  <CardTitle className="text-lg font-semibold text-brand-navy">{testimonial.name}</CardTitle>
+                  <CardTitle className="text-lg font-semibold text-gray-900">{testimonial.name}</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <p className="text-gray-600 italic">"{testimonial.text}"</p>
@@ -319,23 +313,23 @@ export default function HesiA2TestPrep() {
       </section>
 
       {/* Stats Section */}
-      <section className="py-16 bg-brand-navy">
+      <section className="py-16 bg-green-600">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8 text-center">
             <div className="text-white">
-              <div className="text-4xl font-bold mb-2 text-brand-teal">2,500+</div>
+              <div className="text-4xl font-bold mb-2">2,500+</div>
               <div className="text-lg opacity-90">Practice Questions</div>
             </div>
             <div className="text-white">
-              <div className="text-4xl font-bold mb-2 text-brand-coral">90%+</div>
+              <div className="text-4xl font-bold mb-2">90%+</div>
               <div className="text-lg opacity-90">Success Rate</div>
             </div>
             <div className="text-white">
-              <div className="text-4xl font-bold mb-2 text-brand-teal">50,000+</div>
+              <div className="text-4xl font-bold mb-2">50,000+</div>
               <div className="text-lg opacity-90">Students Helped</div>
             </div>
             <div className="text-white">
-              <div className="text-4xl font-bold mb-2 text-brand-coral">8</div>
+              <div className="text-4xl font-bold mb-2">8</div>
               <div className="text-lg opacity-90">Subject Areas</div>
             </div>
           </div>

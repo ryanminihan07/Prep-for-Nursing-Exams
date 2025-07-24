@@ -92,6 +92,14 @@ DATABASE_URL=postgresql://...
 
 ## Recent Changes
 ```
+- July 24, 2025: Updated HESI A2 page to match clean green and white theme
+  * Converted all brand colors (brand-navy, brand-teal, brand-coral) to green (#16a34a) and gray
+  * Updated hero section with clean white background and green buttons
+  * Modified all feature icons and checkmarks to use green color scheme
+  * Updated pricing cards with green accent colors and borders
+  * Changed testimonials section background to light gray with white cards
+  * Updated stats section background to green with white text
+  * Simplified color palette to maintain focus on studying and professional appearance
 - July 24, 2025: Updated enrollment flow to direct users to payment packages
   * Modified course cards on homepage to redirect to registration with payment packages instead of direct enrollment
   * Added exam-type detection for NCLEX, TEAS, and HESI courses to route to appropriate packages
