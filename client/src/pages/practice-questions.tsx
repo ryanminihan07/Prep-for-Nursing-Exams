@@ -319,7 +319,26 @@ export default function PracticeQuestions({ params }: PracticeQuestionsProps) {
     );
   }
 
-  const progressPercentage = (data.progress.attempted / data.progress.total) * 100;
+  // Calculate progress from local state when server progress is not available
+  const getLocalProgress = () => {
+    const attempted = questionsWithProgress.filter(q => q.isAnswered).length;
+    const correct = questionsWithProgress.filter(q => q.isCorrect === true).length;
+    const total = questionsWithProgress.length;
+    
+    // Use server progress if available, otherwise fall back to local tracking
+    if (data?.progress && data.progress.attempted > 0) {
+      return {
+        attempted: data.progress.attempted,
+        correct: data.progress.correct,
+        total: data.progress.total
+      };
+    }
+    
+    return { attempted, correct, total };
+  };
+  
+  const localProgress = getLocalProgress();
+  const progressPercentage = localProgress.total > 0 ? (localProgress.attempted / localProgress.total) * 100 : 0;
   
   // Calculate current question position for display
   const getCurrentQuestionPosition = () => {
@@ -348,18 +367,18 @@ export default function PracticeQuestions({ params }: PracticeQuestionsProps) {
             <ThemeSelector />
           </div>
           <div className="flex items-center gap-4">
-            <Badge variant="outline" className="text-teal-400 border-teal-400">
+            <Badge variant="outline" className="text-green-600 border-green-600">
               Question {getCurrentQuestionPosition()} of {questionsWithProgress.length}
             </Badge>
             {isReadingPractice && currentPassage && (
-              <Badge variant="outline" className="text-blue-400 border-blue-400">
+              <Badge variant="outline" className="text-green-600 border-green-600">
                 Passage {currentPassageIndex + 1} - Question {currentPassageQuestionIndex + 1} of {currentPassage.questions.length}
               </Badge>
             )}
             <div className="flex-1">
               <Progress value={progressPercentage} className="h-2" />
               <p className="text-sm text-gray-400 mt-1">
-                {data.progress.correct} correct out of {data.progress.attempted} attempted
+                {localProgress.correct} correct out of {localProgress.attempted} attempted
               </p>
             </div>
           </div>
