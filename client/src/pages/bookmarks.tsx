@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter, DialogDescription } from "@/components/ui/dialog";
 import { BookmarkCheck, Search, ChevronRight, Edit2, Trash2 } from "lucide-react";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
@@ -241,6 +241,9 @@ export default function Bookmarks() {
           <DialogContent className="sm:max-w-md">
             <DialogHeader>
               <DialogTitle>Edit Notes</DialogTitle>
+              <DialogDescription>
+                Add or edit your personal notes for this question to help with your studies.
+              </DialogDescription>
             </DialogHeader>
             <div className="space-y-4">
               <Textarea

@@ -120,7 +120,7 @@ export default function PracticeFreeTrial() {
         <div className="container mx-auto px-4 max-w-2xl">
           <Card className="shadow-lg border-gray-200">
             <CardHeader className="text-center">
-              <CardTitle className="text-3xl text-brand-navy">Free Trial Complete!</CardTitle>
+              <CardTitle className="text-3xl text-gray-900">Free Trial Complete!</CardTitle>
             </CardHeader>
             <CardContent className="space-y-6">
               <div className="text-center">
