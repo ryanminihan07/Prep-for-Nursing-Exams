@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogDescription } from '@/components/ui/dialog';
 import { Palette, Check, Eye, Settings } from 'lucide-react';
 import { useTheme, type StudyTheme } from '@/contexts/ThemeContext';
 
@@ -126,6 +126,9 @@ export function ThemeSelector() {
             <Settings className="h-5 w-5" />
             Study Environment Themes
           </DialogTitle>
+          <DialogDescription>
+            Choose a theme that helps you focus and study effectively. Your selection will be saved automatically.
+          </DialogDescription>
         </DialogHeader>
         
         <div className="space-y-4">

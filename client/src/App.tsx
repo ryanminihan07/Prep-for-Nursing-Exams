@@ -130,7 +130,6 @@ function Router() {
           <Route path="/packages" component={Packages} />
           <Route path="/test-images" component={TestImage} />
           <Route path="/image-test" component={ImageTest} />
-          <Route path="/payment-success" component={PaymentSuccess} />
           <Route path="/register" component={Register} />
           <Route path="/checkout-summary" component={CheckoutSummary} />
           <Route component={NotFound} />

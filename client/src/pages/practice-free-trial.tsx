@@ -124,7 +124,7 @@ export default function PracticeFreeTrial() {
             </CardHeader>
             <CardContent className="space-y-6">
               <div className="text-center">
-                <div className="text-5xl font-bold text-brand-blue mb-2">{scorePercentage}%</div>
+                <div className="text-5xl font-bold text-green-600 mb-2">{scorePercentage}%</div>
                 <p className="text-gray-600">
                   You got {correctAnswers} out of {questions.length} questions correct
                 </p>
@@ -136,19 +136,19 @@ export default function PracticeFreeTrial() {
                     <Clock className="w-4 h-4" />
                     <span className="text-sm">Time Spent</span>
                   </div>
-                  <div className="font-semibold text-brand-navy">{getTimeSpent()}</div>
+                  <div className="font-semibold text-gray-900">{getTimeSpent()}</div>
                 </div>
                 <div className="bg-gray-50 p-4 rounded-lg">
                   <div className="flex items-center gap-2 text-gray-600 mb-1">
                     <BookOpen className="w-4 h-4" />
                     <span className="text-sm">Questions</span>
                   </div>
-                  <div className="font-semibold text-brand-navy">{totalAnswered} / {questions.length}</div>
+                  <div className="font-semibold text-gray-900">{totalAnswered} / {questions.length}</div>
                 </div>
               </div>
 
               <div className="border-t pt-6">
-                <h3 className="font-semibold text-brand-navy mb-3">Ready for More?</h3>
+                <h3 className="font-semibold text-gray-900 mb-3">Ready for More?</h3>
                 <p className="text-gray-600 mb-4">
                   This was just a sample of our comprehensive question bank. Get access to over 10,000+ practice questions with detailed explanations.
                 </p>
@@ -156,7 +156,7 @@ export default function PracticeFreeTrial() {
                 <div className="space-y-3">
                   <Button 
                     onClick={() => navigate("/register?package=1-month")}
-                    className="w-full bg-brand-coral hover:bg-brand-coral-alt text-white"
+                    className="w-full bg-green-600 hover:bg-green-700 text-white"
                   >
                     Get Full Access - Starting at $39/month
                   </Button>
@@ -182,8 +182,8 @@ export default function PracticeFreeTrial() {
         {/* Header */}
         <div className="mb-6">
           <div className="flex items-center justify-between mb-4">
-            <h1 className="text-2xl font-bold text-brand-navy">Free Trial Practice</h1>
-            <Badge className="bg-brand-teal text-white">
+            <h1 className="text-2xl font-bold text-gray-900">Free Trial Practice</h1>
+            <Badge className="bg-green-600 text-white">
               {totalAnswered} / {questions.length} Answered
             </Badge>
           </div>
