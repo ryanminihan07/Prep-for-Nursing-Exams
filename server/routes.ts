@@ -117,7 +117,20 @@ async function checkUserCourseAccess(userId: string, topicId: string): Promise<b
 }
 
 export async function registerRoutes(app: Express): Promise<Server> {
-  // Serve static files from client/public directory
+  // Serve static files from public directory
+  app.use(express.static('public', {
+    setHeaders: (res, path) => {
+      if (path.endsWith('.svg')) {
+        res.set('Content-Type', 'image/svg+xml');
+      } else if (path.endsWith('.jpg') || path.endsWith('.jpeg')) {
+        res.set('Content-Type', 'image/jpeg');
+      } else if (path.endsWith('.png')) {
+        res.set('Content-Type', 'image/png');
+      }
+    }
+  }));
+  
+  // Also serve from client/public for frontend assets
   app.use(express.static('client/public', {
     setHeaders: (res, path) => {
       if (path.endsWith('.svg')) {
