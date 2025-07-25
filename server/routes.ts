@@ -282,7 +282,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const courses = category 
         ? await storage.getCoursesByCategory(category as string)
         : await storage.getAllCourses();
-      res.json(courses);
+      
+      // Map database field names to frontend expected field names
+      const mappedCourses = courses.map(course => ({
+        ...course,
+        imageUrl: course.image_url || course.imageUrl, // Map image_url to imageUrl
+      }));
+      
+      res.json(mappedCourses);
     } catch (error) {
       res.status(500).json({ error: "Failed to fetch courses" });
     }
@@ -295,7 +302,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
       if (!course) {
         return res.status(404).json({ error: "Course not found" });
       }
-      res.json(course);
+      
+      // Map database field names to frontend expected field names
+      const mappedCourse = {
+        ...course,
+        imageUrl: course.image_url || course.imageUrl, // Map image_url to imageUrl
+      };
+      
+      res.json(mappedCourse);
     } catch (error) {
       res.status(500).json({ error: "Failed to fetch course" });
     }
