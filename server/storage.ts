@@ -805,8 +805,68 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getReferralCodeByUser(userId: string): Promise<ReferralCode | undefined> {
-    const [code] = await db.select().from(referralCodes).where(eq(referralCodes.userId, userId));
-    return code;
+    try {
+      const [code] = await db.select().from(referralCodes).where(eq(referralCodes.userId, userId));
+      if (code) {
+        return code;
+      }
+      
+      // If no code exists, generate one automatically
+      return await this.generateReferralCode(userId);
+    } catch (error) {
+      console.error('Error getting referral code:', error);
+      // Try to create tables if they don't exist
+      await this.createReferralTablesIfNeeded();
+      // Then generate a code
+      return await this.generateReferralCode(userId);
+    }
+  }
+
+  private async createReferralTablesIfNeeded(): Promise<void> {
+    try {
+      // Create referral_codes table if it doesn't exist
+      await db.execute(`
+        CREATE TABLE IF NOT EXISTS referral_codes (
+          id SERIAL PRIMARY KEY,
+          user_id VARCHAR REFERENCES users(id) NOT NULL,
+          code VARCHAR(255) UNIQUE NOT NULL,
+          is_active BOOLEAN NOT NULL DEFAULT true,
+          total_uses INTEGER NOT NULL DEFAULT 0,
+          created_at TIMESTAMP DEFAULT NOW()
+        )
+      `);
+      
+      // Create referrals table if it doesn't exist
+      await db.execute(`
+        CREATE TABLE IF NOT EXISTS referrals (
+          id SERIAL PRIMARY KEY,
+          referrer_id VARCHAR REFERENCES users(id) NOT NULL,
+          referred_id VARCHAR REFERENCES users(id) NOT NULL,
+          referral_code VARCHAR(255) NOT NULL,
+          discount_used BOOLEAN NOT NULL DEFAULT false,
+          referrer_reward_claimed BOOLEAN NOT NULL DEFAULT false,
+          created_at TIMESTAMP DEFAULT NOW()
+        )
+      `);
+      
+      // Create discount_codes table if it doesn't exist
+      await db.execute(`
+        CREATE TABLE IF NOT EXISTS discount_codes (
+          id SERIAL PRIMARY KEY,
+          user_id VARCHAR REFERENCES users(id) NOT NULL,
+          code VARCHAR(30) UNIQUE NOT NULL,
+          discount_type TEXT NOT NULL,
+          discount_value INTEGER NOT NULL,
+          is_used BOOLEAN NOT NULL DEFAULT false,
+          used_at TIMESTAMP,
+          expires_at TIMESTAMP NOT NULL,
+          description TEXT NOT NULL,
+          created_at TIMESTAMP DEFAULT NOW()
+        )
+      `);
+    } catch (error) {
+      console.error('Error creating referral tables:', error);
+    }
   }
 
   async getReferralCodeByCode(code: string): Promise<ReferralCode | undefined> {
@@ -830,7 +890,13 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getReferralsByReferrer(referrerId: string): Promise<Referral[]> {
-    return await db.select().from(referrals).where(eq(referrals.referrerId, referrerId));
+    try {
+      return await db.select().from(referrals).where(eq(referrals.referrerId, referrerId));
+    } catch (error) {
+      console.error('Error getting referrals:', error);
+      await this.createReferralTablesIfNeeded();
+      return [];
+    }
   }
 
   async createDiscountCode(insertDiscount: InsertDiscountCode): Promise<DiscountCode> {
@@ -844,7 +910,13 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getUserDiscountCodes(userId: string): Promise<DiscountCode[]> {
-    return await db.select().from(discountCodes).where(eq(discountCodes.userId, userId));
+    try {
+      return await db.select().from(discountCodes).where(eq(discountCodes.userId, userId));
+    } catch (error) {
+      console.error('Error getting discount codes:', error);
+      await this.createReferralTablesIfNeeded();
+      return [];
+    }
   }
 
   async useDiscountCode(id: number): Promise<DiscountCode | undefined> {

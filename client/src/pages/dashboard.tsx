@@ -2,7 +2,9 @@ import { useQuery } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import ProgressBar from "@/components/progress-bar";
-import { BookOpen, Clock, TrendingUp, Award, Flame, Calendar, ChevronRight, BarChart3, Target, Bookmark, Mail, Star, Users } from "lucide-react";
+import { BookOpen, Clock, TrendingUp, Award, Flame, Calendar, ChevronRight, BarChart3, Target, Bookmark, Mail, Star, Users, Copy, CheckCircle } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
+import { useState } from "react";
 import { Link } from "wouter";
 import { ThemeSelector } from "@/components/ThemeSelector";
 import { useTheme } from "@/contexts/ThemeContext";
@@ -17,6 +19,8 @@ interface DashboardStats {
 
 export default function Dashboard() {
   const { currentTheme } = useTheme();
+  const { toast } = useToast();
+  const [copied, setCopied] = useState(false);
   
   const { data: stats, isLoading: statsLoading } = useQuery<DashboardStats>({
     queryKey: ["/api/dashboard/stats"],
@@ -30,7 +34,23 @@ export default function Dashboard() {
     queryKey: ["/api/quiz-attempts"],
   });
 
+  const { data: referralCode } = useQuery<{ code: string; isActive: boolean }>({
+    queryKey: ["/api/referrals/my-code"],
+  });
+
   const recentQuizzes = quizAttempts.slice(0, 3);
+
+  const copyReferralCode = () => {
+    if (referralCode?.code) {
+      navigator.clipboard.writeText(referralCode.code);
+      setCopied(true);
+      toast({
+        title: "Copied!",
+        description: "Referral code copied to clipboard",
+      });
+      setTimeout(() => setCopied(false), 2000);
+    }
+  };
 
   if (statsLoading || enrollmentsLoading || attemptsLoading) {
     return (
@@ -241,6 +261,53 @@ export default function Dashboard() {
             </Card>
           </Link>
         </div>
+
+        {/* Referral Code Section */}
+        {referralCode?.code && (
+          <div className="mb-8">
+            <Card className="theme-card shadow-xl bg-gradient-to-r from-green-50 to-emerald-50 border-green-200">
+              <CardHeader>
+                <CardTitle className="text-2xl theme-text flex items-center gap-2">
+                  <Users className="h-6 w-6 text-green-600" />
+                  Your Referral Code
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="flex items-center justify-between p-4 bg-white rounded-lg border-2 border-green-200">
+                  <div>
+                    <p className="text-sm text-gray-600 mb-1">Share this code with friends:</p>
+                    <p className="text-2xl font-bold text-green-600 font-mono">{referralCode.code}</p>
+                    <p className="text-sm text-gray-500 mt-1">They get 15% off, you get 15% off your next renewal!</p>
+                  </div>
+                  <Button 
+                    onClick={copyReferralCode}
+                    className="bg-green-600 hover:bg-green-700 text-white"
+                  >
+                    {copied ? (
+                      <>
+                        <CheckCircle className="h-4 w-4 mr-2" />
+                        Copied!
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-4 w-4 mr-2" />
+                        Copy Code
+                      </>
+                    )}
+                  </Button>
+                </div>
+                <div className="mt-4 flex justify-center">
+                  <Link href="/referrals">
+                    <Button variant="outline" className="text-green-600 border-green-600 hover:bg-green-50">
+                      View Referral Dashboard
+                      <ChevronRight className="h-4 w-4 ml-2" />
+                    </Button>
+                  </Link>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        )}
 
         {/* Practice Questions Section */}
         <div className="mb-8">
