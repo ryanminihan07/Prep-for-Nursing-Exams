@@ -162,6 +162,41 @@ export const virtualRewards = pgTable("virtual_rewards", {
   earnedAt: timestamp("earned_at").defaultNow(),
 });
 
+// Referral system tables
+export const referralCodes = pgTable("referral_codes", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").references(() => users.id).notNull(),
+  code: varchar("code", { length: 20 }).notNull().unique(), // e.g., "SARAH2024ABC"
+  isActive: boolean("is_active").notNull().default(true),
+  totalUses: integer("total_uses").notNull().default(0),
+  maxUses: integer("max_uses"), // null = unlimited
+  createdAt: timestamp("created_at").defaultNow(),
+  expiresAt: timestamp("expires_at"), // null = never expires
+});
+
+export const referrals = pgTable("referrals", {
+  id: serial("id").primaryKey(),
+  referrerId: varchar("referrer_id").references(() => users.id).notNull(), // Person who referred
+  referredId: varchar("referred_id").references(() => users.id).notNull(), // Person who was referred
+  referralCode: varchar("referral_code").references(() => referralCodes.code).notNull(),
+  discountUsed: boolean("discount_used").notNull().default(false), // Has referred user used their 15% off?
+  referrerRewardClaimed: boolean("referrer_reward_claimed").notNull().default(false), // Has referrer claimed their 15% off?
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const discountCodes = pgTable("discount_codes", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").references(() => users.id).notNull(),
+  code: varchar("code", { length: 30 }).notNull().unique(), // e.g., "REFERRAL15_SARAH_2024"
+  discountType: text("discount_type").notNull(), // "percentage" or "fixed_amount"
+  discountValue: integer("discount_value").notNull(), // 15 for 15% or amount in cents
+  isUsed: boolean("is_used").notNull().default(false),
+  usedAt: timestamp("used_at"),
+  expiresAt: timestamp("expires_at").notNull(),
+  description: text("description").notNull(), // "15% off for being referred" or "15% off for successful referral"
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
 // Bookmarked questions for review
 export const bookmarkedQuestions = pgTable("bookmarked_questions", {
   id: serial("id").primaryKey(),
@@ -444,6 +479,22 @@ export const insertVirtualRewardSchema = createInsertSchema(virtualRewards).omit
   earnedAt: true,
 });
 
+// Referral system schemas
+export const insertReferralCodeSchema = createInsertSchema(referralCodes).omit({
+  id: true,
+  createdAt: true,
+});
+
+export const insertReferralSchema = createInsertSchema(referrals).omit({
+  id: true,
+  createdAt: true,
+});
+
+export const insertDiscountCodeSchema = createInsertSchema(discountCodes).omit({
+  id: true,
+  createdAt: true,
+});
+
 // Types
 export type UpsertUser = typeof users.$inferInsert;
 export type User = typeof users.$inferSelect;
@@ -497,3 +548,11 @@ export type LearningMilestone = typeof learningMilestones.$inferSelect;
 export type InsertLearningMilestone = z.infer<typeof insertLearningMilestoneSchema>;
 export type VirtualReward = typeof virtualRewards.$inferSelect;
 export type InsertVirtualReward = z.infer<typeof insertVirtualRewardSchema>;
+
+// Referral system types
+export type ReferralCode = typeof referralCodes.$inferSelect;
+export type InsertReferralCode = z.infer<typeof insertReferralCodeSchema>;
+export type Referral = typeof referrals.$inferSelect;
+export type InsertReferral = z.infer<typeof insertReferralSchema>;
+export type DiscountCode = typeof discountCodes.$inferSelect;
+export type InsertDiscountCode = z.infer<typeof insertDiscountCodeSchema>;

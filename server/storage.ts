@@ -24,6 +24,9 @@ import {
   userProgress,
   learningMilestones,
   virtualRewards,
+  referralCodes,
+  referrals,
+  discountCodes,
   type User,
   type UpsertUser,
   type Course,
@@ -74,6 +77,12 @@ import {
   type InsertLearningMilestone,
   type VirtualReward,
   type InsertVirtualReward,
+  type ReferralCode,
+  type InsertReferralCode,
+  type Referral,
+  type InsertReferral,
+  type DiscountCode,
+  type InsertDiscountCode,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, and, sql } from "drizzle-orm";
@@ -186,6 +195,18 @@ export interface IStorage {
   updateMilestone(id: number, updates: Partial<LearningMilestone>): Promise<LearningMilestone | undefined>;
   getUserRewards(userId: string): Promise<VirtualReward[]>;
   awardReward(reward: InsertVirtualReward): Promise<VirtualReward>;
+
+  // Referral system operations
+  generateReferralCode(userId: string): Promise<ReferralCode>;
+  getReferralCodeByUser(userId: string): Promise<ReferralCode | undefined>;
+  getReferralCodeByCode(code: string): Promise<ReferralCode | undefined>;
+  createReferral(referral: InsertReferral): Promise<Referral>;
+  getUserReferrals(userId: string): Promise<Referral[]>;
+  getReferralsByReferrer(referrerId: string): Promise<Referral[]>;
+  createDiscountCode(discount: InsertDiscountCode): Promise<DiscountCode>;
+  getDiscountCode(code: string): Promise<DiscountCode | undefined>;
+  getUserDiscountCodes(userId: string): Promise<DiscountCode[]>;
+  useDiscountCode(id: number): Promise<DiscountCode | undefined>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -756,6 +777,85 @@ export class DatabaseStorage implements IStorage {
       .returning();
     
     return newReward;
+  }
+
+  // Referral system operations
+  async generateReferralCode(userId: string): Promise<ReferralCode> {
+    // Check if user already has a referral code
+    const existing = await this.getReferralCodeByUser(userId);
+    if (existing) {
+      return existing;
+    }
+
+    // Generate unique code
+    const user = await this.getUser(userId);
+    const firstName = user?.firstName || 'USER';
+    const year = new Date().getFullYear();
+    const randomString = Math.random().toString(36).substring(2, 8).toUpperCase();
+    const code = `${firstName.toUpperCase()}${year}${randomString}`;
+
+    const [referralCode] = await db.insert(referralCodes).values({
+      userId,
+      code,
+      isActive: true,
+      totalUses: 0,
+    }).returning();
+
+    return referralCode;
+  }
+
+  async getReferralCodeByUser(userId: string): Promise<ReferralCode | undefined> {
+    const [code] = await db.select().from(referralCodes).where(eq(referralCodes.userId, userId));
+    return code;
+  }
+
+  async getReferralCodeByCode(code: string): Promise<ReferralCode | undefined> {
+    const [referralCode] = await db.select().from(referralCodes).where(eq(referralCodes.code, code));
+    return referralCode;
+  }
+
+  async createReferral(insertReferral: InsertReferral): Promise<Referral> {
+    const [referral] = await db.insert(referrals).values(insertReferral).returning();
+    
+    // Update referral code usage count
+    await db.update(referralCodes)
+      .set({ totalUses: sql`${referralCodes.totalUses} + 1` })
+      .where(eq(referralCodes.code, insertReferral.referralCode));
+
+    return referral;
+  }
+
+  async getUserReferrals(userId: string): Promise<Referral[]> {
+    return await db.select().from(referrals).where(eq(referrals.referredId, userId));
+  }
+
+  async getReferralsByReferrer(referrerId: string): Promise<Referral[]> {
+    return await db.select().from(referrals).where(eq(referrals.referrerId, referrerId));
+  }
+
+  async createDiscountCode(insertDiscount: InsertDiscountCode): Promise<DiscountCode> {
+    const [discount] = await db.insert(discountCodes).values(insertDiscount).returning();
+    return discount;
+  }
+
+  async getDiscountCode(code: string): Promise<DiscountCode | undefined> {
+    const [discount] = await db.select().from(discountCodes).where(eq(discountCodes.code, code));
+    return discount;
+  }
+
+  async getUserDiscountCodes(userId: string): Promise<DiscountCode[]> {
+    return await db.select().from(discountCodes).where(eq(discountCodes.userId, userId));
+  }
+
+  async useDiscountCode(id: number): Promise<DiscountCode | undefined> {
+    const [usedDiscount] = await db.update(discountCodes)
+      .set({ 
+        isUsed: true, 
+        usedAt: new Date() 
+      })
+      .where(eq(discountCodes.id, id))
+      .returning();
+    return usedDiscount;
   }
 }
 

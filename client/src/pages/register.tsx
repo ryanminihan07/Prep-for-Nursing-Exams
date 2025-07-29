@@ -20,7 +20,8 @@ export default function Register() {
     password: "",
     confirmPassword: "",
     captcha: "",
-    joinMailingList: false
+    joinMailingList: false,
+    referralCode: ""
   });
   const [captchaAnswer] = useState(() => {
     const a = Math.floor(Math.random() * 10) + 1;
@@ -43,6 +44,7 @@ export default function Register() {
     const urlParams = new URLSearchParams(window.location.search);
     const packageType = urlParams.get('package') || '3-month';
     const examType = urlParams.get('exam') || 'all';
+    const refCode = urlParams.get('ref') || '';
     
     const selectedPackage = packageInfo[packageType as keyof typeof packageInfo] || packageInfo['3-month'];
     
@@ -51,6 +53,11 @@ export default function Register() {
       title: `${selectedPackage.name} - ${examType === 'nclex' ? 'NCLEX' : examType === 'teas-hesi' ? 'TEAS & HESI' : 'All Exams'}`,
       price: selectedPackage.price
     });
+
+    // Pre-fill referral code if provided in URL
+    if (refCode) {
+      setFormData(prev => ({ ...prev, referralCode: refCode }));
+    }
   }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -81,7 +88,8 @@ export default function Register() {
         password: formData.password,
         joinMailingList: formData.joinMailingList,
         courseId: courseData?.id,
-        captcha: formData.captcha
+        captcha: formData.captcha,
+        referralCode: formData.referralCode || undefined
       };
 
       const response = await fetch("/api/auth/register", {
@@ -237,6 +245,21 @@ export default function Register() {
                   required
                   className="form-input mt-1"
                 />
+              </div>
+
+              <div>
+                <Label htmlFor="referralCode" className="form-label">Referral Code (Optional)</Label>
+                <Input
+                  id="referralCode"
+                  type="text"
+                  placeholder="Enter referral code for 15% off"
+                  value={formData.referralCode}
+                  onChange={(e) => setFormData({ ...formData, referralCode: e.target.value })}
+                  className="form-input mt-1"
+                />
+                {formData.referralCode && (
+                  <p className="text-sm text-green-600 mt-1">You'll get 15% off your first purchase!</p>
+                )}
               </div>
 
               <div>

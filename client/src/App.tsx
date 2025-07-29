@@ -53,6 +53,7 @@ import PerformanceTracking from "@/pages/performance-tracking";
 import Bookmarks from "@/pages/bookmarks";
 import StudyPlans from "@/pages/study-plans";
 import EmailPreferences from "@/pages/email-preferences";
+import Referrals from "@/pages/referrals";
 import Login from "@/pages/login";
 import { AuthProvider } from "@/components/AuthProvider";
 import { ThemeProvider } from "@/contexts/ThemeContext";
@@ -90,6 +91,7 @@ function Router() {
           <Route path="/bookmarks" component={Bookmarks} />
           <Route path="/study-plans" component={StudyPlans} />
           <Route path="/email-preferences" component={EmailPreferences} />
+          <Route path="/referrals" component={Referrals} />
           <Route path="/ai-mentor" component={AIMentor} />
           <Route path="/gamification" component={GamificationPage} />
           <Route path="/login" component={Login} />

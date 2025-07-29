@@ -217,7 +217,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Registration route
   app.post("/api/auth/register", async (req, res) => {
     try {
-      const { firstName, lastName, email, password, phoneNumber } = req.body;
+      const { firstName, lastName, email, password, phoneNumber, referralCode } = req.body;
       
       if (!firstName || !lastName || !email || !password) {
         return res.status(400).json({ message: "All fields are required" });
@@ -227,6 +227,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const existingUser = await storage.getUserByEmail(email);
       if (existingUser) {
         return res.status(400).json({ message: "An account with this email already exists" });
+      }
+
+      // Validate referral code if provided
+      let referrerUserId = null;
+      let validReferralCode = null;
+      if (referralCode) {
+        validReferralCode = await storage.getReferralCodeByCode(referralCode);
+        if (!validReferralCode || !validReferralCode.isActive) {
+          return res.status(400).json({ message: "Invalid referral code" });
+        }
+        referrerUserId = validReferralCode.userId;
       }
 
       // Hash password
@@ -246,13 +257,60 @@ export async function registerRoutes(app: Express): Promise<Server> {
         role: "student",
       } as any);
 
+      // If there's a valid referral, create the referral relationship and discount codes
+      if (referrerUserId && validReferralCode) {
+        // Create referral record
+        await storage.createReferral({
+          referrerId: referrerUserId,
+          referredId: userId,
+          referralCode: validReferralCode.code,
+          discountUsed: false,
+          referrerRewardClaimed: false,
+        });
+
+        // Create 15% discount code for the new user (referred user)
+        const referredDiscountCode = `WELCOME15_${firstName.toUpperCase()}_${Date.now()}`;
+        const expiryDate = new Date();
+        expiryDate.setDate(expiryDate.getDate() + 30); // 30 days expiry
+
+        await storage.createDiscountCode({
+          userId: userId,
+          code: referredDiscountCode,
+          discountType: 'percentage',
+          discountValue: 15,
+          isUsed: false,
+          expiresAt: expiryDate,
+          description: '15% off for being referred by a friend',
+        });
+
+        // Create 15% discount code for the referrer (for next renewal)
+        const referrerDiscountCode = `REFERRAL15_${validReferralCode.userId}_${Date.now()}`;
+        const referrerExpiryDate = new Date();
+        referrerExpiryDate.setDate(referrerExpiryDate.getDate() + 90); // 90 days expiry
+
+        await storage.createDiscountCode({
+          userId: referrerUserId,
+          code: referrerDiscountCode,
+          discountType: 'percentage',
+          discountValue: 15,
+          isUsed: false,
+          expiresAt: referrerExpiryDate,
+          description: '15% off for successful referral',
+        });
+      }
+
       // Set session
       (req.session as any).userId = newUser.id;
       (req.session as any).userEmail = newUser.email;
 
       // Return user data (without password)
       const { passwordHash: _, ...userWithoutPassword } = newUser;
-      res.json({ user: userWithoutPassword, message: "Account created successfully" });
+      res.json({ 
+        user: userWithoutPassword, 
+        message: referrerUserId 
+          ? "Account created successfully! You received a 15% discount for being referred."
+          : "Account created successfully" 
+      });
     } catch (error: any) {
       console.error("Registration error:", error);
       res.status(500).json({ message: "Failed to create account" });
@@ -706,6 +764,143 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json({ success: true });
     } catch (error) {
       res.status(500).json({ error: "Failed to delete course" });
+    }
+  });
+
+  // Referral system routes
+  app.get('/api/referrals/my-code', async (req, res) => {
+    try {
+      if (!(req.session as any).userId) {
+        return res.status(401).json({ message: "Not authenticated" });
+      }
+
+      const userId = (req.session as any).userId;
+      let referralCode = await storage.getReferralCodeByUser(userId);
+
+      if (!referralCode) {
+        referralCode = await storage.generateReferralCode(userId);
+      }
+
+      // Create referral link
+      const referralLink = `${req.protocol}://${req.get('host')}/register?ref=${referralCode.code}`;
+
+      res.json({
+        code: referralCode.code,
+        link: referralLink,
+        totalUses: referralCode.totalUses,
+        isActive: referralCode.isActive
+      });
+    } catch (error: any) {
+      console.error("Error getting referral code:", error);
+      res.status(500).json({ message: "Failed to get referral code" });
+    }
+  });
+
+  app.get('/api/referrals/my-referrals', async (req, res) => {
+    try {
+      if (!(req.session as any).userId) {
+        return res.status(401).json({ message: "Not authenticated" });
+      }
+
+      const userId = (req.session as any).userId;
+      const referrals = await storage.getReferralsByReferrer(userId);
+
+      res.json(referrals);
+    } catch (error: any) {
+      console.error("Error getting referrals:", error);
+      res.status(500).json({ message: "Failed to get referrals" });
+    }
+  });
+
+  app.get('/api/referrals/my-discounts', async (req, res) => {
+    try {
+      if (!(req.session as any).userId) {
+        return res.status(401).json({ message: "Not authenticated" });
+      }
+
+      const userId = (req.session as any).userId;
+      const discounts = await storage.getUserDiscountCodes(userId);
+
+      res.json(discounts);
+    } catch (error: any) {
+      console.error("Error getting discount codes:", error);
+      res.status(500).json({ message: "Failed to get discount codes" });
+    }
+  });
+
+  app.post('/api/referrals/validate', async (req, res) => {
+    try {
+      const { referralCode } = req.body;
+
+      if (!referralCode) {
+        return res.status(400).json({ message: "Referral code is required" });
+      }
+
+      const code = await storage.getReferralCodeByCode(referralCode);
+
+      if (!code || !code.isActive) {
+        return res.status(404).json({ message: "Invalid or inactive referral code" });
+      }
+
+      // Check if code has expired
+      if (code.expiresAt && new Date() > code.expiresAt) {
+        return res.status(404).json({ message: "Referral code has expired" });
+      }
+
+      // Check if max uses reached
+      if (code.maxUses && code.totalUses >= code.maxUses) {
+        return res.status(404).json({ message: "Referral code has reached maximum uses" });
+      }
+
+      res.json({ valid: true, referrerUserId: code.userId });
+    } catch (error: any) {
+      console.error("Error validating referral code:", error);
+      res.status(500).json({ message: "Failed to validate referral code" });
+    }
+  });
+
+  app.post('/api/referrals/apply-discount', async (req, res) => {
+    try {
+      if (!(req.session as any).userId) {
+        return res.status(401).json({ message: "Not authenticated" });
+      }
+
+      const { discountCode } = req.body;
+      const userId = (req.session as any).userId;
+
+      if (!discountCode) {
+        return res.status(400).json({ message: "Discount code is required" });
+      }
+
+      const discount = await storage.getDiscountCode(discountCode);
+
+      if (!discount) {
+        return res.status(404).json({ message: "Invalid discount code" });
+      }
+
+      if (discount.isUsed) {
+        return res.status(400).json({ message: "Discount code has already been used" });
+      }
+
+      if (discount.userId !== userId) {
+        return res.status(403).json({ message: "This discount code is not for your account" });
+      }
+
+      if (new Date() > discount.expiresAt) {
+        return res.status(400).json({ message: "Discount code has expired" });
+      }
+
+      // Mark discount as used
+      await storage.useDiscountCode(discount.id);
+
+      res.json({
+        discountType: discount.discountType,
+        discountValue: discount.discountValue,
+        description: discount.description
+      });
+    } catch (error: any) {
+      console.error("Error applying discount:", error);
+      res.status(500).json({ message: "Failed to apply discount" });
     }
   });
 

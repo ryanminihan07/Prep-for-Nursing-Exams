@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import ProgressBar from "@/components/progress-bar";
-import { BookOpen, Clock, TrendingUp, Award, Flame, Calendar, ChevronRight, BarChart3, Target, Bookmark, Mail, Star } from "lucide-react";
+import { BookOpen, Clock, TrendingUp, Award, Flame, Calendar, ChevronRight, BarChart3, Target, Bookmark, Mail, Star, Users } from "lucide-react";
 import { Link } from "wouter";
 import { ThemeSelector } from "@/components/ThemeSelector";
 import { useTheme } from "@/contexts/ThemeContext";
@@ -168,7 +168,7 @@ export default function Dashboard() {
         </div>
 
         {/* Quick Actions */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
           <Link href="/performance">
             <Card className="theme-card hover:shadow-lg transition-all cursor-pointer">
               <CardHeader>
@@ -217,6 +217,24 @@ export default function Dashboard() {
                 <p className="text-sm theme-text-secondary mb-3">Review your saved questions</p>
                 <Button className="w-full bg-gradient-to-r from-yellow-500 to-orange-500 hover:from-yellow-600 hover:to-orange-600 text-white">
                   View Bookmarks
+                  <ChevronRight className="h-4 w-4 ml-2" />
+                </Button>
+              </CardContent>
+            </Card>
+          </Link>
+
+          <Link href="/referrals">
+            <Card className="theme-card hover:shadow-lg transition-all cursor-pointer">
+              <CardHeader>
+                <div className="flex items-center justify-between">
+                  <CardTitle className="text-lg theme-text">Referral Program</CardTitle>
+                  <Users className="h-5 w-5 text-green-500" />
+                </div>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm theme-text-secondary mb-3">Earn 15% off by referring friends</p>
+                <Button className="w-full bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white">
+                  Get Referral Code
                   <ChevronRight className="h-4 w-4 ml-2" />
                 </Button>
               </CardContent>
