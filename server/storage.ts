@@ -781,44 +781,111 @@ export class DatabaseStorage implements IStorage {
 
   // Referral system operations
   async generateReferralCode(userId: string): Promise<ReferralCode> {
-    // Check if user already has a referral code
-    const existing = await this.getReferralCodeByUser(userId);
-    if (existing) {
-      return existing;
-    }
-
-    // Generate unique code
+    // Generate unique code without checking existing (to avoid infinite loop)
     const user = await this.getUser(userId);
     const firstName = user?.firstName || 'USER';
-    const year = new Date().getFullYear();
-    const randomString = Math.random().toString(36).substring(2, 8).toUpperCase();
-    const code = `${firstName.toUpperCase()}${year}${randomString}`;
+    const randomString = Math.random().toString(36).substring(2, 6).toUpperCase();
+    const code = `${firstName.substring(0, 2).toUpperCase()}${randomString}`;
 
-    const [referralCode] = await db.insert(referralCodes).values({
-      userId,
-      code,
-      isActive: true,
-      totalUses: 0,
-    }).returning();
+    try {
+      const [referralCode] = await db.insert(referralCodes).values({
+        userId,
+        code,
+        isActive: true,
+        totalUses: 0,
+      }).returning();
 
-    return referralCode;
+      return referralCode;
+    } catch (error) {
+      console.error('Error creating referral code:', error);
+      // Try with raw SQL if Drizzle schema mismatch
+      try {
+        const result = await db.execute(`
+          INSERT INTO referral_codes (user_id, code, is_active, total_uses)
+          VALUES ($1, $2, $3, $4)
+          RETURNING *
+        `, [userId, code, true, 0]);
+        
+        if (result.rows && result.rows.length > 0) {
+          const row = result.rows[0];
+          return {
+            id: row.id,
+            userId: row.user_id,
+            code: row.code,
+            isActive: row.is_active,
+            totalUses: row.total_uses,
+            createdAt: row.created_at,
+            maxUses: null,
+            expiresAt: null
+          };
+        }
+        throw new Error('No rows returned');
+      } catch (rawError) {
+        console.error('Raw SQL insert failed:', rawError);
+        throw rawError;
+      }
+    }
   }
 
   async getReferralCodeByUser(userId: string): Promise<ReferralCode | undefined> {
     try {
-      const [code] = await db.select().from(referralCodes).where(eq(referralCodes.userId, userId));
-      if (code) {
-        return code;
+      // Use raw SQL to avoid Drizzle schema issues
+      const result = await db.execute(`
+        SELECT id, user_id, code, is_active, total_uses, created_at
+        FROM referral_codes 
+        WHERE user_id = $1 
+        LIMIT 1
+      `, [userId]);
+      
+      if (result.rows && result.rows.length > 0) {
+        const row = result.rows[0];
+        return {
+          id: row.id,
+          userId: row.user_id,
+          code: row.code,
+          isActive: row.is_active,
+          totalUses: row.total_uses,
+          createdAt: row.created_at,
+          maxUses: null,
+          expiresAt: null
+        };
       }
       
-      // If no code exists, generate one automatically
+      // If no code exists, generate one
       return await this.generateReferralCode(userId);
     } catch (error) {
       console.error('Error getting referral code:', error);
-      // Try to create tables if they don't exist
       await this.createReferralTablesIfNeeded();
-      // Then generate a code
-      return await this.generateReferralCode(userId);
+      
+      // Try again after creating tables
+      try {
+        const result = await db.execute(`
+          SELECT id, user_id, code, is_active, total_uses, created_at
+          FROM referral_codes 
+          WHERE user_id = $1 
+          LIMIT 1
+        `, [userId]);
+        
+        if (result.rows && result.rows.length > 0) {
+          const row = result.rows[0];
+          return {
+            id: row.id,
+            userId: row.user_id,
+            code: row.code,
+            isActive: row.is_active,
+            totalUses: row.total_uses,
+            createdAt: row.created_at,
+            maxUses: null,
+            expiresAt: null
+          };
+        }
+        
+        // Generate new code if none found
+        return await this.generateReferralCode(userId);
+      } catch (innerError) {
+        console.error('Error after creating tables:', innerError);
+        return undefined;
+      }
     }
   }
 
