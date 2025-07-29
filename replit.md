@@ -92,6 +92,19 @@ DATABASE_URL=postgresql://...
 
 ## Recent Changes
 ```
+- July 29, 2025: Added comprehensive "Our Team" section to About Us page
+  * Added Emmanuel Atandi as Co-Founder & CEO with contact phone +254 768 011 369
+  * Added Faith Wanjira as Co-Founder & CTO with email faywanjira@gmail.com
+  * Included 5 additional team members: Dr. Michael Chen (Chief Academic Officer), Sarah Rodriguez (Lead Content Developer), James Kimani (Student Success Manager), Linda Patel (AI Learning Specialist), and Robert Ochieng (Quality Assurance Lead)
+  * Professional team profiles with color-coded avatars and detailed role descriptions
+  * Clean design with gradient backgrounds and modern card layouts
+  * Maintains green and white theme consistency throughout the team section
+- July 29, 2025: Created comprehensive About Us page and added footer navigation
+  * Built detailed About Us page with platform mission, statistics, and service offerings
+  * Added sections for our mission, what we offer (TEAS, HESI, NCLEX), and commitment to students
+  * Included professional contact information and support details
+  * Added About Us link to footer navigation in Support section for easy access
+  * Used clean green (#16a34a) and white design matching site theme
 - July 24, 2025: Fixed all critical website issues and improved platform stability
   * AUTHENTICATION: Fixed gamification API routes that were returning 401 errors - now accessible with fallback user system
   * ACCESSIBILITY: Added missing DialogDescription components to all dialog elements (ThemeSelector, Bookmarks, Admin components)
