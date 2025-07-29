@@ -1,162 +1,224 @@
-import { Card, CardContent } from "@/components/ui/card";
-import { Heart, Shield, Lightbulb, Trophy } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { GraduationCap, Users, Award, Target, Heart, BookOpen } from "lucide-react";
 
-export default function About() {
-  const team = [
-    {
-      name: "Dr. Sarah Martinez",
-      title: "Chief Nursing Officer",
-      bio: "15+ years of nursing experience, MSN in Nursing Education",
-      image: "https://images.unsplash.com/photo-1582750433449-648ed127bb54?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400"
-    },
-    {
-      name: "Dr. Michael Chen",
-      title: "Critical Care Specialist", 
-      bio: "12+ years ICU experience, PhD in Nursing Practice",
-      image: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400"
-    },
-    {
-      name: "Jennifer Rodriguez",
-      title: "Pediatric Nursing Specialist",
-      bio: "10+ years pediatric experience, MSN in Pediatric Nursing", 
-      image: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400"
-    }
-  ];
-
-  const values = [
-    {
-      icon: Heart,
-      title: "Compassion",
-      description: "We care deeply about our students' success and well-being, providing support every step of the way."
-    },
-    {
-      icon: Shield,
-      title: "Integrity", 
-      description: "We maintain the highest ethical standards in education and healthcare practice."
-    },
-    {
-      icon: Lightbulb,
-      title: "Innovation",
-      description: "We continuously evolve our teaching methods and technology to enhance learning outcomes."
-    },
-    {
-      icon: Trophy,
-      title: "Excellence",
-      description: "We strive for excellence in everything we do, from course content to student support."
-    }
-  ];
-
+export default function AboutPage() {
   return (
-    <div className="min-h-screen">
-      {/* Hero Section - Naxlex Style */}
-      <section className="mesh-background-div relative py-24 overflow-hidden">
-        <div className="mesh-hero-gradient h-100">
-          <div className="container-lg d-flex flex-row gap-4" style={{ marginTop: '95px' }}>
-            <div className="col-lg-12 d-flex flex-column d-lg-flex align-items-center justify-content-center h-100 my-5 text-center">
-              <h1 className="mesh-page-title animate__slideDownSlightly text-white">
-                About <span className="text-warning text-lowercase">Nursing Exams Centre</span>
-              </h1>
-              <p className="mesh-page-description my-3 animate__slideUpSlightly text-white max-w-4xl">
-                Empowering nursing professionals with comprehensive education and proven NCLEX preparation since 2018.
-              </p>
-            </div>
+    <div className="min-h-screen bg-white">
+      {/* Hero Section */}
+      <section className="bg-gradient-to-b from-green-50 to-white py-16">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center">
+            <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+              About <span className="text-green-600">Nursing Exams Centre</span>
+            </h1>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+              Empowering nursing students worldwide with comprehensive exam preparation 
+              for ATI TEAS 7, HESI A2, and NCLEX success.
+            </p>
           </div>
         </div>
       </section>
 
       {/* Mission Section */}
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <section className="py-16">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
             <div>
-              <h2 className="text-3xl font-bold text-neutral-dark mb-6">Our Mission</h2>
+              <h2 className="text-3xl font-bold text-gray-900 mb-6">Our Mission</h2>
               <p className="text-lg text-gray-600 mb-6">
-                At Nursing Exams Centre (NEC), we're dedicated to providing the highest quality nursing education that prepares students for successful careers in healthcare. Our comprehensive platform combines evidence-based content with innovative learning technologies.
+                We believe every nursing student deserves access to high-quality, 
+                affordable exam preparation resources. Our platform is designed to 
+                help students master the challenging content of nursing entrance 
+                exams and achieve their dreams of becoming healthcare professionals.
               </p>
-              <p className="text-lg text-gray-600 mb-8">
-                We believe that every nursing student deserves access to exceptional educational resources that not only help them pass their exams but also become confident, competent healthcare professionals who make a real difference in patients' lives.
-              </p>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="flex items-center">
-                  <div className="w-2 h-2 bg-success-green rounded-full mr-3" />
-                  <span>Evidence-based curriculum</span>
-                </div>
-                <div className="flex items-center">
-                  <div className="w-2 h-2 bg-success-green rounded-full mr-3" />
-                  <span>Expert nursing faculty</span>
-                </div>
-                <div className="flex items-center">
-                  <div className="w-2 h-2 bg-success-green rounded-full mr-3" />
-                  <span>Personalized learning paths</span>
-                </div>
-                <div className="flex items-center">
-                  <div className="w-2 h-2 bg-success-green rounded-full mr-3" />
-                  <span>24/7 support system</span>
-                </div>
+              <div className="flex items-center gap-2 mb-4">
+                <Target className="h-5 w-5 text-green-600" />
+                <span className="font-semibold text-gray-900">Excellence in Education</span>
+              </div>
+              <div className="flex items-center gap-2 mb-4">
+                <Heart className="h-5 w-5 text-green-600" />
+                <span className="font-semibold text-gray-900">Student-Centered Approach</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Award className="h-5 w-5 text-green-600" />
+                <span className="font-semibold text-gray-900">Proven Results</span>
               </div>
             </div>
-            <div>
-              <img 
-                src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" 
-                alt="Healthcare professionals collaborating in a modern medical facility" 
-                className="rounded-xl shadow-lg w-full h-auto"
-              />
+            <div className="bg-gradient-to-br from-green-50 to-emerald-50 p-8 rounded-2xl">
+              <div className="grid grid-cols-2 gap-6">
+                <div className="text-center">
+                  <div className="text-3xl font-bold text-green-600 mb-2">10,000+</div>
+                  <div className="text-sm text-gray-600">Students Helped</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-3xl font-bold text-green-600 mb-2">1,695</div>
+                  <div className="text-sm text-gray-600">Practice Questions</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-3xl font-bold text-green-600 mb-2">95%</div>
+                  <div className="text-sm text-gray-600">Pass Rate</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-3xl font-bold text-green-600 mb-2">24/7</div>
+                  <div className="text-sm text-gray-600">Support</div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Team Section */}
-      <section className="py-20 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl font-bold text-neutral-dark mb-4">Meet Our Expert Team</h2>
-            <p className="text-xl text-gray-600">Experienced nursing professionals dedicated to your success</p>
+      {/* What We Offer Section */}
+      <section className="py-16 bg-gray-50">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">What We Offer</h2>
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              Comprehensive preparation resources for all major nursing entrance exams
+            </p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {team.map((member, index) => (
-              <Card key={index} className="text-center">
-                <CardContent className="p-6">
-                  <img 
-                    src={member.image}
-                    alt={member.name}
-                    className="w-32 h-32 rounded-full object-cover mx-auto mb-4"
-                  />
-                  <h3 className="text-xl font-semibold text-neutral-dark mb-2">{member.name}</h3>
-                  <p className="text-medical-blue font-medium mb-2">{member.title}</p>
-                  <p className="text-gray-600 text-sm mb-4">{member.bio}</p>
-                  <div className="flex justify-center space-x-3">
-                    <a href="#" className="text-gray-400 hover:text-medical-blue">
-                      <i className="fab fa-linkedin"></i>
-                    </a>
-                    <a href="#" className="text-gray-400 hover:text-medical-blue">
-                      <i className="fab fa-twitter"></i>
-                    </a>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
+
+          <div className="grid md:grid-cols-3 gap-8">
+            <Card className="bg-white border-0 shadow-lg hover:shadow-xl transition-shadow">
+              <CardHeader>
+                <div className="flex items-center justify-between mb-4">
+                  <GraduationCap className="h-8 w-8 text-green-600" />
+                  <Badge className="bg-green-100 text-green-700">Most Popular</Badge>
+                </div>
+                <CardTitle className="text-xl">ATI TEAS 7 Preparation</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-gray-600 mb-4">
+                  Complete preparation for the Test of Essential Academic Skills with 
+                  comprehensive practice in Mathematics, Reading, English, and Science.
+                </p>
+                <ul className="text-sm text-gray-600 space-y-2">
+                  <li>• 22 comprehensive practice tests</li>
+                  <li>• 820+ practice questions</li>
+                  <li>• Detailed explanations</li>
+                  <li>• Performance analytics</li>
+                </ul>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-white border-0 shadow-lg hover:shadow-xl transition-shadow">
+              <CardHeader>
+                <div className="flex items-center justify-between mb-4">
+                  <BookOpen className="h-8 w-8 text-green-600" />
+                  <Badge variant="outline">Comprehensive</Badge>
+                </div>
+                <CardTitle className="text-xl">HESI A2 Preparation</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-gray-600 mb-4">
+                  Thorough preparation for the Health Education Systems Incorporated 
+                  Admission Assessment covering all essential subjects.
+                </p>
+                <ul className="text-sm text-gray-600 space-y-2">
+                  <li>• 22 practice sessions</li>
+                  <li>• 870+ targeted questions</li>
+                  <li>• Subject-specific focus</li>
+                  <li>• Adaptive learning</li>
+                </ul>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-white border-0 shadow-lg hover:shadow-xl transition-shadow">
+              <CardHeader>
+                <div className="flex items-center justify-between mb-4">
+                  <Users className="h-8 w-8 text-green-600" />
+                  <Badge variant="outline">Professional</Badge>
+                </div>
+                <CardTitle className="text-xl">NCLEX Preparation</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-gray-600 mb-4">
+                  Expert preparation for both NCLEX-RN and NCLEX-PN licensing 
+                  examinations with AI-powered study assistance.
+                </p>
+                <ul className="text-sm text-gray-600 space-y-2">
+                  <li>• AI-powered study mentor</li>
+                  <li>• Personalized study plans</li>
+                  <li>• Gamified learning</li>
+                  <li>• Progress tracking</li>
+                </ul>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </section>
 
-      {/* Values Section */}
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl font-bold text-neutral-dark mb-4">Our Core Values</h2>
-            <p className="text-xl text-gray-600">The principles that guide everything we do</p>
+      {/* Our Commitment Section */}
+      <section className="py-16">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-3xl font-bold text-gray-900 mb-6">Our Commitment to You</h2>
+          <p className="text-lg text-gray-600 mb-8">
+            We're dedicated to providing you with the most effective and affordable 
+            nursing exam preparation available. Your success is our success.
+          </p>
+          
+          <div className="grid md:grid-cols-2 gap-8 text-left">
+            <div className="bg-green-50 p-6 rounded-lg">
+              <h3 className="font-semibold text-gray-900 mb-3">Quality Content</h3>
+              <p className="text-gray-600">
+                All our practice questions and study materials are created by 
+                experienced nursing educators and updated regularly to reflect 
+                current exam standards.
+              </p>
+            </div>
+            
+            <div className="bg-green-50 p-6 rounded-lg">
+              <h3 className="font-semibold text-gray-900 mb-3">Affordable Access</h3>
+              <p className="text-gray-600">
+                We believe cost shouldn't be a barrier to quality education. 
+                Our pricing is designed to be accessible to all nursing students.
+              </p>
+            </div>
+            
+            <div className="bg-green-50 p-6 rounded-lg">
+              <h3 className="font-semibold text-gray-900 mb-3">Continuous Support</h3>
+              <p className="text-gray-600">
+                Our team is here to help you succeed. We provide ongoing support 
+                and regularly add new features based on student feedback.
+              </p>
+            </div>
+            
+            <div className="bg-green-50 p-6 rounded-lg">
+              <h3 className="font-semibold text-gray-900 mb-3">Technology Innovation</h3>
+              <p className="text-gray-600">
+                We leverage cutting-edge technology, including AI-powered study 
+                assistance, to create personalized learning experiences.
+              </p>
+            </div>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {values.map((value, index) => (
-              <div key={index} className="text-center">
-                <div className="bg-medical-blue/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <value.icon className="text-medical-blue h-8 w-8" />
-                </div>
-                <h3 className="text-xl font-semibold text-neutral-dark mb-3">{value.title}</h3>
-                <p className="text-gray-600">{value.description}</p>
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section className="py-16 bg-gradient-to-b from-white to-green-50">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-3xl font-bold text-gray-900 mb-6">Get in Touch</h2>
+          <p className="text-lg text-gray-600 mb-8">
+            Have questions about our platform or need assistance? We're here to help!
+          </p>
+          
+          <div className="bg-white p-8 rounded-lg shadow-lg">
+            <div className="flex flex-col md:flex-row items-center justify-center gap-8">
+              <div className="text-center">
+                <h3 className="font-semibold text-gray-900 mb-2">Email Support</h3>
+                <p className="text-green-600 font-medium">support@prepfornursingexams.com</p>
+                <p className="text-sm text-gray-500 mt-1">Response within 24 hours</p>
               </div>
-            ))}
+              
+              <div className="hidden md:block w-px h-16 bg-gray-300"></div>
+              
+              <div className="text-center">
+                <h3 className="font-semibold text-gray-900 mb-2">Student Success</h3>
+                <p className="text-gray-600">Dedicated to your academic achievement</p>
+                <p className="text-sm text-gray-500 mt-1">Personalized guidance available</p>
+              </div>
+            </div>
           </div>
         </div>
       </section>

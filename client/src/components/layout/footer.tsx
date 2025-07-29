@@ -175,6 +175,11 @@ export default function Footer() {
               </h3>
               <ul className="space-y-3">
                 <li>
+                  <Link href="/about">
+                    <span className="text-white opacity-75 hover:text-white transition-colors cursor-pointer">About Us</span>
+                  </Link>
+                </li>
+                <li>
                   <span className="text-white opacity-75 hover:text-white transition-colors cursor-pointer">Help Center</span>
                 </li>
                 <li>
@@ -187,9 +192,6 @@ export default function Footer() {
                 </li>
                 <li>
                   <span className="text-white opacity-75 hover:text-white transition-colors cursor-pointer">Study Groups</span>
-                </li>
-                <li>
-                  <span className="text-white opacity-75 hover:text-white transition-colors cursor-pointer">Student Forums</span>
                 </li>
               </ul>
             </div>
