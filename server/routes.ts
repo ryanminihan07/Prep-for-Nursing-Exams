@@ -7,7 +7,7 @@ import { storage } from "./storage";
 import { freeTrialStorage } from "./freeTrialStorage";
 import { setupAuth, isAuthenticated } from "./replitAuth";
 
-import { insertCourseSchema, insertQuizSchema, insertEnrollmentSchema, insertQuizAttemptSchema, insertQuestionSchema, insertChatConversationSchema, insertChatMessageSchema, questions, studyPlans, studyPlanTasks } from "@shared/schema";
+import { insertCourseSchema, insertQuizSchema, insertEnrollmentSchema, insertQuizAttemptSchema, insertQuestionSchema, insertChatConversationSchema, insertChatMessageSchema, questions, studyPlans, studyPlanTasks, users } from "@shared/schema";
 import { db } from "./db";
 import { eq, and } from "drizzle-orm";
 import { generateChatResponse, generateConversationTitle } from "./openai";
@@ -26,6 +26,65 @@ if (process.env.INTASEND_TOKEN && process.env.INTASEND_PUBLIC_KEY) {
     console.log('IntaSend initialized successfully');
   } catch (error) {
     console.error('IntaSend initialization error:', error);
+  }
+}
+
+// Payment verification middleware
+async function requirePaymentVerification(req: any, res: any, next: any) {
+  try {
+    if (!req.isAuthenticated()) {
+      return res.status(401).json({ 
+        message: "Authentication required",
+        redirectTo: "/api/login"
+      });
+    }
+
+    const userId = req.user?.claims?.sub;
+    if (!userId) {
+      return res.status(401).json({ 
+        message: "User ID not found",
+        redirectTo: "/api/login"
+      });
+    }
+
+    // Get user payment status from database
+    const [user] = await db.select().from(users).where(eq(users.id, userId));
+    
+    if (!user) {
+      return res.status(401).json({ 
+        message: "User not found",
+        redirectTo: "/api/login"
+      });
+    }
+
+    const currentDate = new Date();
+    
+    // Check if user has valid payment or trial
+    if (user.paymentStatus === 'paid' && user.subscriptionEndDate && user.subscriptionEndDate > currentDate) {
+      // Valid paid subscription
+      return next();
+    }
+    
+    if (user.paymentStatus === 'trial' && user.trialEndDate && user.trialEndDate > currentDate) {
+      // Valid trial period
+      return next();
+    }
+    
+    // Payment verification failed
+    return res.status(402).json({ 
+      message: "Payment verification required",
+      paymentStatus: user.paymentStatus,
+      subscriptionEndDate: user.subscriptionEndDate,
+      trialEndDate: user.trialEndDate,
+      redirectTo: "/register?package=3-month&exam=NCLEX"
+    });
+    
+  } catch (error) {
+    console.error("Payment verification error:", error);
+    return res.status(500).json({ 
+      message: "Payment verification failed",
+      redirectTo: "/register?package=3-month&exam=NCLEX"
+    });
   }
 }
 
@@ -357,6 +416,76 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Payment verification endpoint
+  app.get("/api/payment/verify", async (req: any, res) => {
+    try {
+      if (!req.isAuthenticated()) {
+        return res.status(401).json({ 
+          isVerified: false,
+          message: "Authentication required",
+          redirectTo: "/api/login"
+        });
+      }
+
+      const userId = req.user?.claims?.sub;
+      if (!userId) {
+        return res.status(401).json({ 
+          isVerified: false,
+          message: "User ID not found",
+          redirectTo: "/api/login"
+        });
+      }
+
+      // Get user payment status from database
+      const [user] = await db.select().from(users).where(eq(users.id, userId));
+      
+      if (!user) {
+        return res.status(401).json({ 
+          isVerified: false,
+          message: "User not found",
+          redirectTo: "/api/login"
+        });
+      }
+
+      const currentDate = new Date();
+      
+      // Check if user has valid payment or trial
+      if (user.paymentStatus === 'paid' && user.subscriptionEndDate && user.subscriptionEndDate > currentDate) {
+        return res.json({
+          isVerified: true,
+          paymentStatus: 'paid',
+          subscriptionEndDate: user.subscriptionEndDate
+        });
+      }
+      
+      if (user.paymentStatus === 'trial' && user.trialEndDate && user.trialEndDate > currentDate) {
+        return res.json({
+          isVerified: true,
+          paymentStatus: 'trial',
+          trialEndDate: user.trialEndDate
+        });
+      }
+      
+      // Payment verification failed
+      return res.status(402).json({ 
+        isVerified: false,
+        paymentStatus: user.paymentStatus,
+        subscriptionEndDate: user.subscriptionEndDate,
+        trialEndDate: user.trialEndDate,
+        message: "Payment verification required",
+        redirectTo: "/register?package=3-month&exam=NCLEX"
+      });
+      
+    } catch (error) {
+      console.error("Payment verification error:", error);
+      return res.status(500).json({ 
+        isVerified: false,
+        message: "Payment verification failed",
+        redirectTo: "/register?package=3-month&exam=NCLEX"
+      });
+    }
+  });
+
   // Auth routes
   app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
     try {
@@ -427,7 +556,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Quizzes
-  app.get("/api/courses/:courseId/quizzes", async (req, res) => {
+  app.get("/api/courses/:courseId/quizzes", requirePaymentVerification, async (req, res) => {
     try {
       const courseId = parseInt(req.params.courseId);
       const quizzes = await storage.getQuizzesByCourse(courseId);
@@ -437,7 +566,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/quizzes/:id", async (req, res) => {
+  app.get("/api/quizzes/:id", requirePaymentVerification, async (req, res) => {
     try {
       const id = parseInt(req.params.id);
       const quiz = await storage.getQuiz(id);
@@ -451,7 +580,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Enrollments (mock user ID for demo)
-  app.get("/api/enrollments", async (req, res) => {
+  app.get("/api/enrollments", requirePaymentVerification, async (req, res) => {
     try {
       const userId = 1; // Mock user ID
       const enrollments = await storage.getUserEnrollments(userId);
@@ -461,7 +590,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/enrollments", async (req, res) => {
+  app.post("/api/enrollments", requirePaymentVerification, async (req, res) => {
     try {
       const enrollmentData = insertEnrollmentSchema.parse({
         ...req.body,
@@ -475,7 +604,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Quiz attempts
-  app.get("/api/quiz-attempts", async (req, res) => {
+  app.get("/api/quiz-attempts", requirePaymentVerification, async (req, res) => {
     try {
       const userId = 1; // Mock user ID
       const attempts = await storage.getUserQuizAttempts(userId);
@@ -485,7 +614,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/quiz-attempts", async (req, res) => {
+  app.post("/api/quiz-attempts", requirePaymentVerification, async (req, res) => {
     try {
       const attemptData = insertQuizAttemptSchema.parse({
         ...req.body,
@@ -499,7 +628,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Dashboard stats
-  app.get("/api/dashboard/stats", async (req, res) => {
+  app.get("/api/dashboard/stats", requirePaymentVerification, async (req, res) => {
     try {
       const userId = 1; // Mock user ID
       const enrollments = await storage.getUserEnrollments(userId);
@@ -962,7 +1091,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Questions endpoints - PROTECTED: Requires enrollment verification
-  app.get("/api/questions/:topicId", async (req: any, res) => {
+  app.get("/api/questions/:topicId", requirePaymentVerification, async (req: any, res) => {
     try {
       const topicId = req.params.topicId;
       
@@ -999,7 +1128,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Save user's answer to a question - PROTECTED: Requires enrollment verification
-  app.post("/api/questions/:questionId/answer", async (req: any, res) => {
+  app.post("/api/questions/:questionId/answer", requirePaymentVerification, async (req: any, res) => {
     try {
       const questionId = parseInt(req.params.questionId);
       const { selectedAnswer } = req.body;
@@ -1067,7 +1196,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Mark explanation as viewed - PROTECTED: Requires enrollment verification
-  app.post("/api/questions/:questionId/explanation-viewed", async (req: any, res) => {
+  app.post("/api/questions/:questionId/explanation-viewed", requirePaymentVerification, async (req: any, res) => {
     try {
       const questionId = parseInt(req.params.questionId);
       
@@ -1119,7 +1248,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Bookmark Routes
-  app.get("/api/bookmarks", async (req, res) => {
+  app.get("/api/bookmarks", requirePaymentVerification, async (req, res) => {
     try {
       // For now, allow unauthenticated access for testing
       const userId = req.session?.userId || "test-user";
@@ -1131,7 +1260,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/bookmarks/:questionId", async (req, res) => {
+  app.post("/api/bookmarks/:questionId", requirePaymentVerification, async (req, res) => {
     try {
       const userId = req.session?.userId || "test-user";
       const questionId = parseInt(req.params.questionId);
@@ -1145,7 +1274,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/bookmarks/:questionId/status", async (req, res) => {
+  app.get("/api/bookmarks/:questionId/status", requirePaymentVerification, async (req, res) => {
     try {
       const userId = req.session?.userId || "test-user";
       const questionId = parseInt(req.params.questionId);
@@ -1196,7 +1325,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Study Plans routes
-  app.get("/api/study-plans", isAuthenticated, async (req, res) => {
+  app.get("/api/study-plans", requirePaymentVerification, async (req, res) => {
     try {
       const userId = req.user!.id;
       const studyPlans = await storage.getStudyPlans(userId);
@@ -1298,7 +1427,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // AI Chatbot routes
-  app.get("/api/chat/conversations", isAuthenticated, async (req, res) => {
+  app.get("/api/chat/conversations", requirePaymentVerification, async (req, res) => {
     try {
       const userId = req.user!.id;
       const conversations = await storage.getChatConversations(userId);
@@ -1309,7 +1438,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/chat/conversations", isAuthenticated, async (req, res) => {
+  app.post("/api/chat/conversations", requirePaymentVerification, async (req, res) => {
     try {
       const userId = req.user!.id;
       const { title, category = "general" } = req.body;
@@ -1434,7 +1563,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/chat/quick-chat", isAuthenticated, async (req, res) => {
+  app.post("/api/chat/quick-chat", requirePaymentVerification, async (req, res) => {
     try {
       const { message, category = "general", userContext } = req.body;
       const userId = req.user!.id;
@@ -1493,7 +1622,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // ===================
 
   // Get user's gamification dashboard data
-  app.get("/api/gamification/dashboard", async (req: any, res) => {
+  app.get("/api/gamification/dashboard", requirePaymentVerification, async (req: any, res) => {
     try {
       // Use session or default test user for now
       const userId = req.session?.userId || req.user?.id || "test-user";

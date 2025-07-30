@@ -24,6 +24,17 @@ export const users = pgTable("users", {
   passwordHash: varchar("password_hash"), // For manual auth
   phoneNumber: varchar("phone_number"),
   lastLoginAt: timestamp("last_login_at"),
+  
+  // Payment verification fields
+  paymentStatus: text("payment_status").notNull().default("unpaid"), // unpaid, trial, paid, expired
+  subscriptionType: text("subscription_type"), // 1-month, 3-month, 6-month
+  subscriptionPrice: integer("subscription_price"), // price paid in cents
+  subscriptionStartDate: timestamp("subscription_start_date"),
+  subscriptionEndDate: timestamp("subscription_end_date"),
+  paymentReference: text("payment_reference"), // IntaSend payment reference
+  trialStartDate: timestamp("trial_start_date"),
+  trialEndDate: timestamp("trial_end_date"),
+  
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });

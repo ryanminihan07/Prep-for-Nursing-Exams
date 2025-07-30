@@ -59,6 +59,7 @@ import { AuthProvider } from "@/components/AuthProvider";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import AdminNav from "@/components/admin-nav";
 import AdminProtectedRoute from "@/components/AdminProtectedRoute";
+import { PaymentProtectedRoute } from "@/components/PaymentProtectedRoute";
 import AdminQuestions from "@/pages/admin-questions";
 import AdminCourseQuestions from "@/pages/admin-course-questions";
 import AdminUpload from "@/pages/admin-upload";
@@ -80,19 +81,41 @@ function Router() {
           <Route path="/" component={Home} />
           <Route path="/courses" component={Courses} />
           <Route path="/courses/:id" component={CourseDetail} />
-          <Route path="/dashboard" component={Dashboard} />
-          <Route path="/quiz/:id" component={Quiz} />
-          <Route path="/practice-topics" component={PracticeTopics} />
-          <Route path="/practice/:topicId" component={PracticeQuestions} />
+          <Route path="/dashboard">
+            {() => <PaymentProtectedRoute><Dashboard /></PaymentProtectedRoute>}
+          </Route>
+          <Route path="/quiz/:id">
+            {() => <PaymentProtectedRoute><Quiz /></PaymentProtectedRoute>}
+          </Route>
+          <Route path="/practice-topics">
+            {() => <PaymentProtectedRoute><PracticeTopics /></PaymentProtectedRoute>}
+          </Route>
+          <Route path="/practice/:topicId">
+            {() => <PaymentProtectedRoute><PracticeQuestions /></PaymentProtectedRoute>}
+          </Route>
           <Route path="/free-trial" component={FreeTrial} />
           <Route path="/practice-free-trial" component={PracticeFreeTrial} />
-          <Route path="/performance" component={PerformanceTracking} />
-          <Route path="/bookmarks" component={Bookmarks} />
-          <Route path="/study-plans" component={StudyPlans} />
-          <Route path="/email-preferences" component={EmailPreferences} />
-          <Route path="/referrals" component={Referrals} />
-          <Route path="/ai-mentor" component={AIMentor} />
-          <Route path="/gamification" component={GamificationPage} />
+          <Route path="/performance">
+            {() => <PaymentProtectedRoute><PerformanceTracking /></PaymentProtectedRoute>}
+          </Route>
+          <Route path="/bookmarks">
+            {() => <PaymentProtectedRoute><Bookmarks /></PaymentProtectedRoute>}
+          </Route>
+          <Route path="/study-plans">
+            {() => <PaymentProtectedRoute><StudyPlans /></PaymentProtectedRoute>}
+          </Route>
+          <Route path="/email-preferences">
+            {() => <PaymentProtectedRoute><EmailPreferences /></PaymentProtectedRoute>}
+          </Route>
+          <Route path="/referrals">
+            {() => <PaymentProtectedRoute><Referrals /></PaymentProtectedRoute>}
+          </Route>
+          <Route path="/ai-mentor">
+            {() => <PaymentProtectedRoute><AIMentor /></PaymentProtectedRoute>}
+          </Route>
+          <Route path="/gamification">
+            {() => <PaymentProtectedRoute><GamificationPage /></PaymentProtectedRoute>}
+          </Route>
           <Route path="/login" component={Login} />
           <Route path="/admin">
             {() => <AdminProtectedRoute><Admin /></AdminProtectedRoute>}
