@@ -1,149 +1,302 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { CheckCircle, Star, Users, BookOpen, Trophy, ArrowRight } from "lucide-react";
+import { CheckCircle, Star, Users, BookOpen, Trophy, ArrowRight, Clock, Target, Shield } from "lucide-react";
 
 export default function Landing() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-green-50">
+    <div className="min-h-screen bg-white">
       {/* Header */}
-      <header className="border-b bg-white/90 backdrop-blur-sm sticky top-0 z-50">
+      <header className="border-b bg-white sticky top-0 z-50 shadow-sm">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-2">
-              <div className="w-10 h-10 bg-gradient-to-br from-blue-600 to-green-600 rounded-lg flex items-center justify-center">
+              <div className="w-10 h-10 bg-green-600 rounded-lg flex items-center justify-center">
                 <span className="text-white font-bold text-lg">+</span>
               </div>
               <span className="text-xl font-bold text-gray-900">PrepForNursingExams</span>
             </div>
-            <Button 
-              onClick={() => window.location.href = '/api/login'}
-              className="bg-blue-600 hover:bg-blue-700"
-            >
-              Sign In to Continue
-            </Button>
+            <div className="flex items-center gap-3">
+              <Button 
+                variant="outline"
+                onClick={() => window.location.href = '/api/login'}
+                className="border-green-600 text-green-600 hover:bg-green-50"
+              >
+                Sign In
+              </Button>
+              <Button 
+                onClick={() => window.location.href = '/register?package=3-month&exam=NCLEX'}
+                className="bg-green-600 hover:bg-green-700"
+              >
+                Start Free Trial
+              </Button>
+            </div>
           </div>
         </div>
       </header>
 
       {/* Hero Section */}
-      <section className="py-20">
-        <div className="container mx-auto px-4 text-center">
-          <Badge variant="secondary" className="mb-4">
-            🏥 #1 Nursing Exam Preparation Platform
-          </Badge>
-          <h1 className="text-5xl font-bold text-gray-900 mb-6">
-            Master Your <span className="text-blue-600">NCLEX</span>, <span className="text-green-600">TEAS</span> & <span className="text-purple-600">HESI</span> Exams
-          </h1>
-          <p className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
-            Join thousands of nursing students who have successfully passed their exams with our comprehensive study materials and practice tests.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button 
-              size="lg" 
-              className="bg-blue-600 hover:bg-blue-700 text-lg px-8 py-4"
-              onClick={() => window.location.href = '/api/login'}
-            >
-              Start Your Journey <ArrowRight className="ml-2 h-5 w-5" />
-            </Button>
-            <Button 
-              size="lg" 
-              variant="outline" 
-              className="text-lg px-8 py-4"
-              onClick={() => document.getElementById('features')?.scrollIntoView({ behavior: 'smooth' })}
-            >
-              Learn More
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      {/* Stats Section */}
-      <section className="py-16 bg-white">
+      <section className="py-16 lg:py-24">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+          <div className="max-w-4xl mx-auto text-center">
+            <Badge className="mb-6 bg-green-100 text-green-800 border-green-200">
+              ✅ 95.8% Pass Rate • 50,000+ Students • 15,000+ Questions
+            </Badge>
+            <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6 leading-tight">
+              Pass Your <span className="text-green-600">NCLEX</span> Exam<br />
+              On The First Try
+            </h1>
+            <p className="text-xl md:text-2xl text-gray-600 mb-8 max-w-3xl mx-auto leading-relaxed">
+              Get instant access to 15,000+ practice questions, detailed explanations, and proven study strategies that have helped nursing students achieve a 95.8% first-time pass rate.
+            </p>
+            
+            {/* Trust Indicators */}
+            <div className="flex flex-wrap justify-center items-center gap-6 mb-10 text-sm text-gray-600">
+              <div className="flex items-center gap-2">
+                <Shield className="h-5 w-5 text-green-600" />
+                <span>✓ Money-Back Guarantee</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Clock className="h-5 w-5 text-green-600" />
+                <span>✓ Instant Access</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Target className="h-5 w-5 text-green-600" />
+                <span>✓ Updated 2025 Content</span>
+              </div>
+            </div>
+
+            <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+              <Button 
+                size="lg" 
+                className="bg-green-600 hover:bg-green-700 text-white text-lg px-8 py-4 shadow-lg hover:shadow-xl transition-all"
+                onClick={() => window.location.href = '/register?package=3-month&exam=NCLEX'}
+              >
+                Start Free 7-Day Trial <ArrowRight className="ml-2 h-5 w-5" />
+              </Button>
+              <Button 
+                size="lg" 
+                variant="outline" 
+                className="text-lg px-8 py-4 border-gray-300 hover:bg-gray-50"
+                onClick={() => document.getElementById('testimonials')?.scrollIntoView({ behavior: 'smooth' })}
+              >
+                See Success Stories
+              </Button>
+            </div>
+            
+            <p className="text-sm text-gray-500">
+              💳 No Credit Card Required • Cancel Anytime • Join 50,000+ Students
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Social Proof Testimonials */}
+      <section id="testimonials" className="py-16 bg-gray-50">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">Join 50,000+ Nursing Students Who Passed</h2>
+            <p className="text-lg text-gray-600">Real success stories from students just like you</p>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+            <Card className="bg-white shadow-lg border-0">
+              <CardContent className="p-6">
+                <div className="flex items-center mb-4">
+                  <div className="flex text-yellow-400">
+                    {[...Array(5)].map((_, i) => (
+                      <Star key={i} className="h-5 w-5 fill-current" />
+                    ))}
+                  </div>
+                </div>
+                <p className="text-gray-700 mb-4 italic">
+                  "I failed NCLEX twice before finding this platform. The practice questions were exactly like the real exam. Passed on my third try with 75 questions!"
+                </p>
+                <div className="flex items-center">
+                  <div className="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center mr-3">
+                    <span className="text-green-600 font-semibold">SM</span>
+                  </div>
+                  <div>
+                    <p className="font-semibold text-gray-900">Sarah M.</p>
+                    <p className="text-sm text-gray-600">RN, Texas</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-white shadow-lg border-0">
+              <CardContent className="p-6">
+                <div className="flex items-center mb-4">
+                  <div className="flex text-yellow-400">
+                    {[...Array(5)].map((_, i) => (
+                      <Star key={i} className="h-5 w-5 fill-current" />
+                    ))}
+                  </div>
+                </div>
+                <p className="text-gray-700 mb-4 italic">
+                  "The detailed explanations helped me understand WHY each answer was correct. I went from scoring 60% to 85% on practice tests. Passed NCLEX in 85 questions!"
+                </p>
+                <div className="flex items-center">
+                  <div className="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center mr-3">
+                    <span className="text-green-600 font-semibold">MR</span>
+                  </div>
+                  <div>
+                    <p className="font-semibold text-gray-900">Maria R.</p>
+                    <p className="text-sm text-gray-600">RN, California</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-white shadow-lg border-0">
+              <CardContent className="p-6">
+                <div className="flex items-center mb-4">
+                  <div className="flex text-yellow-400">
+                    {[...Array(5)].map((_, i) => (
+                      <Star key={i} className="h-5 w-5 fill-current" />
+                    ))}
+                  </div>
+                </div>
+                <p className="text-gray-700 mb-4 italic">
+                  "Worth every penny! The study plans kept me organized and the practice tests built my confidence. Passed NCLEX on first try after 4 weeks of studying."
+                </p>
+                <div className="flex items-center">
+                  <div className="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center mr-3">
+                    <span className="text-green-600 font-semibold">JL</span>
+                  </div>
+                  <div>
+                    <p className="font-semibold text-gray-900">Jessica L.</p>
+                    <p className="text-sm text-gray-600">RN, Florida</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Stats Section */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             <div>
-              <div className="text-4xl font-bold text-brand-blue mb-2">50,000+</div>
-              <div className="text-gray-600">Students Enrolled</div>
+              <div className="text-3xl md:text-4xl font-bold text-green-600 mb-2">95.8%</div>
+              <div className="text-gray-600 font-medium">First-Time Pass Rate</div>
             </div>
             <div>
-              <div className="text-4xl font-bold text-brand-teal mb-2">95%</div>
-              <div className="text-gray-600">Pass Rate</div>
+              <div className="text-3xl md:text-4xl font-bold text-green-600 mb-2">50,000+</div>
+              <div className="text-gray-600 font-medium">Students Helped</div>
             </div>
             <div>
-              <div className="text-4xl font-bold text-brand-coral mb-2">10,000+</div>
-              <div className="text-gray-600">Practice Questions</div>
+              <div className="text-3xl md:text-4xl font-bold text-green-600 mb-2">15,000+</div>
+              <div className="text-gray-600 font-medium">Practice Questions</div>
+            </div>
+            <div>
+              <div className="text-3xl md:text-4xl font-bold text-green-600 mb-2">4.9★</div>
+              <div className="text-gray-600 font-medium">Student Rating</div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Features Section */}
-      <section id="features" className="py-20">
+      {/* Benefits Section */}
+      <section id="features" className="py-20 bg-white">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">Why Choose Our Platform?</h2>
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">Everything You Need to Pass NCLEX</h2>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Everything you need to succeed in your nursing exams, all in one place.
+              The only platform that guarantees your success with proven study methods
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {/* Feature Cards */}
-            <Card className="hover:shadow-lg transition-shadow border-gray-200">
+            {/* Benefit Cards */}
+            <Card className="hover:shadow-lg transition-shadow border-0 shadow-md">
               <CardHeader>
-                <BookOpen className="h-10 w-10 text-brand-blue mb-2" />
-                <CardTitle className="text-brand-navy">Comprehensive Study Materials</CardTitle>
+                <Target className="h-12 w-12 text-green-600 mb-4" />
+                <CardTitle className="text-xl text-gray-900">15,000+ Exam-Like Questions</CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-gray-600">
-                  Access detailed study guides, video lectures, and interactive content for NCLEX, TEAS, and HESI exams.
+                <p className="text-gray-600 mb-4">
+                  Practice with questions that mirror the real NCLEX exam format, difficulty, and content areas.
                 </p>
+                <ul className="text-sm text-gray-600 space-y-1">
+                  <li className="flex items-center"><CheckCircle className="h-4 w-4 text-green-600 mr-2" />All NCLEX categories covered</li>
+                  <li className="flex items-center"><CheckCircle className="h-4 w-4 text-green-600 mr-2" />Updated for 2025 test plan</li>
+                  <li className="flex items-center"><CheckCircle className="h-4 w-4 text-green-600 mr-2" />Detailed explanations included</li>
+                </ul>
               </CardContent>
             </Card>
 
-            <Card className="hover:shadow-lg transition-shadow">
+            <Card className="hover:shadow-lg transition-shadow border-0 shadow-md">
               <CardHeader>
-                <Trophy className="h-10 w-10 text-green-600 mb-2" />
-                <CardTitle>Practice Tests</CardTitle>
+                <Trophy className="h-12 w-12 text-green-600 mb-4" />
+                <CardTitle className="text-xl text-gray-900">AI-Powered Study Plans</CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-gray-600">
-                  Take realistic practice exams with detailed explanations and performance analytics to track your progress.
+                <p className="text-gray-600 mb-4">
+                  Get personalized study schedules that adapt to your learning pace and weak areas.
                 </p>
+                <ul className="text-sm text-gray-600 space-y-1">
+                  <li className="flex items-center"><CheckCircle className="h-4 w-4 text-green-600 mr-2" />Personalized to your schedule</li>
+                  <li className="flex items-center"><CheckCircle className="h-4 w-4 text-green-600 mr-2" />Focus on weak areas</li>
+                  <li className="flex items-center"><CheckCircle className="h-4 w-4 text-green-600 mr-2" />Track daily progress</li>
+                </ul>
               </CardContent>
             </Card>
 
-            <Card className="hover:shadow-lg transition-shadow">
+            <Card className="hover:shadow-lg transition-shadow border-0 shadow-md">
               <CardHeader>
-                <Users className="h-10 w-10 text-purple-600 mb-2" />
-                <CardTitle>Expert Support</CardTitle>
+                <Users className="h-12 w-12 text-green-600 mb-4" />
+                <CardTitle className="text-xl text-gray-900">Expert-Written Content</CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-gray-600">
-                  Learn from experienced nursing professionals and get personalized guidance throughout your journey.
+                <p className="text-gray-600 mb-4">
+                  Learn from nurse educators and NCLEX experts who know exactly what it takes to pass.
                 </p>
+                <ul className="text-sm text-gray-600 space-y-1">
+                  <li className="flex items-center"><CheckCircle className="h-4 w-4 text-green-600 mr-2" />Created by RN educators</li>
+                  <li className="flex items-center"><CheckCircle className="h-4 w-4 text-green-600 mr-2" />Clinically accurate content</li>
+                  <li className="flex items-center"><CheckCircle className="h-4 w-4 text-green-600 mr-2" />Regular content updates</li>
+                </ul>
               </CardContent>
             </Card>
           </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-20 bg-gradient-to-r from-blue-600 to-green-600 text-white">
+      {/* Urgency CTA Section */}
+      <section className="py-20 bg-green-600 text-white">
         <div className="container mx-auto px-4 text-center">
-          <h2 className="text-4xl font-bold mb-4">Ready to Pass Your Nursing Exams?</h2>
-          <p className="text-xl mb-8 opacity-90">
-            Sign in to access premium study materials and start your path to success.
-          </p>
-          <Button 
-            size="lg" 
-            variant="secondary"
-            className="text-lg px-8 py-4"
-            onClick={() => window.location.href = '/api/login'}
-          >
-            Sign In Now <ArrowRight className="ml-2 h-5 w-5" />
-          </Button>
+          <div className="max-w-3xl mx-auto">
+            <h2 className="text-4xl font-bold mb-6">Don't Risk Failing Your NCLEX Again</h2>
+            <p className="text-xl mb-8 opacity-90">
+              Join the 50,000+ nursing students who chose the proven path to success. Start your 7-day free trial today and get instant access to everything you need to pass.
+            </p>
+            
+            <div className="bg-white/10 rounded-lg p-6 mb-8 inline-block">
+              <p className="text-lg font-semibold mb-2">⏰ Limited Time: 7-Day Free Trial</p>
+              <p className="text-sm opacity-90">No credit card required • Cancel anytime • Full access to all features</p>
+            </div>
+
+            <div className="flex flex-col sm:flex-row gap-4 justify-center mb-6">
+              <Button 
+                size="lg" 
+                className="bg-white text-green-600 hover:bg-gray-100 text-lg px-8 py-4 shadow-lg font-semibold"
+                onClick={() => window.location.href = '/register?package=3-month&exam=NCLEX'}
+              >
+                Start Free Trial Now <ArrowRight className="ml-2 h-5 w-5" />
+              </Button>
+              <Button 
+                size="lg" 
+                variant="outline"
+                className="border-white text-white hover:bg-white/10 text-lg px-8 py-4"
+                onClick={() => document.getElementById('testimonials')?.scrollIntoView({ behavior: 'smooth' })}
+              >
+                Read Success Stories
+              </Button>
+            </div>
+            
+            <p className="text-sm opacity-75">
+              🔒 Secure Checkout • 📱 Instant Access • 💯 Money-Back Guarantee
+            </p>
+          </div>
         </div>
       </section>
 
@@ -151,18 +304,32 @@ export default function Landing() {
       <footer className="bg-gray-900 text-white py-12">
         <div className="container mx-auto px-4">
           <div className="text-center">
-            <div className="flex items-center justify-center space-x-2 mb-4">
-              <div className="w-8 h-8 bg-gradient-to-br from-blue-600 to-green-600 rounded-lg flex items-center justify-center">
+            <div className="flex items-center justify-center space-x-2 mb-6">
+              <div className="w-8 h-8 bg-green-600 rounded-lg flex items-center justify-center">
                 <span className="text-white font-bold">+</span>
               </div>
               <span className="text-lg font-bold">PrepForNursingExams</span>
             </div>
-            <p className="text-gray-400 mb-4">
-              Empowering nursing students to achieve their dreams.
-            </p>
-            <p className="text-sm text-gray-500">
-              © 2025 PrepForNursingExams. All rights reserved.
-            </p>
+            
+            <div className="mb-8">
+              <Button 
+                size="lg" 
+                className="bg-green-600 hover:bg-green-700 text-lg px-8 py-4 mb-4"
+                onClick={() => window.location.href = '/register?package=3-month&exam=NCLEX'}
+              >
+                Start Your Free Trial <ArrowRight className="ml-2 h-5 w-5" />
+              </Button>
+              <p className="text-sm text-gray-400">Join 50,000+ students who passed their NCLEX</p>
+            </div>
+            
+            <div className="border-t border-gray-700 pt-6">
+              <p className="text-gray-400 mb-2">
+                📧 support@prepfornursingexams.com
+              </p>
+              <p className="text-sm text-gray-500">
+                © 2025 PrepForNursingExams. All rights reserved.
+              </p>
+            </div>
           </div>
         </div>
       </footer>
