@@ -58,6 +58,7 @@ import Login from "@/pages/login";
 import { AuthProvider } from "@/components/AuthProvider";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import AdminNav from "@/components/admin-nav";
+import AdminProtectedRoute from "@/components/AdminProtectedRoute";
 import AdminQuestions from "@/pages/admin-questions";
 import AdminCourseQuestions from "@/pages/admin-course-questions";
 import AdminUpload from "@/pages/admin-upload";
@@ -95,15 +96,33 @@ function Router() {
           <Route path="/ai-mentor" component={AIMentor} />
           <Route path="/gamification" component={GamificationPage} />
           <Route path="/login" component={Login} />
-          <Route path="/admin" component={Admin} />
-          <Route path="/admin/courses" component={AdminCourses} />
-          <Route path="/admin/quizzes" component={AdminQuizzes} />
-          <Route path="/admin/questions" component={AdminQuestions} />
-          <Route path="/admin/course-questions" component={AdminCourseQuestions} />
-          <Route path="/admin/upload" component={AdminUpload} />
-          <Route path="/admin/users" component={AdminUsers} />
-          <Route path="/admin/analytics" component={AdminAnalytics} />
-          <Route path="/admin/enrollments" component={AdminUsers} />
+          <Route path="/admin">
+            {() => <AdminProtectedRoute><Admin /></AdminProtectedRoute>}
+          </Route>
+          <Route path="/admin/courses">
+            {() => <AdminProtectedRoute><AdminCourses /></AdminProtectedRoute>}
+          </Route>
+          <Route path="/admin/quizzes">
+            {() => <AdminProtectedRoute><AdminQuizzes /></AdminProtectedRoute>}
+          </Route>
+          <Route path="/admin/questions">
+            {() => <AdminProtectedRoute><AdminQuestions /></AdminProtectedRoute>}
+          </Route>
+          <Route path="/admin/course-questions">
+            {() => <AdminProtectedRoute><AdminCourseQuestions /></AdminProtectedRoute>}
+          </Route>
+          <Route path="/admin/upload">
+            {() => <AdminProtectedRoute><AdminUpload /></AdminProtectedRoute>}
+          </Route>
+          <Route path="/admin/users">
+            {() => <AdminProtectedRoute><AdminUsers /></AdminProtectedRoute>}
+          </Route>
+          <Route path="/admin/analytics">
+            {() => <AdminProtectedRoute><AdminAnalytics /></AdminProtectedRoute>}
+          </Route>
+          <Route path="/admin/enrollments">
+            {() => <AdminProtectedRoute><AdminUsers /></AdminProtectedRoute>}
+          </Route>
           <Route path="/admin-login" component={AdminLogin} />
           <Route path="/admin-access" component={AdminAccess} />
           <Route path="/about" component={About} />

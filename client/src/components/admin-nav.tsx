@@ -3,6 +3,7 @@ import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { useAdminAuth } from "@/hooks/useAdminAuth";
 import {
   Settings,
   BookOpen,
@@ -21,6 +22,7 @@ import {
 export default function AdminNav() {
   const [isExpanded, setIsExpanded] = useState(false);
   const [location] = useLocation();
+  const { isAdmin, isLoading } = useAdminAuth();
 
   const adminSections = [
     {
@@ -51,7 +53,8 @@ export default function AdminNav() {
 
   const isAdminRoute = location.startsWith('/admin');
 
-  if (!isAdminRoute) return null;
+  // Hide admin nav if not on admin route, not admin, or still loading
+  if (!isAdminRoute || !isAdmin || isLoading) return null;
 
   return (
     <div className="fixed top-4 right-4 z-50">

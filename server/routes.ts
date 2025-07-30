@@ -214,6 +214,46 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Admin middleware to check admin permissions
+  const requireAdmin = async (req: any, res: any, next: any) => {
+    try {
+      if (!(req.session as any).userId) {
+        return res.status(401).json({ message: "Not authenticated" });
+      }
+
+      const user = await storage.getUser((req.session as any).userId);
+      if (!user) {
+        return res.status(401).json({ message: "User not found" });
+      }
+
+      // Check if user is admin - only allow specific admin user(s)
+      const isAdmin = user.email === 'admin@prepfornursingexams.com' || 
+                      user.email === 'support@prepfornursingexams.com' ||
+                      user.id === 'user_1753799696228_4r4is5r3f'; // Your current user ID
+
+      if (!isAdmin) {
+        return res.status(403).json({ message: "Access denied - Admin privileges required" });
+      }
+
+      req.adminUser = user;
+      next();
+    } catch (error: any) {
+      console.error("Admin auth check error:", error);
+      res.status(500).json({ message: "Failed to check admin authentication" });
+    }
+  };
+
+  // Admin authentication check endpoint
+  app.get("/api/admin/auth", requireAdmin, async (req, res) => {
+    try {
+      const { passwordHash, ...adminUser } = req.adminUser;
+      res.json({ ...adminUser, role: 'admin' });
+    } catch (error: any) {
+      console.error("Admin auth endpoint error:", error);
+      res.status(500).json({ message: "Failed to get admin user" });
+    }
+  });
+
   // Registration route
   app.post("/api/auth/register", async (req, res) => {
     try {
@@ -481,7 +521,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Admin routes
-  app.post("/api/admin/courses", async (req, res) => {
+  app.post("/api/admin/courses", requireAdmin, async (req, res) => {
     try {
       const courseData = insertCourseSchema.parse(req.body);
       const course = await storage.createCourse(courseData);
@@ -491,7 +531,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.put("/api/admin/courses/:id", async (req, res) => {
+  app.put("/api/admin/courses/:id", requireAdmin, async (req, res) => {
     try {
       const id = parseInt(req.params.id);
       const courseData = insertCourseSchema.partial().parse(req.body);
@@ -505,7 +545,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.delete("/api/admin/courses/:id", async (req, res) => {
+  app.delete("/api/admin/courses/:id", requireAdmin, async (req, res) => {
     try {
       const id = parseInt(req.params.id);
       const deleted = await storage.deleteCourse(id);
@@ -518,7 +558,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/admin/quizzes", async (req, res) => {
+  app.get("/api/admin/quizzes", requireAdmin, async (req, res) => {
     try {
       const quizzes = await storage.getAllQuizzes();
       res.json(quizzes);
@@ -527,7 +567,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/questions", async (req, res) => {
+  app.get("/api/questions", requireAdmin, async (req, res) => {
     try {
       const allQuestions = await db.select().from(questions);
       res.json(allQuestions);
@@ -536,7 +576,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.put("/api/questions/:id", async (req, res) => {
+  app.put("/api/questions/:id", requireAdmin, async (req, res) => {
     try {
       const id = parseInt(req.params.id);
       const questionData = insertQuestionSchema.partial().parse(req.body);
@@ -554,7 +594,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.delete("/api/questions/:id", async (req, res) => {
+  app.delete("/api/questions/:id", requireAdmin, async (req, res) => {
     try {
       const id = parseInt(req.params.id);
       const result = await db.delete(questions).where(eq(questions.id, id));
@@ -567,7 +607,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/admin/quizzes", async (req, res) => {
+  app.post("/api/admin/quizzes", requireAdmin, async (req, res) => {
     try {
       const quizData = insertQuizSchema.parse(req.body);
       const quiz = await storage.createQuiz(quizData);
@@ -577,7 +617,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.put("/api/admin/quizzes/:id", async (req, res) => {
+  app.put("/api/admin/quizzes/:id", requireAdmin, async (req, res) => {
     try {
       const id = parseInt(req.params.id);
       const quizData = insertQuizSchema.partial().parse(req.body);
@@ -591,7 +631,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.delete("/api/admin/quizzes/:id", async (req, res) => {
+  app.delete("/api/admin/quizzes/:id", requireAdmin, async (req, res) => {
     try {
       const id = parseInt(req.params.id);
       const deleted = await storage.deleteQuiz(id);
@@ -728,44 +768,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
 
 
-  // Admin routes
-  app.post("/api/admin/courses", async (req, res) => {
-    try {
-      const courseData = insertCourseSchema.parse(req.body);
-      const course = await storage.createCourse(courseData);
-      res.status(201).json(course);
-    } catch (error) {
-      console.error("Course creation error:", error);
-      res.status(400).json({ error: "Invalid course data" });
-    }
-  });
 
-  app.put("/api/admin/courses/:id", async (req, res) => {
-    try {
-      const id = parseInt(req.params.id);
-      const courseData = insertCourseSchema.partial().parse(req.body);
-      const course = await storage.updateCourse(id, courseData);
-      if (!course) {
-        return res.status(404).json({ error: "Course not found" });
-      }
-      res.json(course);
-    } catch (error) {
-      res.status(400).json({ error: "Invalid course data" });
-    }
-  });
-
-  app.delete("/api/admin/courses/:id", async (req, res) => {
-    try {
-      const id = parseInt(req.params.id);
-      const deleted = await storage.deleteCourse(id);
-      if (!deleted) {
-        return res.status(404).json({ error: "Course not found" });
-      }
-      res.json({ success: true });
-    } catch (error) {
-      res.status(500).json({ error: "Failed to delete course" });
-    }
-  });
 
   // Referral system routes
   app.get('/api/referrals/my-code', async (req, res) => {
