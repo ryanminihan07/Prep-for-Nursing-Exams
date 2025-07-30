@@ -822,6 +822,64 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Payment status update endpoint (for admin testing)
+  app.post("/api/admin/update-payment-status", requireAdmin, async (req, res) => {
+    try {
+      const { userId, paymentStatus, subscriptionType, subscriptionPrice, subscriptionMonths } = req.body;
+      
+      if (!userId || !paymentStatus) {
+        return res.status(400).json({ error: "userId and paymentStatus are required" });
+      }
+
+      const updateData: any = {
+        paymentStatus,
+        updatedAt: new Date()
+      };
+
+      if (paymentStatus === 'paid') {
+        const startDate = new Date();
+        const endDate = new Date();
+        endDate.setMonth(endDate.getMonth() + (subscriptionMonths || 3));
+        
+        updateData.subscriptionType = subscriptionType || '3-month';
+        updateData.subscriptionPrice = subscriptionPrice || 7900; // $79 in cents
+        updateData.subscriptionStartDate = startDate;
+        updateData.subscriptionEndDate = endDate;
+      } else if (paymentStatus === 'trial') {
+        const startDate = new Date();
+        const endDate = new Date();
+        endDate.setDate(endDate.getDate() + 7); // 7-day trial
+        
+        updateData.trialStartDate = startDate;
+        updateData.trialEndDate = endDate;
+      }
+
+      const [updatedUser] = await db
+        .update(users)
+        .set(updateData)
+        .where(eq(users.id, userId))
+        .returning();
+
+      if (!updatedUser) {
+        return res.status(404).json({ error: "User not found" });
+      }
+
+      res.json({ 
+        message: "Payment status updated successfully", 
+        user: {
+          id: updatedUser.id,
+          email: updatedUser.email,
+          paymentStatus: updatedUser.paymentStatus,
+          subscriptionEndDate: updatedUser.subscriptionEndDate,
+          trialEndDate: updatedUser.trialEndDate
+        }
+      });
+    } catch (error) {
+      console.error("Error updating payment status:", error);
+      res.status(500).json({ error: "Failed to update payment status" });
+    }
+  });
+
   // IntaSend webhook endpoint
   app.post("/api/intasend/webhook", async (req, res) => {
     try {

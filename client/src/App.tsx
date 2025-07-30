@@ -91,7 +91,7 @@ function Router() {
             {() => <PaymentProtectedRoute><PracticeTopics /></PaymentProtectedRoute>}
           </Route>
           <Route path="/practice/:topicId">
-            {() => <PaymentProtectedRoute><PracticeQuestions /></PaymentProtectedRoute>}
+            {(params) => <PaymentProtectedRoute><PracticeQuestions params={params} /></PaymentProtectedRoute>}
           </Route>
           <Route path="/free-trial" component={FreeTrial} />
           <Route path="/practice-free-trial" component={PracticeFreeTrial} />
