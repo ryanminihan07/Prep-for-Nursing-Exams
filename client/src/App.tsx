@@ -65,8 +65,6 @@ import AdminUpload from "@/pages/admin-upload";
 
 import AdminUsers from "@/pages/admin-users";
 import AdminAnalytics from "@/pages/admin-analytics";
-import AdminLogin from "@/pages/admin-login";
-import AdminAccess from "@/pages/admin-access";
 import AIMentor from "@/pages/ai-mentor";
 import GamificationPage from "@/pages/gamification";
 
@@ -123,8 +121,7 @@ function Router() {
           <Route path="/admin/enrollments">
             {() => <AdminProtectedRoute><AdminUsers /></AdminProtectedRoute>}
           </Route>
-          <Route path="/admin-login" component={AdminLogin} />
-          <Route path="/admin-access" component={AdminAccess} />
+
           <Route path="/about" component={About} />
           <Route path="/contact" component={Contact} />
           <Route path="/teas-test-prep" component={TeasTestPrep} />

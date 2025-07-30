@@ -92,6 +92,14 @@ DATABASE_URL=postgresql://...
 
 ## Recent Changes
 ```
+- July 30, 2025: Implemented comprehensive admin portal security system
+  * Created admin authentication middleware protecting all admin API endpoints (/api/admin/*, /api/questions/*)
+  * Added AdminProtectedRoute component wrapping all admin pages with permission checks
+  * Removed public admin access points - removed /admin-login and /admin-access routes
+  * Removed admin links from main navigation header and footer to hide from public users
+  * Admin access now only available via direct URL typing with proper authentication
+  * Only specific admin users (your account + designated admin emails) can access admin features
+  * Non-admin users completely blocked from admin functionality with proper error handling
 - July 29, 2025: Added comprehensive "Our Team" section to About Us page
   * Added Emmanuel Atandi as Co-Founder & CEO with contact phone +254 768 011 369
   * Added Faith Wanjira as Co-Founder & CTO with email faywanjira@gmail.com

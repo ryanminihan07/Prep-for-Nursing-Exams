@@ -249,9 +249,7 @@ export default function Footer() {
               <span className="text-white opacity-75 hover:text-white transition-colors cursor-pointer">Terms of Service</span>
               <span className="text-white opacity-75 hover:text-white transition-colors cursor-pointer">Cookie Policy</span>
               <span className="text-white opacity-75 hover:text-white transition-colors cursor-pointer">Accessibility</span>
-              <Link href="/admin">
-                <span className="text-white opacity-75 hover:text-white transition-colors cursor-pointer">Admin Portal</span>
-              </Link>
+
             </div>
           </div>
         </div>

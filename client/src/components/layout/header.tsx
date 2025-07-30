@@ -7,7 +7,6 @@ import {
   BookOpen, 
   FileText, 
   BarChart3, 
-  Settings,
   User,
   ChevronDown,
   Trophy,
@@ -172,19 +171,7 @@ export default function Header() {
               </Button>
             </Link>
 
-            <Link href="/admin">
-              <Button 
-                variant="ghost" 
-                className={`font-medium flex items-center gap-1 ${
-                  isActive("/admin") 
-                    ? "text-blue-600 bg-blue-50" 
-                    : "text-gray-700 hover:text-blue-600"
-                }`}
-              >
-                <Settings className="h-4 w-4" />
-                Admin
-              </Button>
-            </Link>
+
           </div>
 
           {/* User Actions */}
