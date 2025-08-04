@@ -7,6 +7,7 @@ import {
 } from "@shared/schema";
 import { db } from "./db";
 import { eq } from "drizzle-orm";
+import { asc } from "drizzle-orm";
 
 export class FreeTrialStorage {
   // Free Trial implementation
@@ -30,12 +31,13 @@ export class FreeTrialStorage {
   
   // Helper method to get sample questions for free trial
   async getFreeSampleQuestions(): Promise<Question[]> {
-    // Get 10 random questions from various categories
-    const allQuestions = await db.select().from(questions);
+    // Get specifically curated free trial questions
+    const freeTrialQuestions = await db.select()
+      .from(questions)
+      .where(eq(questions.topicId, 'free-trial'))
+      .orderBy(asc(questions.orderIndex));
     
-    // Shuffle and take first 10
-    const shuffled = allQuestions.sort(() => 0.5 - Math.random());
-    return shuffled.slice(0, 10);
+    return freeTrialQuestions;
   }
 }
 
