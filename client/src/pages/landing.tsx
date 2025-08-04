@@ -3,9 +3,53 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { CheckCircle, Star, Users, BookOpen, Trophy, ArrowRight, Clock, Target, Shield } from "lucide-react";
 
+// SEO Component for structured data
+const StructuredData = () => {
+  const courseSchema = {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    "name": "NCLEX, TEAS & HESI Nursing Exam Preparation",
+    "description": "Comprehensive nursing exam preparation course covering NCLEX-RN, ATI TEAS 7, and HESI A2 exams with 5000+ practice questions",
+    "provider": {
+      "@type": "EducationalOrganization",
+      "name": "Nursing Exams Centre",
+      "url": "https://prepfornursingexams.com"
+    },
+    "courseCode": "NEC-001",
+    "courseModeList": ["Online"],
+    "educationalCredentialAwarded": "Certificate of Completion",
+    "teaches": [
+      "NCLEX-RN exam preparation",
+      "ATI TEAS 7 test strategies", 
+      "HESI A2 practice questions",
+      "Nursing fundamentals",
+      "Critical thinking in nursing"
+    ],
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.8",
+      "reviewCount": "2847"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "39",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock"
+    }
+  };
+
+  return (
+    <script 
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(courseSchema) }}
+    />
+  );
+};
+
 export default function Landing() {
   return (
     <div className="min-h-screen bg-white">
+      <StructuredData />
       {/* Header */}
       <header className="border-b bg-white sticky top-0 z-50 shadow-sm">
         <div className="container mx-auto px-4 py-4">

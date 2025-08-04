@@ -1925,6 +1925,62 @@ export async function registerRoutes(app: Express): Promise<Server> {
     return topicMaps[examType] || topicMaps['TEAS-7'];
   }
 
+  // SEO Routes for better indexing
+  app.get('/robots.txt', (req, res) => {
+    res.type('text/plain');
+    res.send(`User-agent: *
+Allow: /
+
+# Allow access to main pages
+Allow: /
+Allow: /free-trial
+Allow: /courses
+Allow: /about
+Allow: /contact
+
+# Disallow admin and private areas
+Disallow: /admin/
+Disallow: /api/
+Disallow: /dashboard/
+Disallow: /practice/
+Disallow: /practice-questions/
+Disallow: /practice-free-trial
+
+# Sitemap location
+Sitemap: https://prepfornursingexams.com/sitemap.xml`);
+  });
+
+  app.get('/sitemap.xml', (req, res) => {
+    res.type('application/xml');
+    res.send(`<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://prepfornursingexams.com/</loc>
+    <lastmod>2025-08-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://prepfornursingexams.com/free-trial</loc>
+    <lastmod>2025-08-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://prepfornursingexams.com/courses</loc>
+    <lastmod>2025-08-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://prepfornursingexams.com/register</loc>
+    <lastmod>2025-08-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+</urlset>`);
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }

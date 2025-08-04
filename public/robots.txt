@@ -1,0 +1,20 @@
+User-agent: *
+Allow: /
+
+# Allow access to main pages
+Allow: /
+Allow: /free-trial
+Allow: /courses
+Allow: /about
+Allow: /contact
+
+# Disallow admin and private areas
+Disallow: /admin/
+Disallow: /api/
+Disallow: /dashboard/
+Disallow: /practice/
+Disallow: /practice-questions/
+Disallow: /practice-free-trial
+
+# Sitemap location
+Sitemap: https://prepfornursingexams.com/sitemap.xml
