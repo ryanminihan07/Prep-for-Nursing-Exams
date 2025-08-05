@@ -69,6 +69,7 @@ import Referrals from "@/pages/referrals";
 import Login from "@/pages/login";
 import { AuthProvider } from "@/components/AuthProvider";
 import { ThemeProvider } from "@/contexts/ThemeContext";
+import { AccessibilityProvider } from "@/components/AccessibilityProvider";
 import AdminNav from "@/components/admin-nav";
 import AdminProtectedRoute from "@/components/AdminProtectedRoute";
 import { PaymentProtectedRoute } from "@/components/PaymentProtectedRoute";
@@ -206,13 +207,15 @@ function App() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <ThemeProvider>
-        <TooltipProvider>
-          <Toaster />
-          <Router />
-          <AdminNav />
-        </TooltipProvider>
-      </ThemeProvider>
+      <AccessibilityProvider>
+        <ThemeProvider>
+          <TooltipProvider>
+            <Toaster />
+            <Router />
+            <AdminNav />
+          </TooltipProvider>
+        </ThemeProvider>
+      </AccessibilityProvider>
     </QueryClientProvider>
   );
 }

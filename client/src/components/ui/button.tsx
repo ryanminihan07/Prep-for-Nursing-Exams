@@ -40,14 +40,29 @@ export interface ButtonProps
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant, size, asChild = false, ...props }, ref) => {
+  ({ className, variant, size, asChild = false, children, ...props }, ref) => {
     const Comp = asChild ? Slot : "button"
+    
+    // Ensure button has accessible text if it only contains icons
+    const hasTextContent = React.Children.toArray(children).some(child => 
+      typeof child === 'string' || 
+      (React.isValidElement(child) && typeof child.props.children === 'string')
+    );
+    
     return (
       <Comp
         className={cn(buttonVariants({ variant, size, className }))}
         ref={ref}
+        // Add minimum touch target for mobile accessibility
+        style={{ minHeight: '44px', minWidth: '44px', ...props.style }}
         {...props}
-      />
+      >
+        {children}
+        {/* Add screen reader text if button only has icons */}
+        {!hasTextContent && !props['aria-label'] && (
+          <span className="sr-only">Button</span>
+        )}
+      </Comp>
     )
   }
 )

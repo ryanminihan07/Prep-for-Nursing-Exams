@@ -72,6 +72,7 @@ export default function Landing() {
                 variant="outline"
                 onClick={() => window.location.href = '/api/login'}
                 className="border-green-600 text-green-600 hover:bg-green-50 px-3 py-2 text-sm"
+                aria-label="Sign in to your account"
               >
                 Sign In
               </MobileButton>
@@ -79,6 +80,7 @@ export default function Landing() {
                 variant="primary"
                 onClick={() => window.location.href = '/register?package=3-month&exam=NCLEX'}
                 className="bg-green-600 hover:bg-green-700 text-white px-3 py-2 text-sm"
+                aria-label="Start free trial for NCLEX preparation"
               >
                 {isMobile ? 'Trial' : 'Start Free Trial'}
               </MobileButton>
@@ -129,14 +131,16 @@ export default function Landing() {
                 variant="primary"
                 className="bg-green-600 hover:bg-green-700 text-white font-semibold shadow-lg hover:shadow-xl transition-all w-full sm:w-auto"
                 onClick={() => window.location.href = '/register?package=3-month&exam=NCLEX'}
+                aria-label="Start your free 7-day trial for NCLEX exam preparation"
               >
-                Start Free 7-Day Trial <ArrowRight className="ml-2 h-4 w-4 sm:h-5 sm:w-5" />
+                Start Free 7-Day Trial <ArrowRight className="ml-2 h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
               </MobileButton>
               <Button 
                 size="lg" 
                 variant="outline" 
                 className="text-lg px-8 py-4 border-gray-300 hover:bg-gray-50"
                 onClick={() => document.getElementById('testimonials')?.scrollIntoView({ behavior: 'smooth' })}
+                aria-label="View success stories from other students"
               >
                 See Success Stories
               </Button>

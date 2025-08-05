@@ -89,10 +89,14 @@ export default function HeaderNaxlex() {
                 /* Authenticated User Menu */
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <Button className="bg-green-600 hover:bg-green-700 text-white font-medium px-4 py-2 rounded-full flex items-center gap-2 text-sm">
-                      <User className="h-4 w-4" />
+                    <Button 
+                      className="bg-green-600 hover:bg-green-700 text-white font-medium px-4 py-2 rounded-full flex items-center gap-2 text-sm"
+                      aria-label={`User menu for ${user?.firstName || 'user'}`}
+                      aria-expanded="false"
+                    >
+                      <User className="h-4 w-4" aria-hidden="true" />
                       {user?.firstName}
-                      <ChevronDown className="h-4 w-4" />
+                      <ChevronDown className="h-4 w-4" aria-hidden="true" />
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent className="w-48">
@@ -122,7 +126,7 @@ export default function HeaderNaxlex() {
                       </Link>
                     </DropdownMenuItem>
                     <DropdownMenuItem onClick={logout} className="text-red-600">
-                      <LogOut className="h-4 w-4 mr-2" />
+                      <LogOut className="h-4 w-4 mr-2" aria-hidden="true" />
                       Sign Out
                     </DropdownMenuItem>
                   </DropdownMenuContent>
@@ -136,9 +140,11 @@ export default function HeaderNaxlex() {
                       <DropdownMenuTrigger asChild>
                         <Button 
                           className="bg-green-600 hover:bg-green-700 text-white font-medium px-4 py-2 rounded-full flex items-center gap-1 text-sm"
+                          aria-label="Register for nursing exam preparation"
+                          aria-expanded="false"
                         >
                           Register
-                          <ChevronDown className="h-4 w-4" />
+                          <ChevronDown className="h-4 w-4" aria-hidden="true" />
                         </Button>
                       </DropdownMenuTrigger>
                       <DropdownMenuContent className="w-48">
@@ -175,8 +181,12 @@ export default function HeaderNaxlex() {
                   size="sm"
                   onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                   className="p-2 theme-text"
+                  aria-label="Toggle mobile navigation menu"
+                  aria-expanded={mobileMenuOpen}
+                  aria-controls="mobile-menu"
                 >
-                  <Menu className="h-6 w-6" />
+                  <Menu className="h-6 w-6" aria-hidden="true" />
+                  <span className="sr-only">Toggle navigation menu</span>
                 </Button>
               </div>
             </div>
@@ -186,7 +196,12 @@ export default function HeaderNaxlex() {
 
         {/* Mobile menu */}
         {mobileMenuOpen && (
-          <div className="lg:hidden bg-white/95 backdrop-blur-sm border-t border-gray-200 rounded-b-xl mt-2 p-4 space-y-2">
+          <div 
+            id="mobile-menu" 
+            className="lg:hidden bg-white/95 backdrop-blur-sm border-t border-gray-200 rounded-b-xl mt-2 p-4 space-y-2"
+            role="navigation"
+            aria-label="Mobile navigation menu"
+          >
             <Link href="/">
               <div className="w-full text-left py-2 px-3 rounded-lg hover:bg-gray-100 transition-colors text-gray-700">
                 Home
