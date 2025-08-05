@@ -322,77 +322,177 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Pricing Section - Clear Two Package Display */}
+      {/* Package Pricing Section */}
       <section className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold text-gray-900 mb-4">
-              Simple, Clear Pricing
+              Package Pricing
             </h2>
-            <p className="text-xl text-gray-600 mb-2">
-              Choose your exam and subscription length. Each product is completely separate.
-            </p>
-            <p className="text-lg text-green-600 font-semibold">
-              Save money with 3-month packages!
+            <p className="text-xl text-gray-600">
+              Trusted with 24/7 student support
             </p>
           </div>
           
-          {/* HESI Pricing */}
-          <div className="mb-16">
-            <h3 className="text-3xl font-bold text-center text-gray-900 mb-8">
-              {PRODUCT_NAMES.HESI}
-            </h3>
-            <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-              {/* 1-Month HESI */}
-              <Card className="border-2 border-gray-200 hover:border-green-500 transition-all duration-200 shadow-lg">
-                <CardHeader className="text-center pb-4">
-                  <Badge variant="outline" className="border-blue-400 text-blue-600 mb-3">
-                    1 MONTH ACCESS
-                  </Badge>
-                  <CardTitle className="text-2xl font-bold text-gray-900 mb-2">
-                    Monthly Plan
-                  </CardTitle>
-                  <div className="text-5xl font-bold text-green-600 mb-2">
-                    ${PRODUCT_PRICING.HESI['1-month'].price / 100}
+          {/* Pricing Grid Layout */}
+          <div className="grid lg:grid-cols-4 gap-8 max-w-7xl mx-auto">
+            {/* Left Sidebar - Pricing Overview */}
+            <div className="lg:col-span-1">
+              <div className="bg-white rounded-lg p-6 shadow-lg h-full">
+                <div className="space-y-6">
+                  <div className="border-l-4 border-green-600 pl-4">
+                    <div className="text-2xl font-bold text-gray-900">From ${PRODUCT_PRICING.HESI['1-month'].price / 100}/m</div>
+                    <div className="text-sm text-gray-500 uppercase">HESI A2</div>
                   </div>
-                  <p className="text-sm text-gray-500">
-                    ${PRODUCT_PRICING.HESI['1-month'].price / 100}/month • 30 days access
-                  </p>
+                  <div className="border-l-4 border-gray-300 pl-4">
+                    <div className="text-2xl font-bold text-gray-900">From ${PRODUCT_PRICING.TEAS['1-month'].price / 100}/m</div>
+                    <div className="text-sm text-gray-500 uppercase">ATI TEAS 7</div>
+                  </div>
+                  <div className="border-l-4 border-gray-300 pl-4">
+                    <div className="text-2xl font-bold text-gray-900">From ${PRODUCT_PRICING.NCLEX['1-month'].price / 100}/m</div>
+                    <div className="text-sm text-gray-500 uppercase">NCLEX RN</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Main Pricing Cards */}
+            <div className="lg:col-span-3 grid md:grid-cols-2 gap-6">
+              {/* 30 Days Access */}
+              <Card className="bg-white border-2 border-gray-200 hover:border-green-500 transition-all duration-200 shadow-lg">
+                <CardHeader className="text-center pb-6">
+                  <CardTitle className="text-2xl font-bold text-gray-900 mb-2">
+                    HESI A2
+                  </CardTitle>
+                  <div className="text-lg font-semibold text-gray-600 mb-4">
+                    30 Days Access
+                  </div>
+                  
+                  <div className="space-y-3 text-left">
+                    <div className="flex items-center gap-3">
+                      <div className="w-5 h-5 bg-green-600 rounded-full flex items-center justify-center">
+                        <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                        </svg>
+                      </div>
+                      <span className="text-sm text-gray-600">Well detailed study guides</span>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <div className="w-5 h-5 bg-green-600 rounded-full flex items-center justify-center">
+                        <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                        </svg>
+                      </div>
+                      <span className="text-sm text-gray-600">Performance tracking</span>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <div className="w-5 h-5 bg-green-600 rounded-full flex items-center justify-center">
+                        <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                        </svg>
+                      </div>
+                      <span className="text-sm text-gray-600">Questions and detailed explanations</span>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <div className="w-5 h-5 bg-green-600 rounded-full flex items-center justify-center">
+                        <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                        </svg>
+                      </div>
+                      <span className="text-sm text-gray-600">Video explanations</span>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <div className="w-5 h-5 bg-green-600 rounded-full flex items-center justify-center">
+                        <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                        </svg>
+                      </div>
+                      <span className="text-sm text-gray-600">Detailed performance analysis</span>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <div className="w-5 h-5 bg-green-600 rounded-full flex items-center justify-center">
+                        <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                        </svg>
+                      </div>
+                      <span className="text-sm text-gray-600">1250 questions with 99% accuracy prediction</span>
+                    </div>
+                  </div>
                 </CardHeader>
                 <CardContent className="pt-4">
                   <Link href="/packages">
-                    <Button className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-4 text-lg">
-                      Get HESI 1-Month - ${PRODUCT_PRICING.HESI['1-month'].price / 100}
+                    <Button className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-3 text-lg rounded-md">
+                      Buy Now | ${PRODUCT_PRICING.HESI['1-month'].price / 100}.00
                     </Button>
                   </Link>
                 </CardContent>
               </Card>
 
-              {/* 3-Month HESI */}
-              <Card className="border-2 border-green-500 hover:border-green-600 transition-all duration-200 shadow-lg relative">
-                <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
-                  <Badge className="bg-green-600 text-white text-sm font-bold px-4 py-2 rounded-full shadow-lg">
-                    SAVE ${((PRODUCT_PRICING.HESI['1-month'].price * 3) - PRODUCT_PRICING.HESI['3-month'].price) / 100}
-                  </Badge>
-                </div>
-                <CardHeader className="text-center pb-4 pt-8">
-                  <Badge variant="outline" className="border-green-400 text-green-600 mb-3">
-                    3 MONTHS ACCESS
-                  </Badge>
+              {/* 90 Days Access */}
+              <Card className="bg-white border-2 border-green-500 hover:border-green-600 transition-all duration-200 shadow-lg">
+                <CardHeader className="text-center pb-6">
                   <CardTitle className="text-2xl font-bold text-gray-900 mb-2">
-                    Quarterly Plan
+                    HESI A2
                   </CardTitle>
-                  <div className="text-5xl font-bold text-green-600 mb-2">
-                    ${PRODUCT_PRICING.HESI['3-month'].price / 100}
+                  <div className="text-lg font-semibold text-gray-600 mb-4">
+                    90 Days Access
                   </div>
-                  <p className="text-sm text-gray-500">
-                    ${Math.round(PRODUCT_PRICING.HESI['3-month'].price / 300)}/month • 90 days access
-                  </p>
+                  
+                  <div className="space-y-3 text-left">
+                    <div className="flex items-center gap-3">
+                      <div className="w-5 h-5 bg-green-600 rounded-full flex items-center justify-center">
+                        <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                        </svg>
+                      </div>
+                      <span className="text-sm text-gray-600">Well detailed study guides</span>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <div className="w-5 h-5 bg-green-600 rounded-full flex items-center justify-center">
+                        <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                        </svg>
+                      </div>
+                      <span className="text-sm text-gray-600">Well-detailed explanations</span>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <div className="w-5 h-5 bg-green-600 rounded-full flex items-center justify-center">
+                        <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                        </svg>
+                      </div>
+                      <span className="text-sm text-gray-600">Video explanations</span>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <div className="w-5 h-5 bg-green-600 rounded-full flex items-center justify-center">
+                        <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                        </svg>
+                      </div>
+                      <span className="text-sm text-gray-600">1250 questions with 99% accuracy prediction of real exam</span>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <div className="w-5 h-5 bg-green-600 rounded-full flex items-center justify-center">
+                        <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                        </svg>
+                      </div>
+                      <span className="text-sm text-gray-600">2 self-assessment practice 170 questions 309 minutes each</span>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <div className="w-5 h-5 bg-green-600 rounded-full flex items-center justify-center">
+                        <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                        </svg>
+                      </div>
+                      <span className="text-sm text-gray-600">Live videos(maths & science)</span>
+                    </div>
+                  </div>
                 </CardHeader>
                 <CardContent className="pt-4">
                   <Link href="/packages">
-                    <Button className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-4 text-lg">
-                      Get HESI 3-Month - ${PRODUCT_PRICING.HESI['3-month'].price / 100}
+                    <Button className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-3 text-lg rounded-md">
+                      Buy Now | ${PRODUCT_PRICING.HESI['3-month'].price / 100}.00
                     </Button>
                   </Link>
                 </CardContent>
@@ -400,141 +500,16 @@ export default function Home() {
             </div>
           </div>
 
-          {/* TEAS Pricing */}
-          <div className="mb-16">
-            <h3 className="text-3xl font-bold text-center text-gray-900 mb-8">
-              {PRODUCT_NAMES.TEAS}
-            </h3>
-            <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-              {/* 1-Month TEAS */}
-              <Card className="border-2 border-gray-200 hover:border-green-500 transition-all duration-200 shadow-lg">
-                <CardHeader className="text-center pb-4">
-                  <Badge variant="outline" className="border-blue-400 text-blue-600 mb-3">
-                    1 MONTH ACCESS
-                  </Badge>
-                  <CardTitle className="text-2xl font-bold text-gray-900 mb-2">
-                    Monthly Plan
-                  </CardTitle>
-                  <div className="text-5xl font-bold text-green-600 mb-2">
-                    ${PRODUCT_PRICING.TEAS['1-month'].price / 100}
-                  </div>
-                  <p className="text-sm text-gray-500">
-                    ${PRODUCT_PRICING.TEAS['1-month'].price / 100}/month • 30 days access
-                  </p>
-                </CardHeader>
-                <CardContent className="pt-4">
-                  <Link href="/packages">
-                    <Button className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-4 text-lg">
-                      Get TEAS 1-Month - ${PRODUCT_PRICING.TEAS['1-month'].price / 100}
-                    </Button>
-                  </Link>
-                </CardContent>
-              </Card>
-
-              {/* 3-Month TEAS */}
-              <Card className="border-2 border-green-500 hover:border-green-600 transition-all duration-200 shadow-lg relative">
-                <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
-                  <Badge className="bg-green-600 text-white text-sm font-bold px-4 py-2 rounded-full shadow-lg">
-                    SAVE ${((PRODUCT_PRICING.TEAS['1-month'].price * 3) - PRODUCT_PRICING.TEAS['3-month'].price) / 100}
-                  </Badge>
-                </div>
-                <CardHeader className="text-center pb-4 pt-8">
-                  <Badge variant="outline" className="border-green-400 text-green-600 mb-3">
-                    3 MONTHS ACCESS
-                  </Badge>
-                  <CardTitle className="text-2xl font-bold text-gray-900 mb-2">
-                    Quarterly Plan
-                  </CardTitle>
-                  <div className="text-5xl font-bold text-green-600 mb-2">
-                    ${PRODUCT_PRICING.TEAS['3-month'].price / 100}
-                  </div>
-                  <p className="text-sm text-gray-500">
-                    ${Math.round(PRODUCT_PRICING.TEAS['3-month'].price / 300)}/month • 90 days access
-                  </p>
-                </CardHeader>
-                <CardContent className="pt-4">
-                  <Link href="/packages">
-                    <Button className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-4 text-lg">
-                      Get TEAS 3-Month - ${PRODUCT_PRICING.TEAS['3-month'].price / 100}
-                    </Button>
-                  </Link>
-                </CardContent>
-              </Card>
-            </div>
-          </div>
-
-          {/* NCLEX Pricing */}
-          <div className="mb-16">
-            <h3 className="text-3xl font-bold text-center text-gray-900 mb-8">
-              {PRODUCT_NAMES.NCLEX}
-            </h3>
-            <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-              {/* 1-Month NCLEX */}
-              <Card className="border-2 border-gray-200 hover:border-green-500 transition-all duration-200 shadow-lg">
-                <CardHeader className="text-center pb-4">
-                  <Badge variant="outline" className="border-blue-400 text-blue-600 mb-3">
-                    1 MONTH ACCESS
-                  </Badge>
-                  <CardTitle className="text-2xl font-bold text-gray-900 mb-2">
-                    Monthly Plan
-                  </CardTitle>
-                  <div className="text-5xl font-bold text-green-600 mb-2">
-                    ${PRODUCT_PRICING.NCLEX['1-month'].price / 100}
-                  </div>
-                  <p className="text-sm text-gray-500">
-                    ${PRODUCT_PRICING.NCLEX['1-month'].price / 100}/month • 30 days access
-                  </p>
-                </CardHeader>
-                <CardContent className="pt-4">
-                  <Link href="/packages">
-                    <Button className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-4 text-lg">
-                      Get NCLEX 1-Month - ${PRODUCT_PRICING.NCLEX['1-month'].price / 100}
-                    </Button>
-                  </Link>
-                </CardContent>
-              </Card>
-
-              {/* 3-Month NCLEX */}
-              <Card className="border-2 border-green-500 hover:border-green-600 transition-all duration-200 shadow-lg relative">
-                <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
-                  <Badge className="bg-green-600 text-white text-sm font-bold px-4 py-2 rounded-full shadow-lg">
-                    SAVE ${((PRODUCT_PRICING.NCLEX['1-month'].price * 3) - PRODUCT_PRICING.NCLEX['3-month'].price) / 100}
-                  </Badge>
-                </div>
-                <CardHeader className="text-center pb-4 pt-8">
-                  <Badge variant="outline" className="border-green-400 text-green-600 mb-3">
-                    3 MONTHS ACCESS
-                  </Badge>
-                  <CardTitle className="text-2xl font-bold text-gray-900 mb-2">
-                    Quarterly Plan
-                  </CardTitle>
-                  <div className="text-5xl font-bold text-green-600 mb-2">
-                    ${PRODUCT_PRICING.NCLEX['3-month'].price / 100}
-                  </div>
-                  <p className="text-sm text-gray-500">
-                    ${Math.round(PRODUCT_PRICING.NCLEX['3-month'].price / 300)}/month • 90 days access
-                  </p>
-                </CardHeader>
-                <CardContent className="pt-4">
-                  <Link href="/packages">
-                    <Button className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-4 text-lg">
-                      Get NCLEX 3-Month - ${PRODUCT_PRICING.NCLEX['3-month'].price / 100}
-                    </Button>
-                  </Link>
-                </CardContent>
-              </Card>
-            </div>
-          </div>
-
-          {/* Important Note */}
-          <div className="bg-green-50 border border-green-200 rounded-lg p-6 max-w-4xl mx-auto">
-            <div className="text-center">
-              <h4 className="text-lg font-bold text-gray-900 mb-2">Important: Product-Specific Access</h4>
-              <p className="text-gray-700">
-                Each product (HESI, TEAS, NCLEX) is sold separately. You only get access to the specific exam you purchase. 
-                This allows you to focus on your target exam without paying for unnecessary content.
-              </p>
-            </div>
+          {/* Additional Products Notice */}
+          <div className="text-center mt-12">
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto mb-4">
+              <strong>Multiple Products Available:</strong> We also offer ATI TEAS 7 and NCLEX-RN preparation packages with similar features and competitive pricing.
+            </p>
+            <Link href="/packages">
+              <Button variant="outline" className="border-green-600 text-green-600 hover:bg-green-600 hover:text-white">
+                View All Products & Pricing
+              </Button>
+            </Link>
           </div>
         </div>
       </section>
