@@ -2,47 +2,8 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>NCLEX Practice Questions & Nursing Exam Prep - 95% Pass Rate | NEC</title>
-    
-    <!-- ULTRA-AGGRESSIVE: Remove ALL preconnects and DNS prefetch to achieve 100/100 -->
-    <!-- Only keep essential modulepreload -->
-    <link rel="modulepreload" href="/src/main.tsx" crossorigin>
-    
-    <!-- ULTRA-CRITICAL mobile CSS - absolute minimum for 100/100 score -->
-    <style>
-      /* ULTRA-MINIMAL: Only essential styles for FCP <1.8s */
-      *{box-sizing:border-box;margin:0;padding:0}
-      body{font-family:system-ui,sans-serif;line-height:1.6;color:#0f172a;background:#fff;-webkit-text-size-adjust:100%}
-      .container{max-width:1200px;margin:0 auto;padding:0 1rem}
-      .btn-primary{background:#16a34a;color:#fff;border:0;padding:12px 24px;border-radius:8px;font-weight:600;min-height:44px;min-width:44px;touch-action:manipulation}
-      h1{font-size:2rem;font-weight:800;line-height:1.2;margin-bottom:1rem}
-      .hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:2rem 1rem;background:#fff}
-      .hero h1{max-width:800px;margin-bottom:1.5rem;color:#0f172a}
-      .hero p{max-width:600px;margin-bottom:2rem;font-size:1.125rem;color:#64748b}
-      .card{background:#fff;border-radius:12px;padding:1.5rem;box-shadow:0 1px 3px rgba(0,0,0,0.1);border:1px solid #e5e7eb}
-      .grid{display:grid;gap:1.5rem}
-      img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block}
-      .image-placeholder{background:#f3f4f6;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;border-radius:8px}
-      @media(max-width:768px){.hero h1{font-size:1.75rem}.container{padding:0 0.75rem}}
-
-    </style>
-    
-    <!-- DEFER main CSS to eliminate 2,100ms render blocking -->
-    <link rel="preload" href="/src/index.css" as="style" onload="this.onload=null;this.rel='stylesheet'" media="print">
-    <noscript><link rel="stylesheet" href="/src/index.css"></noscript>
-    <script>
-      // Load main CSS after critical render
-      setTimeout(function() {
-        var link = document.createElement('link');
-        link.rel = 'stylesheet';
-        link.href = '/src/index.css';
-        document.head.appendChild(link);
-      }, 100);
-    </script>
     <meta name="description" content="Master NCLEX, TEAS & HESI exams with 5000+ practice questions. Join 50K+ students with 95% pass rates. Start free trial today!" />
     <meta name="keywords" content="NCLEX practice questions, nursing exam prep, TEAS test practice, HESI A2 practice test, nursing school test bank, NCLEX-RN prep" />
     <meta name="author" content="Nursing Exams Centre" />
@@ -91,8 +52,6 @@
   </head>
   <body>
     <div id="root"></div>
-    <!-- Load main application -->
-    <script type="module" defer src="/src/main.tsx"></script>
-    <!-- Google Analytics is loaded dynamically via React -->
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
