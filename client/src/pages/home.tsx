@@ -252,6 +252,9 @@ export default function Home() {
                 src="/images/exam-prep.svg" 
                 alt="Comprehensive Exam Preparation" 
                 className="w-full h-auto rounded-lg shadow-lg"
+                width="600"
+                height="338"
+                style={{ aspectRatio: '16/9', objectFit: 'contain' }}
               />
             </div>
           </div>
@@ -276,6 +279,9 @@ export default function Home() {
                 src="/images/success-student.svg" 
                 alt="Successful Nursing Graduate" 
                 className="w-full h-auto rounded-lg"
+                width="600"
+                height="338"
+                style={{ aspectRatio: '16/9', objectFit: 'contain' }}
               />
             </div>
             <div className="space-y-8">

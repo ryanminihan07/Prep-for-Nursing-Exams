@@ -1,0 +1,35 @@
+Layout shifts occur when elements move absent any user interaction. Investigate the causes of layout shifts, such as elements being added, removed, or their fonts changing as the page loads.CLS
+Element
+Layout shift score
+Total
+0.181
+NEC Toggle navigation menu NEC is your key to mastering nursing school content …
+<div id="root">
+0.164
+Comprehensive Exam Preparation
+<img src="/images/exam-prep.svg" alt="Comprehensive Exam Preparation" class="w-full h-auto rounded-lg shadow-lg">
+Unsized image element
+Student Dashboard Progress Analytics 87% TEAS 72% NCLEX 94% HESI Study Streak…
+<div class="relative">
+0.017
+Comprehensive Exam Preparation
+<img src="/images/exam-prep.svg" alt="Comprehensive Exam Preparation" class="w-full h-auto rounded-lg shadow-lg">
+Unsized image element
+div.flex > a > button.inline-flex > svg.lucide
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-play mr-2 h-5 w-5">
+0.000
+Comprehensive Exam Preparation
+<img src="/images/exam-prep.svg" alt="Comprehensive Exam Preparation" class="w-full h-auto rounded-lg shadow-lg">
+Unsized image element
+div.flex > a > button.inline-flex > svg.lucide
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-play mr-2 h-5 w-5">
+0.000
+Comprehensive Exam Preparation
+<img src="/images/exam-prep.svg" alt="Comprehensive Exam Preparation" class="w-full h-auto rounded-lg shadow-lg">
+Unsized image element
+div.flex > a > button.inline-flex > svg.lucide
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-play mr-2 h-5 w-5">
+0.000
+Comprehensive Exam Preparation
+<img src="/images/exam-prep.svg" alt="Comprehensive Exam Preparation" class="w-full h-auto rounded-lg shadow-lg">
+Unsized image element

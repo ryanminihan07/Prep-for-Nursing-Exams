@@ -13,6 +13,7 @@ import { initMobilePerformanceFix } from "./utils/mobilePerformanceFix";
 import { initCriticalPathOptimizer } from "./utils/criticalPathOptimizer";
 import { initUltraMobileOptimizer } from "./utils/ultraMobileOptimizer";
 import { initCSSOptimizer } from "./utils/cssOptimizer";
+import { initLayoutShiftFix } from "./utils/layoutShiftFix";
 
 // ULTRA-AGGRESSIVE MODE: Initialize only critical optimizations
 initErrorHandling();
@@ -21,6 +22,9 @@ initSourceMapFix();
 
 // Apply CSS optimization FIRST to eliminate 2,100ms blocking
 initCSSOptimizer();
+
+// Fix layout shifts to achieve CLS score of 0
+initLayoutShiftFix();
 
 // Apply ULTRA mobile optimizations for 100/100 score
 initUltraMobileOptimizer();

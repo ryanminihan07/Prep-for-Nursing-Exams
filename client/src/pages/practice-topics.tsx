@@ -641,6 +641,9 @@ export default function PracticeTopics() {
                 src="/images/exam-prep.svg" 
                 alt="Comprehensive Exam Preparation Materials" 
                 className="w-full h-auto max-w-lg mx-auto"
+                width="600"
+                height="338"
+                style={{ aspectRatio: '16/9', objectFit: 'contain' }}
               />
             </div>
           </div>
