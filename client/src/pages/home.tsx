@@ -25,6 +25,7 @@ import {
   Monitor,
   Phone
 } from "lucide-react";
+import { PRODUCT_PRICING, PRODUCT_NAMES } from "@shared/pricing";
 import type { Course } from "@shared/schema";
 // Using public directory paths for images
 const nursingHeroSvg = "/nursing-hero.svg";
@@ -316,6 +317,223 @@ export default function Home() {
                   </div>
                 </Card>
               ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Pricing Section - Clear Two Package Display */}
+      <section className="py-20 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">
+              Simple, Clear Pricing
+            </h2>
+            <p className="text-xl text-gray-600 mb-2">
+              Choose your exam and subscription length. Each product is completely separate.
+            </p>
+            <p className="text-lg text-green-600 font-semibold">
+              Save money with 3-month packages!
+            </p>
+          </div>
+          
+          {/* HESI Pricing */}
+          <div className="mb-16">
+            <h3 className="text-3xl font-bold text-center text-gray-900 mb-8">
+              {PRODUCT_NAMES.HESI}
+            </h3>
+            <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+              {/* 1-Month HESI */}
+              <Card className="border-2 border-gray-200 hover:border-green-500 transition-all duration-200 shadow-lg">
+                <CardHeader className="text-center pb-4">
+                  <Badge variant="outline" className="border-blue-400 text-blue-600 mb-3">
+                    1 MONTH ACCESS
+                  </Badge>
+                  <CardTitle className="text-2xl font-bold text-gray-900 mb-2">
+                    Monthly Plan
+                  </CardTitle>
+                  <div className="text-5xl font-bold text-green-600 mb-2">
+                    ${PRODUCT_PRICING.HESI['1-month'].price}
+                  </div>
+                  <p className="text-sm text-gray-500">
+                    ${PRODUCT_PRICING.HESI['1-month'].price}/month • 30 days access
+                  </p>
+                </CardHeader>
+                <CardContent className="pt-4">
+                  <Link href="/packages">
+                    <Button className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-4 text-lg">
+                      Get HESI 1-Month - ${PRODUCT_PRICING.HESI['1-month'].price}
+                    </Button>
+                  </Link>
+                </CardContent>
+              </Card>
+
+              {/* 3-Month HESI */}
+              <Card className="border-2 border-green-500 hover:border-green-600 transition-all duration-200 shadow-lg relative">
+                <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                  <Badge className="bg-green-600 text-white text-sm font-bold px-4 py-2 rounded-full shadow-lg">
+                    SAVE ${(PRODUCT_PRICING.HESI['1-month'].price * 3) - PRODUCT_PRICING.HESI['3-month'].price}
+                  </Badge>
+                </div>
+                <CardHeader className="text-center pb-4 pt-8">
+                  <Badge variant="outline" className="border-green-400 text-green-600 mb-3">
+                    3 MONTHS ACCESS
+                  </Badge>
+                  <CardTitle className="text-2xl font-bold text-gray-900 mb-2">
+                    Quarterly Plan
+                  </CardTitle>
+                  <div className="text-5xl font-bold text-green-600 mb-2">
+                    ${PRODUCT_PRICING.HESI['3-month'].price}
+                  </div>
+                  <p className="text-sm text-gray-500">
+                    ${Math.round(PRODUCT_PRICING.HESI['3-month'].price / 3)}/month • 90 days access
+                  </p>
+                </CardHeader>
+                <CardContent className="pt-4">
+                  <Link href="/packages">
+                    <Button className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-4 text-lg">
+                      Get HESI 3-Month - ${PRODUCT_PRICING.HESI['3-month'].price}
+                    </Button>
+                  </Link>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+
+          {/* TEAS Pricing */}
+          <div className="mb-16">
+            <h3 className="text-3xl font-bold text-center text-gray-900 mb-8">
+              {PRODUCT_NAMES.TEAS}
+            </h3>
+            <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+              {/* 1-Month TEAS */}
+              <Card className="border-2 border-gray-200 hover:border-green-500 transition-all duration-200 shadow-lg">
+                <CardHeader className="text-center pb-4">
+                  <Badge variant="outline" className="border-blue-400 text-blue-600 mb-3">
+                    1 MONTH ACCESS
+                  </Badge>
+                  <CardTitle className="text-2xl font-bold text-gray-900 mb-2">
+                    Monthly Plan
+                  </CardTitle>
+                  <div className="text-5xl font-bold text-green-600 mb-2">
+                    ${PRODUCT_PRICING.TEAS['1-month'].price}
+                  </div>
+                  <p className="text-sm text-gray-500">
+                    ${PRODUCT_PRICING.TEAS['1-month'].price}/month • 30 days access
+                  </p>
+                </CardHeader>
+                <CardContent className="pt-4">
+                  <Link href="/packages">
+                    <Button className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-4 text-lg">
+                      Get TEAS 1-Month - ${PRODUCT_PRICING.TEAS['1-month'].price}
+                    </Button>
+                  </Link>
+                </CardContent>
+              </Card>
+
+              {/* 3-Month TEAS */}
+              <Card className="border-2 border-green-500 hover:border-green-600 transition-all duration-200 shadow-lg relative">
+                <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                  <Badge className="bg-green-600 text-white text-sm font-bold px-4 py-2 rounded-full shadow-lg">
+                    SAVE ${(PRODUCT_PRICING.TEAS['1-month'].price * 3) - PRODUCT_PRICING.TEAS['3-month'].price}
+                  </Badge>
+                </div>
+                <CardHeader className="text-center pb-4 pt-8">
+                  <Badge variant="outline" className="border-green-400 text-green-600 mb-3">
+                    3 MONTHS ACCESS
+                  </Badge>
+                  <CardTitle className="text-2xl font-bold text-gray-900 mb-2">
+                    Quarterly Plan
+                  </CardTitle>
+                  <div className="text-5xl font-bold text-green-600 mb-2">
+                    ${PRODUCT_PRICING.TEAS['3-month'].price}
+                  </div>
+                  <p className="text-sm text-gray-500">
+                    ${Math.round(PRODUCT_PRICING.TEAS['3-month'].price / 3)}/month • 90 days access
+                  </p>
+                </CardHeader>
+                <CardContent className="pt-4">
+                  <Link href="/packages">
+                    <Button className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-4 text-lg">
+                      Get TEAS 3-Month - ${PRODUCT_PRICING.TEAS['3-month'].price}
+                    </Button>
+                  </Link>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+
+          {/* NCLEX Pricing */}
+          <div className="mb-16">
+            <h3 className="text-3xl font-bold text-center text-gray-900 mb-8">
+              {PRODUCT_NAMES.NCLEX}
+            </h3>
+            <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+              {/* 1-Month NCLEX */}
+              <Card className="border-2 border-gray-200 hover:border-green-500 transition-all duration-200 shadow-lg">
+                <CardHeader className="text-center pb-4">
+                  <Badge variant="outline" className="border-blue-400 text-blue-600 mb-3">
+                    1 MONTH ACCESS
+                  </Badge>
+                  <CardTitle className="text-2xl font-bold text-gray-900 mb-2">
+                    Monthly Plan
+                  </CardTitle>
+                  <div className="text-5xl font-bold text-green-600 mb-2">
+                    ${PRODUCT_PRICING.NCLEX['1-month'].price}
+                  </div>
+                  <p className="text-sm text-gray-500">
+                    ${PRODUCT_PRICING.NCLEX['1-month'].price}/month • 30 days access
+                  </p>
+                </CardHeader>
+                <CardContent className="pt-4">
+                  <Link href="/packages">
+                    <Button className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-4 text-lg">
+                      Get NCLEX 1-Month - ${PRODUCT_PRICING.NCLEX['1-month'].price}
+                    </Button>
+                  </Link>
+                </CardContent>
+              </Card>
+
+              {/* 3-Month NCLEX */}
+              <Card className="border-2 border-green-500 hover:border-green-600 transition-all duration-200 shadow-lg relative">
+                <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                  <Badge className="bg-green-600 text-white text-sm font-bold px-4 py-2 rounded-full shadow-lg">
+                    SAVE ${(PRODUCT_PRICING.NCLEX['1-month'].price * 3) - PRODUCT_PRICING.NCLEX['3-month'].price}
+                  </Badge>
+                </div>
+                <CardHeader className="text-center pb-4 pt-8">
+                  <Badge variant="outline" className="border-green-400 text-green-600 mb-3">
+                    3 MONTHS ACCESS
+                  </Badge>
+                  <CardTitle className="text-2xl font-bold text-gray-900 mb-2">
+                    Quarterly Plan
+                  </CardTitle>
+                  <div className="text-5xl font-bold text-green-600 mb-2">
+                    ${PRODUCT_PRICING.NCLEX['3-month'].price}
+                  </div>
+                  <p className="text-sm text-gray-500">
+                    ${Math.round(PRODUCT_PRICING.NCLEX['3-month'].price / 3)}/month • 90 days access
+                  </p>
+                </CardHeader>
+                <CardContent className="pt-4">
+                  <Link href="/packages">
+                    <Button className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-4 text-lg">
+                      Get NCLEX 3-Month - ${PRODUCT_PRICING.NCLEX['3-month'].price}
+                    </Button>
+                  </Link>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+
+          {/* Important Note */}
+          <div className="bg-green-50 border border-green-200 rounded-lg p-6 max-w-4xl mx-auto">
+            <div className="text-center">
+              <h4 className="text-lg font-bold text-gray-900 mb-2">Important: Product-Specific Access</h4>
+              <p className="text-gray-700">
+                Each product (HESI, TEAS, NCLEX) is sold separately. You only get access to the specific exam you purchase. 
+                This allows you to focus on your target exam without paying for unnecessary content.
+              </p>
             </div>
           </div>
         </div>
