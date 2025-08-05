@@ -12,11 +12,15 @@ import { initSourceMapFix } from "./utils/sourceMapFix";
 import { initMobilePerformanceFix } from "./utils/mobilePerformanceFix";
 import { initCriticalPathOptimizer } from "./utils/criticalPathOptimizer";
 import { initUltraMobileOptimizer } from "./utils/ultraMobileOptimizer";
+import { initCSSOptimizer } from "./utils/cssOptimizer";
 
 // ULTRA-AGGRESSIVE MODE: Initialize only critical optimizations
 initErrorHandling();
 initDeprecationFixes();
 initSourceMapFix();
+
+// Apply CSS optimization FIRST to eliminate 2,100ms blocking
+initCSSOptimizer();
 
 // Apply ULTRA mobile optimizations for 100/100 score
 initUltraMobileOptimizer();
