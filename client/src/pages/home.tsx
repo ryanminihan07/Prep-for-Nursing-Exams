@@ -353,16 +353,16 @@ export default function Home() {
                     Monthly Plan
                   </CardTitle>
                   <div className="text-5xl font-bold text-green-600 mb-2">
-                    ${PRODUCT_PRICING.HESI['1-month'].price}
+                    ${PRODUCT_PRICING.HESI['1-month'].price / 100}
                   </div>
                   <p className="text-sm text-gray-500">
-                    ${PRODUCT_PRICING.HESI['1-month'].price}/month • 30 days access
+                    ${PRODUCT_PRICING.HESI['1-month'].price / 100}/month • 30 days access
                   </p>
                 </CardHeader>
                 <CardContent className="pt-4">
                   <Link href="/packages">
                     <Button className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-4 text-lg">
-                      Get HESI 1-Month - ${PRODUCT_PRICING.HESI['1-month'].price}
+                      Get HESI 1-Month - ${PRODUCT_PRICING.HESI['1-month'].price / 100}
                     </Button>
                   </Link>
                 </CardContent>
@@ -372,7 +372,7 @@ export default function Home() {
               <Card className="border-2 border-green-500 hover:border-green-600 transition-all duration-200 shadow-lg relative">
                 <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
                   <Badge className="bg-green-600 text-white text-sm font-bold px-4 py-2 rounded-full shadow-lg">
-                    SAVE ${(PRODUCT_PRICING.HESI['1-month'].price * 3) - PRODUCT_PRICING.HESI['3-month'].price}
+                    SAVE ${((PRODUCT_PRICING.HESI['1-month'].price * 3) - PRODUCT_PRICING.HESI['3-month'].price) / 100}
                   </Badge>
                 </div>
                 <CardHeader className="text-center pb-4 pt-8">
@@ -383,16 +383,16 @@ export default function Home() {
                     Quarterly Plan
                   </CardTitle>
                   <div className="text-5xl font-bold text-green-600 mb-2">
-                    ${PRODUCT_PRICING.HESI['3-month'].price}
+                    ${PRODUCT_PRICING.HESI['3-month'].price / 100}
                   </div>
                   <p className="text-sm text-gray-500">
-                    ${Math.round(PRODUCT_PRICING.HESI['3-month'].price / 3)}/month • 90 days access
+                    ${Math.round(PRODUCT_PRICING.HESI['3-month'].price / 300)}/month • 90 days access
                   </p>
                 </CardHeader>
                 <CardContent className="pt-4">
                   <Link href="/packages">
                     <Button className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-4 text-lg">
-                      Get HESI 3-Month - ${PRODUCT_PRICING.HESI['3-month'].price}
+                      Get HESI 3-Month - ${PRODUCT_PRICING.HESI['3-month'].price / 100}
                     </Button>
                   </Link>
                 </CardContent>
@@ -416,16 +416,16 @@ export default function Home() {
                     Monthly Plan
                   </CardTitle>
                   <div className="text-5xl font-bold text-green-600 mb-2">
-                    ${PRODUCT_PRICING.TEAS['1-month'].price}
+                    ${PRODUCT_PRICING.TEAS['1-month'].price / 100}
                   </div>
                   <p className="text-sm text-gray-500">
-                    ${PRODUCT_PRICING.TEAS['1-month'].price}/month • 30 days access
+                    ${PRODUCT_PRICING.TEAS['1-month'].price / 100}/month • 30 days access
                   </p>
                 </CardHeader>
                 <CardContent className="pt-4">
                   <Link href="/packages">
                     <Button className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-4 text-lg">
-                      Get TEAS 1-Month - ${PRODUCT_PRICING.TEAS['1-month'].price}
+                      Get TEAS 1-Month - ${PRODUCT_PRICING.TEAS['1-month'].price / 100}
                     </Button>
                   </Link>
                 </CardContent>
@@ -435,7 +435,7 @@ export default function Home() {
               <Card className="border-2 border-green-500 hover:border-green-600 transition-all duration-200 shadow-lg relative">
                 <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
                   <Badge className="bg-green-600 text-white text-sm font-bold px-4 py-2 rounded-full shadow-lg">
-                    SAVE ${(PRODUCT_PRICING.TEAS['1-month'].price * 3) - PRODUCT_PRICING.TEAS['3-month'].price}
+                    SAVE ${((PRODUCT_PRICING.TEAS['1-month'].price * 3) - PRODUCT_PRICING.TEAS['3-month'].price) / 100}
                   </Badge>
                 </div>
                 <CardHeader className="text-center pb-4 pt-8">
@@ -446,16 +446,16 @@ export default function Home() {
                     Quarterly Plan
                   </CardTitle>
                   <div className="text-5xl font-bold text-green-600 mb-2">
-                    ${PRODUCT_PRICING.TEAS['3-month'].price}
+                    ${PRODUCT_PRICING.TEAS['3-month'].price / 100}
                   </div>
                   <p className="text-sm text-gray-500">
-                    ${Math.round(PRODUCT_PRICING.TEAS['3-month'].price / 3)}/month • 90 days access
+                    ${Math.round(PRODUCT_PRICING.TEAS['3-month'].price / 300)}/month • 90 days access
                   </p>
                 </CardHeader>
                 <CardContent className="pt-4">
                   <Link href="/packages">
                     <Button className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-4 text-lg">
-                      Get TEAS 3-Month - ${PRODUCT_PRICING.TEAS['3-month'].price}
+                      Get TEAS 3-Month - ${PRODUCT_PRICING.TEAS['3-month'].price / 100}
                     </Button>
                   </Link>
                 </CardContent>
@@ -479,16 +479,16 @@ export default function Home() {
                     Monthly Plan
                   </CardTitle>
                   <div className="text-5xl font-bold text-green-600 mb-2">
-                    ${PRODUCT_PRICING.NCLEX['1-month'].price}
+                    ${PRODUCT_PRICING.NCLEX['1-month'].price / 100}
                   </div>
                   <p className="text-sm text-gray-500">
-                    ${PRODUCT_PRICING.NCLEX['1-month'].price}/month • 30 days access
+                    ${PRODUCT_PRICING.NCLEX['1-month'].price / 100}/month • 30 days access
                   </p>
                 </CardHeader>
                 <CardContent className="pt-4">
                   <Link href="/packages">
                     <Button className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-4 text-lg">
-                      Get NCLEX 1-Month - ${PRODUCT_PRICING.NCLEX['1-month'].price}
+                      Get NCLEX 1-Month - ${PRODUCT_PRICING.NCLEX['1-month'].price / 100}
                     </Button>
                   </Link>
                 </CardContent>
@@ -498,7 +498,7 @@ export default function Home() {
               <Card className="border-2 border-green-500 hover:border-green-600 transition-all duration-200 shadow-lg relative">
                 <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
                   <Badge className="bg-green-600 text-white text-sm font-bold px-4 py-2 rounded-full shadow-lg">
-                    SAVE ${(PRODUCT_PRICING.NCLEX['1-month'].price * 3) - PRODUCT_PRICING.NCLEX['3-month'].price}
+                    SAVE ${((PRODUCT_PRICING.NCLEX['1-month'].price * 3) - PRODUCT_PRICING.NCLEX['3-month'].price) / 100}
                   </Badge>
                 </div>
                 <CardHeader className="text-center pb-4 pt-8">
@@ -509,16 +509,16 @@ export default function Home() {
                     Quarterly Plan
                   </CardTitle>
                   <div className="text-5xl font-bold text-green-600 mb-2">
-                    ${PRODUCT_PRICING.NCLEX['3-month'].price}
+                    ${PRODUCT_PRICING.NCLEX['3-month'].price / 100}
                   </div>
                   <p className="text-sm text-gray-500">
-                    ${Math.round(PRODUCT_PRICING.NCLEX['3-month'].price / 3)}/month • 90 days access
+                    ${Math.round(PRODUCT_PRICING.NCLEX['3-month'].price / 300)}/month • 90 days access
                   </p>
                 </CardHeader>
                 <CardContent className="pt-4">
                   <Link href="/packages">
                     <Button className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-4 text-lg">
-                      Get NCLEX 3-Month - ${PRODUCT_PRICING.NCLEX['3-month'].price}
+                      Get NCLEX 3-Month - ${PRODUCT_PRICING.NCLEX['3-month'].price / 100}
                     </Button>
                   </Link>
                 </CardContent>
