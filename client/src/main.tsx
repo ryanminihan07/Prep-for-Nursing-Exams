@@ -4,9 +4,11 @@ import { initPerformanceOptimizations } from "./utils/performanceOptimizer";
 import { initializeOptimizations } from "./utils/bundleOptimizer";
 import { initRenderBlockingFixes } from "./utils/renderBlockingFix";
 import { initMobileOptimizations } from "./utils/mobileOptimizer";
+import { initMobileCriticalPath } from "./utils/mobileCriticalPath";
 import { loadNonCriticalCSS } from "./utils/criticalCSS";
 
-// Fix render-blocking resources immediately
+// Fix render-blocking resources immediately for mobile
+initMobileCriticalPath();
 initRenderBlockingFixes();
 
 // Initialize performance optimizations
