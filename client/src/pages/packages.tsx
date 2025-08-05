@@ -4,75 +4,109 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter }
 import { Badge } from "@/components/ui/badge";
 import { CheckCircle, X, Star, Clock, Users, BookOpen, Award, TrendingUp, Zap, Crown } from "lucide-react";
 
+import { PRODUCT_PRICING, PRODUCT_NAMES, PRODUCT_DESCRIPTIONS } from "@shared/pricing";
+
 export default function Packages() {
-  const packages = [
+  const products = [
     {
-      id: "1-month",
-      title: "1 Month Access",
-      duration: "30 Days",
-      description: "Perfect for focused exam preparation",
-      price: 39,
-      originalPrice: 59,
-      popular: false,
+      id: "HESI",
+      name: PRODUCT_NAMES.HESI,
+      description: PRODUCT_DESCRIPTIONS.HESI,
+      color: "bg-blue-600",
       features: [
-        "Full access to all TEAS, HESI & NCLEX questions",
-        "5,000+ practice questions with rationales",
-        "Unlimited practice tests",
-        "Performance analytics & progress tracking",
-        "Mobile app access",
+        "2,500+ HESI A2 practice questions",
+        "All 9 subjects including A&P",
+        "Detailed explanations",
+        "Performance analytics",
+        "Mobile access",
         "Email support"
       ],
-      color: "bg-teal-600",
-      buttonText: "Get 1 Month of Access"
+      packages: [
+        {
+          id: "1-month",
+          title: "1 Month Access",
+          duration: "30 Days",
+          price: PRODUCT_PRICING.HESI["1-month"].price / 100,
+          popular: false
+        },
+        {
+          id: "3-month", 
+          title: "3 Months Access",
+          duration: "90 Days",
+          price: PRODUCT_PRICING.HESI["3-month"].price / 100,
+          popular: true
+        }
+      ]
     },
     {
-      id: "3-month",
-      title: "3 Months Access",
-      duration: "90 Days",
-      description: "Most popular choice for comprehensive preparation",
-      price: 79,
-      originalPrice: 129,
-      popular: true,
+      id: "TEAS",
+      name: PRODUCT_NAMES.TEAS,
+      description: PRODUCT_DESCRIPTIONS.TEAS,
+      color: "bg-green-600",
       features: [
-        "Everything in 1 Month plan",
-        "Extended 90-day access",
-        "Priority email support",
-        "Study schedule planner",
-        "Downloadable study guides",
-        "Weekly progress reports",
-        "Access to new question updates"
+        "2,300+ TEAS 7 practice questions",
+        "Math, Reading, Science, English",
+        "Realistic exam simulations",
+        "Performance tracking",
+        "Mobile access",
+        "Email support"
       ],
-      color: "bg-blue-600",
-      buttonText: "Get 3 Months of Access"
+      packages: [
+        {
+          id: "1-month",
+          title: "1 Month Access", 
+          duration: "30 Days",
+          price: PRODUCT_PRICING.TEAS["1-month"].price / 100,
+          popular: false
+        },
+        {
+          id: "3-month",
+          title: "3 Months Access",
+          duration: "90 Days", 
+          price: PRODUCT_PRICING.TEAS["3-month"].price / 100,
+          popular: true
+        }
+      ]
     },
     {
-      id: "6-month",
-      title: "6 Months Access",
-      duration: "180 Days",
-      description: "Best value for nursing program students",
-      price: 129,
-      originalPrice: 249,
-      popular: false,
-      features: [
-        "Everything in 3 Month plan",
-        "Extended 180-day access",
-        "24/7 priority support",
-        "1-on-1 study planning session",
-        "Early access to new features",
-        "Exclusive webinars & workshops",
-        "Success guarantee",
-        "Free access extensions for retakes"
-      ],
+      id: "NCLEX",
+      name: PRODUCT_NAMES.NCLEX,
+      description: PRODUCT_DESCRIPTIONS.NCLEX,
       color: "bg-purple-600",
-      buttonText: "Get 6 Months of Access"
+      features: [
+        "3,000+ NCLEX-RN practice questions",
+        "NGN questions & Clinical Judgment",
+        "Comprehensive rationales",
+        "Progress analytics",
+        "Mobile access",
+        "Email support"
+      ],
+      packages: [
+        {
+          id: "1-month",
+          title: "1 Month Access",
+          duration: "30 Days",
+          price: PRODUCT_PRICING.NCLEX["1-month"].price / 100,
+          popular: false
+        },
+        {
+          id: "3-month",
+          title: "3 Months Access",
+          duration: "90 Days",
+          price: PRODUCT_PRICING.NCLEX["3-month"].price / 100,
+          popular: true
+        }
+      ]
     }
   ];
 
-  const examFeatures = [
-    { exam: "TEAS 7", questions: "2,300+", topics: "Math, Reading, Science, English" },
-    { exam: "HESI A2", questions: "2,500+", topics: "All 9 subjects including A&P" },
-    { exam: "NCLEX-RN", questions: "3,000+", topics: "NGN questions & Clinical Judgment" }
-  ];
+  const handlePurchase = (productId: string, packageId: string) => {
+    const params = new URLSearchParams({
+      product: productId,
+      package: packageId
+    });
+    window.location.href = `/register?${params.toString()}`;
+  };
 
   return (
     <div className="min-h-screen bg-slate-900">
@@ -91,8 +125,8 @@ export default function Packages() {
             </h1>
             
             <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-              One subscription gives you access to all TEAS, HESI, and NCLEX content. 
-              No hidden fees, no separate courses.
+              Choose your specific exam preparation. Each product provides focused, targeted practice materials.
+              No hidden fees, purchase only what you need.
             </p>
 
             {/* Stats */}
@@ -123,8 +157,8 @@ export default function Packages() {
       <section className="px-4 sm:px-6 lg:px-8 py-16 bg-slate-800">
         <div className="max-w-7xl mx-auto">
           <div className="grid md:grid-cols-3 gap-8">
-            {packages.map((pkg) => (
-              <Card key={pkg.id} className={`bg-slate-700 border-slate-600 relative ${pkg.popular ? 'ring-2 ring-yellow-400' : ''}`}>
+            {products.map((product) => product.packages.map((pkg) => (
+              <Card key={`${product.id}-${pkg.id}`} className={`bg-slate-700 border-slate-600 relative ${pkg.popular ? 'ring-2 ring-yellow-400' : ''}`}>
                 {pkg.popular && (
                   <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
                     <Badge className="bg-yellow-400 text-slate-900 px-4 py-1">
@@ -147,12 +181,11 @@ export default function Packages() {
                 <CardContent className="text-center">
                   <div className="mt-4 mb-6">
                     <span className="text-5xl font-bold text-white">${pkg.price}</span>
-                    <span className="text-gray-500 line-through ml-2">${pkg.originalPrice}</span>
                     <p className="text-sm text-gray-400 mt-2">One-time payment</p>
                   </div>
                   
                   <div className="space-y-3 text-left">
-                    {pkg.features.map((feature, index) => (
+                    {product.features.map((feature: string, index: number) => (
                       <div key={index} className="flex items-start">
                         <CheckCircle className="h-5 w-5 text-teal-400 mr-3 flex-shrink-0 mt-0.5" />
                         <span className="text-gray-300 text-sm">{feature}</span>
@@ -162,14 +195,15 @@ export default function Packages() {
                 </CardContent>
                 
                 <CardFooter>
-                  <Link href={`/register?package=${pkg.id}`} className="w-full">
-                    <Button className={`w-full ${pkg.color} hover:opacity-90 text-white font-medium py-6`}>
-                      {pkg.buttonText}
-                    </Button>
-                  </Link>
+                  <Button 
+                    onClick={() => handlePurchase(product.id, pkg.id)}
+                    className={`w-full ${product.color} hover:opacity-90 text-white font-medium py-6`}
+                  >
+                    Get {product.name} Access
+                  </Button>
                 </CardFooter>
               </Card>
-            ))}
+            )))}
           </div>
         </div>
       </section>
@@ -179,30 +213,30 @@ export default function Packages() {
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold text-white mb-4">
-              All Plans Include Full Access To
+              Product-Specific Access
             </h2>
             <p className="text-xl text-gray-400">
-              Every subscription gives you complete access to all exam prep materials
+              Each subscription gives you complete access to your chosen exam preparation
             </p>
           </div>
           
           <div className="grid md:grid-cols-3 gap-8">
-            {examFeatures.map((exam, index) => (
+            {products.map((product, index: number) => (
               <Card key={index} className="bg-slate-800 border-slate-700">
                 <CardHeader>
                   <CardTitle className="text-xl text-white flex items-center">
                     <Crown className="h-5 w-5 text-yellow-400 mr-2" />
-                    {exam.exam}
+                    {product.name}
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-3">
                     <div>
-                      <p className="text-2xl font-bold text-teal-400">{exam.questions}</p>
+                      <p className="text-2xl font-bold text-teal-400">{product.features[0].split(' ')[0]}</p>
                       <p className="text-sm text-gray-400">Practice Questions</p>
                     </div>
                     <div>
-                      <p className="text-gray-300">{exam.topics}</p>
+                      <p className="text-gray-300">{product.description}</p>
                     </div>
                   </div>
                 </CardContent>

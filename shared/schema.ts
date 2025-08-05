@@ -25,13 +25,30 @@ export const users = pgTable("users", {
   phoneNumber: varchar("phone_number"),
   lastLoginAt: timestamp("last_login_at"),
   
-  // Payment verification fields
+  // Payment verification fields - PRODUCT-SPECIFIC ACCESS
   paymentStatus: text("payment_status").notNull().default("unpaid"), // unpaid, trial, paid, expired
-  subscriptionType: text("subscription_type"), // 1-month, 3-month, 6-month
-  subscriptionPrice: integer("subscription_price"), // price paid in cents
-  subscriptionStartDate: timestamp("subscription_start_date"),
-  subscriptionEndDate: timestamp("subscription_end_date"),
-  paymentReference: text("payment_reference"), // IntaSend payment reference
+  
+  // HESI access control
+  hesiSubscriptionType: text("hesi_subscription_type"), // 1-month, 3-month
+  hesiSubscriptionPrice: integer("hesi_subscription_price"), // price paid in cents
+  hesiSubscriptionStartDate: timestamp("hesi_subscription_start_date"),
+  hesiSubscriptionEndDate: timestamp("hesi_subscription_end_date"),
+  hesiPaymentReference: text("hesi_payment_reference"),
+  
+  // TEAS access control
+  teasSubscriptionType: text("teas_subscription_type"), // 1-month, 3-month
+  teasSubscriptionPrice: integer("teas_subscription_price"), // price paid in cents
+  teasSubscriptionStartDate: timestamp("teas_subscription_start_date"),
+  teasSubscriptionEndDate: timestamp("teas_subscription_end_date"),
+  teasPaymentReference: text("teas_payment_reference"),
+  
+  // NCLEX access control
+  nclexSubscriptionType: text("nclex_subscription_type"), // 1-month, 3-month
+  nclexSubscriptionPrice: integer("nclex_subscription_price"), // price paid in cents
+  nclexSubscriptionStartDate: timestamp("nclex_subscription_start_date"),
+  nclexSubscriptionEndDate: timestamp("nclex_subscription_end_date"),
+  nclexPaymentReference: text("nclex_payment_reference"),
+  
   trialStartDate: timestamp("trial_start_date"),
   trialEndDate: timestamp("trial_end_date"),
   
@@ -95,6 +112,7 @@ export const questions = pgTable("questions", {
   id: serial("id").primaryKey(),
   topicId: text("topic_id").notNull(), // e.g., "ati-teas-7-mathematics"
   topicName: text("topic_name").notNull(), // e.g., "ATI TEAS 7 Mathematics"
+  product: text("product").notNull(), // HESI, TEAS, NCLEX
   category: text("category").notNull(), // e.g., "Numbers and Operations", "Algebra", etc.
   difficulty: text("difficulty").notNull(), // easy, medium, hard
   questionText: text("question_text").notNull(),
