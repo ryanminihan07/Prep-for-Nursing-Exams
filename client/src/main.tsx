@@ -11,15 +11,15 @@ import { initDeprecationFixes } from "./utils/deprecationFixes";
 import { initSourceMapFix } from "./utils/sourceMapFix";
 import { initMobilePerformanceFix } from "./utils/mobilePerformanceFix";
 import { initCriticalPathOptimizer } from "./utils/criticalPathOptimizer";
+import { initUltraMobileOptimizer } from "./utils/ultraMobileOptimizer";
 
-// Initialize error handling and deprecation fixes first to prevent console spam
+// ULTRA-AGGRESSIVE MODE: Initialize only critical optimizations
 initErrorHandling();
 initDeprecationFixes();
 initSourceMapFix();
 
-// Apply mobile performance fixes immediately
-initMobilePerformanceFix();
-initCriticalPathOptimizer();
+// Apply ULTRA mobile optimizations for 100/100 score
+initUltraMobileOptimizer();
 
 // Fix render-blocking resources immediately for mobile
 initMobileCriticalPath();
