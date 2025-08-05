@@ -46,6 +46,8 @@ interface MobileButtonProps {
   disabled?: boolean;
   type?: 'button' | 'submit';
   variant?: 'primary' | 'secondary' | 'outline';
+  'aria-label'?: string;
+  'aria-describedby'?: string;
 }
 
 export const MobileButton = ({ 
@@ -54,7 +56,9 @@ export const MobileButton = ({
   className = '', 
   disabled = false,
   type = 'button',
-  variant = 'primary'
+  variant = 'primary',
+  'aria-label': ariaLabel,
+  'aria-describedby': ariaDescribedBy
 }: MobileButtonProps) => {
   const { touchDevice, isMobile } = useMobileOptimization();
   
@@ -88,6 +92,8 @@ export const MobileButton = ({
       }}
       role="button"
       tabIndex={0}
+      aria-label={ariaLabel}
+      aria-describedby={ariaDescribedBy}
     >
       {children}
     </button>

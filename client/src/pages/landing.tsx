@@ -102,14 +102,14 @@ export default function Landing() {
               Pass Your <span className="text-green-600">NCLEX</span> Exam<br />
               On The First Try
             </h1>
-            <p className={`text-gray-600 mb-6 sm:mb-8 max-w-3xl mx-auto leading-relaxed ${
+            <p className={`text-gray-700 mb-6 sm:mb-8 max-w-3xl mx-auto leading-relaxed ${
               isMobile ? 'text-lg px-2' : 'text-xl md:text-2xl'
             }`}>
               Get instant access to 15,000+ practice questions, detailed explanations, and proven study strategies that have helped nursing students achieve a 95.8% first-time pass rate.
             </p>
             
             {/* Mobile-Optimized Trust Indicators */}
-            <div className={`flex flex-wrap justify-center items-center gap-4 sm:gap-6 mb-8 sm:mb-10 text-xs sm:text-sm text-gray-600 ${
+            <div className={`flex flex-wrap justify-center items-center gap-4 sm:gap-6 mb-8 sm:mb-10 text-xs sm:text-sm text-gray-700 ${
               isMobile ? 'px-4' : ''
             }`}>
               <div className="flex items-center gap-2 min-w-0">
@@ -146,7 +146,7 @@ export default function Landing() {
               </Button>
             </div>
             
-            <p className="text-sm text-gray-500">
+            <p className="text-sm text-gray-700">
               💳 No Credit Card Required • Cancel Anytime • Join 50,000+ Students
             </p>
           </div>
@@ -158,7 +158,7 @@ export default function Landing() {
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold text-gray-900 mb-4">Join 50,000+ Nursing Students Who Passed</h2>
-            <p className="text-lg text-gray-600">Real success stories from students just like you</p>
+            <p className="text-lg text-gray-700">Real success stories from students just like you</p>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
