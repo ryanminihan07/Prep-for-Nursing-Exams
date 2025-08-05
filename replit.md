@@ -33,12 +33,14 @@ The application uses a full-stack architecture with distinct frontend and backen
 
 ### System Design Choices
 - **Authentication**: Session-based with bcrypt for password hashing and PostgreSQL for session storage, allowing persistent user logins. Includes role-based access for students and administrators.
-- **Payment Flow**: Direct payment redirect to IntaSend's secure page after registration, with a "Redirecting to Payment..." page for a seamless user experience.
-- **Practice Question System**: Features a database schema for questions, options, and explanations, REST APIs for delivery and submission, and immediate feedback with detailed explanations.
-- **Advanced Features**: Includes a free trial system, performance analytics, bookmarking, personalized study plans, and email communication preferences.
+- **Product-Specific Database Schema**: Users table includes separate subscription fields for each product (hesiSubscriptionType, teasSubscriptionType, nclexSubscriptionType) with independent start/end dates and payment tracking.
+- **Payment Flow**: Product-specific IntaSend payment processing with API reference tracking for each product subscription. Payment success webhook updates user's product-specific subscription status.
+- **Access Control Middleware**: Server-side middleware enforces product access (requireProductAccess, requireAnyProductAccess) preventing cross-product access and ensuring users only see purchased content.
+- **Practice Question System**: Questions filtered by product type with server-side validation to ensure users can only access questions for their purchased products.
 - **Admin Portal Security**: Admin access is restricted to authenticated, specific admin users via direct URL, with all admin API endpoints protected by middleware.
-- **Monetization Strategy**: Premium content (dashboard, practice questions, quizzes, etc.) is protected by a payment verification system, requiring verified paying customers for access. Non-paying users are prompted to upgrade.
-- **Design Consistency**: The platform maintains a clean green (#16a34a) and white/gray theme for a professional and focused study environment.
+- **Product-Specific Access Control**: HESI, TEAS, and NCLEX are completely separate products with independent subscription systems. Users only access content for products they've purchased, enforced by server-side middleware.
+- **Monetization Strategy**: Product-specific pricing with HESI ($56/$92), TEAS ($64/$98), NCLEX ($59/$96) for 1-month/3-month subscriptions. Each product requires separate purchase and has isolated access controls.
+- **Design Consistency**: The platform maintains a strict clean green (#16a34a) and white color scheme only, with no other colors or themes throughout the application.
 
 ## External Dependencies
 

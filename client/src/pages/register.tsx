@@ -7,11 +7,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Checkbox } from "@/components/ui/checkbox";
 import { useToast } from "@/hooks/use-toast";
 import { Link } from "wouter";
-import { ThemeSelector } from "@/components/ThemeSelector";
-import { useTheme } from "@/contexts/ThemeContext";
+import { PRODUCT_PRICING, PRODUCT_NAMES, type ProductType, type SubscriptionType } from "@shared/pricing";
 
 export default function Register() {
-  const { currentTheme } = useTheme();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -29,29 +27,36 @@ export default function Register() {
     return { question: `${a} + ${b}`, answer: a + b };
   });
   const [loading, setLoading] = useState(false);
-  const [courseData, setCourseData] = useState<{id: string, title: string, price: number} | null>(null);
+  const [productData, setProductData] = useState<{
+    product: ProductType;
+    subscriptionType: SubscriptionType;
+    productName: string;
+    price: number;
+    duration: number;
+  } | null>(null);
   const { toast } = useToast();
 
-  // Package information
-  const packageInfo = {
-    '1-month': { name: '1 Month Access', price: 39, duration: '30 days' },
-    '3-month': { name: '3 Months Access', price: 79, duration: '90 days' },
-    '6-month': { name: '6 Months Access', price: 129, duration: '180 days' }
-  };
-
   useEffect(() => {
-    // Get package data from URL parameters
+    // Get product-specific data from URL parameters
     const urlParams = new URLSearchParams(window.location.search);
-    const packageType = urlParams.get('package') || '3-month';
-    const examType = urlParams.get('exam') || 'all';
+    const product = urlParams.get('product') as ProductType || 'TEAS';
+    const packageType = urlParams.get('package') as SubscriptionType || '3-month';
     const refCode = urlParams.get('ref') || '';
     
-    const selectedPackage = packageInfo[packageType as keyof typeof packageInfo] || packageInfo['3-month'];
+    // Validate product and package
+    if (!PRODUCT_PRICING[product] || !PRODUCT_PRICING[product][packageType]) {
+      console.error('Invalid product or package type');
+      return;
+    }
     
-    setCourseData({
-      id: packageType,
-      title: `${selectedPackage.name} - ${examType === 'nclex' ? 'NCLEX' : examType === 'teas-hesi' ? 'TEAS & HESI' : 'All Exams'}`,
-      price: selectedPackage.price
+    const pricing = PRODUCT_PRICING[product][packageType];
+    
+    setProductData({
+      product,
+      subscriptionType: packageType,
+      productName: PRODUCT_NAMES[product],
+      price: pricing.price / 100, // Convert cents to dollars
+      duration: pricing.duration
     });
 
     // Pre-fill referral code if provided in URL
@@ -75,11 +80,11 @@ export default function Register() {
         throw new Error("Incorrect captcha answer");
       }
 
-      if (!courseData) {
-        throw new Error("No course selected for checkout");
+      if (!productData) {
+        throw new Error("No product selected for checkout");
       }
       
-      // Submit registration
+      // Submit registration with product-specific data
       const registrationData = {
         firstName: formData.name.split(' ')[0] || formData.name,
         lastName: formData.name.split(' ')[1] || '',
@@ -87,7 +92,8 @@ export default function Register() {
         phoneNumber: formData.countryCode + formData.phone,
         password: formData.password,
         joinMailingList: formData.joinMailingList,
-        courseId: courseData?.id,
+        product: productData.product,
+        subscriptionType: productData.subscriptionType,
         captcha: formData.captcha,
         referralCode: formData.referralCode || undefined
       };
@@ -105,12 +111,12 @@ export default function Register() {
 
       const data = await response.json();
 
-      // Store course data for checkout
-      sessionStorage.setItem('checkout-course', JSON.stringify(courseData));
+      // Store product data for checkout
+      sessionStorage.setItem('checkout-product', JSON.stringify(productData));
       sessionStorage.setItem('user-registration', JSON.stringify(registrationData));
       
       console.log('Stored registration data:', registrationData);
-      console.log('Stored course data:', courseData);
+      console.log('Stored product data:', productData);
 
       toast({
         title: "Account Created Successfully!",
@@ -134,33 +140,30 @@ export default function Register() {
   };
 
   return (
-    <div className="form-container min-h-screen py-12" style={{ backgroundColor: currentTheme.colors.background }}>
+    <div className="min-h-screen py-12 bg-white">
       <div className="container mx-auto px-4 max-w-md">
         <div className="mb-8 text-center">
-          <div className="flex items-center justify-center mb-4">
-            <h1 className="text-3xl font-bold theme-text mr-4">Create Account</h1>
-            <ThemeSelector />
-          </div>
+          <h1 className="text-3xl font-bold text-gray-900 mb-4">Create Account</h1>
           <img 
             src="/register-welcome.svg" 
             alt="Welcome to Nursing Exam Prep" 
             className="mx-auto h-48 w-auto mb-4"
           />
         </div>
-        <Card className="form-card shadow-lg">
+        <Card className="shadow-lg border border-gray-200">
           <CardHeader className="text-center">
-            <CardTitle className="text-2xl font-bold theme-text">Get Started Today</CardTitle>
-            {courseData && (
-              <div className="form-card p-3 rounded-lg mt-2" style={{ backgroundColor: currentTheme.colors.surface, border: `1px solid ${currentTheme.colors.border}` }}>
-                <p className="theme-text font-medium">{courseData.title}</p>
-                <p className="price-display text-sm">Price: ${courseData.price}</p>
+            <CardTitle className="text-2xl font-bold text-gray-900">Get Started Today</CardTitle>
+            {productData && (
+              <div className="bg-green-50 border border-green-200 p-3 rounded-lg mt-2">
+                <p className="text-gray-900 font-medium">{productData.productName} - {productData.subscriptionType === '1-month' ? '1 Month' : '3 Months'}</p>
+                <p className="text-green-600 font-bold text-sm">Price: ${productData.price}</p>
               </div>
             )}
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <Label htmlFor="name" className="form-label">Name</Label>
+                <Label htmlFor="name" className="text-gray-700 font-medium">Name</Label>
                 <Input
                   id="name"
                   type="text"
@@ -168,12 +171,12 @@ export default function Register() {
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   required
-                  className="form-input mt-1"
+                  className="mt-1 border border-gray-300 focus:border-green-500 focus:ring-green-500"
                 />
               </div>
 
               <div>
-                <Label htmlFor="email" className="form-label">Email</Label>
+                <Label htmlFor="email" className="text-gray-700 font-medium">Email</Label>
                 <Input
                   id="email"
                   type="email"
@@ -181,7 +184,7 @@ export default function Register() {
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   required
-                  className="form-input mt-1"
+                  className="mt-1 border border-gray-300 focus:border-green-500 focus:ring-green-500"
                 />
               </div>
 
@@ -291,10 +294,10 @@ export default function Register() {
 
               <Button 
                 type="submit" 
-                className="form-button w-full py-3"
+                className="w-full py-3 bg-green-600 hover:bg-green-700 text-white font-medium"
                 disabled={loading}
               >
-                {loading ? "Creating Account..." : `Get ${courseData?.id === '1-month' ? '1 Month' : courseData?.id === '3-month' ? '3 Months' : '6 Months'} of Access`}
+                {loading ? "Creating Account..." : `Get ${productData?.productName} Access`}
               </Button>
             </form>
 

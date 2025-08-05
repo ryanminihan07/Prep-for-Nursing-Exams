@@ -6,6 +6,7 @@ import bcrypt from "bcrypt";
 import { storage } from "./storage";
 import { freeTrialStorage } from "./freeTrialStorage";
 import { setupAuth, isAuthenticated } from "./replitAuth";
+import { registerProductRoutes } from "./routes/productRoutes";
 
 import { insertCourseSchema, insertQuizSchema, insertEnrollmentSchema, insertQuizAttemptSchema, insertQuestionSchema, insertChatConversationSchema, insertChatMessageSchema, questions, studyPlans, studyPlanTasks, users } from "@shared/schema";
 import { db } from "./db";
@@ -314,10 +315,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Registration route
+  // Registration route - Product-specific
   app.post("/api/auth/register", async (req, res) => {
     try {
-      const { firstName, lastName, email, password, phoneNumber, referralCode } = req.body;
+      const { firstName, lastName, email, password, phoneNumber, referralCode, product, subscriptionType } = req.body;
       
       if (!firstName || !lastName || !email || !password) {
         return res.status(400).json({ message: "All fields are required" });
@@ -346,7 +347,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Generate unique user ID
       const userId = `user_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
 
-      // Create user
+      // Create user with product selection stored
       const newUser = await storage.upsertUser({
         id: userId,
         email,
@@ -355,6 +356,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         phoneNumber,
         passwordHash,
         role: "student",
+        // Store the selected product for payment processing
+        ...(product && { [`${product.toLowerCase()}SubscriptionType`]: subscriptionType }),
       } as any);
 
       // If there's a valid referral, create the referral relationship and discount codes
@@ -1981,6 +1984,9 @@ Sitemap: https://prepfornursingexams.com/sitemap.xml`);
   </url>
 </urlset>`);
   });
+
+  // Register product-specific routes
+  registerProductRoutes(app, intasend);
 
   const httpServer = createServer(app);
   return httpServer;
