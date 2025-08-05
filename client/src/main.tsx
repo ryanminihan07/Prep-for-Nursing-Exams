@@ -8,10 +8,12 @@ import { initMobileCriticalPath } from "./utils/mobileCriticalPath";
 import { loadNonCriticalCSS } from "./utils/criticalCSS";
 import { initErrorHandling } from "./utils/errorHandler";
 import { initDeprecationFixes } from "./utils/deprecationFixes";
+import { initSourceMapFix } from "./utils/sourceMapFix";
 
 // Initialize error handling and deprecation fixes first to prevent console spam
 initErrorHandling();
 initDeprecationFixes();
+initSourceMapFix();
 
 // Fix render-blocking resources immediately for mobile
 initMobileCriticalPath();

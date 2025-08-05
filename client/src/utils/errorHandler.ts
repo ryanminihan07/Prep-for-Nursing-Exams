@@ -57,8 +57,10 @@ export class ErrorHandler {
       }
     });
     
-    // Override console.error to filter out known issues
+    // Override console.error and console.warn to filter out known issues
     const originalError = console.error;
+    const originalWarn = console.warn;
+    
     console.error = function(...args) {
       const message = args.join(' ').toLowerCase();
       
@@ -73,6 +75,23 @@ export class ErrorHandler {
       
       // Allow other errors through
       originalError.apply(console, args);
+    };
+    
+    console.warn = function(...args) {
+      const message = args.join(' ').toLowerCase();
+      
+      // Filter out source map and deprecation warnings
+      if (
+        message.includes('missing source maps') ||
+        message.includes('source maps translate minified code') ||
+        message.includes('consider deploying source maps') ||
+        message.includes('deprecated') && message.includes('webkit')
+      ) {
+        return; // Suppress these warnings
+      }
+      
+      // Allow other warnings through
+      originalWarn.apply(console, args);
     };
   }
 }

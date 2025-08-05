@@ -34,11 +34,14 @@ export class DeprecationHandler {
     console.warn = function(...args) {
       const message = args.join(' ').toLowerCase();
       
-      // Suppress known deprecation warnings
+      // Suppress known deprecation warnings and source map warnings
       if (
         message.includes('deprecated') && message.includes('webkit-overflow-scrolling') ||
         message.includes('deprecated') && message.includes('api') ||
-        message.includes('will eventually be removed')
+        message.includes('will eventually be removed') ||
+        message.includes('missing source maps') ||
+        message.includes('source maps translate minified code') ||
+        message.includes('consider deploying source maps')
       ) {
         return; // Suppress these warnings
       }
