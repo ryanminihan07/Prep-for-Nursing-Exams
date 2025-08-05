@@ -1,9 +1,7 @@
 import { Link } from "wouter";
-import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import CourseCard from "@/components/course-card";
 import { 
   Brain, 
   TrendingUp, 
@@ -16,7 +14,6 @@ import {
   BarChart3,
   Shield,
   CheckCircle,
-  ArrowRight,
   Play,
   Zap,
   BookOpen,
@@ -26,7 +23,6 @@ import {
   Phone
 } from "lucide-react";
 import { PRODUCT_PRICING, PRODUCT_NAMES } from "@shared/pricing";
-import type { Course } from "@shared/schema";
 // Using public directory paths for images
 const nursingHeroSvg = "/nursing-hero.svg";
 const dashboardMockupSvg = "/nursing-dashboard-mockup.svg";
@@ -35,11 +31,6 @@ const studyFeaturesSvg = "/study-features.svg";
 const performanceChartSvg = "/performance-chart.svg";
 
 export default function Home() {
-  const { data: courses = [], isLoading } = useQuery<Course[]>({
-    queryKey: ["/api/courses"],
-  });
-
-  const featuredCourses = courses.slice(0, 3);
 
   const stats = [
     { number: "95.8%", label: "First-Time Pass Rate", sublabel: "Above national average" },
@@ -540,46 +531,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Featured Courses */}
-      <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">
-              Featured Courses
-            </h2>
-            <p className="text-xl text-gray-600">
-              Expert-crafted content for nursing exam success
-            </p>
-          </div>
-          
-          {isLoading ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {[...Array(3)].map((_, i) => (
-                <div key={i} className="animate-pulse">
-                  <div className="bg-gray-200 h-48 rounded-lg mb-4"></div>
-                  <div className="bg-gray-200 h-4 rounded mb-2"></div>
-                  <div className="bg-gray-200 h-3 rounded"></div>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {featuredCourses.map((course) => (
-                <CourseCard key={course.id} course={course} />
-              ))}
-            </div>
-          )}
-          
-          <div className="text-center mt-12">
-            <Link href="/courses">
-              <Button size="lg" className="bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700 text-white shadow-lg">
-                View All Courses
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
-            </Link>
-          </div>
-        </div>
-      </section>
+
 
       {/* Features Grid */}
       <section className="py-20 bg-white">
