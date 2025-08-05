@@ -5,6 +5,8 @@ import { Badge } from "@/components/ui/badge";
 import { CheckCircle, Star, Users, BookOpen, Trophy, ArrowRight, Clock, Target, Shield } from "lucide-react";
 import { MobileOptimized, MobileButton } from "@/components/MobileOptimized";
 import { useMobileOptimization } from "@/hooks/useMobileOptimization";
+import LazySection from "@/components/LazySection";
+import OptimizedImage from "@/components/OptimizedImage";
 
 // SEO Component for structured data
 const StructuredData = () => {
@@ -153,13 +155,18 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* Social Proof Testimonials */}
-      <section id="testimonials" className="py-16 bg-gray-50">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">Join 50,000+ Nursing Students Who Passed</h2>
-            <p className="text-lg text-gray-700">Real success stories from students just like you</p>
-          </div>
+      {/* Social Proof Testimonials - Lazy loaded for performance */}
+      <LazySection 
+        className="py-16 bg-gray-50"
+        rootMargin="200px"
+        fallback={<div className="py-16 bg-gray-50"><div className="h-64 bg-gray-100 animate-pulse rounded-lg mx-4"></div></div>}
+      >
+        <section id="testimonials">
+          <div className="container mx-auto px-4">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl font-bold text-gray-900 mb-4">Join 50,000+ Nursing Students Who Passed</h2>
+              <p className="text-lg text-gray-700">Real success stories from students just like you</p>
+            </div>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
             <Card className="bg-white shadow-lg border-0">
@@ -254,11 +261,17 @@ export default function Landing() {
               <div className="text-gray-600 font-medium">Student Rating</div>
             </div>
           </div>
-        </div>
-      </section>
+          </div>
+        </section>
+      </LazySection>
 
-      {/* Benefits Section */}
-      <section id="features" className="py-20 bg-white">
+      {/* Benefits Section - Lazy loaded for performance */}
+      <LazySection 
+        className="py-20 bg-white"
+        rootMargin="150px"
+        fallback={<div className="py-20 bg-white"><div className="h-96 bg-gray-50 animate-pulse rounded-lg mx-4"></div></div>}
+      >
+        <section id="features">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold text-gray-900 mb-4">Everything You Need to Pass NCLEX</h2>
@@ -321,7 +334,8 @@ export default function Landing() {
             </Card>
           </div>
         </div>
-      </section>
+        </section>
+      </LazySection>
 
       {/* Urgency CTA Section */}
       <section className="py-20 bg-green-600 text-white">

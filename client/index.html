@@ -4,6 +4,25 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>NCLEX Practice Questions & Nursing Exam Prep - 95% Pass Rate | NEC</title>
+    
+    <!-- Critical Performance Optimizations -->
+    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+    <link rel="preconnect" href="https://region1.google-analytics.com" crossorigin>
+    <link rel="dns-prefetch" href="//fonts.googleapis.com">
+    
+    <!-- Resource hints for critical resources -->
+    <link rel="preload" href="/src/main.tsx" as="script" crossorigin>
+    <link rel="preload" href="https://fonts.gstatic.com/s/inter/v12/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyeMZhrib2Bg-4.woff2" as="font" type="font/woff2" crossorigin>
+    
+    <!-- Critical CSS will be injected by JavaScript for better performance -->
+    <noscript>
+      <style>
+        body { font-family: Inter, system-ui, sans-serif; margin: 0; color: #0f172a; background: #ffffff; }
+        .critical-hero { min-height: 50vh; display: flex; align-items: center; justify-content: center; }
+        .spinner { width: 24px; height: 24px; border: 2px solid #e5e7eb; border-top: 2px solid #16a34a; border-radius: 50%; animation: spin 1s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+      </style>
+    </noscript>
     <meta name="description" content="Master NCLEX, TEAS & HESI exams with 5000+ practice questions. Join 50K+ students with 95% pass rates. Start free trial today!" />
     <meta name="keywords" content="NCLEX practice questions, nursing exam prep, TEAS test practice, HESI A2 practice test, nursing school test bank, NCLEX-RN prep" />
     <meta name="author" content="Nursing Exams Centre" />
@@ -51,8 +70,16 @@
     </script>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <div id="root">
+      <!-- Critical loading state to prevent layout shift -->
+      <div class="critical-hero critical-bg">
+        <div class="critical-loader">
+          <div class="spinner"></div>
+        </div>
+      </div>
+    </div>
+    <!-- Load main application -->
+    <script type="module" defer src="/src/main.tsx"></script>
     <!-- Google Analytics is loaded dynamically via React -->
   </body>
 </html>

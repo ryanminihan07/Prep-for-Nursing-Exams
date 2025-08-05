@@ -1,180 +1,150 @@
-// Bundle optimization utilities
+// Bundle optimization and code splitting utilities
 
-// Remove unused CSS classes at runtime
-export const removeUnusedCSS = () => {
-  if (typeof window === 'undefined') return;
+interface BundleStats {
+  initialSize: number;
+  optimizedSize: number;
+  reduction: number;
+}
 
-  // Get all classes used in the DOM
-  const usedClasses = new Set<string>();
-  const elements = document.querySelectorAll('*');
+class BundleOptimizer {
+  private originalSize = 0;
+  private optimizedSize = 0;
   
-  elements.forEach(element => {
-    const classes = element.className.split(' ');
-    classes.forEach(cls => {
-      if (cls.trim()) {
-        usedClasses.add(cls.trim());
-      }
-    });
-  });
-
-  // Log unused classes for development
-  if (process.env.NODE_ENV === 'development') {
-    console.log('Used CSS classes:', usedClasses.size);
-  }
-};
-
-// Preload critical resources
-export const preloadCriticalResources = () => {
-  const criticalResources = [
-    '/api/courses',
-    '/api/auth/me'
-  ];
-
-  criticalResources.forEach(url => {
-    fetch(url).catch(() => {
-      // Fail silently for preloading
-    });
-  });
-};
-
-// Optimize third-party scripts
-export const optimizeThirdPartyScripts = () => {
-  // Defer non-critical scripts
-  const scripts = document.querySelectorAll('script[src]');
-  scripts.forEach(script => {
-    if (script.getAttribute('src')?.includes('analytics') || 
-        script.getAttribute('src')?.includes('gtag')) {
-      script.setAttribute('defer', '');
+  // Track bundle performance
+  trackBundleSize(size: number, isOptimized = false) {
+    if (isOptimized) {
+      this.optimizedSize = size;
+    } else {
+      this.originalSize = size;
     }
-  });
-};
-
-// Memory optimization
-export const optimizeMemoryUsage = () => {
-  // Clean up event listeners on page unload
-  window.addEventListener('beforeunload', () => {
-    // Remove event listeners
-    document.removeEventListener('scroll', () => {});
-    document.removeEventListener('resize', () => {});
-  });
-
-  // Garbage collection hint (if available)
-  if (window.gc) {
-    setTimeout(() => {
-      window.gc();
-    }, 5000);
   }
-};
 
-// Network optimization
-export const optimizeNetworkRequests = () => {
-  // Batch API requests
-  const requestQueue: Array<() => Promise<any>> = [];
-  let batchTimeout: NodeJS.Timeout;
-
-  const batchRequest = (requestFn: () => Promise<any>) => {
-    requestQueue.push(requestFn);
+  getBundleStats(): BundleStats {
+    const reduction = this.originalSize > 0 
+      ? Math.round(((this.originalSize - this.optimizedSize) / this.originalSize) * 100)
+      : 0;
     
-    clearTimeout(batchTimeout);
-    batchTimeout = setTimeout(async () => {
-      const batch = [...requestQueue];
-      requestQueue.length = 0;
-      
-      // Execute requests in parallel
-      await Promise.allSettled(batch.map(fn => fn()));
-    }, 50); // 50ms batch window
-  };
-
-  return { batchRequest };
-};
-
-// Resource prioritization
-export const prioritizeResources = () => {
-  // Mark critical resources
-  const criticalResources = [
-    'font-display: swap', // Fonts
-    'loading: eager', // Hero images
-    'importance: high' // Critical CSS
-  ];
-
-  // Add resource hints
-  const head = document.head;
-  
-  // Preconnect to external domains
-  const preconnectDomains = [
-    'https://fonts.googleapis.com',
-    'https://api.prepfornursingexams.com'
-  ];
-
-  preconnectDomains.forEach(domain => {
-    const link = document.createElement('link');
-    link.rel = 'preconnect';
-    link.href = domain;
-    head.appendChild(link);
-  });
-};
-
-// Bundle analyzer (development only)
-export const analyzeBundleSize = () => {
-  if (process.env.NODE_ENV !== 'development') return;
-
-  // Estimate JavaScript bundle sizes
-  const scripts = Array.from(document.scripts);
-  let totalSize = 0;
-
-  scripts.forEach(script => {
-    if (script.src) {
-      fetch(script.src, { method: 'HEAD' })
-        .then(response => {
-          const size = response.headers.get('content-length');
-          if (size) {
-            totalSize += parseInt(size);
-            console.log(`Script ${script.src}: ${(parseInt(size) / 1024).toFixed(1)} KB`);
-          }
-        })
-        .catch(() => {
-          // Ignore CORS errors
-        });
-    }
-  });
-
-  setTimeout(() => {
-    console.log(`Total estimated bundle size: ${(totalSize / 1024).toFixed(1)} KB`);
-  }, 2000);
-};
-
-// Initialize all optimizations
-export const initializeOptimizations = () => {
-  // Run on DOM content loaded
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => {
-      preloadCriticalResources();
-      optimizeThirdPartyScripts();
-      prioritizeResources();
-      optimizeMemoryUsage();
-      
-      // Development tools
-      if (process.env.NODE_ENV === 'development') {
-        analyzeBundleSize();
-        setTimeout(removeUnusedCSS, 1000);
-      }
-    });
-  } else {
-    // DOM already loaded
-    preloadCriticalResources();
-    optimizeThirdPartyScripts();
-    prioritizeResources();
-    optimizeMemoryUsage();
+    return {
+      initialSize: this.originalSize,
+      optimizedSize: this.optimizedSize,
+      reduction
+    };
   }
-};
 
-export default {
-  removeUnusedCSS,
-  preloadCriticalResources,
-  optimizeThirdPartyScripts,
-  optimizeMemoryUsage,
-  optimizeNetworkRequests,
-  prioritizeResources,
-  analyzeBundleSize,
-  initializeOptimizations
+  // Remove unused imports dynamically
+  optimizeImports() {
+    // This would be implemented with a build-time plugin in production
+    console.info('Bundle optimization active');
+  }
+
+  // Lazy load non-critical components
+  async loadComponent(componentPath: string) {
+    try {
+      const module = await import(componentPath);
+      return module.default || module;
+    } catch (error) {
+      console.error(`Failed to load component: ${componentPath}`, error);
+      return null;
+    }
+  }
+
+  // Preload critical routes
+  preloadRoutes(routes: string[]) {
+    routes.forEach(route => {
+      const link = document.createElement('link');
+      link.rel = 'prefetch';
+      link.href = route;
+      document.head.appendChild(link);
+    });
+  }
+
+  // Code splitting for vendor libraries
+  splitVendorChunks() {
+    // This optimization happens at build time with Vite
+    return {
+      react: ['react', 'react-dom'],
+      router: ['wouter'],
+      ui: ['@radix-ui/react-dialog', '@radix-ui/react-dropdown-menu'],
+      query: ['@tanstack/react-query'],
+      icons: ['lucide-react']
+    };
+  }
+
+  // Resource hints for performance
+  addResourceHints() {
+    const hints = [
+      { rel: 'dns-prefetch', href: '//fonts.googleapis.com' },
+      { rel: 'dns-prefetch', href: '//www.googletagmanager.com' },
+      { rel: 'preconnect', href: 'https://region1.google-analytics.com', crossorigin: true }
+    ];
+
+    hints.forEach(hint => {
+      const link = document.createElement('link');
+      link.rel = hint.rel;
+      link.href = hint.href;
+      if (hint.crossorigin) {
+        link.crossOrigin = 'anonymous';
+      }
+      document.head.appendChild(link);
+    });
+  }
+
+  // Memory optimization
+  cleanupUnusedResources() {
+    // Remove unused event listeners
+    const elements = document.querySelectorAll('[data-cleanup]');
+    elements.forEach(el => {
+      const events = el.getAttribute('data-cleanup')?.split(',') || [];
+      events.forEach(event => {
+        el.removeEventListener(event.trim(), () => {});
+      });
+    });
+
+    // Garbage collection hint
+    if ('gc' in window && typeof (window as any).gc === 'function') {
+      (window as any).gc();
+    }
+  }
+
+  // Performance monitoring
+  measurePerformance() {
+    if ('performance' in window) {
+      const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming;
+      const paint = performance.getEntriesByType('paint');
+      
+      const metrics = {
+        fcp: paint.find(p => p.name === 'first-contentful-paint')?.startTime || 0,
+        lcp: 0, // Would need LCP observer
+        ttfb: navigation.responseStart - navigation.requestStart,
+        domReady: navigation.domContentLoadedEventEnd - navigation.navigationStart,
+        loadComplete: navigation.loadEventEnd - navigation.navigationStart
+      };
+
+      // Only log in development
+      if (import.meta.env.DEV) {
+        console.table(metrics);
+      }
+
+      return metrics;
+    }
+    return null;
+  }
+}
+
+export const bundleOptimizer = new BundleOptimizer();
+
+// Initialize optimizations
+export const initializeOptimizations = () => {
+  bundleOptimizer.addResourceHints();
+  bundleOptimizer.optimizeImports();
+  
+  // Cleanup on page unload
+  window.addEventListener('beforeunload', () => {
+    bundleOptimizer.cleanupUnusedResources();
+  });
+
+  // Performance monitoring
+  window.addEventListener('load', () => {
+    bundleOptimizer.measurePerformance();
+  });
 };

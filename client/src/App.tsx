@@ -10,6 +10,7 @@ import HeaderNaxlex from "@/components/layout/header-naxlex";
 import Footer from "@/components/layout/footer";
 import { initializeOptimizations } from "@/utils/bundleOptimizer";
 import { useAuth } from "@/hooks/useAuth";
+import PerformanceOptimized from "@/components/PerformanceOptimized";
 
 // Critical pages (load immediately)
 import Home from "@/pages/home";
