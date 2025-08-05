@@ -1,4 +1,4 @@
-import { useEffect, lazy } from "react";
+import { useEffect, lazy, Suspense } from "react";
 import { Switch, Route } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
@@ -8,51 +8,63 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import HeaderNaxlex from "@/components/layout/header-naxlex";
 import Footer from "@/components/layout/footer";
+import { initializeOptimizations } from "@/utils/bundleOptimizer";
+import { useAuth } from "@/hooks/useAuth";
+
+// Critical pages (load immediately)
 import Home from "@/pages/home";
 import Courses from "@/pages/courses";
-import CourseDetail from "@/pages/course-detail";
-import Dashboard from "@/pages/dashboard";
-import Quiz from "@/pages/quiz";
-import About from "@/pages/about";
-import Contact from "@/pages/contact";
-import Admin from "@/pages/admin";
-import AdminCourses from "@/pages/admin-courses";
-import AdminQuizzes from "@/pages/admin-quizzes";
 import NotFound from "@/pages/not-found";
-import TeasTestPrep from "@/pages/teas-test-prep";
-import NgnNclexRn from "@/pages/ngn-nclex-rn";
-import HesiA2TestPrep from "@/pages/hesi-a2-test-prep";
-import HesiTestPrep from "@/pages/hesi-test-prep";
 
-// Removed Stripe-based imports - using IntaSend instead
-// import Checkout from "@/pages/checkout";
-// import Subscribe from "@/pages/subscribe";
-import MultiPayment from "@/pages/multi-payment";
-import PaymentOptions from "@/pages/payment-options";
-import EmbeddedPayment from "@/pages/embedded-payment";
-import IntaSendInlinePayment from "@/pages/intasend-inline-payment";
-import TestInlinePayment from "@/pages/test-inline-payment";
-import TestPayment from "@/pages/test-payment";
-import PaymentSuccess from "@/pages/payment-success";
-import TestImage from "@/components/TestImage";
-import ImageTest from "@/pages/image-test";
-import Blog from "@/pages/blog";
-import BlogPost from "@/pages/blog-post";
-import PrivacyPolicy from "@/pages/privacy-policy";
-import TermsOfService from "@/pages/terms-of-service";
-import LearningProgress from "@/pages/learning-progress";
-import TestBanks from "@/pages/test-banks";
-import Packages from "@/pages/packages";
-import Register from "@/pages/register";
-import CheckoutSummary from "@/pages/checkout-summary";
-import PracticeQuestions from "@/pages/practice-questions";
-import PracticeTopics from "@/pages/practice-topics";
-import FreeTrial from "@/pages/free-trial";
-import PracticeFreeTrial from "@/pages/practice-free-trial";
-import PerformanceTracking from "@/pages/performance-tracking";
-import Bookmarks from "@/pages/bookmarks";
-import StudyPlans from "@/pages/study-plans";
-import EmailPreferences from "@/pages/email-preferences";
+// Lazy load heavy components to reduce initial bundle
+const Dashboard = lazy(() => import("@/pages/dashboard"));
+const Quiz = lazy(() => import("@/pages/quiz"));
+const CourseDetail = lazy(() => import("@/pages/course-detail"));
+const Admin = lazy(() => import("@/pages/admin"));
+const AdminCourses = lazy(() => import("@/pages/admin-courses"));
+const AdminQuizzes = lazy(() => import("@/pages/admin-quizzes"));
+const PracticeQuestions = lazy(() => import("@/pages/practice-questions"));
+// Chat page doesn't exist yet - removing from imports
+
+// Feature pages (load on demand)
+const About = lazy(() => import("@/pages/about"));
+const Contact = lazy(() => import("@/pages/contact"));
+const TeasTestPrep = lazy(() => import("@/pages/teas-test-prep"));
+const NgnNclexRn = lazy(() => import("@/pages/ngn-nclex-rn"));
+const HesiA2TestPrep = lazy(() => import("@/pages/hesi-a2-test-prep"));
+const HesiTestPrep = lazy(() => import("@/pages/hesi-test-prep"));
+
+// Lazy load payment and feature pages
+const MultiPayment = lazy(() => import("@/pages/multi-payment"));
+const PaymentOptions = lazy(() => import("@/pages/payment-options"));
+const EmbeddedPayment = lazy(() => import("@/pages/embedded-payment"));
+const IntaSendInlinePayment = lazy(() => import("@/pages/intasend-inline-payment"));
+const PaymentSuccess = lazy(() => import("@/pages/payment-success"));
+const Register = lazy(() => import("@/pages/register"));
+const CheckoutSummary = lazy(() => import("@/pages/checkout-summary"));
+const FreeTrial = lazy(() => import("@/pages/free-trial"));
+const PracticeFreeTrial = lazy(() => import("@/pages/practice-free-trial"));
+
+// Content and feature pages
+const Blog = lazy(() => import("@/pages/blog"));
+const BlogPost = lazy(() => import("@/pages/blog-post"));
+const PrivacyPolicy = lazy(() => import("@/pages/privacy-policy"));
+const TermsOfService = lazy(() => import("@/pages/terms-of-service"));
+const LearningProgress = lazy(() => import("@/pages/learning-progress"));
+const TestBanks = lazy(() => import("@/pages/test-banks"));
+const Packages = lazy(() => import("@/pages/packages"));
+const PracticeTopics = lazy(() => import("@/pages/practice-topics"));
+const PerformanceTracking = lazy(() => import("@/pages/performance-tracking"));
+const Bookmarks = lazy(() => import("@/pages/bookmarks"));
+const StudyPlans = lazy(() => import("@/pages/study-plans"));
+const EmailPreferences = lazy(() => import("@/pages/email-preferences"));
+
+// Test components (development only)
+const TestImage = lazy(() => import("@/components/TestImage"));
+const ImageTest = lazy(() => import("@/pages/image-test"));
+const TestInlinePayment = lazy(() => import("@/pages/test-inline-payment"));
+const TestPayment = lazy(() => import("@/pages/test-payment"));
+// Additional imports - keep as direct imports for critical functionality
 import Referrals from "@/pages/referrals";
 import Login from "@/pages/login";
 import { AuthProvider } from "@/components/AuthProvider";

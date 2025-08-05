@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+// Only import icons that are actually used to reduce bundle size
 import { CheckCircle, Star, Users, BookOpen, Trophy, ArrowRight, Clock, Target, Shield } from "lucide-react";
 import { MobileOptimized, MobileButton } from "@/components/MobileOptimized";
 import { useMobileOptimization } from "@/hooks/useMobileOptimization";
