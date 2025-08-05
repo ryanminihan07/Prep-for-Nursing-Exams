@@ -305,8 +305,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Admin authentication check endpoint
   app.get("/api/admin/auth", requireAdmin, async (req, res) => {
     try {
-      const { passwordHash, ...adminUser } = req.adminUser;
-      res.json({ ...adminUser, role: 'admin' });
+      const adminUser = req.user?.claims;
+      const { passwordHash, ...safeAdminUser } = adminUser || {};
+      res.json({ ...safeAdminUser, role: 'admin' });
     } catch (error: any) {
       console.error("Admin auth endpoint error:", error);
       res.status(500).json({ message: "Failed to get admin user" });

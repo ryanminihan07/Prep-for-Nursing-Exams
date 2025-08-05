@@ -205,11 +205,11 @@ export class MobileCriticalPathOptimizer {
         timeToFirstByte: entries.responseStart - entries.requestStart,
         
         // Render metrics
-        domContentLoaded: entries.domContentLoadedEventEnd - entries.navigationStart,
-        loadComplete: entries.loadEventEnd - entries.navigationStart,
+        domContentLoaded: entries.domContentLoadedEventEnd - entries.fetchStart,
+        loadComplete: entries.loadEventEnd - entries.fetchStart,
         
         // Critical path total
-        criticalPathLatency: entries.domContentLoadedEventEnd - entries.navigationStart
+        criticalPathLatency: entries.domContentLoadedEventEnd - entries.fetchStart
       };
 
       console.log('Mobile Critical Path Metrics:', metrics);

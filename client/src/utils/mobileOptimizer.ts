@@ -61,8 +61,12 @@ class MobileOptimizer {
       history.scrollRestoration = 'manual';
     }
     
-    // Add momentum scrolling for iOS
-    document.body.style.setProperty('-webkit-overflow-scrolling', 'touch');
+    // Add momentum scrolling for iOS - check support to avoid deprecation warnings
+    if ('CSS' in window && 'supports' in window.CSS) {
+      if (window.CSS.supports('-webkit-overflow-scrolling', 'touch')) {
+        document.body.style.setProperty('-webkit-overflow-scrolling', 'touch');
+      }
+    }
     
     this.optimizations.viewportOptimization = true;
   }

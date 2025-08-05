@@ -7,9 +7,11 @@ import { initMobileOptimizations } from "./utils/mobileOptimizer";
 import { initMobileCriticalPath } from "./utils/mobileCriticalPath";
 import { loadNonCriticalCSS } from "./utils/criticalCSS";
 import { initErrorHandling } from "./utils/errorHandler";
+import { initDeprecationFixes } from "./utils/deprecationFixes";
 
-// Initialize error handling first to prevent console spam
+// Initialize error handling and deprecation fixes first to prevent console spam
 initErrorHandling();
+initDeprecationFixes();
 
 // Fix render-blocking resources immediately for mobile
 initMobileCriticalPath();
