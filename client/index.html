@@ -2,7 +2,10 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <title>NCLEX Practice Questions & Nursing Exam Prep - 95% Pass Rate | NEC</title>
     
     <!-- Critical Performance Optimizations -->
@@ -38,7 +41,22 @@
       @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
       
       /* Critical responsive styles */
-      @media (max-width: 768px) { .hero h1 { font-size: 2rem; } .hero p { font-size: 1.125rem; } .container { padding: 0 0.75rem; } }
+      @media (max-width: 768px) { 
+        .hero h1 { font-size: 2rem; } 
+        .hero p { font-size: 1.125rem; } 
+        .container { padding: 0 0.75rem; }
+        
+        /* Mobile touch optimizations */
+        button, a, input, [role="button"] { 
+          min-height: 44px; 
+          min-width: 44px; 
+          touch-action: manipulation;
+          -webkit-tap-highlight-color: rgba(22, 163, 74, 0.2);
+        }
+        
+        /* Mobile scrolling optimization */
+        body { -webkit-overflow-scrolling: touch; }
+      }
     </style>
     
     <!-- Load non-critical CSS asynchronously -->
