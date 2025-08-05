@@ -32,12 +32,12 @@ export const initGA = () => {
     document.head.appendChild(script1);
   };
 
-  // Load after critical render path is complete
+  // Load after critical render path is complete - delay more for mobile performance
   if (document.readyState === 'complete') {
-    setTimeout(loadGA, 2000);
+    setTimeout(loadGA, 5000);
   } else {
     window.addEventListener('load', () => {
-      setTimeout(loadGA, 2000);
+      setTimeout(loadGA, 5000);
     });
   }
 };

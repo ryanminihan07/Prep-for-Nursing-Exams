@@ -9,11 +9,17 @@ import { loadNonCriticalCSS } from "./utils/criticalCSS";
 import { initErrorHandling } from "./utils/errorHandler";
 import { initDeprecationFixes } from "./utils/deprecationFixes";
 import { initSourceMapFix } from "./utils/sourceMapFix";
+import { initMobilePerformanceFix } from "./utils/mobilePerformanceFix";
+import { initCriticalPathOptimizer } from "./utils/criticalPathOptimizer";
 
 // Initialize error handling and deprecation fixes first to prevent console spam
 initErrorHandling();
 initDeprecationFixes();
 initSourceMapFix();
+
+// Apply mobile performance fixes immediately
+initMobilePerformanceFix();
+initCriticalPathOptimizer();
 
 // Fix render-blocking resources immediately for mobile
 initMobileCriticalPath();

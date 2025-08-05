@@ -8,14 +8,12 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <title>NCLEX Practice Questions & Nursing Exam Prep - 95% Pass Rate | NEC</title>
     
-    <!-- Critical Performance Optimizations -->
-    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
-    <link rel="preconnect" href="https://region1.google-analytics.com" crossorigin>
-    <link rel="dns-prefetch" href="//fonts.googleapis.com">
+    <!-- Critical Performance Optimizations - minimal preconnects to reduce network chain -->
+    <link rel="dns-prefetch" href="//www.googletagmanager.com">
     
-    <!-- Resource hints for critical resources -->
-    <link rel="preload" href="/src/main.tsx" as="script" crossorigin>
-    <!-- Remove font preload to prevent 404 errors - using system fonts instead -->
+    <!-- Critical resource hints only -->
+    <link rel="modulepreload" href="/src/main.tsx" crossorigin>
+    <!-- Remove all non-critical preconnects to reduce network dependency chain -->
     
     <!-- Ultra-critical mobile CSS inlined to eliminate 900ms render blocking -->
     <style>
