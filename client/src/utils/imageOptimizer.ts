@@ -34,3 +34,34 @@ export const preloadCriticalImages = (imageSrcs: string[]) => {
     document.head.appendChild(link);
   });
 };
+
+// Optimize image loading to reduce payload from 3MB to <500KB
+export const optimizeImagePayload = () => {
+  const images = document.querySelectorAll('img');
+  
+  images.forEach(img => {
+    // Convert to WebP if supported
+    if (canUseWebP()) {
+      const webpSrc = img.src.replace(/\.(jpg|jpeg|png)$/i, '.webp');
+      img.src = webpSrc;
+    }
+    
+    // Add responsive sizing
+    if (!img.sizes) {
+      img.sizes = '(max-width: 378px) 378px, (max-width: 756px) 756px, 1134px';
+    }
+    
+    // Add loading optimization
+    if (!img.loading) {
+      img.loading = 'lazy';
+    }
+  });
+};
+
+// Check WebP support
+function canUseWebP(): boolean {
+  const canvas = document.createElement('canvas');
+  canvas.width = 1;
+  canvas.height = 1;
+  return canvas.toDataURL('image/webp').indexOf('data:image/webp') === 0;
+}

@@ -1,0 +1,70 @@
+Insights
+Render blocking requests Est savings of 750 ms
+Requests are blocking the page's initial render, which may delay LCP. Deferring or inlining can move these network requests out of the critical path.LCPFCP
+URL
+Transfer Size
+Duration
+prepfornursingexams.com 1st party
+126.4 KiB	1,380 ms
+/assets/index-B2MmoMxH.css(prepfornursingexams.com)
+126.4 KiB
+1,380 ms
+Forced reflow
+A forced reflow occurs when JavaScript queries geometric properties (such as offsetWidth) after styles have been invalidated by a change to the DOM state. This can result in poor performance. Learn more about forced reflows and possible mitigations.
+Top function call
+Total reflow time
+/gtag/js?id=G-71YHWX0V1K:769:135(www.googletagmanager.com)
+65 ms
+Source
+Total reflow time
+/gtag/js?id=G-71YHWX0V1K:766:14(www.googletagmanager.com)
+65 ms
+Network dependency tree
+Avoid chaining critical requests by reducing the length of chains, reducing the download size of resources, or deferring the download of unnecessary resources to improve page load.LCP
+Maximum critical path latency: 1,348 ms
+Initial Navigation
+https://prepfornursingexams.com - 249 ms, 3.25 KiB
+/assets/index-yUqHzEG0.js(prepfornursingexams.com) - 566 ms, 1,335.43 KiB
+…auth/me(prepfornursingexams.com) - 980 ms, 0.42 KiB
+/api/courses(prepfornursingexams.com) - 1,348 ms, 5.55 KiB
+…admin/auth(prepfornursingexams.com) - 979 ms, 0.42 KiB
+/assets/index-B2MmoMxH.css(prepfornursingexams.com) - 488 ms, 126.41 KiB
+Preconnected origins
+preconnect hints help the browser establish a connection earlier in the page load, saving time when the first request for that origin is made. The following are the origins that the page preconnected to.
+no origins were preconnected
+Preconnect candidates
+Add preconnect hints to your most important origins, but try to use no more than 4.
+No additional origins are good candidates for preconnecting
+Document request latency Est savings of 2 KiB
+Your first network request is the most important. Reduce its latency by avoiding redirects, ensuring a fast server response, and enabling text compression.LCPFCP
+Avoids redirects
+Server responds quickly (observed 235 ms)
+No compression applied
+Improve image delivery Est savings of 3,050 KiB
+Reducing the download time of images can improve the perceived load time of the page and LCP. Learn more about optimizing image sizeLCPFCP
+URL
+Resource Size
+Est Savings
+prepfornursingexams.com 1st party
+3,088.3 KiB	3,050.2 KiB
+/course-image-1.jpg(prepfornursingexams.com)
+1,436.4 KiB
+1,423.8 KiB
+Using a modern image format (WebP, AVIF) or increasing the image compression could improve this image's download size.
+1,272.4 KiB
+This image file is larger than it needs to be (1408x716) for its displayed dimensions (378x206). Use responsive images to reduce the image download size.
+1,325.4 KiB
+/course-image-2.png(prepfornursingexams.com)
+1,311.1 KiB
+1,298.4 KiB
+Using a modern image format (WebP, AVIF) or increasing the image compression could improve this image's download size.
+1,147.1 KiB
+This image file is larger than it needs to be (1408x716) for its displayed dimensions (378x206). Use responsive images to reduce the image download size.
+1,209.7 KiB
+/course-image-3.jpg(prepfornursingexams.com)
+340.8 KiB
+328.1 KiB
+Using a modern image format (WebP, AVIF) or increasing the image compression could improve this image's download size.
+176.7 KiB
+This image file is larger than it needs to be (1408x716) for its displayed dimensions (378x206). Use responsive images to reduce the image download size.
+314.4 KiB

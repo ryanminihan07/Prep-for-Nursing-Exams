@@ -100,10 +100,15 @@ body {
 `;
 
 export const injectCriticalCSS = () => {
-  const style = document.createElement('style');
-  style.textContent = criticalCSS;
-  style.setAttribute('data-critical', 'true');
-  document.head.insertBefore(style, document.head.firstChild);
+  // Critical CSS is now inlined in HTML to prevent render blocking
+  // This function ensures non-critical CSS loads properly
+  const existingCritical = document.querySelector('[data-critical]');
+  if (!existingCritical) {
+    const style = document.createElement('style');
+    style.textContent = criticalCSS;
+    style.setAttribute('data-critical', 'true');
+    document.head.insertBefore(style, document.head.firstChild);
+  }
 };
 
 export const loadNonCriticalCSS = () => {

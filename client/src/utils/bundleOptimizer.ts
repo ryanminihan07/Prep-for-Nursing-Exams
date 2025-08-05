@@ -40,7 +40,7 @@ class BundleOptimizer {
   // Lazy load non-critical components
   async loadComponent(componentPath: string) {
     try {
-      const module = await import(componentPath);
+      const module = await import(/* @vite-ignore */ componentPath);
       return module.default || module;
     } catch (error) {
       console.error(`Failed to load component: ${componentPath}`, error);
@@ -116,8 +116,8 @@ class BundleOptimizer {
         fcp: paint.find(p => p.name === 'first-contentful-paint')?.startTime || 0,
         lcp: 0, // Would need LCP observer
         ttfb: navigation.responseStart - navigation.requestStart,
-        domReady: navigation.domContentLoadedEventEnd - navigation.navigationStart,
-        loadComplete: navigation.loadEventEnd - navigation.navigationStart
+        domReady: navigation.domContentLoadedEventEnd - navigation.fetchStart,
+        loadComplete: navigation.loadEventEnd - navigation.fetchStart
       };
 
       // Only log in development

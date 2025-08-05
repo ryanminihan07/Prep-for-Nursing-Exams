@@ -14,15 +14,36 @@
     <link rel="preload" href="/src/main.tsx" as="script" crossorigin>
     <link rel="preload" href="https://fonts.gstatic.com/s/inter/v12/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyeMZhrib2Bg-4.woff2" as="font" type="font/woff2" crossorigin>
     
-    <!-- Critical CSS will be injected by JavaScript for better performance -->
-    <noscript>
-      <style>
-        body { font-family: Inter, system-ui, sans-serif; margin: 0; color: #0f172a; background: #ffffff; }
-        .critical-hero { min-height: 50vh; display: flex; align-items: center; justify-content: center; }
-        .spinner { width: 24px; height: 24px; border: 2px solid #e5e7eb; border-top: 2px solid #16a34a; border-radius: 50%; animation: spin 1s linear infinite; }
-        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-      </style>
-    </noscript>
+    <!-- Critical CSS inlined to prevent render blocking -->
+    <style>
+      /* Critical above-the-fold styles to prevent FOUC */
+      body { font-family: Inter, system-ui, -apple-system, sans-serif; margin: 0; line-height: 1.6; color: #0f172a; background: #ffffff; }
+      .container { max-width: 1200px; margin: 0 auto; padding: 0 1rem; }
+      
+      /* Critical button styles */
+      .btn-primary { background: #16a34a; color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 0.5rem; font-weight: 600; cursor: pointer; transition: background-color 0.2s; min-height: 44px; min-width: 44px; }
+      .btn-primary:hover { background: #15803d; }
+      
+      /* Critical header styles */
+      .header { position: sticky; top: 0; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid #e5e7eb; z-index: 50; }
+      
+      /* Critical hero section */
+      .hero { min-height: 70vh; display: flex; align-items: center; text-align: center; padding: 3rem 1rem; }
+      .hero h1 { font-size: 2.5rem; font-weight: 700; margin-bottom: 1.5rem; line-height: 1.2; }
+      .hero p { font-size: 1.25rem; color: #475569; margin-bottom: 2rem; max-width: 48rem; margin-left: auto; margin-right: auto; }
+      
+      /* Loading states */
+      .loading { display: flex; justify-content: center; align-items: center; min-height: 200px; }
+      .spinner { width: 2rem; height: 2rem; border: 2px solid #e5e7eb; border-top: 2px solid #16a34a; border-radius: 50%; animation: spin 1s linear infinite; }
+      @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+      
+      /* Critical responsive styles */
+      @media (max-width: 768px) { .hero h1 { font-size: 2rem; } .hero p { font-size: 1.125rem; } .container { padding: 0 0.75rem; } }
+    </style>
+    
+    <!-- Load non-critical CSS asynchronously -->
+    <link rel="preload" href="/src/index.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="/src/index.css"></noscript>
     <meta name="description" content="Master NCLEX, TEAS & HESI exams with 5000+ practice questions. Join 50K+ students with 95% pass rates. Start free trial today!" />
     <meta name="keywords" content="NCLEX practice questions, nursing exam prep, TEAS test practice, HESI A2 practice test, nursing school test bank, NCLEX-RN prep" />
     <meta name="author" content="Nursing Exams Centre" />
