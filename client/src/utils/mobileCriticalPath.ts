@@ -124,25 +124,21 @@ export class MobileCriticalPathOptimizer {
   }
 
   private preloadCriticalResourcesParallel() {
-    // Preload critical resources in parallel to reduce waterfall
-    const criticalResources = [
-      {
-        href: 'https://fonts.gstatic.com/s/inter/v12/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyeMZhrib2Bg-4.woff2',
-        as: 'font',
-        type: 'font/woff2',
-        crossOrigin: 'anonymous'
+    // Use system fonts to avoid font loading errors and improve performance
+    const systemFontCSS = `
+      @font-face {
+        font-family: 'Inter-fallback';
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: swap;
+        src: local('Inter'), local('system-ui'), local('-apple-system'), local('BlinkMacSystemFont');
       }
-    ];
-
-    criticalResources.forEach(resource => {
-      const link = document.createElement('link');
-      link.rel = 'preload';
-      link.href = resource.href;
-      link.as = resource.as;
-      if (resource.type) link.type = resource.type;
-      if (resource.crossOrigin) link.crossOrigin = resource.crossOrigin;
-      document.head.appendChild(link);
-    });
+    `;
+    
+    const style = document.createElement('style');
+    style.textContent = systemFontCSS;
+    style.setAttribute('data-font-fallback', 'true');
+    document.head.appendChild(style);
   }
 
   private deferNonCriticalResources() {

@@ -6,6 +6,10 @@ import { initRenderBlockingFixes } from "./utils/renderBlockingFix";
 import { initMobileOptimizations } from "./utils/mobileOptimizer";
 import { initMobileCriticalPath } from "./utils/mobileCriticalPath";
 import { loadNonCriticalCSS } from "./utils/criticalCSS";
+import { initErrorHandling } from "./utils/errorHandler";
+
+// Initialize error handling first to prevent console spam
+initErrorHandling();
 
 // Fix render-blocking resources immediately for mobile
 initMobileCriticalPath();

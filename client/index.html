@@ -15,14 +15,14 @@
     
     <!-- Resource hints for critical resources -->
     <link rel="preload" href="/src/main.tsx" as="script" crossorigin>
-    <link rel="preload" href="https://fonts.gstatic.com/s/inter/v12/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyeMZhrib2Bg-4.woff2" as="font" type="font/woff2" crossorigin>
+    <!-- Remove font preload to prevent 404 errors - using system fonts instead -->
     
     <!-- Ultra-critical mobile CSS inlined to eliminate 900ms render blocking -->
     <style>
       /* Emergency critical path CSS - mobile first to break dependency chain */
       * { box-sizing: border-box; margin: 0; padding: 0; }
       body { 
-        font-family: system-ui, -apple-system, sans-serif; 
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; 
         margin: 0; 
         line-height: 1.6; 
         color: #0f172a; 
