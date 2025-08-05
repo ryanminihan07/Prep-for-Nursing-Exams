@@ -2,6 +2,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { CheckCircle, Star, Users, BookOpen, Trophy, ArrowRight, Clock, Target, Shield } from "lucide-react";
+import { MobileOptimized, MobileButton } from "@/components/MobileOptimized";
+import { useMobileOptimization } from "@/hooks/useMobileOptimization";
 
 // SEO Component for structured data
 const StructuredData = () => {
@@ -47,77 +49,88 @@ const StructuredData = () => {
 };
 
 export default function Landing() {
+  const { isMobile, isTablet, screenSize } = useMobileOptimization();
+  
   return (
-    <div className="min-h-screen bg-white">
+    <MobileOptimized className="min-h-screen bg-white">
       <StructuredData />
-      {/* Header */}
-      <header className="border-b bg-white sticky top-0 z-50 shadow-sm">
-        <div className="container mx-auto px-4 py-4">
+      {/* Mobile-Optimized Header */}
+      <header className="border-b bg-white mobile-sticky top-0 z-50 shadow-sm safe-area-top">
+        <div className="container mx-auto px-4 py-3 sm:py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-2">
-              <div className="w-10 h-10 bg-green-600 rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-lg">+</span>
+              <div className="w-8 h-8 sm:w-10 sm:h-10 bg-green-600 rounded-lg flex items-center justify-center">
+                <span className="text-white font-bold text-sm sm:text-lg">+</span>
               </div>
-              <span className="text-xl font-bold text-gray-900">PrepForNursingExams</span>
+              <span className={`font-bold text-gray-900 ${isMobile ? 'text-lg' : 'text-xl'}`}>
+                {isMobile ? 'PrepForNursing' : 'PrepForNursingExams'}
+              </span>
             </div>
             <div className="flex items-center gap-3">
-              <Button 
+              <MobileButton 
                 variant="outline"
                 onClick={() => window.location.href = '/api/login'}
-                className="border-green-600 text-green-600 hover:bg-green-50"
+                className="border-green-600 text-green-600 hover:bg-green-50 px-3 py-2 text-sm"
               >
                 Sign In
-              </Button>
-              <Button 
+              </MobileButton>
+              <MobileButton 
+                variant="primary"
                 onClick={() => window.location.href = '/register?package=3-month&exam=NCLEX'}
-                className="bg-green-600 hover:bg-green-700"
+                className="bg-green-600 hover:bg-green-700 text-white px-3 py-2 text-sm"
               >
-                Start Free Trial
-              </Button>
+                {isMobile ? 'Trial' : 'Start Free Trial'}
+              </MobileButton>
             </div>
           </div>
         </div>
       </header>
 
-      {/* Hero Section */}
-      <section className="py-16 lg:py-24">
+      {/* Mobile-Optimized Hero Section */}
+      <section className="py-12 sm:py-16 lg:py-24 safe-area-left safe-area-right">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center">
-            <Badge className="mb-6 bg-green-100 text-green-800 border-green-200">
-              ✅ 95.8% Pass Rate • 50,000+ Students • 15,000+ Questions
+            <Badge className="mb-4 sm:mb-6 bg-green-100 text-green-800 border-green-200 text-xs sm:text-sm px-3 py-1">
+              {isMobile ? '✅ 95.8% Pass Rate • 50K+ Students' : '✅ 95.8% Pass Rate • 50,000+ Students • 15,000+ Questions'}
             </Badge>
-            <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6 leading-tight">
+            <h1 className={`font-bold text-gray-900 mb-4 sm:mb-6 leading-tight ${
+              isMobile ? 'text-3xl' : 'text-4xl md:text-6xl'
+            }`}>
               Pass Your <span className="text-green-600">NCLEX</span> Exam<br />
               On The First Try
             </h1>
-            <p className="text-xl md:text-2xl text-gray-600 mb-8 max-w-3xl mx-auto leading-relaxed">
+            <p className={`text-gray-600 mb-6 sm:mb-8 max-w-3xl mx-auto leading-relaxed ${
+              isMobile ? 'text-lg px-2' : 'text-xl md:text-2xl'
+            }`}>
               Get instant access to 15,000+ practice questions, detailed explanations, and proven study strategies that have helped nursing students achieve a 95.8% first-time pass rate.
             </p>
             
-            {/* Trust Indicators */}
-            <div className="flex flex-wrap justify-center items-center gap-6 mb-10 text-sm text-gray-600">
-              <div className="flex items-center gap-2">
-                <Shield className="h-5 w-5 text-green-600" />
-                <span>✓ Money-Back Guarantee</span>
+            {/* Mobile-Optimized Trust Indicators */}
+            <div className={`flex flex-wrap justify-center items-center gap-4 sm:gap-6 mb-8 sm:mb-10 text-xs sm:text-sm text-gray-600 ${
+              isMobile ? 'px-4' : ''
+            }`}>
+              <div className="flex items-center gap-2 min-w-0">
+                <Shield className="h-4 w-4 sm:h-5 sm:w-5 text-green-600 flex-shrink-0" />
+                <span className="whitespace-nowrap">✓ Money-Back Guarantee</span>
               </div>
-              <div className="flex items-center gap-2">
-                <Clock className="h-5 w-5 text-green-600" />
-                <span>✓ Instant Access</span>
+              <div className="flex items-center gap-2 min-w-0">
+                <Clock className="h-4 w-4 sm:h-5 sm:w-5 text-green-600 flex-shrink-0" />
+                <span className="whitespace-nowrap">✓ Instant Access</span>
               </div>
-              <div className="flex items-center gap-2">
-                <Target className="h-5 w-5 text-green-600" />
-                <span>✓ Updated 2025 Content</span>
+              <div className="flex items-center gap-2 min-w-0">
+                <Target className="h-4 w-4 sm:h-5 sm:w-5 text-green-600 flex-shrink-0" />
+                <span className="whitespace-nowrap">✓ Updated 2025 Content</span>
               </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
-              <Button 
-                size="lg" 
-                className="bg-green-600 hover:bg-green-700 text-white text-lg px-8 py-4 shadow-lg hover:shadow-xl transition-all"
+            <div className="flex flex-col sm:flex-row gap-4 justify-center mb-6 sm:mb-8 px-4 sm:px-0">
+              <MobileButton 
+                variant="primary"
+                className="bg-green-600 hover:bg-green-700 text-white font-semibold shadow-lg hover:shadow-xl transition-all w-full sm:w-auto"
                 onClick={() => window.location.href = '/register?package=3-month&exam=NCLEX'}
               >
-                Start Free 7-Day Trial <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
+                Start Free 7-Day Trial <ArrowRight className="ml-2 h-4 w-4 sm:h-5 sm:w-5" />
+              </MobileButton>
               <Button 
                 size="lg" 
                 variant="outline" 
@@ -377,6 +390,6 @@ export default function Landing() {
           </div>
         </div>
       </footer>
-    </div>
+    </MobileOptimized>
   );
 }
