@@ -2,25 +2,14 @@ import { createRoot } from "react-dom/client";
 import App from "./App";
 import "./index.css";
 
-// Enhanced FOUC fix with better timing
+// Simplified approach - let content render immediately with critical styles
 const root = document.getElementById("root")!;
 
-// Create React root
+// Apply critical styles immediately before React mounts
+root.style.backgroundColor = '#ffffff';
+root.style.minHeight = '100vh';
+root.style.fontFamily = 'system-ui, -apple-system, sans-serif';
+
+// Create and render React app
 const reactRoot = createRoot(root);
-
-// Show content function
-function showContent() {
-  root.classList.remove('fouc-hidden');
-  root.classList.add('fouc-visible');
-}
-
-// Render React app
 reactRoot.render(<App />);
-
-// Multiple fallbacks for showing content
-document.readyState === 'loading' 
-  ? document.addEventListener('DOMContentLoaded', showContent)
-  : showContent();
-
-// Additional fallback timer
-setTimeout(showContent, 50);

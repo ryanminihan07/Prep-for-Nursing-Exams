@@ -11,7 +11,7 @@ import Footer from "@/components/layout/footer";
 import { initializeOptimizations } from "@/utils/bundleOptimizer";
 import { useAuth } from "@/hooks/useAuth";
 import PerformanceOptimized from "@/components/PerformanceOptimized";
-import { FOUCPrevention } from "@/components/FOUCPrevention";
+import { LoadingScreen } from "@/components/LoadingScreen";
 
 // Critical pages (load immediately)
 import Home from "@/pages/home";
@@ -212,7 +212,7 @@ function App() {
       <AccessibilityProvider>
         <ThemeProvider>
           <TooltipProvider>
-            <FOUCPrevention />
+            <LoadingScreen />
             <Toaster />
             <Router />
             <AdminNav />

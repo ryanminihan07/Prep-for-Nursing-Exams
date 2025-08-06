@@ -50,22 +50,40 @@
     }
     </script>
     
-    <!-- Critical CSS to prevent FOUC -->
+    <!-- Comprehensive Critical CSS - Everything needed for immediate render -->
     <style>
-      /* Prevent FOUC - Essential base styles */
-      * { box-sizing: border-box; }
-      html { -webkit-text-size-adjust: 100%; }
-      body { 
-        margin: 0; 
-        padding: 0; 
-        font-family: system-ui, -apple-system, sans-serif;
-        -webkit-font-smoothing: antialiased;
-        background-color: #ffffff;
-        color: #000000;
+      /* Immediate base styles */
+      * { 
+        box-sizing: border-box !important; 
+        margin: 0;
+        padding: 0;
       }
+      
+      html { 
+        -webkit-text-size-adjust: 100%; 
+        height: 100%;
+      }
+      
+      body { 
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif !important;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        height: 100%;
+        overflow-x: hidden;
+      }
+      
       #root { 
-        min-height: 100vh; 
-        background-color: #ffffff;
+        min-height: 100vh !important; 
+        background-color: #ffffff !important;
+        position: relative;
+      }
+      
+      /* Critical loading spinner animation */
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
       }
       
       /* Comprehensive critical layout styles for immediate rendering */
@@ -183,53 +201,44 @@
         100% { transform: rotate(360deg); }
       }
       
-      /* CRITICAL: Hide content until styles load - stronger approach */
-      .fouc-hidden { 
-        visibility: hidden !important;
-        opacity: 0 !important; 
-      }
-      .fouc-visible { 
-        visibility: visible !important;
-        opacity: 1 !important;
-        transition: opacity 0.15s ease-out;
+      /* CRITICAL: Immediate visibility control - no delays */
+      #root { 
+        background-color: #ffffff !important;
+        min-height: 100vh !important;
       }
       
-      /* Fallback for immediate visibility if JS fails */
-      .no-js #root {
+      /* Force immediate styling for key elements */
+      * { 
+        box-sizing: border-box !important; 
+      }
+      
+      /* Remove FOUC entirely by styling immediately */
+      .fouc-ready #root {
         visibility: visible !important;
         opacity: 1 !important;
       }
     </style>
   </head>
-  <body class="no-js">
-    <div id="root" class="fouc-hidden"></div>
+  <body>
+    <div id="root"></div>
     <script>
-      // Remove no-js class immediately
-      document.body.classList.remove('no-js');
+      // Mark as ready immediately - no hiding needed
+      document.body.classList.add('fouc-ready');
     </script>
     <script type="module" src="/src/main.tsx"></script>
     
-    <!-- Enhanced FOUC prevention with multiple fallbacks -->
+    <!-- Direct approach: Don't hide content, just ensure styles are ready -->
     <script>
-      // Immediate attempt to show content
-      function showContent() {
-        const root = document.getElementById('root');
-        if (root) {
-          root.classList.remove('fouc-hidden');
-          root.classList.add('fouc-visible');
-        }
-      }
+      // Ensure critical CSS is applied immediately
+      document.documentElement.style.setProperty('--tw-bg-opacity', '1');
+      document.documentElement.style.setProperty('--tw-text-opacity', '1');
       
-      // Multiple triggers for content visibility
-      document.addEventListener('DOMContentLoaded', showContent);
-      window.addEventListener('load', showContent);
-      
-      // Fallback timer
-      setTimeout(showContent, 100);
-      
-      // React-ready detection
-      if (window.React) {
-        showContent();
+      // Apply critical styles directly via JavaScript
+      const root = document.getElementById('root');
+      if (root) {
+        root.style.backgroundColor = '#ffffff';
+        root.style.minHeight = '100vh';
+        root.style.color = '#000000';
       }
     </script>
   </body>
