@@ -11,7 +11,7 @@ export default function TermsOfService() {
           
           <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-4">Acceptance of Terms</h2>
           <p className="text-gray-600 dark:text-gray-300 mb-6">
-            By accessing and using Nursing Exams Centre, you accept and agree to be bound by the terms and provision of this agreement.
+            By accessing and using Prep for Nursing Exams, you accept and agree to be bound by the terms and provision of this agreement.
           </p>
           
           <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-4">Use of the Service</h2>
@@ -32,7 +32,7 @@ export default function TermsOfService() {
           
           <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-4">Intellectual Property</h2>
           <p className="text-gray-600 dark:text-gray-300 mb-6">
-            All content, including practice questions, study materials, and course content, is the intellectual property of Nursing Exams Centre and is protected by copyright laws.
+            All content, including practice questions, study materials, and course content, is the intellectual property of Prep for Nursing Exams and is protected by copyright laws.
           </p>
           
           <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-4">Refund Policy</h2>
@@ -44,7 +44,7 @@ export default function TermsOfService() {
           
           <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-4">Limitation of Liability</h2>
           <p className="text-gray-600 dark:text-gray-300 mb-6">
-            Nursing Exams Centre provides educational materials and practice questions. We do not guarantee exam success and are not liable for exam results.
+            Prep for Nursing Exams provides educational materials and practice questions. We do not guarantee exam success and are not liable for exam results.
           </p>
           
           <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-4">Contact Information</h2>

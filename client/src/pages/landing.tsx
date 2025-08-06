@@ -17,7 +17,7 @@ const StructuredData = () => {
     "description": "Comprehensive nursing exam preparation course covering NCLEX-RN, ATI TEAS 7, and HESI A2 exams with 5000+ practice questions",
     "provider": {
       "@type": "EducationalOrganization",
-      "name": "Nursing Exams Centre",
+      "name": "Prep for Nursing Exams",
       "url": "https://prepfornursingexams.com"
     },
     "courseCode": "NEC-001",

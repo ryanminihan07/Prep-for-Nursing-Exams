@@ -48,7 +48,7 @@ export function LoadingScreen() {
           fontWeight: '600',
           margin: 0 
         }}>
-          Loading Nursing Exams Centre...
+          Loading Prep for Nursing Exams...
         </p>
       </div>
     </div>

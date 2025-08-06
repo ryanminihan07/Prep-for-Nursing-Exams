@@ -32,7 +32,7 @@ export default function PaymentSuccess() {
           <CardContent className="space-y-6">
             <div className="text-center">
               <p className="text-lg text-green-800 mb-2">
-                Welcome to Nursing Exams Centre!
+                Welcome to Prep for Nursing Exams!
               </p>
               <p className="text-green-700">
                 You now have full access to our comprehensive nursing exam preparation materials.

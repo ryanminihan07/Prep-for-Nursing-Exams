@@ -1,7 +1,7 @@
-# Nursing Exams Centre - Platform Documentation
+# Prep for Nursing Exams - Platform Documentation
 
 ## Overview
-The Nursing Exams Centre is a comprehensive online education platform designed for NCLEX, TEAS, and HESI exam preparation. It targets nursing students in Kenya and internationally, providing practice questions, courses, and study materials. The platform aims to be a leading resource for nursing exam success, featuring extensive study guides and practice content, supported by integrated payment processing.
+Prep for Nursing Exams is a comprehensive online education platform designed for NCLEX, TEAS, and HESI exam preparation. It targets nursing students in Kenya and internationally, providing practice questions, courses, and study materials. The platform aims to be a leading resource for nursing exam success, featuring extensive study guides and practice content, supported by integrated payment processing.
 
 ## User Preferences
 Preferred communication style: Simple, everyday language.
