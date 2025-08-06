@@ -56,9 +56,9 @@ export default function AdminQuestions() {
   });
 
   // Get unique values for filters
-  const uniqueTopics = [...new Set(allQuestions.map(q => q.topicId))];
-  const uniqueCategories = [...new Set(allQuestions.map(q => q.category))];
-  const uniqueDifficulties = [...new Set(allQuestions.map(q => q.difficulty))];
+  const uniqueTopics = Array.from(new Set(allQuestions.map(q => q.topicId)));
+  const uniqueCategories = Array.from(new Set(allQuestions.map(q => q.category)));
+  const uniqueDifficulties = Array.from(new Set(allQuestions.map(q => q.difficulty)));
 
   const getDifficultyColor = (difficulty: string) => {
     switch (difficulty) {

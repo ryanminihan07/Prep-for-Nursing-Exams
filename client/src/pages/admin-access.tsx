@@ -7,7 +7,7 @@ import { useAdminAuth } from "@/hooks/useAdminAuth";
 
 export default function AdminAccess() {
   const [, setLocation] = useLocation();
-  const { login, isAdmin } = useAdminAuth();
+  const { isAdmin } = useAdminAuth();
 
   useEffect(() => {
     if (isAdmin) {
@@ -16,11 +16,8 @@ export default function AdminAccess() {
   }, [isAdmin, setLocation]);
 
   const handleQuickAccess = () => {
-    // Auto-login with admin credentials
-    const success = login({ username: "admin", password: "admin123" });
-    if (success) {
-      setLocation("/admin");
-    }
+    // Navigate directly to admin panel for testing
+    setLocation("/admin");
   };
 
   return (

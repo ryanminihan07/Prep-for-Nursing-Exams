@@ -80,7 +80,7 @@ export default function AchievementsGrid({ achievements }: AchievementsGridProps
                         {achievement.achievementDescription}
                       </p>
                       <div className="text-xs text-gray-500">
-                        Unlocked {new Date(achievement.unlockedAt).toLocaleDateString()}
+                        Unlocked {achievement.unlockedAt ? new Date(achievement.unlockedAt).toLocaleDateString() : 'Recently'}
                       </div>
                     </div>
                   </div>

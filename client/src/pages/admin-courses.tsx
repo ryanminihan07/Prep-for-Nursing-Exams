@@ -55,8 +55,8 @@ export default function AdminCourses() {
         instructorTitle: "Certified Nursing Instructor",
         instructorBio: "Experienced nursing educator with 10+ years in nursing education and clinical practice.",
         instructorImage: "/images/instructor-default.jpg",
-        tags: [],
-        prerequisites: []
+
+
       };
       return await apiRequest("POST", "/api/admin/courses", courseData);
     },

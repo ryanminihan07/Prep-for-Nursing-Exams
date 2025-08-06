@@ -83,7 +83,7 @@ export default function Bookmarks() {
   });
 
   // Get unique categories
-  const categories = ["all", ...new Set(bookmarks.map((b) => b.question.category))];
+  const categories = ["all", ...Array.from(new Set(bookmarks.map((b) => b.question.category)))];
 
   if (isLoading) {
     return (

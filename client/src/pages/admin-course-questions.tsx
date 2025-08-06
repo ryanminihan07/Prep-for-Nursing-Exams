@@ -77,6 +77,8 @@ export default function AdminCourseQuestions() {
     mutationFn: async (data: QuestionFormData) => {
       const questionData: InsertQuestion = {
         ...data,
+        product: selectedCourse?.category === "HESI A2 Entrance Exam Prep" ? "HESI" : 
+                selectedCourse?.category === "ATI TEAS 7 Test Preparation" ? "TEAS" : "NCLEX",
         options: [
           { id: "a", text: data.optionA },
           { id: "b", text: data.optionB },

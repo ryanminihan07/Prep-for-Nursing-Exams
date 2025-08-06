@@ -259,7 +259,7 @@ export default function AdminQuizzes() {
       const lines = section.split('\n').filter(line => line.trim());
       const question = lines[0];
       
-      const options = [];
+      const options: Array<{ id: string; text: string }> = [];
       const optionLines = lines.slice(1).filter(line => /^[A-D][\.\)]/.test(line.trim()));
       
       optionLines.forEach(line => {
@@ -267,8 +267,7 @@ export default function AdminQuizzes() {
         if (match) {
           options.push({
             id: match[1].toLowerCase(),
-            text: match[2].trim(),
-            explanation: "Standard explanation"
+            text: match[2].trim()
           });
         }
       });

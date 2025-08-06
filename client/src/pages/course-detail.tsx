@@ -106,7 +106,7 @@ export default function CourseDetail() {
             <div className="mb-12">
               <h2 className="text-2xl font-bold text-neutral-dark mb-4">What You'll Learn</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {course.features.slice(0, 6).map((feature, index) => (
+                {(course.features as string[]).slice(0, 6).map((feature: string, index: number) => (
                   <div key={index} className="flex items-start">
                     <div className="w-2 h-2 bg-success-green rounded-full mr-3 mt-2 flex-shrink-0" />
                     <span>{feature}</span>
@@ -119,7 +119,7 @@ export default function CourseDetail() {
             <div className="mb-12">
               <h2 className="text-2xl font-bold text-neutral-dark mb-6">Practice Content</h2>
               <div className="space-y-4">
-                {course.modules.map((module: any, index) => (
+                {(course.modules as any[]).map((module: any, index: number) => (
                   <Collapsible key={`${module.id}-${index}`}>
                     <CollapsibleTrigger asChild>
                       <Card className="cursor-pointer hover:shadow-md transition-shadow">
@@ -258,7 +258,7 @@ export default function CourseDetail() {
                 <div>
                   <h4 className="font-semibold text-neutral-dark mb-2">Course Includes:</h4>
                   <ul className="text-sm text-gray-600 space-y-1">
-                    {course.features.map((feature, index) => (
+                    {(course.features as string[]).map((feature: string, index: number) => (
                       <li key={index}>• {feature}</li>
                     ))}
                   </ul>

@@ -60,14 +60,13 @@ async function requirePaymentVerification(req: any, res: any, next: any) {
 
     const currentDate = new Date();
     
-    // Check if user has valid payment or trial
-    if (user.paymentStatus === 'paid' && user.subscriptionEndDate && user.subscriptionEndDate > currentDate) {
-      // Valid paid subscription
-      return next();
-    }
+    // Check if user has valid payment or trial for any product
+    const hasValidHesi = user.hesiSubscriptionEndDate && user.hesiSubscriptionEndDate > currentDate;
+    const hasValidTeas = user.teasSubscriptionEndDate && user.teasSubscriptionEndDate > currentDate;
+    const hasValidNclex = user.nclexSubscriptionEndDate && user.nclexSubscriptionEndDate > currentDate;
+    const hasValidTrial = user.trialEndDate && user.trialEndDate > currentDate;
     
-    if (user.paymentStatus === 'trial' && user.trialEndDate && user.trialEndDate > currentDate) {
-      // Valid trial period
+    if (hasValidHesi || hasValidTeas || hasValidNclex || hasValidTrial) {
       return next();
     }
     
@@ -414,8 +413,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
           ? "Account created successfully! You received a 15% discount for being referred."
           : "Account created successfully" 
       });
-    } catch (error: any) {
-      console.error("Registration error:", error);
+    } catch (error: unknown) {
+      const errorMessage = error instanceof Error ? error.message : "Failed to create account";
+      console.error("Registration error:", errorMessage);
       res.status(500).json({ message: "Failed to create account" });
     }
   });
@@ -453,12 +453,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       const currentDate = new Date();
       
-      // Check if user has valid payment or trial
-      if (user.paymentStatus === 'paid' && user.subscriptionEndDate && user.subscriptionEndDate > currentDate) {
+      // Check if user has valid payment or trial for any product
+      const hasValidHesi = user.hesiSubscriptionEndDate && user.hesiSubscriptionEndDate > currentDate;
+      const hasValidTeas = user.teasSubscriptionEndDate && user.teasSubscriptionEndDate > currentDate;
+      const hasValidNclex = user.nclexSubscriptionEndDate && user.nclexSubscriptionEndDate > currentDate;
+      
+      if (hasValidHesi || hasValidTeas || hasValidNclex) {
         return res.json({
           isVerified: true,
           paymentStatus: 'paid',
-          subscriptionEndDate: user.subscriptionEndDate
+          hesiSubscriptionEndDate: user.hesiSubscriptionEndDate,
+          teasSubscriptionEndDate: user.teasSubscriptionEndDate,
+          nclexSubscriptionEndDate: user.nclexSubscriptionEndDate
         });
       }
       
@@ -474,14 +480,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
       return res.status(402).json({ 
         isVerified: false,
         paymentStatus: user.paymentStatus,
-        subscriptionEndDate: user.subscriptionEndDate,
+        hesiSubscriptionEndDate: user.hesiSubscriptionEndDate,
+        teasSubscriptionEndDate: user.teasSubscriptionEndDate,
+        nclexSubscriptionEndDate: user.nclexSubscriptionEndDate,
         trialEndDate: user.trialEndDate,
         message: "Payment verification required",
         redirectTo: "/register?package=3-month&exam=NCLEX"
       });
       
-    } catch (error) {
-      console.error("Payment verification error:", error);
+    } catch (error: unknown) {
+      const errorMessage = error instanceof Error ? error.message : "Payment verification failed";
+      console.error("Payment verification error:", errorMessage);
       return res.status(500).json({ 
         isVerified: false,
         message: "Payment verification failed",
@@ -493,11 +502,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Auth routes
   app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user?.claims?.sub;
       const user = await storage.getUser(userId);
       res.json(user);
-    } catch (error) {
-      console.error("Error fetching user:", error);
+    } catch (error: unknown) {
+      const errorMessage = error instanceof Error ? error.message : "Failed to fetch user";
+      console.error("Error fetching user:", errorMessage);
       res.status(500).json({ message: "Failed to fetch user" });
     }
   });
@@ -530,11 +540,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Map database field names to frontend expected field names
       const mappedCourses = courses.map(course => ({
         ...course,
-        imageUrl: course.image_url || course.imageUrl, // Map image_url to imageUrl
+        imageUrl: course.imageUrl, // Use imageUrl from schema
       }));
       
       res.json(mappedCourses);
-    } catch (error) {
+    } catch (error: unknown) {
       res.status(500).json({ error: "Failed to fetch courses" });
     }
   });
@@ -550,11 +560,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Map database field names to frontend expected field names
       const mappedCourse = {
         ...course,
-        imageUrl: course.image_url || course.imageUrl, // Map image_url to imageUrl
+        imageUrl: course.imageUrl, // Use imageUrl from schema
       };
       
       res.json(mappedCourse);
-    } catch (error) {
+    } catch (error: unknown) {
       res.status(500).json({ error: "Failed to fetch course" });
     }
   });
@@ -565,7 +575,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const courseId = parseInt(req.params.courseId);
       const quizzes = await storage.getQuizzesByCourse(courseId);
       res.json(quizzes);
-    } catch (error) {
+    } catch (error: unknown) {
       res.status(500).json({ error: "Failed to fetch quizzes" });
     }
   });
@@ -578,7 +588,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(404).json({ error: "Quiz not found" });
       }
       res.json(quiz);
-    } catch (error) {
+    } catch (error: unknown) {
       res.status(500).json({ error: "Failed to fetch quiz" });
     }
   });
@@ -586,10 +596,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Enrollments (mock user ID for demo)
   app.get("/api/enrollments", requirePaymentVerification, async (req, res) => {
     try {
-      const userId = 1; // Mock user ID
+      const userId = "1"; // Mock user ID
       const enrollments = await storage.getUserEnrollments(userId);
       res.json(enrollments);
-    } catch (error) {
+    } catch (error: unknown) {
       res.status(500).json({ error: "Failed to fetch enrollments" });
     }
   });
@@ -598,11 +608,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const enrollmentData = insertEnrollmentSchema.parse({
         ...req.body,
-        userId: 1 // Mock user ID
+        userId: "1" // Mock user ID
       });
       const enrollment = await storage.createEnrollment(enrollmentData);
       res.status(201).json(enrollment);
-    } catch (error) {
+    } catch (error: unknown) {
       res.status(400).json({ error: "Invalid enrollment data" });
     }
   });
@@ -610,7 +620,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Quiz attempts
   app.get("/api/quiz-attempts", requirePaymentVerification, async (req, res) => {
     try {
-      const userId = 1; // Mock user ID
+      const userId = "1"; // Mock user ID
       const attempts = await storage.getUserQuizAttempts(userId);
       res.json(attempts);
     } catch (error) {
@@ -622,7 +632,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const attemptData = insertQuizAttemptSchema.parse({
         ...req.body,
-        userId: 1 // Mock user ID
+        userId: "1" // Mock user ID
       });
       const attempt = await storage.createQuizAttempt(attemptData);
       res.status(201).json(attempt);
@@ -634,7 +644,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Dashboard stats
   app.get("/api/dashboard/stats", requirePaymentVerification, async (req, res) => {
     try {
-      const userId = 1; // Mock user ID
+      const userId = "1"; // Mock user ID
       const enrollments = await storage.getUserEnrollments(userId);
       const quizAttempts = await storage.getUserQuizAttempts(userId);
       
