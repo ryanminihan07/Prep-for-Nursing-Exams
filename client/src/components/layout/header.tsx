@@ -75,21 +75,26 @@ export default function Header() {
   };
 
   return (
-    <nav className="bg-white shadow-lg border-b border-gray-100 sticky top-0 z-50">
+    <nav className="bg-white shadow-lg border-b border-gray-100 sticky top-0 z-50 mobile-sticky">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-20">
+        <div className="flex justify-between items-center h-16 md:h-20">
           {/* Logo */}
           <div className="flex items-center">
             <Link href="/">
               <div className="flex-shrink-0 flex items-center cursor-pointer group">
-                <div className="mr-3 group-hover:scale-105 transition-transform">
-                  <MedicalBookLogo className="w-12 h-12" />
+                <div className="mr-2 md:mr-3 group-hover:scale-105 transition-transform">
+                  <MedicalBookLogo className="w-8 h-8 md:w-12 md:h-12" />
                 </div>
-                <div>
-                  <span className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                <div className="hidden sm:block">
+                  <span className="text-xl md:text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
                     Prep for Nursing Exams
                   </span>
-                  <div className="text-xs text-gray-500 font-medium">Your Path to NCLEX Success</div>
+                  <div className="text-xs text-gray-500 font-medium hidden md:block">Your Path to NCLEX Success</div>
+                </div>
+                <div className="block sm:hidden">
+                  <span className="text-lg font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                    NEC
+                  </span>
                 </div>
               </div>
             </Link>
@@ -176,11 +181,11 @@ export default function Header() {
 
           {/* User Actions */}
           <div className="hidden lg:flex items-center space-x-4">
-            <Button variant="ghost" className="text-gray-700 hover:text-blue-600 font-medium">
+            <Button variant="ghost" className="text-gray-700 hover:text-blue-600 font-medium touch-target">
               <User className="h-4 w-4 mr-2" />
               Sign In
             </Button>
-            <Button className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-medium px-6 py-2 rounded-lg shadow-lg hover:shadow-xl transition-all">
+            <Button className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-medium px-6 py-2 rounded-lg shadow-lg hover:shadow-xl transition-all touch-target">
               Start Free Trial
             </Button>
           </div>
@@ -189,7 +194,7 @@ export default function Header() {
           <div className="lg:hidden">
             <Sheet>
               <SheetTrigger asChild>
-                <Button variant="ghost" size="icon">
+                <Button variant="ghost" size="icon" className="touch-target">
                   <Menu className="h-6 w-6" />
                 </Button>
               </SheetTrigger>
@@ -253,11 +258,11 @@ export default function Header() {
 
                   {/* Mobile Actions */}
                   <div className="pt-4 border-t space-y-3">
-                    <Button variant="ghost" className="w-full justify-start">
+                    <Button variant="ghost" className="w-full justify-start touch-target">
                       <User className="h-4 w-4 mr-2" />
                       Sign In
                     </Button>
-                    <Button className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700">
+                    <Button className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 touch-target">
                       Start Free Trial
                     </Button>
                   </div>

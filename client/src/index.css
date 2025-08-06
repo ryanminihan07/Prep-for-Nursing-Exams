@@ -3,6 +3,34 @@
 @tailwind components;
 @tailwind utilities;
 
+/* CRITICAL MOBILE FIXES */
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Mobile touch targets */
+button, a, [role="button"], input, select, textarea {
+  touch-action: manipulation;
+}
+
+/* Mobile scrolling */
+.mobile-scroll {
+  -webkit-overflow-scrolling: touch;
+  overflow-scrolling: touch;
+}
+
 /* Critical performance styles */
 @layer base {
   /* Optimize font loading */
