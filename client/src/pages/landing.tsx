@@ -66,7 +66,7 @@ export default function Landing() {
                 <span className="text-white font-bold text-sm sm:text-lg">+</span>
               </div>
               <span className={`font-bold text-gray-900 ${isMobile ? 'text-lg' : 'text-xl'}`}>
-                {isMobile ? 'PrepForNursing' : 'PrepForNursingExams'}
+                {isMobile ? 'PrepNursing' : 'Prep for Nursing Exams'}
               </span>
             </div>
             <div className="flex items-center gap-3">

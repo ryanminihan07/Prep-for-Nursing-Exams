@@ -93,7 +93,7 @@ export default function Header() {
                 </div>
                 <div className="block sm:hidden">
                   <span className="text-lg font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-                    NEC
+                    PrepNursing
                   </span>
                 </div>
               </div>
