@@ -18,6 +18,8 @@ export default function LogoUploader({ onUploadComplete }: LogoUploaderProps) {
     const file = event.target.files?.[0];
     if (!file) return;
 
+    console.log('File selected:', file.name, file.type, file.size);
+
     // Validate file type
     if (!file.type.startsWith('image/')) {
       toast({
@@ -41,7 +43,16 @@ export default function LogoUploader({ onUploadComplete }: LogoUploaderProps) {
     // Create preview
     const reader = new FileReader();
     reader.onload = (e) => {
+      console.log('File read completed, setting preview');
       setPreview(e.target?.result as string);
+    };
+    reader.onerror = (e) => {
+      console.error('FileReader error:', e);
+      toast({
+        title: "Preview Error",
+        description: "Could not create preview of the image",
+        variant: "destructive",
+      });
     };
     reader.readAsDataURL(file);
 
@@ -51,16 +62,23 @@ export default function LogoUploader({ onUploadComplete }: LogoUploaderProps) {
       const formData = new FormData();
       formData.append('logo', file);
 
+      console.log('Starting upload for file:', file.name);
+
       const response = await fetch('/api/upload-logo', {
         method: 'POST',
         body: formData,
       });
 
+      console.log('Upload response status:', response.status);
+
       if (!response.ok) {
-        throw new Error('Upload failed');
+        const errorText = await response.text();
+        console.error('Upload failed with response:', errorText);
+        throw new Error(`Upload failed: ${response.status} ${errorText}`);
       }
 
       const result = await response.json();
+      console.log('Upload successful, result:', result);
       setUploadedUrl(result.logoUrl);
       onUploadComplete?.(result.logoUrl);
 
@@ -72,7 +90,7 @@ export default function LogoUploader({ onUploadComplete }: LogoUploaderProps) {
       console.error('Upload error:', error);
       toast({
         title: "Upload Failed",
-        description: "There was an error uploading your logo. Please try again.",
+        description: error instanceof Error ? error.message : "There was an error uploading your logo. Please try again.",
         variant: "destructive",
       });
     } finally {
