@@ -255,7 +255,7 @@ export default function PracticeFreeTrial() {
                     <div className="flex items-center justify-between">
                       <span className="flex items-center gap-3">
                         <span className="font-semibold text-gray-900">{String.fromCharCode(65 + index)}.</span>
-                        <span>{optionText}</span>
+                        <span>{typeof optionText === 'string' ? optionText : (optionText as any).text}</span>
                       </span>
                       {showResult && (
                         <>

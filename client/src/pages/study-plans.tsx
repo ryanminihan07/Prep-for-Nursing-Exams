@@ -120,16 +120,16 @@ export default function StudyPlans() {
         </div>
 
         {/* Active Study Plan */}
-        {activePlan && (
+        {activePlan && typeof activePlan === 'object' && (
           <Card className="mb-8 border-teal-200 bg-teal-50">
             <CardHeader>
               <div className="flex items-center justify-between">
                 <div>
                   <CardTitle className="text-teal-800">Active Study Plan</CardTitle>
-                  <CardDescription className="text-teal-600">{activePlan.title}</CardDescription>
+                  <CardDescription className="text-teal-600">{(activePlan as any)?.title}</CardDescription>
                 </div>
                 <Badge variant="secondary" className="bg-teal-100 text-teal-800">
-                  {activePlan.examType}
+                  {(activePlan as any)?.examType}
                 </Badge>
               </div>
             </CardHeader>
@@ -138,12 +138,12 @@ export default function StudyPlans() {
                 <div className="flex items-center gap-2">
                   <Calendar className="h-4 w-4 text-teal-600" />
                   <span className="text-sm text-gray-600">
-                    {new Date(activePlan.startDate).toLocaleDateString()} - {new Date(activePlan.endDate).toLocaleDateString()}
+                    {new Date((activePlan as any)?.startDate).toLocaleDateString()} - {new Date((activePlan as any)?.endDate).toLocaleDateString()}
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Clock className="h-4 w-4 text-teal-600" />
-                  <span className="text-sm text-gray-600">{activePlan.duration} days</span>
+                  <span className="text-sm text-gray-600">{(activePlan as any)?.duration} days</span>
                 </div>
               </div>
               <Button 

@@ -90,12 +90,12 @@ export default function ReferralsPage() {
             <CardContent className="space-y-4">
               <div className="flex gap-2">
                 <Input
-                  value={referralData?.code || ""}
+                  value={(referralData as any)?.code || ""}
                   readOnly
                   className="font-mono"
                 />
                 <Button
-                  onClick={() => copyToClipboard(referralData?.code || "", "Referral Code")}
+                  onClick={() => copyToClipboard((referralData as any)?.code || "", "Referral Code")}
                   variant="outline"
                   size="sm"
                 >
@@ -105,12 +105,12 @@ export default function ReferralsPage() {
               
               <div className="flex gap-2">
                 <Input
-                  value={referralData?.link || ""}
+                  value={(referralData as any)?.link || ""}
                   readOnly
                   className="text-sm"
                 />
                 <Button
-                  onClick={() => copyToClipboard(referralData?.link || "", "Referral Link")}
+                  onClick={() => copyToClipboard((referralData as any)?.link || "", "Referral Link")}
                   variant="outline"
                   size="sm"
                 >
@@ -120,7 +120,7 @@ export default function ReferralsPage() {
 
               <div className="flex items-center justify-between text-sm text-gray-600">
                 <span>Total Uses:</span>
-                <Badge variant="secondary">{referralData?.totalUses || 0}</Badge>
+                <Badge variant="secondary">{(referralData as any)?.totalUses || 0}</Badge>
               </div>
             </CardContent>
           </Card>
@@ -139,12 +139,12 @@ export default function ReferralsPage() {
             <CardContent className="space-y-4">
               <div className="grid grid-cols-2 gap-4">
                 <div className="text-center">
-                  <div className="text-2xl font-bold text-green-600">{referrals.length}</div>
+                  <div className="text-2xl font-bold text-green-600">{(referrals as any)?.length || 0}</div>
                   <div className="text-sm text-gray-600">Friends Referred</div>
                 </div>
                 <div className="text-center">
                   <div className="text-2xl font-bold text-green-600">
-                    {discounts.filter((d: any) => !d.isUsed && new Date() < new Date(d.expiresAt)).length}
+                    {((discounts as any) || []).filter((d: any) => !d.isUsed && new Date() < new Date(d.expiresAt)).length}
                   </div>
                   <div className="text-sm text-gray-600">Available Discounts</div>
                 </div>
@@ -174,13 +174,13 @@ export default function ReferralsPage() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            {discounts.length === 0 ? (
+            {((discounts as any) || []).length === 0 ? (
               <p className="text-gray-500 text-center py-8">
                 No discount codes yet. Start referring friends to earn discounts!
               </p>
             ) : (
               <div className="space-y-3">
-                {discounts.map((discount: any) => (
+                {((discounts as any) || []).map((discount: any) => (
                   <div
                     key={discount.id}
                     className="flex items-center justify-between p-4 border rounded-lg"
@@ -224,13 +224,13 @@ export default function ReferralsPage() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            {referrals.length === 0 ? (
+            {((referrals as any) || []).length === 0 ? (
               <p className="text-gray-500 text-center py-8">
                 No referrals yet. Share your code to start earning!
               </p>
             ) : (
               <div className="space-y-3">
-                {referrals.map((referral: any) => (
+                {((referrals as any) || []).map((referral: any) => (
                   <div
                     key={referral.id}
                     className="flex items-center justify-between p-4 border rounded-lg"

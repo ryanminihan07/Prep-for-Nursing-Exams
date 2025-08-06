@@ -6,7 +6,7 @@ import { CheckCircle, Star, Users, BookOpen, Trophy, ArrowRight, Clock, Target, 
 import { MobileOptimized, MobileButton } from "@/components/MobileOptimized";
 import { useMobileOptimization } from "@/hooks/useMobileOptimization";
 import LazySection from "@/components/LazySection";
-import OptimizedImage from "@/components/OptimizedImage";
+import { OptimizedImage } from "@/components/OptimizedImage";
 
 // SEO Component for structured data
 const StructuredData = () => {

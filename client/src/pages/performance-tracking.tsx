@@ -190,7 +190,7 @@ export default function PerformanceTracking() {
             </CardHeader>
             <CardContent>
               <div className="space-y-3">
-                {data.strongCategories.map((category, index) => (
+                {((data as any).strongCategories || []).map((category: any, index: number) => (
                   <div key={index} className="flex items-center justify-between p-3 bg-green-50 rounded-lg">
                     <span className="font-medium text-brand-navy">{category}</span>
                     <span className="text-green-600 font-semibold">Strong</span>
@@ -209,7 +209,7 @@ export default function PerformanceTracking() {
             </CardHeader>
             <CardContent>
               <div className="space-y-3">
-                {data.weakCategories.map((category, index) => (
+                {((data as any).weakCategories || []).map((category: any, index: number) => (
                   <div key={index} className="flex items-center justify-between p-3 bg-red-50 rounded-lg">
                     <span className="font-medium text-brand-navy">{category}</span>
                     <Button 
@@ -233,7 +233,7 @@ export default function PerformanceTracking() {
           </CardHeader>
           <CardContent>
             <div className="space-y-3">
-              {data.recentActivity.map((activity, index) => (
+              {((data as any).recentActivity || []).map((activity: any, index: number) => (
                 <div key={index} className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
                   <div className="flex items-center gap-4">
                     <BookOpen className="w-5 h-5 text-brand-blue" />
