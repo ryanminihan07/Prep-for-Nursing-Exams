@@ -42,7 +42,7 @@ export default function MultiPayment() {
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="flex justify-between items-center">
-                  <span className="text-gray-600 dark:text-gray-300">NEC Access</span>
+                  <span className="text-gray-600 dark:text-gray-300">Prep for Nursing Exams Access</span>
                   <span className="font-semibold">${amount}</span>
                 </div>
                 <div className="flex justify-between items-center">

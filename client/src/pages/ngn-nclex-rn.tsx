@@ -222,7 +222,7 @@ export default function NgnNclexRn() {
             The #1 NCLEX Prep Platform
           </h2>
           <p className="text-xl text-black mb-8">
-            Master NCLEX-RN and achieve exam success with optimized preparation at every step of your journey with NEC.
+            Master NCLEX-RN and achieve exam success with optimized preparation at every step of your journey with Prep for Nursing Exams.
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
@@ -259,7 +259,7 @@ export default function NgnNclexRn() {
           <div className="text-center mb-12">
             <h3 className="text-lg text-green-600 mb-2">NCLEX-RN</h3>
             <h2 className="text-3xl font-bold text-black mb-4">
-              Discover NEC NCLEX's exclusive features designed to enhance your learning journey!
+              Discover Prep for Nursing Exams NCLEX's exclusive features designed to enhance your learning journey!
             </h2>
             <p className="text-black">
               Refer friends to get more 15 days of free access!
