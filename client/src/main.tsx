@@ -1,11 +1,14 @@
+import React from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App";
 import "./index.css";
 
-// Initialize the app
-const root = document.getElementById("root");
+const container = document.getElementById("root");
+if (!container) throw new Error("Failed to find the root element");
+const root = createRoot(container);
 
-if (root) {
-  const reactRoot = createRoot(root);
-  reactRoot.render(<App />);
-}
+root.render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+);
