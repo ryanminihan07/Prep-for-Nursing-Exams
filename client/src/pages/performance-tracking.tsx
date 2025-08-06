@@ -1,12 +1,14 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, lazy, Suspense } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { LineChart, Line, BarChart, Bar, PieChart, Pie, Cell, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from "recharts";
 import { Trophy, TrendingUp, Target, BookOpen, Clock, Brain } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
+
+// Lazy load recharts components to reduce bundle size
+const ChartsComponent = lazy(() => import('@/pages/performance-charts'));
 
 export default function PerformanceTracking() {
   const { user } = useAuth();
@@ -134,49 +136,22 @@ export default function PerformanceTracking() {
           </Card>
         </div>
 
-        {/* Charts */}
+        {/* Charts - Lazy loaded to reduce bundle size */}
         <div className="grid lg:grid-cols-2 gap-8 mb-8">
-          {/* Progress Chart */}
-          <Card className="shadow-lg border-gray-200">
-            <CardHeader>
-              <CardTitle className="text-brand-navy">Weekly Progress</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <ResponsiveContainer width="100%" height={300}>
-                <LineChart data={(data as any).progressData}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
-                  <XAxis dataKey="date" stroke="#1B2A41" />
-                  <YAxis stroke="#1B2A41" />
-                  <Tooltip />
-                  <Line 
-                    type="monotone" 
-                    dataKey="score" 
-                    stroke="#2C7BE5" 
-                    strokeWidth={3}
-                    dot={{ fill: '#2C7BE5', r: 6 }}
-                  />
-                </LineChart>
-              </ResponsiveContainer>
-            </CardContent>
-          </Card>
-
-          {/* Category Performance */}
-          <Card className="shadow-lg border-gray-200">
-            <CardHeader>
-              <CardTitle className="text-brand-navy">Performance by Category</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <ResponsiveContainer width="100%" height={300}>
-                <BarChart data={(data as any).categoryPerformance}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
-                  <XAxis dataKey="name" angle={-45} textAnchor="end" height={80} stroke="#1B2A41" />
-                  <YAxis stroke="#1B2A41" />
-                  <Tooltip />
-                  <Bar dataKey="score" fill="#00BFA6" />
-                </BarChart>
-              </ResponsiveContainer>
-            </CardContent>
-          </Card>
+          <Suspense fallback={
+            <div className="col-span-2 flex items-center justify-center h-64">
+              <div className="text-center">
+                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-brand-blue mx-auto mb-2"></div>
+                <p className="text-gray-600">Loading charts...</p>
+              </div>
+            </div>
+          }>
+            <ChartsComponent 
+              progressData={(data as any).progressData}
+              categoryPerformance={(data as any).categoryPerformance}
+              COLORS={COLORS}
+            />
+          </Suspense>
         </div>
 
         {/* Strengths and Weaknesses */}
