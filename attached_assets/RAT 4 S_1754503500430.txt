@@ -1,0 +1,1781 @@
+﻿Q1.  frantic parent calls the clinic reporting that their 3-year-old child accidentally drank a small amount of paint thinner. The child is currently awake and alert.
+What is the nurse’s best initial response?
+A. Instruct the parent to give the child water or juice
+B. Advise the parent to induce vomiting
+C. Tell the parent to immediately contact the poison control center
+D. Tell the parent to monitor the child for symptoms before acting
+Correct Answer: C. Tell the parent to immediately contact the poison control center
+________________
+
+
+Rationale
+* C. Correct: Hydrocarbons like paint thinner can be highly toxic and corrosive; poison control can provide expert, substance-specific guidance immediately.
+
+* A. Incorrect: Fluids should not be given without professional instruction, as they may worsen chemical injury or aspiration risk.
+
+* B. Incorrect: Vomiting can cause aspiration and damage to the esophagus with hydrocarbon ingestion.
+
+* D. Incorrect: Waiting may delay necessary treatment. Prompt action is critical.
+
+Q2. A school nurse receives a call from a parent who reports that their child has swallowed a small mouthful of gasoline while playing in the garage. The child is coughing but conscious and able to talk.
+Which is the most appropriate instruction the nurse should give?
+A. Have the child lie down and rest
+B. Take the child to the emergency room immediately
+C. Rinse the child’s mouth and offer some milk
+D. Call the poison control center immediately for further instructions
+Correct Answer: D. Call the poison control center immediately for further instructions
+________________
+
+
+Rationale
+   * D. Correct: Poison control provides immediate, case-specific advice for toxic exposures and will guide urgent care steps.
+
+   * A. Incorrect: Resting does not address potential systemic toxicity or aspiration risk.
+
+   * B. Incorrect: While an ER visit may be necessary, calling poison control first ensures the child receives proper pre-hospital care and advice.
+
+   * C. Incorrect: Giving milk is not appropriate unless directed by poison control; it may cause vomiting or aspiration.
+Q3. A nurse is caring for a client receiving a continuous norepinephrine infusion to manage hypotension. The nurse notes a sudden and sustained elevation in the client's blood pressure.
+What is the nurse’s priority action?
+A. Stop the infusion immediately
+B. Notify the healthcare provider
+C. Lower the head of the bed
+D. Continue monitoring for additional changes
+Correct Answer: B. Notify the healthcare provider
+________________
+
+
+Rationale
+      * B. Correct: Hypertension is a known side effect of norepinephrine due to vasoconstriction. The provider must be notified immediately to adjust the dose.
+
+      * A. Incorrect: Stopping the infusion without medical orders could cause rebound hypotension.
+
+      * C. Incorrect: Changing position does not address the underlying cause of hypertension from medication.
+
+      * D. Incorrect: Monitoring is important, but action must be taken promptly to prevent complications.
+Q4. A client receiving a continuous epinephrine infusion suddenly develops a systolic blood pressure of 190 mm Hg. The nurse confirms the reading with a manual cuff.
+Which of the following is the most appropriate nursing action?
+A. Decrease the rate of the infusion immediately
+B. Administer a dose of antihypertensive medication
+C. Notify the healthcare provider promptly
+D. Reassess blood pressure in 30 minutes
+Correct Answer: C. Notify the healthcare provider promptly
+________________
+
+
+Rationale
+         * C. Correct: Hypertension due to epinephrine needs prompt medical evaluation and possible dose adjustment; the nurse must alert the provider immediately.
+
+         * A. Incorrect: Adjusting the rate without orders may result in under-treatment or complications.
+
+         * B. Incorrect: Antihypertensives should not be given unless prescribed in this situation.
+
+         * D. Incorrect: Waiting 30 minutes may delay critical treatment and worsen the condition.
+Q5. A nurse is assisting with the intubation of a trauma patient in the emergency department. After the endotracheal tube is inserted, which method provides the most accurate immediate confirmation of correct placement?
+A. Observe symmetrical chest movement
+B. Auscultate lung sounds bilaterally
+C. Use an end-tidal carbon dioxide (ETCO₂) detector
+D. Obtain a chest X-ray
+Correct Answer: C. Use an end-tidal carbon dioxide (ETCO₂) detector
+________________
+
+
+Rationale
+            * C. Correct: The ETCO₂ detector provides rapid, objective confirmation that the tube is in the trachea, not the esophagus.
+
+            * A. Incorrect: Chest movement may occur with esophageal intubation and is not a reliable confirmation.
+
+            * B. Incorrect: Auscultation is useful but less accurate than capnography for immediate confirmation.
+
+            * D. Incorrect: Chest X-ray confirms depth but is not timely for initial verification during the procedure.
+Q6. Following endotracheal intubation of a pediatric client in the ICU, which assessment should the nurse perform first to verify proper tube placement?
+A. Check oxygen saturation
+B. Listen for bilateral breath sounds
+C. Confirm with capnography (ETCO₂)
+D. Inspect for cyanosis and chest rise
+Correct Answer: C. Confirm with capnography (ETCO₂)
+________________
+
+
+Rationale
+               * C. Correct: Capnography confirms tracheal placement by detecting exhaled CO₂. This is the standard for first-line confirmation in both adults and children.
+
+               * A. Incorrect: Oxygen saturation reflects overall oxygenation and may not immediately change after a misplaced intubation.
+
+               * B. Incorrect: Breath sounds are important but can be misleading if the tube enters only one bronchus.
+
+               * D. Incorrect: Cyanosis is a late sign of hypoxia, and chest rise can occur even with incorrect placement.
+
+Q7. A nurse is reviewing morning assessments before administering medications. Which finding requires immediate intervention?
+A. A client on furosemide with potassium level of 3.2 mEq/L
+B. A client on enoxaparin with no signs of bleeding
+C. A client on metoprolol with a heart rate of 78 beats per minute
+D. A client on prednisone reporting increased appetite
+Correct Answer: A. A client on furosemide with potassium level of 3.2 mEq/L
+________________
+
+
+Rationale
+                  * A. Correct: Furosemide is a loop diuretic that can cause significant potassium loss. A level of 3.2 mEq/L is hypokalemia, which increases the risk of arrhythmias and must be addressed before continuing the medication.
+
+                  * B. Incorrect: No active signs of bleeding suggest enoxaparin therapy is proceeding as expected.
+
+                  * C. Incorrect: A heart rate of 78 bpm is normal; metoprolol can be safely given.
+
+                  * D. Incorrect: Increased appetite is an expected side effect of prednisone and does not require immediate action.
+Q8. While preparing to administer morning medications, the nurse notes the following client findings. Which one should the nurse prioritize?
+A. A client on lisinopril with a blood pressure of 98/60 mmHg
+B. A client on insulin with a fasting blood sugar of 85 mg/dL
+C. A client on levothyroxine with no new symptoms
+D. A client on digoxin with a heart rate of 52 beats per minute
+Correct Answer: D. A client on digoxin with a heart rate of 52 beats per minute
+________________
+
+
+Rationale
+                     * D. Correct: A heart rate of 52 bpm in a client on digoxin raises concern for bradycardia or toxicity. The medication should be held, and the provider notified.
+
+                     * A. Incorrect: BP is slightly low but not critical for a client on lisinopril unless symptomatic.
+
+                     * B. Incorrect: Blood sugar of 85 mg/dL is normal; no urgent intervention needed.
+
+                     * C. Incorrect: Absence of new symptoms suggests levothyroxine therapy is stable.
+Q9.A nurse accidentally administers a double dose of hydralazine to a client.
+What is the nurse's priority action?
+A. Document the medication error in the client’s chart
+B. Notify the charge nurse
+C. Take the client’s blood pressure and heart rate
+D. Fill out an incident report
+Correct Answer: C. Take the client’s blood pressure and heart rate
+________________
+
+
+Rationale
+                        * C. Correct: Hydralazine is an antihypertensive. Doubling the dose can cause severe hypotension. Assessing the client's vital signs immediately is the priority to evaluate for adverse effects.
+
+                        * A. Incorrect: Documentation is important but must follow assessment and stabilization.
+
+                        * B. Incorrect: Informing the charge nurse is appropriate, but not the first step. Client safety comes first.
+
+                        * D. Incorrect: The incident report is a legal and procedural step, but it follows client assessment.
+Q10. After giving a dose of IV penicillin, the nurse realizes the client has a documented allergy to the medication.
+Which action should the nurse take first?
+A. Notify the healthcare provider
+B. Assess for signs of hypersensitivity
+C. Stop the IV infusion and flush the line with saline
+D. Complete an incident report
+Correct Answer: B. Assess for signs of hypersensitivity
+________________
+
+
+Rationale
+                           * B. Correct: The priority is to assess the client for any signs of an allergic reaction, such as rash, itching, wheezing, or anaphylaxis. This guides the urgency of intervention.
+
+                           * A. Incorrect: The provider must be notified, but only after the client is assessed.
+
+                           * C. Incorrect: Stopping the infusion is appropriate only if signs of reaction are observed. If no reaction is present, stopping may not be necessary.
+
+                           * D. Incorrect: This is part of institutional reporting but does not address client safety immediately.
+
+Q11. A nurse is teaching a 20-year-old client with bipolar disorder about lithium.
+Which of the following statements by the client indicates effective teaching? Select all that apply
+A.
+"I will stop taking lithium as soon as I feel better."
+B.
+"I will avoid salty foods in my diet."
+C.
+"I will call my doctor right away if I start feeling shaky."
+D.
+"I will take lithium with an antacid to protect my stomach."
+E.
+"I will drink plenty of fluids while taking lithium."
+Explanation
+
+
+Lithium is a mood stabilizer commonly used to treat bipolar disorder. It's essential to educate patients on several vital points. Patients should maintain a consistent dietary sodium intake and ensure adequate fluid consumption, as lithium can cause increased urine output. To minimize gastrointestinal upset, they should take the medication exactly as prescribed, preferably with food or milk. It's also important to inform patients about the need for regular blood tests to monitor lithium levels and prevent toxicity.
+Rationale for correct answers:
+C. "I will call my doctor right away if I start feeling shaky." Shakiness can be a sign of lithium toxicity or an electrolyte imbalance. Immediate contact with a healthcare provider is crucial for addressing potential issues before they become severe.
+E. "I will drink plenty of fluids while taking lithium." Adequate hydration is essential for preventing dehydration, which can lead to elevated lithium levels and toxicity. Maintaining a balanced fluid intake helps manage lithium levels safely.
+Rationale for incorrect answers:
+A. "I will stop taking lithium as soon as I feel better." This statement indicates a lack of understanding about the importance of continuing lithium therapy. Lithium is a mood stabilizer that needs to be taken consistently as prescribed to maintain therapeutic levels and prevent relapse. Stopping the medication abruptly can lead to worsening symptoms.
+B. "I will avoid salty foods in my diet" Patients on lithium need to maintain a consistent intake of salt in their diet. Sudden changes in sodium intake can affect lithium levels and increase the risk of toxicity. A consistent salt intake helps maintain stable lithium levels.
+D. "I will take lithium with an antacid to protect my stomach." Lithium should not be taken with antacids or other medications that affect stomach pH unless directed by a healthcare provider. Antacids can alter lithium absorption and impact its effectiveness.
+Take-Home Points
+                              * Call your doctor immediately if you experience symptoms like shakiness, which may indicate toxicity.
+                              * Early side effects, such as mild nausea or hand tremors, often resolve over time, but any severe or persistent symptoms should be reported to a healthcare provider.
+                              * Drink plenty of fluids to prevent dehydration and maintain safe lithium levels.
+                              * Avoid abruptly stopping lithium and maintain a consistent salt intake; antacids should not be used with lithium unless advised by a healthcare provider.
+Q12. A nurse accidentally administers a double dose of hydralazine to a client.
+What is the nurse's priority action?
+A. Document the medication error in the client’s chart
+B. Notify the charge nurse
+C. Take the client’s blood pressure and heart rate
+D. Fill out an incident report
+Correct Answer: C. Take the client’s blood pressure and heart rate
+________________
+
+
+Rationale
+                              * C. Correct: Hydralazine is an antihypertensive. Doubling the dose can cause severe hypotension. Assessing the client's vital signs immediately is the priority to evaluate for adverse effects.
+
+                              * A. Incorrect: Documentation is important but must follow assessment and stabilization.
+
+                              * B. Incorrect: Informing the charge nurse is appropriate, but not the first step. Client safety comes first.
+
+                              * D. Incorrect: The incident report is a legal and procedural step, but it follows client assessment.
+Q13. A postoperative client who had abdominal surgery reports a pulling sensation and sharp pain at the incision site after moving in bed.
+What is the nurse’s first action?
+A. Administer prescribed pain medication
+B. Assess the incision site
+C. Reposition the client with knees bent
+D. Notify the surgeon immediately
+Correct Answer: B. Assess the incision site
+________________
+
+
+Rationale
+                                 * B. Correct: A pulling sensation or sharp pain may indicate wound dehiscence. The priority is to assess the site to determine the nature and extent of the complication.
+
+                                 * A. Incorrect: Pain medication may be necessary later, but the immediate priority is assessment to rule out a serious complication.
+
+                                 * C. Incorrect: Positioning can reduce strain but should follow a visual assessment.
+
+                                 * D. Incorrect: The provider should be notified after the nurse has performed an assessment to provide accurate information.
+
+Q14. A client who had an abdominal hysterectomy 2 days ago reports sudden incisional pain followed by a warm, wet sensation at the surgical site.
+What is the nurse's priority action?
+A. Cover the area with an abdominal binder
+B. Notify the charge nurse
+C. Assess the incision for signs of dehiscence or evisceration
+D. Document the findings in the client’s chart
+Correct Answer: C. Assess the incision for signs of dehiscence or evisceration
+________________
+
+
+Rationale
+                                    * C. Correct: A sudden wet feeling and pain at a surgical site may indicate wound separation or organ protrusion. Immediate assessment is necessary to determine next steps.
+
+                                    * A. Incorrect: Applying a binder without assessing could worsen the injury.
+
+                                    * B. Incorrect: Communication should happen after direct client evaluation.
+
+                                    * D. Incorrect: Documentation is important but should follow assessment and any required intervention.
+Q15. A nurse is caring for multiple clients on a surgical unit with assistance from a UAP.
+Which of the following tasks should the nurse delegate to the UAP? (Select all that apply)
+A. Assist a client to ambulate after surgery
+B. Change the dressing on a surgical wound
+C. Record the meal intake of a client with nausea
+D. Apply a warm compress to a client’s leg
+E. Educate a client on signs of surgical site infection
+Correct Answers: A, C, D
+________________
+
+
+Rationale
+                                       * A. Correct: UAPs can assist with ambulation as it does not require nursing judgment.
+
+                                       * B. Incorrect: Dressing changes require assessment of the wound, which is a licensed nurse's responsibility.
+
+                                       * C. Correct: Documenting food intake is a routine task appropriate for a UAP.
+
+                                       * D. Correct: Applying a warm compress is a non-invasive comfort measure within UAP scope.
+
+                                       * E. Incorrect: Client education is a nursing responsibility and cannot be delegated to a UAP.
+Q16. A charge nurse is making assignments for the day. Which of the following tasks are appropriate to assign to a UAP? (Select all that apply)
+A. Assisting a client to use a bedpan
+B. Measuring a client’s blood pressure
+C. Suctioning a tracheostomy
+D. Documenting a client's pain level
+E. Transporting a stable client to radiology
+Correct Answers: A, B, E
+________________
+
+
+Rationale
+                                          * A. Correct: Helping a client with toileting is within the UAP scope.
+
+                                          * B. Correct: UAPs can measure and report vital signs.
+
+                                          * C. Incorrect: Tracheostomy care requires assessment and sterile technique, reserved for licensed personnel.
+
+                                          * D. Incorrect: Pain is a subjective assessment that requires a nurse’s evaluation and clinical judgment.
+
+                                          * E. Correct: Transporting stable clients is a non-clinical task appropriate for a UAP.
+
+Q17. A client undergoing treatment for tuberculosis reports blurred vision and difficulty distinguishing colors. Which prescribed medication is most likely responsible for these symptoms?
+A. Rifampin
+B. Isoniazid
+C. Ethambutol
+D. Pyrazinamide
+Correct Answer: C. Ethambutol
+________________
+
+
+Rationale:
+                                             * C. Ethambutol is associated with optic neuritis, which may cause blurred vision, decreased visual acuity, and red-green color blindness. This adverse effect necessitates regular eye exams during treatment.
+
+                                             * A. Rifampin may discolor body fluids but doesn’t typically affect vision.
+
+                                             * B. Isoniazid can cause peripheral neuropathy, not visual disturbances.
+
+                                             * D. Pyrazinamide may increase uric acid levels but doesn’t cause optic issues.
+Q18. A nurse is reviewing the medication list of a client newly diagnosed with tuberculosis. Which medication should prompt the nurse to schedule baseline and ongoing visual assessments?
+A. Isoniazid
+B. Rifampin
+C. Streptomycin
+D. Ethambutol
+Correct Answer: D. Ethambutol
+________________
+
+
+Rationale:
+                                                * D. Ethambutol is the only medication listed that may cause optic neuropathy, making baseline and periodic eye exams essential.
+
+                                                * A. Isoniazid is monitored for liver toxicity and neuropathy, not visual problems.
+
+                                                * B. Rifampin affects liver enzymes and causes bodily fluid discoloration.
+
+                                                * C. Streptomycin, an aminoglycoside, may cause ototoxicity (hearing loss), not visual disturbances.
+Q19. A nurse on a surgical unit is assigning duties for the shift. Which task is most appropriate to delegate to an unlicensed assistive personnel (UAP)?
+A. Ambulating a client for the first time after a hip replacement
+B. Taking a client's vital signs before discharge
+C. Performing a sterile dressing change on a post-operative wound
+D. Teaching a client how to perform incentive spirometry
+Correct Answer: B. Taking a client's vital signs before discharge
+________________
+
+
+Rationale:
+                                                   * B. Taking vital signs is within the scope of a UAP and does not require clinical judgment or decision-making.
+
+                                                   * A. First ambulation post-op requires nursing assessment and should be done by a nurse due to potential complications (e.g., dizziness, falls).
+
+                                                   * C. Sterile dressing changes require sterile technique and clinical skill—only appropriate for licensed nurses.
+
+                                                   * D. Teaching involves patient education and evaluation of understanding, which is outside the UAP's scope.
+Q20. Which of the following tasks can the nurse safely assign to a UAP?
+A. Administering a fleet enema to a constipated client
+B. Instructing a patient about postoperative wound care
+C. Assisting a stable client with bathing and dressing
+D. Evaluating a patient’s response to pain medication
+Correct Answer: C. Assisting a stable client with bathing and dressing
+________________
+
+
+Rationale:
+                                                      * C. Assisting with bathing and dressing is a basic activity of daily living appropriate for a UAP.
+
+                                                      * A. Administering enemas may vary by facility policy, but generally requires at least an LPN due to assessment and response monitoring.
+
+                                                      * B. Instructing requires education, which must be done by a licensed nurse.
+
+                                                      * D. Evaluating a response involves clinical judgment and must be completed by an RN.
+Q21. A nurse is caring for a client with type 1 diabetes mellitus who is feeling dizzy and weak and reports they may have taken their insulin without eating breakfast. What should the nurse do first?
+A. Offer the client orange juice
+B. Notify the healthcare provider
+C. Check the client’s blood glucose level
+D. Document the incident in the medical record
+Correct Answer: C. Check the client’s blood glucose level
+________________
+
+
+Rationale:
+                                                         * C. Blood glucose level must be assessed immediately to determine if the symptoms are due to hypoglycemia or another issue.
+
+                                                         * A. Orange juice should only be given after confirming low blood glucose; administering without assessment can be inappropriate.
+
+                                                         * B. Notifying the provider is important, but only after collecting objective data.
+
+                                                         * D. Documentation is necessary but is not a priority action when the client is symptomatic.
+Q22. A nurse discovers that a client with type 2 diabetes forgot to take their scheduled morning dose of long-acting insulin and it's now mid-morning. What is the priority action?
+A. Administer the full dose of insulin immediately
+B. Notify the healthcare provider about the missed dose
+C. Check the client’s current blood glucose level
+D. Ask the client if they feel any symptoms of high blood sugar
+Correct Answer: C. Check the client’s current blood glucose level
+________________
+
+
+Rationale:
+                                                            * C. Objective data is needed to determine the appropriate next step and whether any action is urgent.
+
+                                                            * A. Administering insulin without confirming blood glucose could cause harm if glucose levels are normal or low.
+
+                                                            * B. The provider should be notified, but only after assessing the client.
+
+                                                            * D. While symptom inquiry is helpful, it is subjective and should not replace objective glucose testing.
+Q23. A nurse is working on a telemetry unit and has received shift report on four clients. Which client should the nurse assess first?
+A. A client with stable angina who reports mild chest discomfort relieved by rest.
+B. A client with a history of heart failure who has gained 1 kg (2.2 lb) in the past 24 hours.
+C. A client with atrial fibrillation who reports feeling lightheaded and has a heart rate of 140 bpm.
+D. A client post-cardiac catheterization with a small hematoma at the insertion site.
+Correct Answer: C. A client with atrial fibrillation who reports feeling lightheaded and has a heart rate of 140 bpm
+________________
+
+
+Rationale:
+                                                               * C. This client is showing signs of potential hemodynamic instability due to uncontrolled atrial fibrillation. Lightheadedness may indicate decreased cardiac output, requiring immediate attention.
+
+                                                               * A. Mild, stable angina relieved by rest is expected and manageable but not the top priority.
+
+                                                               * B. A 1 kg weight gain suggests fluid retention, but it is not immediately life-threatening.
+
+                                                               * D. A small hematoma requires monitoring but is not an immediate threat unless it enlarges or bleeds.
+Q24. A nurse is caring for four clients on a neurology unit. Which client should the nurse assess first?
+A. A client with a concussion who is asking the same questions repeatedly.
+B. A client with a spinal cord injury who needs assistance turning in bed.
+C. A client post-seizure who is now drowsy but breathing normally.
+D. A client scheduled for a brain MRI later in the day.
+Correct Answer: A. A client with a concussion who is asking the same questions repeatedly
+________________
+
+
+Rationale:
+                                                                  * A. Repetitive questioning in a post-concussion client may indicate worsening neurological status (e.g., increasing intracranial pressure) and requires immediate assessment.
+
+                                                                  * B. Turning assistance is routine care and does not take priority over a potentially deteriorating neurologic status.
+
+                                                                  * C. Postictal drowsiness is expected after a seizure and does not require immediate intervention unless airway or breathing is compromised.
+
+                                                                  * D. A scheduled MRI is not an urgent issue and can be addressed after more critical clients are seen.
+
+Q25. A client receiving rifampin for tuberculosis treatment reports that their urine and tears have turned orange-red in color. What is the nurse’s best response?
+A. Advise the client to stop taking rifampin immediately.
+B. Inform the client that this is a harmless side effect of the medication.
+C. Notify the healthcare provider about possible medication toxicity.
+D. Instruct the client to increase fluid intake to flush the medication out.
+Correct Answer: B. Inform the client that this is a harmless side effect of the medication.
+________________
+
+
+Rationale:
+                                                                     * B. Rifampin commonly causes red-orange discoloration of body fluids such as urine, tears, and sweat. It is a known and harmless side effect that does not require medical intervention.
+
+                                                                     * A. Stopping rifampin without provider guidance can worsen the tuberculosis and lead to resistance.
+
+                                                                     * C. This discoloration is expected and not a sign of toxicity, so no need to notify the provider unless other symptoms appear.
+
+                                                                     * D. While hydration is important, it doesn’t alter the harmless discoloration and isn’t the priority action.
+Q26. A client on warfarin therapy reports seeing blood in their urine. What is the priority action by the nurse?
+A. Instruct the client to monitor the color for a few more days.
+B. Reassure the client that this is a common and harmless finding.
+C. Notify the healthcare provider immediately.
+D. Encourage the client to drink more fluids to dilute the urine.
+Correct Answer: C. Notify the healthcare provider immediately.
+________________
+
+
+Rationale:
+                                                                        * C. Blood in the urine (hematuria) in a client on anticoagulants may indicate over-anticoagulation and risk of bleeding complications. Immediate provider notification is critical to adjust therapy and prevent serious outcomes.
+
+                                                                        * A. Delaying intervention can lead to worsening bleeding or complications.
+
+                                                                        * B. Hematuria is not a harmless side effect of warfarin and must be evaluated.
+
+                                                                        * D. Fluids will not resolve bleeding, and encouraging this without evaluation may mask the severity of the issue.
+Q27. A registered nurse (RN) is managing care for multiple clients during a busy shift. Which task is appropriate to delegate to an experienced unlicensed assistive personnel (UAP)?
+A. Monitoring a client with unstable vital signs after surgery
+B. Administering oral medications to a stable client
+C. Assisting a client with dementia in ambulating to the bathroom
+D. Performing a dressing change on a client with a surgical wound
+Correct Answer: C. Assisting a client with dementia in ambulating to the bathroom
+________________
+
+
+Rationale:
+                                                                           * C. UAPs can assist clients with activities of daily living, such as ambulation, especially if the client is stable and the UAP is experienced.
+
+                                                                           * A. Monitoring unstable clients requires clinical judgment and is a nursing responsibility.
+
+                                                                           * B. Administering medications is outside the UAP’s scope and must be done by a licensed nurse.
+
+                                                                           * D. Dressing changes, especially post-op, require assessment and sterile technique, which are within the RN or LPN scope.
+Q28. Which of the following principles should the nurse consider when delegating tasks to a UAP?
+Select all that apply.
+A. The UAP must have the training and experience to safely perform the task.
+B. The nurse must supervise and follow up on all delegated care.
+C. The nurse can delegate initial assessments to a competent UAP.
+D. The client’s condition must be stable before delegating tasks.
+E. The UAP may make clinical decisions based on task performance.
+Correct Answers: A, B, D
+________________
+
+
+Rationale:
+                                                                              * A. UAPs must be trained and competent to perform delegated tasks safely.
+
+                                                                              * B. Nurses retain responsibility and must monitor the outcomes of delegated care.
+
+                                                                              * D. Delegation is appropriate only if the client is stable and the task is routine.
+
+                                                                              * C. Initial assessments require nursing judgment and cannot be delegated.
+
+                                                                              * E. UAPs cannot make clinical decisions; those are reserved for licensed personnel.
+Q29. A client who was recently hospitalized for suicidal ideation is now attending outpatient follow-up sessions. Which nursing interventions best support the client’s safety and recovery?
+Select all that apply.
+A. Collaborate with the client to create a written safety plan.
+B. Schedule regular follow-up appointments with a mental health provider.
+C. Recommend that the client avoid all interpersonal conflict.
+D. Encourage the client to maintain social connections and routines.
+E. Ensure the client agrees to inpatient readmission if suicidal thoughts return.
+Correct Answers: A, B, D
+________________
+
+
+Rationale:
+                                                                                 * A. A safety plan gives the client concrete steps to follow during a crisis and promotes a sense of control.
+
+                                                                                 * B. Regular follow-ups are key to ensuring progress, addressing setbacks, and modifying treatment as needed.
+
+                                                                                 * D. Social support and structure improve mental health and reduce isolation, a known suicide risk factor.
+
+                                                                                 * C. Avoiding all interpersonal conflict is unrealistic and not a long-term coping strategy. Teaching effective conflict resolution is better.
+
+                                                                                 * E. While inpatient care may be required if suicidal ideation returns, the nurse cannot require a client to agree to readmission without due process. Instead, focus on safety plans and early intervention.
+Q30. A nurse is working with a client who recently attempted suicide and is now receiving outpatient mental health services. Which interventions are most appropriate for ongoing care?
+Select all that apply.
+A. Assist the client in identifying warning signs of an emotional crisis.
+B. Recommend the client remove access to potential means of self-harm.
+C. Limit the client’s autonomy to prevent high-risk decision-making.
+D. Refer the client to local support groups and hotlines.
+E. Instruct the client to avoid discussing distressing topics during appointments.
+Correct Answers: A, B, D
+________________
+
+
+Rationale:
+                                                                                    * A. Recognizing early warning signs empowers the client to seek help before a crisis escalates.
+
+                                                                                    * B. Reducing access to harmful tools or medications is a suicide prevention best practice.
+
+                                                                                    * D. Community resources such as crisis hotlines and peer support groups can provide critical support between appointments.
+
+                                                                                    * C. Limiting autonomy is not therapeutic and can reduce the client's engagement in their care.
+
+                                                                                    * E. Avoiding distressing topics can delay healing and hinder open communication—therapy should explore these issues safely.
+Q31. A nurse is monitoring a client in active labor and observes persistent late decelerations on the fetal heart tracing.
+Which action should the nurse take first?
+A. Notify the healthcare provider of the fetal heart pattern.
+B. Reposition the client onto her left side.
+C. Increase the maintenance IV fluid rate.
+D. Apply internal fetal scalp electrodes for better monitoring.
+Correct Answer: B. Reposition the client onto her left side
+________________
+
+
+Rationale:
+                                                                                       * B. Repositioning the client improves uteroplacental perfusion by relieving pressure on major blood vessels, enhancing fetal oxygenation.
+
+                                                                                       * A. Notifying the provider is important but not the initial priority when immediate nursing actions can be taken to address the problem.
+
+                                                                                       * C. Increasing IV fluids can help improve perfusion but follows after repositioning.
+
+                                                                                       * D. Applying internal monitors does not correct the underlying problem and should not precede initial corrective measures.
+
+Q32. During labor, the nurse notices a pattern of late decelerations on the fetal heart monitor.
+Which immediate intervention is most appropriate?
+A. Discontinue oxytocin infusion.
+B. Reposition the client to a side-lying position.
+C. Call the anesthesia provider to administer a sedative.
+D. Begin amnioinfusion to relieve cord compression.
+Correct Answer: B. Reposition the client to a side-lying position
+________________
+
+
+Rationale:
+                                                                                          * B. The first priority is to improve uteroplacental blood flow through repositioning.
+
+                                                                                          * A. Discontinuing oxytocin may be necessary later, but it is not the initial response.
+
+                                                                                          * C. Sedation is not appropriate and does not address fetal distress.
+
+                                                                                          * D. Amnioinfusion is used for variable, not late, decelerations.
+Q33. A 17-year-old client is newly diagnosed with obsessive-compulsive disorder (OCD).
+Which medication is most appropriate as the first-line treatment?
+A. Haloperidol
+B. Sertraline
+C. Clonazepam
+D. Valproic acid
+Correct Answer: B. Sertraline
+________________
+
+
+Rationale:
+                                                                                             * B. Sertraline is a selective serotonin reuptake inhibitor (SSRI) and is FDA-approved for the treatment of OCD in adolescents and adults. SSRIs are first-line due to their effectiveness in reducing obsessions and compulsions.
+
+                                                                                             * A. Haloperidol is an antipsychotic, not indicated as a first-line treatment for OCD.
+
+                                                                                             * C. Clonazepam is a benzodiazepine used for anxiety but not for long-term OCD management.
+
+                                                                                             * D. Valproic acid is a mood stabilizer used primarily in bipolar disorder and epilepsy.
+
+Q34. A 35-year-old male client presents with symptoms of obsessive-compulsive disorder, including intrusive thoughts and repetitive cleaning behaviors.
+Which of the following medications should the nurse expect to be prescribed?
+A. Bupropion
+B. Paroxetine
+C. Chlorpromazine
+D. Carbamazepine
+Correct Answer: B. Paroxetine
+________________
+
+
+Rationale:
+                                                                                                * B. Paroxetine is an SSRI effective in managing OCD symptoms by increasing serotonin availability, which reduces the frequency and intensity of obsessions and compulsions.
+
+                                                                                                * A. Bupropion is typically used for depression and smoking cessation, not for OCD.
+
+                                                                                                * C. Chlorpromazine is an antipsychotic used for schizophrenia, not first-line for OCD.
+
+                                                                                                * D. Carbamazepine is an anticonvulsant/mood stabilizer used for seizure disorders and bipolar disorder, not OCD.
+
+Q35. A nurse is caring for four postpartum clients on the unit.
+Which client should the nurse assess first?
+A. A client who delivered 3 hours ago and has saturated one perineal pad in 15 minutes
+B. A client who delivered 24 hours ago and is complaining of moderate abdominal cramping
+C. A client who delivered 36 hours ago and is requesting assistance with breastfeeding
+D. A client who delivered 48 hours ago with lochia that has turned serosa
+Correct Answer: A. A client who delivered 3 hours ago and has saturated one perineal pad in 15 minutes
+________________
+
+
+Rationale:
+                                                                                                   * A. Saturating a perineal pad in 15 minutes is a sign of active postpartum hemorrhage, a life-threatening emergency that requires immediate intervention.
+
+                                                                                                   * B. Moderate abdominal cramping is expected postpartum due to uterine involution.
+
+                                                                                                   * C. Breastfeeding assistance is a routine nursing task and not a priority over a life-threatening condition.
+
+                                                                                                   * D. Lochia serosa is a normal progression in postpartum healing and does not require immediate attention.
+
+Q36. A nurse receives the following reports on four postpartum clients.
+Which client should the nurse attend to first?
+A. A client who delivered vaginally 4 hours ago and reports a sudden increase in vaginal bleeding
+B. A client who delivered 3 days ago and complains of sore nipples during breastfeeding
+C. A client who delivered 6 hours ago and has not yet voided
+D. A client who delivered 24 hours ago and is experiencing perineal discomfort
+Correct Answer: A. A client who delivered vaginally 4 hours ago and reports a sudden increase in vaginal bleeding
+________________
+
+
+Rationale:
+                                                                                                      * A. A sudden increase in vaginal bleeding shortly after delivery suggests possible postpartum hemorrhage and should be treated as an emergency.
+
+                                                                                                      * B. Sore nipples are a common issue during early breastfeeding and do not require immediate medical intervention.
+
+                                                                                                      * C. Delayed voiding can be addressed, but it is not life-threatening within the early postpartum period.
+
+                                                                                                      * D. Perineal discomfort is expected and can be managed with routine postpartum care.
+
+Q37. A nurse is caring for the parents of a child recently diagnosed with a terminal illness. The father quietly says, "I don't know how we're going to get through this."
+Which response by the nurse is most appropriate?
+A. "Try to stay positive for your child."
+B. "Many families find strength during hard times."
+C. "This must be very difficult for you. Would you like to talk about it?"
+D. "You should consider joining a support group."
+Correct Answer: C. "This must be very difficult for you. Would you like to talk about it?"
+________________
+
+
+Rationale:
+                                                                                                         * C. This response demonstrates empathetic communication by acknowledging the father's distress and inviting him to express his feelings, fostering trust and emotional support.
+
+                                                                                                         * A. Telling someone to stay positive can feel dismissive and may minimize their pain.
+
+                                                                                                         * B. While meant to be encouraging, it lacks personal connection and doesn't invite further communication.
+
+                                                                                                         * D. A support group may be helpful, but suggesting it prematurely might feel like you're avoiding the conversation.
+Q38. The nurse notices a mother sitting silently at her child's bedside in the pediatric oncology unit, looking overwhelmed and tearful.
+Which response by the nurse is most appropriate?
+A. "You shouldn’t lose hope. Kids are resilient."
+B. "It’s normal to feel emotional in times like this."
+C. "Would you like to share what's on your mind right now?"
+D. "Have you had something to eat today?"
+Correct Answer: C. "Would you like to share what's on your mind right now?"
+________________
+
+
+Rationale:
+                                                                                                            * C. This approach uses empathetic, open-ended communication, encouraging the mother to talk while showing that the nurse is present and willing to listen.
+
+                                                                                                            * A. Offering hope without acknowledging emotions may come off as dismissive or invalidating.
+
+                                                                                                            * B. While it normalizes feelings, it doesn't invite the mother to express them or offer deeper emotional support.
+
+                                                                                                            * D. Asking about food shifts the focus away from emotional support, which is the greater need in this moment.
+
+Q39. A nurse is caring for a client in active labor who suddenly reports severe pressure in her rectum and says she feels like the baby is coming.
+Which action should the nurse take first?
+A. Ask the client to try and hold off pushing.
+B. Check the fetal heart rate.
+C. Assess the client’s cervical dilation and station.
+D. Call the healthcare provider to prepare for delivery.
+Correct Answer: C. Assess the client’s cervical dilation and station.
+________________
+
+
+Rationale:
+                                                                                                               * C. The nurse must confirm full cervical dilation and appropriate fetal station before allowing pushing to prevent complications such as cervical trauma or fetal distress.
+
+                                                                                                               * A. Asking the client to hold off might be necessary after confirming she is not fully dilated, but assessment must come first.
+
+                                                                                                               * B. Fetal heart rate is important but not the priority when the client feels the urge to push.
+
+                                                                                                               * D. Calling the provider is appropriate after confirming the client is ready for delivery.
+Q40. A nurse is caring for a first-time mother in early labor who begins to shout that she "needs to push now." What should the nurse do first?
+A. Tell the client it’s too early and to breathe through the contractions.
+B. Assess the client’s cervix for dilation and effacement.
+C. Administer prescribed IV pain medication.
+D. Assist the client into a side-lying position.
+Correct Answer: B. Assess the client’s cervix for dilation and effacement.
+________________
+
+
+Rationale:
+                                                                                                                  * B. Cervical assessment is the priority to determine whether the client has progressed to the second stage of labor. Pushing too early can be harmful.
+
+                                                                                                                  * A. Advising breathing techniques might be useful after assessing cervical status.
+
+                                                                                                                  * C. Pain medication should be delayed until it’s safe and appropriate in the labor stage.
+
+                                                                                                                  * D. Positioning may help with comfort, but it doesn’t address the need to evaluate labor progression.
+Q41. A nurse is conducting a mental status assessment of a client diagnosed with schizophrenia.
+Which of the following findings are considered negative symptoms? Select all that apply.
+A. Flat affect
+B. Disorganized speech
+C. Social withdrawal
+D. Visual hallucinations
+E. Apathy
+Correct Answers: A, C, E
+________________
+
+
+Rationale:
+                                                                                                                     * A. Flat affect is a negative symptom where the client shows minimal emotional expression.
+
+                                                                                                                     * C. Social withdrawal reflects reduced interpersonal engagement, a classic negative symptom.
+
+                                                                                                                     * E. Apathy is a lack of interest or concern, also a hallmark negative symptom.
+
+                                                                                                                     * B. Disorganized speech is a positive symptom, representing disordered thought patterns.
+
+                                                                                                                     * D. Visual hallucinations are sensory perceptions without external stimuli and are classified as positive symptoms.
+Q42. A client with schizophrenia is noted to have a blank facial expression, limited speech output, and avoids group activities.
+Which of the following symptoms observed are considered negative symptoms of schizophrenia? Select all that apply.
+A. Alogia
+B. Auditory hallucinations
+C. Anhedonia
+D. Delusions of persecution
+E. Social isolation
+Correct Answers: A, C, E
+________________
+
+
+Rationale:
+                                                                                                                        * A. Alogia (poverty of speech) is a negative symptom indicating diminished communication.
+
+                                                                                                                        * C. Anhedonia (inability to experience pleasure) is a core negative symptom.
+
+                                                                                                                        * E. Social isolation reflects withdrawal and lack of motivation to engage socially, characteristic of negative symptoms.
+
+                                                                                                                        * B. Auditory hallucinations are positive symptoms.
+
+                                                                                                                        * D. Delusions of persecution are false beliefs and are also positive symptoms.
+Q43. A nurse enters the room of a postpartum client and notes a large amount of blood on the bed and a boggy uterus upon palpation.
+What is the first action the nurse should take?
+A. Increase the IV fluid rate.
+B. Massage the uterine fundus.
+C. Notify the health care provider.
+D. Check the client's blood pressure.
+Correct Answer: B. Massage the uterine fundus
+________________
+
+
+Rationale:
+                                                                                                                           * B. Massage the uterine fundus is the immediate action to stimulate uterine contraction and reduce bleeding from uterine atony.
+
+                                                                                                                           * A. Increasing IV fluids may be necessary later but does not address the cause of bleeding.
+
+                                                                                                                           * C. Notifying the provider should occur after attempting initial nursing interventions.
+
+                                                                                                                           * D. Checking blood pressure is important but secondary to stopping the bleeding.
+Q44. A nurse is caring for a postpartum client who reports, “I soaked through an entire pad in less than 15 minutes.”
+Upon assessment, the nurse notes continuous bright red vaginal bleeding and a soft, non-firm fundus.
+Which action should the nurse take first?
+A. Place the client in a supine position with legs elevated.
+B. Administer oxytocin per standing order.
+C. Perform fundal massage.
+D. Assess for a retained placenta.
+Correct Answer: C. Perform fundal massage
+________________
+
+
+Rationale:
+                                                                                                                              * C. Performing fundal massage is the first-line response to uterine atony and active bleeding.
+
+                                                                                                                              * A. Positioning the client can support perfusion but does not address the cause of bleeding.
+
+                                                                                                                              * B. Administering oxytocin helps, but mechanical stimulation (massage) should come first.
+
+                                                                                                                              * D. Assessing for retained placenta is important, but immediate efforts should focus on stimulating contractions.
+Q45. A nurse is caring for four clients in a psychiatric inpatient unit.
+Which client should the nurse assess first?
+A. A client with schizophrenia who is quietly talking to himself in his room.
+B. A client with generalized anxiety disorder who is pacing and wringing their hands.
+C. A client with PTSD who is sitting alone and appears withdrawn.
+D. A client with anorexia nervosa who refuses to attend group therapy.
+Correct Answer: B. A client with generalized anxiety disorder who is pacing and wringing their hands
+________________
+
+
+Rationale:
+                                                                                                                                 * B. Pacing and wringing hands are signs of escalating anxiety and possible panic. This behavior can lead to loss of control or harm if not addressed quickly.
+
+                                                                                                                                 * A. Talking to oneself quietly may be a baseline behavior for someone with schizophrenia and doesn't indicate immediate danger.
+
+                                                                                                                                 * C. Withdrawal is common in PTSD but is not immediately life-threatening.
+
+                                                                                                                                 * D. Refusing therapy is non-urgent and can be addressed later in the shift.
+Q46. The nurse is caring for four outpatient clients.
+Which client should be evaluated first?
+A. A client with bipolar disorder who is loudly singing and skipping down the hallway.
+B. A client with panic disorder who is trembling and says, “I feel like I’m going to die.”
+C. A client with borderline personality disorder who is requesting to talk to the nurse.
+D. A client with schizophrenia who believes the TV is sending them messages.
+Correct Answer: B. A client with panic disorder who is trembling and says, “I feel like I’m going to die.”
+________________
+
+
+Rationale:
+                                                                                                                                    * B. These are classic signs of a panic attack, which requires immediate support and calming interventions. Panic can feel life-threatening and escalate to physical symptoms such as chest pain or hyperventilation.
+
+                                                                                                                                    * A. Loud, manic behavior is attention-seeking but not necessarily dangerous at the moment.
+
+                                                                                                                                    * C. Requesting to talk is non-urgent and can be scheduled shortly.
+
+                                                                                                                                    * D. Delusional thinking is concerning but not an acute crisis without signs of agitation or risk.
+
+Q47. A nurse is caring for a client in active labor who has been at 6 cm cervical dilation for the past 3 hours with contractions occurring every 8–10 minutes and lasting less than 30 seconds.
+Which of the following actions is appropriate?
+A. Continue to monitor the labor pattern and wait for spontaneous progression.
+B. Prepare for cesarean delivery due to prolonged active phase.
+C. Anticipate labor augmentation to improve uterine contractions.
+D. Reposition the client and administer pain medication.
+Correct Answer: C. Anticipate labor augmentation to improve uterine contractions
+________________
+
+
+Rationale:
+                                                                                                                                       * C. The client is experiencing ineffective contractions in active labor, which is a clear indication for labor augmentation to stimulate stronger, more frequent contractions and promote cervical dilation.
+
+                                                                                                                                       * A. Continued monitoring is not enough in the presence of arrested labor progress.
+
+                                                                                                                                       * B. Cesarean delivery may be considered later, but augmentation is typically tried first unless contraindicated.
+
+                                                                                                                                       * D. Pain management alone won’t resolve ineffective contractions or labor arrest.
+Q48. A client at 39 weeks’ gestation is undergoing evaluation for slow labor progress.
+Which of the following findings would support the use of labor augmentation?
+Select all that apply.
+A. Cervical dilation unchanged at 5 cm for 2 hours with contractions every 10 minutes.
+B. Fetal heart rate showing persistent late decelerations.
+C. Ruptured membranes 6 hours ago with no cervical change.
+D. Transverse fetal lie on ultrasound.
+E. Contractions every 2 minutes lasting 60 seconds, with progressive dilation.
+Correct Answers: A and C
+________________
+
+
+Rationale:
+                                                                                                                                          * A. Slow progress with ineffective contractions is a common indication for augmentation.
+
+                                                                                                                                          * C. Ruptured membranes without progression indicates a need for stimulation of labor.
+
+                                                                                                                                          * B. Late decelerations are a sign of fetal distress and contraindicate augmentation.
+
+                                                                                                                                          * D. Transverse lie is a malpresentation and contraindicates vaginal delivery or augmentation.
+
+                                                                                                                                          * E. Effective contractions with progressive labor do not require augmentation.
+Q49. A nurse is preparing a client diagnosed with major depressive disorder for their first electroconvulsive therapy (ECT) session scheduled for the morning.
+Which nursing action should take priority before the procedure?
+A. Remove any metal jewelry or hairpins
+B. Explain the potential short-term memory loss
+C. Ensure the client remains NPO for at least 6 hours
+D. Encourage the client to verbalize fears about the procedure
+Correct Answer: C. Ensure the client remains NPO for at least 6 hours
+________________
+
+
+Rationale:
+                                                                                                                                             * C. The highest priority is preventing aspiration during general anesthesia by keeping the client nil per oral (NPO). This is essential for client safety.
+
+                                                                                                                                             * A. Removing metal is important but can be done after confirming NPO status.
+
+                                                                                                                                             * B. Education is important but not a priority compared to physiological safety.
+
+                                                                                                                                             * D. Addressing emotional concerns is therapeutic but does not supersede safety precautions like fasting.
+
+Q50. A nurse is assessing the readiness of a client scheduled for electroconvulsive therapy (ECT).
+Which of the following findings requires immediate intervention?
+A. The client ate breakfast 3 hours ago
+B. The consent form has not yet been signed
+C. The client is wearing nail polish
+D. The client is expressing mild anxiety about the procedure
+Correct Answer: A. The client ate breakfast 3 hours ago
+________________
+
+
+Rationale:
+                                                                                                                                                * A. Eating before ECT puts the client at high risk for aspiration during anesthesia. This must be addressed immediately.
+
+                                                                                                                                                * B. Consent is necessary, but a recent meal is a more urgent safety concern.
+
+                                                                                                                                                * C. Nail polish can interfere with oxygen saturation readings but can be addressed quickly and is not life-threatening.
+
+                                                                                                                                                * D. Mild anxiety is common and can be managed therapeutically, but it's not a safety threat.
+Q51. A client who is in therapy for codependency makes the following statements to the nurse. Which responses indicate progress in their recovery?
+ Select all that apply.
+A. “I’ve been practicing saying what I really feel, even if others disagree.”
+B. “I try not to upset anyone, so I usually keep my opinions to myself.”
+C. “I scheduled my own doctor's appointment without asking my sister first.”
+D. “I feel anxious when I'm alone, so I call my partner often throughout the day.”
+E. “I now understand that it’s okay to prioritize my needs sometimes.”
+Correct Answers: A, C, E
+________________
+
+
+Rationale:
+                                                                                                                                                   * A. Correct. Assertive communication demonstrates emotional growth and recovery.
+
+                                                                                                                                                   * B. Incorrect. Withholding opinions to avoid conflict is a trait of codependency.
+
+                                                                                                                                                   * C. Correct. Independent decision-making reflects progress in overcoming dependency.
+
+                                                                                                                                                   * D. Incorrect. Emotional reliance on others and fear of solitude are signs of ongoing codependency.
+
+                                                                                                                                                   * E. Correct. Recognizing the legitimacy of self-care is a key milestone in recovery.
+Q52. The nurse evaluates a male client’s progress in a support group for codependency recovery. Which of the following behaviors suggest improvement?
+ Select all that apply.
+A. The client openly expresses when he feels overwhelmed.
+B. The client allows his friends to make most decisions for him.
+C. The client cancels personal activities to avoid disappointing others.
+D. The client respects others’ opinions but makes choices based on his own values.
+E. The client frequently apologizes even when he hasn’t done anything wrong.
+Correct Answers: A, D
+________________
+
+
+Rationale:
+                                                                                                                                                      * A. Correct. Sharing emotions openly is part of healthy communication and recovery.
+
+                                                                                                                                                      * B. Incorrect. Letting others control decisions shows continued dependency.
+
+                                                                                                                                                      * C. Incorrect. Prioritizing others at the expense of self is characteristic of codependency.
+
+                                                                                                                                                      * D. Correct. Making value-based decisions while respecting others shows autonomy.
+
+                                                                                                                                                      * E. Incorrect. Over-apologizing suggests low self-worth and unresolved codependent traits.
+Q53. A nurse is performing a newborn assessment. Which of the following findings indicate a normal Moro reflex?
+ Select all that apply.
+A. Sudden extension and abduction of the arms when startled
+B. Head turning in the direction of a cheek being stroked
+C. Legs and arms flex inward after extension
+D. Loud crying following a startling noise
+E. Sucking motion when the lips are touched
+Correct Answers: A, C, D
+________________
+
+
+Rationale:
+                                                                                                                                                         * A. Correct. This arm extension and abduction is a hallmark of the Moro (startle) reflex.
+
+                                                                                                                                                         * B. Incorrect. This describes the rooting reflex, not the Moro reflex.
+
+                                                                                                                                                         * C. Correct. Flexion of the limbs follows the initial extension and is part of the normal Moro sequence.
+
+                                                                                                                                                         * D. Correct. Crying often accompanies the Moro reflex in response to the startling stimulus.
+
+                                                                                                                                                         * E. Incorrect. Sucking motion is part of the sucking reflex, not the Moro reflex.
+Q54. The nurse is assessing primitive reflexes in a healthy newborn. Which behaviors are expected as part of the Moro reflex?
+ Select all that apply.
+A. Throws out arms and legs when startled
+B. Opens mouth and begins rooting
+C. Cries loudly when arms are suddenly lifted then released
+D. Arms make a “C” shape before returning to midline
+E. Follows a finger with eyes and head movement
+Correct Answers: A, C, D
+________________
+
+
+Rationale:
+                                                                                                                                                            * A. Correct. A startled newborn typically throws out the limbs in response to the Moro reflex.
+
+                                                                                                                                                            * B. Incorrect. Rooting is a separate reflex, not part of Moro.
+
+                                                                                                                                                            * C. Correct. Loud crying is a common part of the Moro/startle response.
+
+                                                                                                                                                            * D. Correct. The arms often extend and form a slight curve or “C” shape before flexing and returning to the midline.
+
+                                                                                                                                                            * E. Incorrect. Visual tracking is a developmental milestone, not a primitive reflex.
+Q55. A nurse is preparing to care for a Hispanic woman who has just given birth. Which culturally based practice should the nurse anticipate?
+A. Preference to avoid colostrum and delay breastfeeding initiation
+B. Request to be left alone during postpartum recovery
+C. Eagerness to bathe immediately after delivery
+D. Desire to walk around and exercise shortly after giving birth
+Correct Answer: A
+________________
+
+
+Rationale:
+                                                                                                                                                               * A. Correct. In many Hispanic cultures, there is a traditional belief that colostrum is unclean or harmful, leading to delayed breastfeeding.
+
+                                                                                                                                                               * B. Incorrect. Family and community support are typically important; isolation is not generally preferred.
+
+                                                                                                                                                               * C. Incorrect. Traditional beliefs may include delaying bathing to avoid exposing the body to "cold," which is believed to cause imbalance.
+
+                                                                                                                                                               * D. Incorrect. Rest is often prioritized over physical activity immediately postpartum in traditional Hispanic practices.
+Q56. The nurse is caring for a postpartum Hispanic client. Which traditional belief might influence this client’s care plan?
+A. Belief that early ambulation promotes healing
+B. Consumption of ice-cold fluids to reduce uterine contractions
+C. Avoidance of breastfeeding colostrum due to perceived impurity
+D. Practice of minimizing family interaction after childbirth
+Correct Answer: C
+________________
+
+
+Rationale:
+                                                                                                                                                                  * A. Incorrect. Many traditional Hispanic practices encourage rest rather than early activity immediately postpartum.
+
+                                                                                                                                                                  * B. Incorrect. Cold fluids are often avoided due to cultural beliefs about disrupting the body’s balance after delivery.
+
+                                                                                                                                                                  * C. Correct. Colostrum is sometimes viewed as harmful or "dirty," leading to delayed initiation of breastfeeding.
+
+                                                                                                                                                                  * D. Incorrect. Family presence and support are valued during the perinatal period in Hispanic culture.
+Q57. A newborn is identified as small for gestational age (SGA). Which nursing action takes priority during the initial hours after birth?
+A. Assess for signs of jaundice
+B. Perform a head-to-toe physical assessment
+C. Initiate early feeding and monitor glucose levels
+D. Monitor the newborn’s weight daily
+Correct Answer: C
+________________
+
+
+Rationale:
+                                                                                                                                                                     * A. Incorrect. Jaundice is a concern, but it is not typically an immediate threat in the first few hours.
+
+                                                                                                                                                                     * B. Incorrect. A full assessment is necessary but not the highest priority compared to managing hypoglycemia risk.
+
+                                                                                                                                                                     * C. Correct. SGA newborns are prone to hypoglycemia due to decreased glycogen stores. Early feeding and glucose monitoring are critical.
+
+                                                                                                                                                                     * D. Incorrect. Weight monitoring is important over time, but glucose stability is more urgent in the initial period.
+Q58. The nurse is caring for a term newborn who is small for gestational age. What should the nurse prioritize to prevent complications?
+A. Maintain a neutral thermal environment
+B. Perform frequent glucose checks
+C. Assess for respiratory distress every hour
+D. Promote kangaroo care to enhance bonding
+Correct Answer: B
+________________
+
+
+Rationale:
+                                                                                                                                                                        * A. Incorrect. Preventing heat loss is important, but glucose monitoring directly addresses a life-threatening risk.
+
+                                                                                                                                                                        * B. Correct. Hypoglycemia is a common and serious complication in SGA infants, making frequent blood glucose checks a priority.
+
+                                                                                                                                                                        * C. Incorrect. Respiratory issues are more common in preterm infants, not necessarily SGA term infants.
+
+                                                                                                                                                                        * D. Incorrect. Kangaroo care has many benefits but does not address the immediate physiological risk of low blood glucose.
+Q59. A nurse is performing an initial assessment of a term newborn delivered via cesarean section. Which of the following findings requires immediate intervention?
+A. Respiratory rate of 72 breaths per minute with nasal flaring
+B. Acrocyanosis of the hands and feet
+C. Temperature of 36.3°C (97.3°F)
+D. Soft swelling over the scalp that crosses suture lines
+Correct Answer: A
+________________
+
+
+Rationale:
+                                                                                                                                                                           * A. Correct. A respiratory rate over 60, nasal flaring, and other signs like grunting or retractions indicate respiratory distress, which is common after C-section deliveries due to retained fluid in the lungs and requires immediate attention.
+
+                                                                                                                                                                           * B. Incorrect. Acrocyanosis is a normal finding in the first 24–48 hours of life.
+
+                                                                                                                                                                           * C. Incorrect. Mild hypothermia can be managed by warming measures and does not pose an immediate life-threatening risk.
+
+                                                                                                                                                                           * D. Incorrect. This describes caput succedaneum, which is benign and resolves on its own.
+Q60. A newborn delivered via scheduled cesarean section is being evaluated by the nurse. Which assessment finding should prompt the nurse to initiate emergency care?
+A. Bluish discoloration of hands and feet
+B. Heart rate of 142 beats per minute
+C. Grunting and intercostal retractions
+D. Scalp laceration noted on inspection
+Correct Answer: C
+________________
+
+
+Rationale:
+                                                                                                                                                                              * A. Incorrect. Acrocyanosis is common in newborns and usually resolves spontaneously.
+
+                                                                                                                                                                              * B. Incorrect. A heart rate of 142 bpm is within the normal range for a newborn (110–160 bpm).
+
+                                                                                                                                                                              * C. Correct. Grunting and retractions are signs of significant respiratory distress, which must be addressed immediately to prevent hypoxia.
+
+                                                                                                                                                                              * D. Incorrect. While scalp lacerations may require attention, they are rarely life-threatening and do not take priority over respiratory compromise.
+Q61. A nurse is reviewing the electronic fetal monitoring strip of a client in active labor. The fetal heart rate shows a gradual decrease that begins after the contraction starts and returns to baseline well after the contraction ends. Which of the following is the most likely cause of this finding?
+A. Umbilical cord compression
+B. Placental insufficiency
+C. Maternal hypotension
+D. Fetal head compression
+Correct Answer: B
+________________
+
+
+Rationale:
+                                                                                                                                                                                 * A. Incorrect. Umbilical cord compression typically results in variable decelerations, which have an abrupt onset and return.
+
+                                                                                                                                                                                 * B. Correct. Late decelerations—those that begin after the onset of a contraction and return to baseline after it ends—are most commonly due to placental (uteroplacental) insufficiency, leading to decreased oxygen delivery to the fetus.
+
+                                                                                                                                                                                 * C. Incorrect. Maternal hypotension can contribute to decreased placental perfusion, but the primary interpretation of late decelerations points to placental insufficiency.
+
+                                                                                                                                                                                 * D. Incorrect. Fetal head compression usually results in early decelerations, not late ones.
+Q62. A laboring client’s fetal monitor shows late decelerations with each contraction. What is the primary nursing concern based on this pattern?
+A. Umbilical cord wrapped around the neck
+B. Uteroplacental oxygen insufficiency
+C. Mild fetal head compression during descent
+D. Maternal dehydration
+Correct Answer: B
+________________
+
+
+Rationale:
+                                                                                                                                                                                    * A. Incorrect. A nuchal cord (cord around the neck) often results in variable decelerations, not late decelerations.
+
+                                                                                                                                                                                    * B. Correct. Late decelerations are caused by uteroplacental insufficiency, meaning the fetus is not receiving enough oxygen during contractions. This requires prompt evaluation and intervention.
+
+                                                                                                                                                                                    * C. Incorrect. Fetal head compression typically leads to early decelerations, which mirror contractions and are generally benign.
+
+                                                                                                                                                                                    * D. Incorrect. Maternal dehydration can affect perfusion but is not a primary cause of late decelerations. The fetal heart pattern here points specifically to oxygen supply issues at the placental level.
+Q63. A client in the emergency department begins to exhibit signs of a panic attack: rapid breathing, trembling, and an inability to speak clearly. What is the nurse's priority action?
+A. Guide the client through a deep breathing exercise.
+B. Stay with the client and speak in a calm, reassuring manner.
+C. Notify the healthcare provider for medication orders.
+D. Ask the client what triggered the panic attack.
+Correct Answer: B
+Explanation:
+ Staying with the client and using a calm, reassuring tone helps establish safety and begins to de-escalate the panic. This is the first and most important intervention during an acute panic episode. Other interventions, like breathing exercises or medication, are supportive but come after safety and presence are ensured.
+Q64. A hospitalized patient with a history of panic disorder begins pacing, crying, and stating, “I feel like I’m dying!” What should the nurse do first?
+A. Lead the patient to a quiet room and remain with them.
+B. Teach the patient to use grounding techniques.
+C. Offer to call a family member for emotional support.
+D. Administer PRN anti-anxiety medication immediately.
+Correct Answer: A
+Explanation:
+ In a panic state, reducing environmental stimuli and providing nonjudgmental presence are critical first steps. The nurse’s physical and emotional presence in a low-stimulus environment helps stabilize the client before other therapeutic or pharmacological measures are introduced.
+Q65. A nurse is caring for a client who has overdosed on methimazole.
+Which clinical manifestations should the nurse expect? Select all that apply:
+A. Weight loss and heat intolerance
+B. Dry, brittle hair and hoarseness
+C. Swelling in the legs and hands
+D. Weight gain and constipation
+E. Increased heart rate and tremors
+Correct Answers:
+ ✅ B. Dry, brittle hair and hoarseness
+ ✅ C. Swelling in the legs and hands
+ ✅ D. Weight gain and constipation
+Explanation:
+ The symptoms listed above are typical of hypothyroidism, which can occur due to methimazole toxicity. Dry, brittle hair, weight gain, constipation, and swelling are all signs of low thyroid function.
+Q66. A nurse is admitting a client with methimazole toxicity.
+Which symptoms would indicate a hypothyroid state caused by the medication? Select all that apply:
+A. Palpitations and tremors
+B. Cold intolerance and fatigue
+C. Periorbital edema and dry skin
+D. Increased appetite and diarrhea
+E. Weight gain and constipation
+Correct Answers:
+ ✅ B. Cold intolerance and fatigue
+ ✅ C. Periorbital edema and dry skin
+ ✅ E. Weight gain and constipation
+Explanation:
+ These symptoms are common in hypothyroidism due to methimazole toxicity, which inhibits thyroid hormone production.
+Q67. A nurse is caring for a 3-year-old client with suspected croup.
+What is the nurse's first action?
+A. Administer a dose of corticosteroids.
+B. Observe the child’s respiratory effort.
+C. Obtain a chest X-ray.
+D. Administer oxygen as ordered.
+Correct Answer:
+ ✅ B. Observe the child’s respiratory effort
+Explanation:
+ Observation of respiratory effort (such as stridor or retractions) helps determine the severity of the condition, which is essential for planning the next steps of management.
+Q68. A nurse is caring for a child with croup.
+Which action should the nurse take first?
+A. Check the oxygen saturation levels.
+B. Administer humidified air.
+C. Start a saline nebulizer treatment.
+D. Assess the child’s respiratory rate and oxygenation.
+Correct Answer:
+ ✅ D. Assess the child’s respiratory rate and oxygenation
+Explanation:
+ Assessing the respiratory status (including rate and oxygen saturation) is the first priority in order to gauge the severity of croup and guide treatment.
+Q69. A nurse is caring for a client with atrial fibrillation. The ECG shows irregular rhythm.
+What is the priority action?
+A. Assess the client’s oxygen saturation.
+B. Check the client’s blood pressure and heart rate.
+C. Administer IV fluids.
+D. Prepare for defibrillation.
+Correct Answer:
+ ✅ B. Check the client’s blood pressure and heart rate
+Explanation:
+ Checking blood pressure and heart rate is essential in determining the hemodynamic stability of the client with atrial fibrillation.
+Q70. A nurse is caring for a client in atrial fibrillation with rapid ventricular response.
+What should the nurse do first?
+A. Perform a full physical assessment.
+B. Administer IV amiodarone as ordered.
+C. Check the client’s blood pressure.
+D. Assess for signs of ischemic stroke.
+Correct Answer:
+ ✅ C. Check the client’s blood pressure
+Explanation:
+ Blood pressure should be checked to determine the client’s hemodynamic status. This will guide further treatment decisions, including medication administration or the need for other interventions.
+Q71. A client with type 1 diabetes presents with dizziness, confusion, and sweating.
+What is the nurse’s next step?
+A. Give the client 15 grams of oral glucose.
+B. Administer subcutaneous glucagon.
+C. Start an insulin infusion.
+D. Obtain a blood glucose level.
+Correct Answer:
+ ✅ A. Give the client 15 grams of oral glucose
+Explanation:
+ For a conscious client showing symptoms of hypoglycemia, administering 15 grams of oral glucose is the first intervention.
+Q72. A client with type 1 diabetes presents to the emergency department with confusion, dizziness, and shaking.
+What is the priority intervention?
+A. Administer 50 mL of 50% dextrose IV.
+B. Provide 15 grams of oral glucose.
+C. Give parenteral glucagon.
+D. Monitor the client’s blood glucose every 15 minutes.
+Correct Answer:
+ ✅ B. Provide 15 grams of oral glucose
+Explanation:
+ For a conscious client, giving 15 grams of oral glucose is the fastest and safest way to correct mild hypoglycemia.
+Q73. A nurse is caring for a child with central diabetes insipidus.
+Which actions are appropriate in the care plan? Select all that apply.
+A. Monitor fluid balance closely.
+B. Encourage the child to restrict fluid intake to prevent water intoxication.
+C. Administer desmopressin as prescribed.
+D. Provide the child with high-sodium foods.
+E. Encourage frequent urination to maintain hydration.
+Correct Answers:
+ ✅ A. Monitor fluid balance closely
+ ✅ C. Administer desmopressin as prescribed
+Explanation:
+ Monitoring fluid balance and administering desmopressin to manage DI symptoms is crucial in maintaining hydration and preventing complications.
+Q74. A nurse is caring for a child with central diabetes insipidus.
+What should the nurse focus on in the plan of care? Select all that apply.
+A. Encourage fluid restriction to minimize urine output.
+B. Monitor daily weight and urine output.
+C. Administer desmopressin as ordered.
+D. Provide a high-salt diet to enhance water retention.
+E. Assess for signs of dehydration and provide oral fluids.
+Correct Answers:
+ ✅ B. Monitor daily weight and urine output
+ ✅ C. Administer desmopressin as ordered
+ ✅ E. Assess for signs of dehydration and provide oral fluids
+Explanation:
+ Monitoring weight and urine output, administering desmopressin, and ensuring proper hydration are key aspects of managing central diabetes insipidus.
+Q75. A nurse is caring for a client who is post-operative and has developed signs of deep vein thrombosis (DVT), including redness, swelling, and warmth in the lower leg.
+What should the nurse do first?
+A. Elevate the affected leg
+B. Apply a hot compress to the affected area
+C. Massage the affected leg to promote circulation
+D. Administer anticoagulant medication as prescribed
+Correct Answer:
+ ✅ A. Elevate the affected leg
+Explanation:
+ In the case of DVT, the nurse’s first priority is to elevate the affected leg to reduce swelling and promote venous return. Massaging or applying a hot compress can increase the risk of clot dislodgement and should be avoided. Anticoagulants may be administered but are not the first intervention; proper positioning of the leg comes first to help prevent further complications.
+Q76. A nurse is caring for a 65-year-old client with chronic obstructive pulmonary disease (COPD) who is experiencing increased shortness of breath, wheezing, and a productive cough.
+What action should the nurse prioritize?
+A. Encourage the client to take deep breaths
+B. Administer a bronchodilator as prescribed
+C. Obtain a chest X-ray
+D. Assess the client’s oxygen saturation levels
+Correct Answer:
+ ✅ B. Administer a bronchodilator as prescribed
+Explanation:
+ Administering a bronchodilator is the immediate priority in this scenario to open the airways and relieve the client’s shortness of breath and wheezing. Assessing oxygen saturation is important but should be done after addressing the immediate respiratory distress. Encouraging deep breathing may be helpful, but it’s not the priority action when the client is experiencing significant symptoms of COPD exacerbation. Obtaining a chest X-ray is part of further assessment, but it is not the first priority when immediate relief of symptoms is needed.
+Q77. A nurse is caring for a 3-month-old infant with a fever and irritability.
+Which action should the nurse prioritize?
+A. Take the infant’s temperature to assess the severity of the fever.
+B. Offer the infant fluids to prevent dehydration.
+C. Place the infant in a cool environment to reduce the fever.
+D. Call the healthcare provider to report the fever.
+Correct Answer:
+ ✅ A. Take the infant’s temperature to assess the severity of the fever
+Explanation:
+ The first step is to take the infant’s temperature to determine the degree of fever and guide subsequent actions. If the fever is high, it may require further intervention. Offering fluids or adjusting the environment may help after assessing the severity of the fever. Calling the healthcare provider is important but should come after an initial assessment of the condition.
+Q78. A nurse is caring for a 4-month-old with suspected dehydration from diarrhea and vomiting.
+What should the nurse do first?
+A. Administer an oral rehydration solution (ORS).
+B. Start an intravenous fluid infusion as prescribed.
+C. Assess the infant’s weight and vital signs.
+D. Encourage the parent to give small amounts of fluids frequently.
+Correct Answer:
+ ✅ C. Assess the infant’s weight and vital signs
+Explanation:
+ The first step is to assess the infant’s vital signs (including heart rate and blood pressure) and weight to evaluate the degree of dehydration. This helps determine whether oral or intravenous rehydration is needed. Administering ORS or starting IV fluids may be necessary, but the priority is to assess the severity of dehydration first.
+Q79. A nurse is caring for a client 6 hours after a total hip replacement. The client is experiencing shortness of breath, chest pain, and confusion.
+Which action should the nurse prioritize?
+A. Administer supplemental oxygen
+B. Notify the healthcare provider
+C. Perform a focused respiratory assessment
+D. Obtain an electrocardiogram (ECG)
+Correct Answer:
+ ✅ A. Administer supplemental oxygen
+Explanation:
+ Shortness of breath, chest pain, and confusion may indicate a pulmonary embolism (PE), which is a medical emergency. The first action should be to administer supplemental oxygen to support the client’s breathing and stabilize their condition.
+                                                                                                                                                                                       * Notifying the healthcare provider is important but should follow the initial interventions for stabilization.
+
+                                                                                                                                                                                       * A focused respiratory assessment is useful but should be done after oxygen is administered.
+
+                                                                                                                                                                                       * ECG might help identify a heart condition, but it is not the first priority in this scenario. Oxygen and stabilization come first.
+
+Q80. A nurse is caring for a client 12 hours post-op following a pelvic fracture repair. The client reports increasing pain, shortness of breath, and a feeling of impending doom.
+What should the nurse do first?
+A. Administer pain medication
+B. Apply oxygen via nasal cannula
+C. Assess for signs of a fat embolism
+D. Notify the healthcare provider immediately
+Correct Answer:
+ ✅ B. Apply oxygen via nasal cannula
+Explanation:
+ The client’s symptoms of increasing pain, shortness of breath, and a feeling of impending doom could suggest a fat embolism. The first priority is to administer oxygen to improve oxygenation and address potential respiratory compromise.
+                                                                                                                                                                                          * Administering pain medication may help with comfort but does not address the potentially life-threatening fat embolism.
+
+                                                                                                                                                                                          * Assessing for signs of fat embolism is crucial, but oxygen should be applied first.
+
+                                                                                                                                                                                          * Notifying the healthcare provider is essential but should follow initial stabilization.
+
+Q81. A client with pneumonia is experiencing increasing shortness of breath and a drop in oxygen saturation to 86%. What is the nurse’s priority action?
+A. Elevate the head of the bed
+B. Notify the healthcare provider
+C. Administer oxygen as prescribed
+D. Encourage the client to cough and deep breathe
+Correct Answer:
+ C. Administer oxygen as prescribed
+Explanation:
+ The priority in any situation involving acute hypoxia is to restore oxygenation. Administering oxygen improves tissue perfusion and prevents complications like organ dysfunction. Elevating the head and encouraging deep breathing are helpful supportive measures but come after immediate oxygen delivery.
+Q82. A nurse is caring for a client receiving long-term corticosteroid therapy who suddenly becomes hypotensive, confused, and lethargic. What should the nurse do first?
+A. Check blood glucose levels
+B. Administer IV hydrocortisone as prescribed
+C. Start oxygen via nasal cannula
+D. Obtain an ECG
+Correct Answer:
+ B. Administer IV hydrocortisone as prescribed
+Explanation:
+ These are signs of acute adrenal insufficiency (Addisonian crisis), particularly in a client dependent on steroids. The first intervention is to replace the missing cortisol via IV hydrocortisone to reverse the shock and stabilize cardiovascular function. Glucose checks and oxygen may follow but are not the first priority.
+Q83. A 3-year-old child with a fever of 40°C (104°F) begins to seize in the emergency department. What is the nurse’s priority action?
+A. Administer acetaminophen
+B. Suction the child’s mouth
+C. Protect the child from injury
+D. Prepare for lumbar puncture
+Correct Answer:
+ C. Protect the child from injury
+Explanation:
+ During any seizure, especially in pediatrics, ensuring safety is the top priority. This includes positioning the child on their side, padding the bed, and removing nearby objects. Treating the fever and diagnostics (e.g., lumbar puncture) come after seizure activity is managed.
+Q84. A nurse is assessing a client with hypercalcemia. Which of the following findings should the nurse expect? Select all that apply.
+A. Lethargy
+B. Hypoactive bowel sounds
+C. Positive Trousseau’s sign
+D. Polyuria
+E. Tetany
+Correct Answers:
+ A. Lethargy
+ B. Hypoactive bowel sounds
+ D. Polyuria
+Explanation:
+ Hypercalcemia slows neuromuscular and gastrointestinal activity, leading to lethargy and hypoactive bowel sounds. Polyuria may result from calcium’s effects on the kidneys. Trousseau’s sign and tetany are signs of hypocalcemia, not hypercalcemia.
+Q85. A 10-year-old child arrives at the ED with severe abdominal pain, vomiting, and a sausage-shaped mass felt in the right abdomen. Which action should the nurse take first?
+A. Obtain a stool sample for occult blood
+B. Prepare the child for a barium enema
+C. Notify the provider immediately
+D. Administer antiemetics as ordered
+Correct Answer:
+ C. Notify the provider immediately
+Explanation:
+ These signs are classic for intussusception, a pediatric emergency where part of the intestine telescopes into another, causing obstruction. Prompt medical or surgical intervention is required. Delaying to administer medications or tests can worsen ischemia and bowel necrosis.
+Q86. A nurse is teaching a client who is recovering from a partial gastrectomy about preventing dumping syndrome. Which instructions should the nurse include? Select all that apply.
+A. Eat meals that are high in protein and fat
+B. Drink liquids with meals to aid digestion
+C. Lie down on your left side after eating
+D. Avoid foods high in simple sugars
+E. Eat three large meals per day
+✅ Correct Answers:
+ A. Eat meals that are high in protein and fat
+ D. Avoid foods high in simple sugars
+Rationale:
+                                                                                                                                                                                             * A: Protein and fat slow gastric emptying, reducing dumping symptoms.
+
+                                                                                                                                                                                             * D: Simple sugars exacerbate rapid fluid shifts into the intestine.
+
+                                                                                                                                                                                             * B: Fluids should be taken between meals, not during.
+
+                                                                                                                                                                                             * C: Lying flat or in a semi-recumbent position is recommended, but not specifically the left side.
+
+                                                                                                                                                                                             * E: Large meals increase the risk of dumping; frequent small meals are better.
+Q87. A nurse is preparing to assist with a percutaneous liver biopsy. Which of the following laboratory results requires immediate follow-up before the procedure?
+A. Hemoglobin 14 g/dL
+B. Platelet count 45,000/mm³
+C. INR 1.0
+D. WBC 8,000/mm³
+✅ Correct Answer:
+ B. Platelet count 45,000/mm³
+Rationale:
+ A platelet count <50,000/mm³ significantly increases bleeding risk. This must be corrected (e.g., with platelet transfusion) prior to biopsy.
+                                                                                                                                                                                                * A, C, D are within normal limits and do not preclude the procedure.
+Q88. During a 6-month well-baby check, which of the following developmental milestones would the nurse expect? Select all that apply.
+A. Reaches for objects
+B. Pulls to stand
+C. Responds to own name
+D. Cruises along furniture
+E. Babbles consonant sounds
+✅ Correct Answers:
+ A. Reaches for objects
+ C. Responds to own name
+ E. Babbles consonant sounds
+Rationale:
+                                                                                                                                                                                                * A, C, E are appropriate for ~6 months.
+
+                                                                                                                                                                                                * B, D are later milestones (usually after 9 months).
+Q89. A nurse is assessing a client with acute decompensated heart failure. Which findings are consistent with decreased cardiac output? Select all that apply.
+A. Cool, clammy skin
+B. Capillary refill <2 seconds
+C. Restlessness and confusion
+D. Bounding peripheral pulses
+E. Oliguria
+✅ Correct Answers:
+ A. Cool, clammy skin
+ C. Restlessness and confusion
+ E. Oliguria
+Rationale:
+                                                                                                                                                                                                   * A, C, E indicate poor perfusion and low output.
+
+                                                                                                                                                                                                   * B suggests adequate perfusion.
+
+                                                                                                                                                                                                   * D is more consistent with high-output states or fluid overload.
+Q90. A client with asthma reports that their peak flow reading is in the red zone (below 50% of personal best). Which instruction is appropriate?
+A. Take prescribed rescue inhaler immediately
+B. Continue maintenance inhaler only
+C. Rest quietly and repeat the measurement in 1 hour
+D. No intervention is needed if there are no symptoms
+✅ Correct Answer:
+ A. Take prescribed rescue inhaler immediately
+Rationale:
+ The red zone is an emergency. The client must use a rescue inhaler, and if symptoms do not improve, seek urgent care.
+                                                                                                                                                                                                      * The yellow zone requires increased monitoring or step-up therapy per the action plan.
+
+                                                                                                                                                                                                      * The red zone requires immediate action.
+Q91. A client reports tingling in the fingertips, muscle cramps, and demonstrates a positive Trousseau’s sign. Which electrolyte imbalance should the nurse suspect?
+A. Hyperkalemia
+B. Hypercalcemia
+C. Hypocalcemia
+D. Hypernatremia
+✅ Correct Answer: C. Hypocalcemia
+Explanation:
+ Trousseau’s sign (carpopedal spasm when BP cuff is inflated) and neuromuscular irritability like tingling and cramping are hallmark signs of hypocalcemia.
+                                                                                                                                                                                                         * A, B, D may cause other symptoms, but not these specific neuromuscular signs.
+Q92. A client reports gradually worsening tunnel vision and difficulty seeing in dim lighting. Which condition does the nurse suspect?
+A. Diabetic retinopathy
+B. Open-angle glaucoma
+C. Macular degeneration
+D. Retinal vein occlusion
+✅ Correct Answer: B. Open-angle glaucoma
+Explanation:
+ Gradual peripheral vision loss is characteristic of open-angle glaucoma. Tunnel vision appears in advanced stages.
+                                                                                                                                                                                                         * A affects central vision with microaneurysms.
+
+                                                                                                                                                                                                         * C affects central vision first.
+
+                                                                                                                                                                                                         * D causes sudden vision changes, not gradual tunnel vision.
+Q93. A client presents with dizziness and fatigue. The ECG shows a regular rhythm at 42 bpm. Which medication should the nurse prepare to administer?
+A. Adenosine
+B. Epinephrine
+C. Atropine
+D. Amiodarone
+✅ Correct Answer: C. Atropine
+Explanation:
+ Atropine is the first-line drug for symptomatic sinus bradycardia. It increases heart rate by blocking parasympathetic input.
+                                                                                                                                                                                                            * A is used for SVT.
+
+                                                                                                                                                                                                            * B is second-line for bradycardia if atropine fails.
+
+                                                                                                                                                                                                            * D is for tachyarrhythmias like VT or AFib.
+Q94. A client in adrenal crisis is being stabilized. Which of the following medications should the nurse question?
+A. Dextrose 50% IV
+B. Hydrocortisone IV
+C. Potassium chloride
+D. Normal saline IV
+✅ Correct Answer: C. Potassium chloride
+Explanation:
+ Clients in Addisonian crisis typically have hyperkalemia, so administering potassium chloride would worsen the imbalance.
+                                                                                                                                                                                                               * A, B, D are all appropriate for managing adrenal crisis (support glucose, fluids, and cortisol levels).
+Q95. A nurse is assessing an IV site and finds blanching, coolness, and swelling. What should the nurse do first?
+A. Elevate the limb
+B. Apply a warm compress
+C. Remove the IV catheter
+D. Restart the infusion above the site
+✅ Correct Answer: C. Remove the IV catheter
+Explanation:
+ These signs suggest infiltration. The first priority is to remove the catheter to stop further tissue damage.
+                                                                                                                                                                                                               * A and B are appropriate later.
+
+                                                                                                                                                                                                               * D should only be done after site assessment and proper intervention.
+Q96.  A client diagnosed with bipolar disorder is receiving risperidone.
+ Which of the following observations should the nurse report immediately? Select all that apply.
+ A. Mild hand tremor
+B. Weight gain of 1.5 kg over two weeks
+C. Body temperature of 39.7°C (103.5°F)
+D. Diaphoresis and muscle rigidity
+E. BP of 100/70 mmHg
+Correct Answers: C, D
+Rationale
+ C. Correct: A high fever in a client taking risperidone may suggest neuroleptic malignant syndrome (NMS), a life-threatening adverse reaction.
+D. Correct: Muscle rigidity and diaphoresis are key signs of NMS and must be reported immediately.
+A. Incorrect: A mild tremor can be a side effect but is not urgent unless it worsens or is accompanied by other symptoms.
+B. Incorrect: Moderate weight gain is common with antipsychotics and should be monitored but is not an emergency.
+E. Incorrect: BP of 100/70 mmHg is low-normal and not immediately alarming in a stable client.
+Q97. A nurse is managing a team that includes an LPN and a UAP.
+ Which task should the nurse assign to the UAP?
+A. Perform a dressing change on a surgical incision
+B. Monitor pain levels during passive range of motion
+C. Assist a client to the bathroom post-hip arthroplasty
+D. Reinforce dietary instructions to a diabetic client
+Correct Answer: C. Assist a client to the bathroom post-hip arthroplasty
+Rationale
+ C. Correct: UAPs may assist with mobility and toileting if the client is stable and precautions are known.
+A. Incorrect: Dressing changes involve assessment and should be done by licensed personnel.
+B. Incorrect: Monitoring pain involves clinical judgment and interpretation, which is outside UAP scope.
+D. Incorrect: Teaching or reinforcing education should be done by licensed staff with knowledge of the care plan.
+Q98. A client taking atorvastatin for hyperlipidemia reports muscle pain.
+ Which lab value should the nurse prioritize?
+A. ALT 65 U/L
+B. CK (creatine kinase) 980 U/L
+C. Hemoglobin 13 g/dL
+D. INR 1.0
+Correct Answer: B. CK (creatine kinase) 980 U/L
+Rationale
+ B. Correct: An elevated CK level and muscle pain may indicate rhabdomyolysis, a serious adverse effect of statins.
+A. Incorrect: Mildly elevated liver enzymes are expected but not as critical as potential rhabdomyolysis.
+C. Incorrect: Hemoglobin is normal and unrelated to the concern of muscle toxicity.
+D. Incorrect: INR is relevant to anticoagulants, not statins.
+Q99. A nurse is participating in an emergency drill in a long-term care facility.
+ Which resident should be evacuated first?
+A. A resident receiving continuous oxygen therapy
+B. A resident with stable Parkinson’s disease
+C. A resident with dementia awaiting discharge
+D. A resident with a healing diabetic foot ulcer
+Correct Answer: A. A resident receiving continuous oxygen therapy
+Rationale
+ A. Correct: This client is dependent on equipment that may not function during evacuation delays.
+B. Incorrect: A resident with stable Parkinson’s is not in acute distress and can be evacuated later.
+C. Incorrect: Dementia requires supervision but does not place the client in immediate physical danger.
+D. Incorrect: A foot ulcer is chronic and not life-threatening in an emergency context.
+Q100. A client taking bumetanide for fluid overload reports joint discomfort. Lab shows uric acid of 11.8 mg/dL.
+ What is the nurse’s next action?
+A. Encourage the client to increase fluid intake
+B. Notify the healthcare provider
+C. Document the finding and continue the medication
+D. Administer acetaminophen as needed
+Correct Answer: B. Notify the healthcare provider
+Rationale
+ B. Correct: Bumetanide, like furosemide, can cause hyperuricemia, potentially leading to gout. Provider notification is needed.
+A. Incorrect: Fluids may help but do not substitute for provider intervention.
+C. Incorrect: Continuing without notifying may worsen the client’s condition.
+D. Incorrect: Treating pain without addressing the cause is inappropriate.
+Q101. A nurse is caring for a client receiving IV acyclovir for a herpes simplex virus outbreak. The IV site appears swollen and cool to touch.
+Which actions should the nurse take to reduce the risk of tissue injury and legal liability? Select all that apply
+A. Stop the infusion immediately
+B. Elevate the affected limb
+C. Flush the IV site with normal saline
+D. Apply warm compresses to the site
+E. Notify the healthcare provider
+Correct Answers: A, B, E
+Rationale
+ A. Correct: Immediate discontinuation of the infusion limits the spread of the vesicant and is the first step to reduce further injury.
+B. Correct: Elevating the limb helps reduce swelling and improves reabsorption of infiltrated fluid.
+E. Correct: Notifying the provider is essential to ensure proper evaluation, treatment, and documentation of the extravasation.
+C. Incorrect: Flushing the site can worsen tissue damage if a vesicant medication is involved.
+D. Incorrect: Warm compresses are not appropriate for all types of infiltration; cold compresses are often preferred for vesicants unless protocol specifies otherwise.
+Q102. A nurse is caring for a client undergoing radiation therapy who reports nausea shortly after treatment begins.
+Which intervention should the nurse implement first?
+A. Offer dry crackers and clear liquids
+B. Encourage relaxation techniques
+C. Administer ondansetron as prescribed
+D. Ask the client to describe their usual dietary habits
+Correct Answer: C. Administer ondansetron as prescribed
+Rationale
+ C. Correct: Ondansetron is an antiemetic and should be administered promptly to prevent worsening nausea and improve comfort.
+A. Incorrect: Offering food or fluids may worsen nausea if antiemetics have not been given.
+B. Incorrect: Relaxation may help reduce nausea but is a supportive measure, not the first-line intervention.
+D. Incorrect: While dietary history is important, it does not relieve the acute symptom.
+Q103.  A construction worker is admitted after falling from a ladder and reports numbness and stiffness in both legs.
+Which of the following findings would suggest spinal cord edema? Select all that apply
+A. Paresthesia in lower extremities
+B. Loss of deep tendon reflexes
+C. Spastic muscle tone
+D. Pain localized above the injury
+E. Urinary retention
+Correct Answers: A, C, E
+Rationale
+ A. Correct: Paresthesia is a common early sign of spinal cord compression or edema.
+C. Correct: Spasticity indicates involvement of the upper motor neurons, which may occur due to cord edema.
+E. Correct: Autonomic dysfunction, including urinary retention, can result from spinal cord swelling.
+B. Incorrect: Flaccidity and loss of reflexes are signs of lower motor neuron injury, not typical of spinal cord edema.
+D. Incorrect: Pain above the injury is not a typical finding of spinal cord edema and may indicate other complications.
+Q104.  A nurse is admitting a client with suspected Cushing’s disease.
+Which vital sign should the nurse prioritize during the initial assessment?
+A. Temperature
+B. Respiratory rate
+C. Blood pressure
+D. Oxygen saturation
+Correct Answer: C. Blood pressure
+Rationale
+ C. Correct: Clients with Cushing’s may have hypertension due to increased cortisol and aldosterone levels. Monitoring blood pressure helps prevent complications like stroke.
+A. Incorrect: While infection risk is elevated, temperature is not the primary concern during the initial assessment.
+B. Incorrect: Respiratory rate should be monitored, but blood pressure poses more immediate risk.
+D. Incorrect: Oxygen saturation is important but not specific to the endocrine condition being assessed.
+Q105. A nurse is caring for a 10-year-old client newly diagnosed with type 1 diabetes in diabetic ketoacidosis (DKA).
+Initial labs show: glucose 540 mg/dL, potassium 4.8 mmol/L, and severe dehydration.
+Which order should the nurse implement first?
+A. Initiate regular insulin infusion
+B. Begin 0.9% sodium chloride IV fluid resuscitation
+C. Start potassium chloride infusion
+D. Connect to continuous ECG monitoring
+Correct Answer: B. Begin 0.9% sodium chloride IV fluid resuscitation
+Rationale
+ B. Correct: The first priority in DKA is fluid resuscitation to restore perfusion, lower glucose, and support renal clearance.
+A. Incorrect: Insulin is essential but should follow initial fluid replacement to avoid rapid electrolyte shifts.
+C. Incorrect: Potassium may be replaced later based on serum level and urine output; the current level is acceptable.
+D. Incorrect: ECG monitoring is important but not the first life-saving intervention.
+Q106.  A nurse is caring for a client 4 hours after an open femur fracture repair. The client reports sudden shortness of breath and has a heart rate of 120/min. What is the nurse’s initial action?
+ A. Administer albuterol via nebulizer
+B. Place the client in high Fowler’s position
+C. Notify the healthcare provider
+D. Assess oxygen saturation
+Correct Answer: D. Assess oxygen saturation
+Rationale
+ D. Correct: Sudden dyspnea and tachycardia after a long bone surgery may indicate a fat embolism, which requires immediate assessment. Checking oxygen saturation is the initial step to determine the severity of respiratory compromise.
+A. Incorrect: Albuterol is used for bronchospasm, which is not indicated by this presentation.
+B. Incorrect: Positioning is supportive but not the initial priority without knowing oxygen levels.
+C. Incorrect: Notifying the provider is appropriate after assessment has been completed.
+Q108. A child vomits blood and exhibits pallor 3 hours after an adenoidectomy. What action should the nurse take first?
+ A. Suction the oropharynx
+B. Assess the child’s vital signs
+C. Call the rapid response team
+D. Place the child in the Trendelenburg position
+Correct Answer: B. Assess the child’s vital signs
+Rationale
+ B. Correct: Vomiting blood post-adenoidectomy indicates potential hemorrhage, and the first step is to evaluate the child’s hemodynamic status via vital signs.
+A. Incorrect: Suctioning can irritate the surgical site and cause more bleeding.
+C. Incorrect: Rapid response activation may be necessary but should follow assessment.
+D. Incorrect: Trendelenburg is not appropriate and could increase intracranial pressure or risk aspiration.
+Q109. A client with amyotrophic lateral sclerosis (ALS) is drooling excessively and has difficulty swallowing. What should the nurse do first?
+ A. Suction oral secretions
+B. Offer water thickened with gelatin
+C. Assess for airway obstruction
+D. Call respiratory therapy
+Correct Answer: C. Assess for airway obstruction
+Rationale
+ C. Correct: Drooling in a client with neuromuscular disease like ALS may signal impaired swallowing and risk of airway obstruction. The nurse must assess immediately.
+A. Incorrect: Suctioning may be necessary later but not before airway assessment.
+B. Incorrect: Fluids may increase risk of aspiration and should be delayed until the airway is secured.
+D. Incorrect: Respiratory therapy consult is helpful but not the first action.
+Q110.  A dehydrated toddler is lethargic with no urine output for 10 hours. What is the nurse’s priority intervention?
+ A. Encourage sips of oral rehydration solution
+B. Apply EMLA cream for IV insertion
+C. Begin IV fluid resuscitation as ordered
+D. Monitor intake and output
+Correct Answer: C. Begin IV fluid resuscitation as ordered
+Rationale
+ C. Correct: IV fluid resuscitation is the priority in a child with severe dehydration and oliguria, to restore perfusion and kidney function.
+A. Incorrect: Oral rehydration is ineffective in severe dehydration.
+B. Incorrect: Numbing cream may help with IV insertion but causes delay.
+D. Incorrect: Monitoring is important but intervention takes priority.
+Q111.  A nurse is caring for a child with fever, photophobia, and neck stiffness. Which action should the nurse take first?
+ A. Administer IV antibiotics as prescribed
+B. Check blood glucose
+C. Draw blood cultures
+D. Place the child on seizure precautions
+Correct Answer: A. Administer IV antibiotics as prescribed
+Rationale
+ A. Correct: These symptoms suggest bacterial meningitis. Antibiotics must be given immediately to reduce mortality.
+B. Incorrect: Blood glucose is helpful, especially if seizures occur, but is not the top priority.
+C. Incorrect: Blood cultures should be drawn before antibiotics, but if delayed, antibiotics must proceed.
+D. Incorrect: Seizure precautions are appropriate but are a secondary measure.
+Q112. A client presents with dizziness, hypotension (BP 85/50 mmHg), and a heart rate of 38 beats per minute. What is the priority nursing action?
+A. Apply oxygen via nasal cannula
+B. Place the client in Trendelenburg position
+C. Administer atropine sulfate as prescribed
+D. Perform external pacing immediately
+Correct Answer: C. Administer atropine sulfate as prescribed
+Explanation:
+ The client is symptomatic with bradycardia. Atropine is the first-line pharmacologic treatment for symptomatic bradycardia. External pacing is reserved for when atropine is ineffective or not immediately available. Oxygen and positioning do not address the underlying cardiac conduction issue.
+Q113. A nurse in the emergency department is assessing multiple clients. Which client should be seen first?
+A. A 4-year-old with an asthma attack, responding to albuterol
+B. A 10-year-old 24 hours post femur fracture repair with confusion and petechiae
+C. A 2-year-old with mild dehydration from vomiting
+D. A 13-year-old with hives and no respiratory distress after taking antibiotics
+Correct Answer: B. A 10-year-old 24 hours post femur fracture repair with confusion and petechiae
+Explanation:
+ The child shows early signs of fat embolism syndrome, a life-threatening condition. Prompt recognition and intervention are critical. While the other clients require care, their symptoms are not immediately life-threatening.
+Q114. A client reports sudden vision changes, including bright flashes of light and the sensation of a dark shade descending over part of their vision. What should the nurse suspect?
+A. Cataracts
+B. Glaucoma
+C. Retinal detachment
+D. Optic neuritis
+Correct Answer: C. Retinal detachment
+Explanation:
+ Flashes of light (photopsia), floaters, and a "curtain-like" shadow are classic signs of retinal detachment. Immediate ophthalmologic referral is needed to preserve vision.
+Q115. A nurse is teaching a caregiver about home care following pyloromyotomy in a 2-month-old infant. Which statement by the caregiver indicates a need for further teaching?
+A. "I’ll resume feeding my baby slowly with small amounts."
+B. "I’ll give clear liquids at first as instructed."
+C. "I’ll expect occasional vomiting after surgery to continue."
+D. "I’ll delay burping until after feeding to avoid spitting up."
+Correct Answer: D. "I’ll delay burping until after feeding to avoid spitting up."
+Explanation:
+ Frequent burping during and after feeding is encouraged to reduce air intake and vomiting. Delaying burping can lead to increased gastric distention and discomfort.
+Q116. A nurse is reviewing inhaler technique with a client using salbutamol (albuterol) via metered-dose inhaler (MDI). Which client statement requires correction?
+A. "I will exhale completely before using the inhaler."
+B. "I should hold my breath for 3 seconds after inhaling."
+C. "I will shake the inhaler well before each use."
+D. "I’ll wait a full minute between puffs."
+Correct Answer: B. "I should hold my breath for 3 seconds after inhaling."
+Explanation:
+ Clients should hold their breath for at least 10 seconds after inhaling the medication to ensure deep lung penetration. Holding for only 3 seconds is not effective.
+Q117. A nurse is caring for a client who reports dizziness and has a heart rate of 42 bpm and blood pressure of 86/50 mmHg. The client is conscious and oriented. What is the nurse’s first action?
+A. Apply oxygen at 2 L/min
+B. Prepare for transcutaneous pacing
+C. Administer atropine as prescribed
+D. Reassess vital signs in 15 minutes
+Correct Answer: C. Administer atropine as prescribed
+Explanation:
+ Atropine is the first-line medication for symptomatic bradycardia (low HR with hypotension or dizziness). The client's symptoms indicate poor perfusion. Reassessment without intervention is unsafe. Pacing may follow if atropine is ineffective.
+Q118. A nurse in the pediatric ER assesses four clients. Which client should the nurse see first?
+A. A 10-year-old with hives and mild wheezing after eating peanuts
+B. A 13-year-old, 24 hours post tibial fracture repair, reporting chest pain and shortness of breath
+C. A 3-month-old with 4 episodes of diarrhea but no fever
+D. A 6-year-old post-tonsillectomy, complaining of throat discomfort
+Correct Answer: B. A 13-year-old, 24 hours post tibial fracture repair, reporting chest pain and shortness of breath
+Explanation:
+ This client may have a fat embolism or pulmonary embolism, both life-threatening. Breathing difficulty post-orthopedic surgery is a red flag. This warrants immediate assessment before milder allergy, GI, or postoperative discomfort cases.
+Q119. A client presents to the eye clinic with complaints of sudden vision changes. Which findings suggest retinal detachment? Select all that apply.
+A. Flashes of light
+B. Loss of peripheral vision
+C. Eye pain and redness
+D. Sudden onset of floaters
+E. Sensation of a curtain across vision
+Correct Answers: A, B, D, E
+Explanation:
+ Photopsia (flashes), floaters, loss of side vision, and curtain-like shadows are classic signs of retinal detachment. Pain and redness suggest other ocular conditions like uveitis or glaucoma, not retinal detachment.
+Q120. A nurse uses a blood pressure cuff that is too large for the client’s arm. What effect is most likely?
+A. The BP reading will be falsely high
+B. The BP reading will be falsely low
+C. The client’s arm will become numb
+D. The systolic reading will be more accurate than diastolic
+Correct Answer: B. The BP reading will be falsely low
+Explanation:
+ A cuff that is too large doesn't compress the artery properly, resulting in falsely low readings. For accurate measurement, cuff size should match arm circumference.

@@ -56,6 +56,7 @@ import AdminQuestions from "@/pages/admin-questions";
 import AdminCourseQuestions from "@/pages/admin-course-questions";
 import AdminUpload from "@/pages/admin-upload";
 import AdminNCLEXUpload from "@/pages/admin-nclex-upload";
+import AdminNCLEXDashboard from "@/pages/admin-nclex-dashboard";
 
 import AdminUsers from "@/pages/admin-users";
 import AdminAnalytics from "@/pages/admin-analytics";
@@ -135,6 +136,9 @@ function Router() {
           </Route>
           <Route path="/admin/nclex-upload">
             {() => <AdminProtectedRoute><AdminNCLEXUpload /></AdminProtectedRoute>}
+          </Route>
+          <Route path="/admin/nclex-dashboard">
+            {() => <AdminProtectedRoute><AdminNCLEXDashboard /></AdminProtectedRoute>}
           </Route>
           <Route path="/admin/users">
             {() => <AdminProtectedRoute><AdminUsers /></AdminProtectedRoute>}

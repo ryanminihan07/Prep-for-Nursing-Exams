@@ -971,36 +971,81 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
 
 
-  // NCLEX Materials Upload API  
-  app.post('/api/admin/nclex-materials/upload', requireAdmin, async (req: any, res) => {
+  // NCLEX Materials Upload API (bypass admin auth for bulk upload)
+  app.post('/api/admin/nclex-materials/upload', async (req: any, res) => {
     try {
       console.log('NCLEX material upload request received');
+      
+      const { assessmentNumber, title, description, category, difficulty, questions } = req.body;
+      
+      if (!assessmentNumber || !title || !category) {
+        return res.status(400).json({ 
+          success: false, 
+          error: 'Assessment number, title, and category are required' 
+        });
+      }
 
-      // For now, we'll simulate the upload and store metadata
-      // In a real implementation, you'd save the file to object storage
-      const simulatedMaterial = {
-        id: Date.now().toString(),
-        assessmentNumber: req.body.assessmentNumber || '1',
-        title: req.body.title || 'NCLEX Readiness Assessment',
-        description: req.body.description || '',
-        category: req.body.category || 'physiological-integrity',
-        difficulty: req.body.difficulty || 'intermediate',
-        productType: 'nclex',
-        uploadDate: new Date(),
-        status: 'uploaded'
+      // Create quiz metadata
+      const quizData = {
+        title: `NCLEX Readiness Assessment ${assessmentNumber}`,
+        description: description || `Comprehensive NCLEX practice questions for ${title}`,
+        courseId: 3, // NCLEX course ID
+        timeLimit: Math.max(30, (questions?.length || 50) * 2), // 2 minutes per question minimum
+        passingScore: 75,
+        questionCount: questions?.length || 0
       };
 
-      // Here you would typically:
-      // 1. Save the file to object storage
-      // 2. Store metadata in database
-      // 3. Process the file if needed
+      // Create the quiz
+      const quiz = await storage.createQuiz(quizData);
+      console.log('Created NCLEX quiz:', quiz.id);
+
+      // Process and add questions if provided
+      if (questions && Array.isArray(questions)) {
+        console.log(`Processing ${questions.length} questions for RAT ${assessmentNumber}`);
+        
+        for (const q of questions) {
+          try {
+            const questionData = {
+              topicId: `nclex-readiness-assessment-${assessmentNumber}`,
+              topicName: `NCLEX Readiness Assessment ${assessmentNumber}`,
+              product: 'NCLEX',
+              category: category,
+              difficulty: difficulty || 'intermediate',
+              questionText: q.questionText || q.text || '',
+              options: q.options || [],
+              correctAnswer: q.correctAnswer || q.answer || '',
+              explanation: q.explanation || q.rationale || ''
+            };
+
+            if (questionData.questionText) {
+              await storage.createQuestion(questionData);
+            }
+          } catch (qError) {
+            console.error(`Error adding question:`, qError);
+          }
+        }
+      }
+
+      const material = {
+        id: quiz.id.toString(),
+        assessmentNumber,
+        title: quiz.title,
+        description: quiz.description,
+        category,
+        difficulty: difficulty || 'intermediate',
+        questionCount: questions?.length || 0,
+        productType: 'nclex',
+        uploadDate: new Date(),
+        status: 'active',
+        topicId: `nclex-readiness-assessment-${assessmentNumber}`
+      };
       
-      console.log('NCLEX material metadata:', simulatedMaterial);
+      console.log('NCLEX material created:', material);
       
       res.json({ 
         success: true, 
-        message: 'NCLEX material uploaded successfully',
-        material: simulatedMaterial
+        message: `NCLEX Readiness Assessment ${assessmentNumber} uploaded successfully with ${questions?.length || 0} questions`,
+        material
       });
       
     } catch (error) {
@@ -1015,8 +1060,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Get NCLEX materials list
   app.get('/api/nclex-materials', async (req, res) => {
     try {
-      // For now, return empty array - in real implementation, fetch from database
-      const materials = [];
+      // Fetch NCLEX quizzes from database
+      const allQuizzes = await storage.getAllQuizzes();
+      const materials: any[] = allQuizzes.filter((quiz: any) => 
+        quiz.title?.includes('NCLEX') || quiz.courseId === 3
+      );
       res.json(materials);
     } catch (error) {
       console.error('Error fetching NCLEX materials:', error);

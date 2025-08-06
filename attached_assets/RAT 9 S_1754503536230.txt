@@ -1,0 +1,1533 @@
+﻿Q1. A nurse is developing a care plan for a client with an intra-arterial catheter in the left radial artery for blood pressure monitoring. Which intervention should be included?
+A. Disable the monitor alarms during arterial blood sampling.
+B. Regularly check the left hand for warmth and pulse.
+C. Keep the client in a flat position continuously.
+D. Conduct an Allen test before each blood draw.
+Correct Answer: B
+Rationale:
+* Regularly checking the left hand for warmth and pulse is critical to monitor for compromised circulation, which could indicate ischemia or thrombosis from the radial artery catheter.
+Incorrect Answers:
+* Disabling the monitor alarms during arterial blood sampling: Alarms should remain active to detect critical changes; they can be briefly silenced but not disabled.
+* Keeping the client in a flat position continuously: Positioning should be individualized, often with head elevation, to optimize comfort and circulation.
+* Conducting an Allen test before each blood draw: The Allen test is performed before catheter insertion, not before each draw.
+Q2. A nurse is caring for a client with a right radial intra-arterial line. Which action should be prioritized in the care plan?
+A. Assess the right hand for color and temperature frequently.
+B. Turn off the arterial monitor during dressing changes.
+C. Maintain the client in a supine position at all times.
+D. Repeat the Allen test daily to ensure arterial patency.
+Correct Answer: A
+Rationale:
+   * Assessing the right hand for color and temperature frequently ensures early detection of circulatory compromise, such as ischemia, due to the arterial catheter.
+Incorrect Answers:
+   * Turning off the arterial monitor during dressing changes: Monitors must remain active to track blood pressure; alarms can be briefly silenced if needed.
+   * Maintaining the client in a supine position: Positioning depends on the client’s condition, often favoring head elevation, not strict supine positioning.
+   * Repeating the Allen test daily: The Allen test is done before catheter placement, not daily, as it assesses collateral circulation initially.
+Q3. A nurse is caring for a 9-year-old client with hearing impairment. Which strategy best supports communication?
+A. Speak loudly to ensure clarity of instructions.
+B. Involve a parent familiar with the child’s communication methods.
+C. Stand to the side to avoid overwhelming the client.
+D. Exaggerate speech for better lip reading.
+Correct Answer: B
+Rationale:
+      * Involving a parent familiar with the child’s communication methods enhances communication by leveraging established strategies like sign language or lip reading, ensuring the child understands instructions.
+Incorrect Answers:
+      * Speaking loudly: Shouting distorts speech and does not aid understanding for a child relying on clarity or visual cues.
+      * Standing to the side: Positioning in front allows the child to see facial expressions and lip movements, critical for communication.
+      * Exaggerating speech: Over-pronouncing words can distort lip movements, hindering lip reading; normal, clear speech is preferred.
+Q4. A nurse is communicating with an 11-year-old client with hearing loss. Which approach is most effective?
+A. Use a high-pitched tone to capture attention.
+B. Face the client directly during conversation.
+C. Have a sibling translate medical instructions.
+D. Over-enunciate words to aid understanding.
+Correct Answer: B
+Rationale:
+         * Facing the client directly during conversation supports communication by allowing the child to use visual cues like lip reading and facial expressions, essential for hearing loss.
+Incorrect Answers:
+         * Using a high-pitched tone: Altering pitch can distort speech, making it harder for the child to understand.
+         * Having a sibling translate medical instructions: Medical communication requires professional accuracy, not sibling interpretation.
+         * Over-enunciating words: Exaggerated speech can confuse lip reading; clear, normal speech is more effective.
+Q5. A nurse is delegating tasks to a UAP for a client with hypoglycemia. Which tasks are appropriate to assign? Select all that apply:
+A. Measuring blood glucose with a glucometer.
+B. Administering oral glucose as ordered.
+C. Assisting the client with drinking juice.
+D. Drawing blood for a lab glucose test.
+E. Repositioning the client every 2 hours.
+Correct Answers: A, C, E
+Rationale:
+            * Measuring blood glucose with a glucometer is a routine task within the UAP’s scope, requiring no clinical judgment.
+            * Assisting the client with drinking juice is a safe, non-invasive task that supports hypoglycemia management.
+            * Repositioning the client every 2 hours prevents pressure injuries and is a standard UAP responsibility.
+Incorrect Answers:
+            * Administering oral glucose as ordered: Medication administration requires a licensed nurse due to assessment and monitoring needs.
+            * Drawing blood for a lab glucose test: This invasive procedure is beyond the UAP’s scope and requires a licensed professional.
+Q6. A nurse is assigning tasks to a UAP for a client with low blood sugar. Which tasks can the UAP perform? Select all that apply:
+A. Checking blood glucose using a point-of-care device.
+B. Giving intramuscular glucagon as prescribed.
+C. Helping the client eat a snack.
+D. Obtaining a venous blood sample.
+E. Recording the client’s fluid intake.
+Correct Answers: A, C, E
+Rationale:
+               * Checking blood glucose using a point-of-care device is a standard UAP task, involving simple equipment use.
+               * Helping the client eat a snack is a non-invasive activity within the UAP’s scope.
+               * Recording the client’s fluid intake is a routine monitoring task UAPs are trained to perform.
+Incorrect Answers:
+               * Giving intramuscular glucagon: Injections require a licensed nurse due to clinical judgment and monitoring needs.
+               * Obtaining a venous blood sample: This invasive procedure is outside the UAP’s scope and requires a licensed professional.
+Q7. A nurse is educating clients about preventing hypertension. Which statement by a female client shows understanding?
+A. “I’ll eat 3 servings of nuts daily.”
+B. “I’ll limit my alcohol to one 5-ounce glass of wine daily.”
+C. “I’ll have low-fat dairy twice a week.”
+D. “I’ll restrict nuts to one serving per week.”
+Correct Answer: B
+Rationale:
+                  * Limiting alcohol to one 5-ounce glass of wine daily aligns with guidelines for women (150 mL wine daily) to reduce hypertension risk from excessive alcohol consumption.
+Incorrect Answers:
+                  * Eating 3 servings of nuts daily: The DASH diet recommends 4–5 servings weekly, not daily, to balance calorie intake.
+                  * Having low-fat dairy twice a week: The DASH diet advises 2–3 servings daily for calcium and potassium benefits.
+                  * Restricting nuts to one serving per week: Nuts should be consumed 4–5 times weekly for heart-healthy nutrients.
+Q8. A nurse is teaching a group about lifestyle changes to prevent hypertension. Which client statement indicates correct understanding?
+A. “I’ll have one 12-ounce beer daily as my limit.”
+B. “I’ll eat 2 servings of nuts every day.”
+C. “I’ll limit low-fat dairy to 3 servings weekly.”
+D. “I’ll avoid seeds to keep my diet low-fat.”
+Correct Answer: A
+Rationale:
+                     * Having one 12-ounce beer daily is appropriate for women, as it meets the guideline of one standard drink (355 mL beer) daily to minimize hypertension risk.
+Incorrect Answers:
+                     * Eating 2 servings of nuts every day: The DASH diet recommends 4–5 servings weekly, not daily, due to high calorie content.
+                     * Limiting low-fat dairy to 3 servings weekly: Daily intake of 2–3 servings is recommended for blood pressure control.
+                     * Avoiding seeds to keep diet low-fat: Seeds provide heart-healthy fats and should be included 4–5 times weekly.
+Q9. A nurse is preparing to administer intravenous heparin for a client with a pulmonary embolism. Which lab test should be checked first?
+A. Complete blood count.
+B. Activated partial thromboplastin time (aPTT).
+C. Renal function panel.
+D. Serum potassium levels.
+Correct Answer: B
+Rationale:
+                        * Activated partial thromboplastin time (aPTT) is the priority to assess baseline clotting ability before starting heparin, ensuring safe anticoagulation and appropriate dosing.
+Incorrect Answers:
+                        * Complete blood count: While useful for overall health, it does not directly evaluate coagulation status critical for heparin.
+                        * Renal function panel: Renal function is less relevant for unfractionated heparin compared to coagulation status.
+                        * Serum potassium levels: Electrolytes do not directly impact heparin’s anticoagulant effects.
+Q10. A client with a pulmonary embolism is prescribed heparin infusion. Which lab panel should the nurse review before starting?
+A. Liver function tests.
+B. Coagulation studies.
+C. Complete metabolic panel.
+D. Hemoglobin and hematocrit.
+Correct Answer: B
+Rationale:
+                           * Coagulation studies, including aPTT, are essential to establish baseline clotting status before heparin administration to ensure safe and effective anticoagulation.
+Incorrect Answers:
+                           * Liver function tests: These are not primarily relevant for heparin initiation.
+                           * Complete metabolic panel: Metabolic parameters are secondary to coagulation status for heparin therapy.
+                           * Hemoglobin and hematocrit: These monitor overall health but do not directly assess clotting ability.
+Q11. A nurse is caring for a client with alcohol withdrawal. Which orders should the nurse anticipate? Select all that apply:
+A. Administer lorazepam as prescribed.
+B. Start disulfiram to prevent relapse.
+C. Initiate thiamine supplementation.
+D. Provide acetaminophen for discomfort.
+E. Administer valproic acid for seizures.
+Correct Answers: A, C
+Rationale:
+                              * Administering lorazepam manages withdrawal symptoms and prevents seizures by enhancing GABA activity.
+                              * Initiating thiamine supplementation prevents Wernicke-Korsakoff syndrome due to alcohol-related thiamine deficiency.
+Incorrect Answers:
+                              * Starting disulfiram: This is used post-withdrawal for abstinence, not during acute withdrawal.
+                              * Providing acetaminophen: It addresses minor discomfort but not core withdrawal symptoms or complications.
+                              * Administering valproic acid: Benzodiazepines, not valproic acid, are first-line for withdrawal seizures.
+Q12. A nurse is managing a client in alcohol withdrawal. Which orders are expected? Select all that apply:
+A. Give chlordiazepoxide per protocol.
+B. Begin disulfiram therapy.
+C. Administer intravenous thiamine.
+D. Offer naproxen for joint pain.
+E. Start gabapentin for seizure control.
+Correct Answers: A, C
+Rationale:
+                                 * Giving chlordiazepoxide reduces withdrawal symptoms and seizure risk via GABA enhancement.
+                                 * Administering intravenous thiamine prevents neurological complications like Wernicke’s encephalopathy.
+Incorrect Answers:
+                                 * Beginning disulfiram therapy: Disulfiram is for post-withdrawal abstinence, not acute withdrawal.
+                                 * Offering naproxen: It does not address primary withdrawal symptoms or complications.
+                                 * Starting gabapentin: Benzodiazepines are preferred for withdrawal seizure control.
+Q13. A nurse observes a UAP providing care. Which actions require intervention? Select all that apply:
+A. Checking the client’s pulse and blood pressure.
+B. Adjusting the IV fluid drip rate.
+C. Discussing the client’s diagnosis with family.
+D. Assisting with client ambulation.
+E. Removing a peripheral IV catheter.
+Correct Answers: B, C, E
+Rationale:
+                                    * Adjusting the IV fluid drip rate requires clinical judgment and is outside the UAP’s scope.
+                                    * Discussing the client’s diagnosis with family involves professional knowledge reserved for licensed nurses.
+                                    * Removing a peripheral IV catheter is an invasive procedure requiring a licensed nurse to avoid complications.
+Incorrect Answers:
+                                    * Checking the client’s pulse and blood pressure: This is a routine UAP task.
+                                    * Assisting with client ambulation: This is a standard UAP responsibility.
+Q14. A nurse is supervising a UAP. Which actions by the UAP prompt intervention? Select all that apply:
+A. Measuring the client’s temperature.
+B. Changing the IV pump settings.
+C. Explaining the client’s treatment plan to a visitor.
+D. Helping with oral hygiene.
+E. Discontinuing an IV line.
+Correct Answers: B, C, E
+Rationale:
+                                       * Changing the IV pump settings is beyond the UAP’s scope, requiring clinical judgment.
+                                       * Explaining the client’s treatment plan requires professional knowledge and is reserved for nurses.
+                                       * Discontinuing an IV line is an invasive task for licensed nurses only.
+Incorrect Answers:
+                                       * Measuring the client’s temperature: This is a routine UAP task.
+                                       * Helping with oral hygiene: This is a non-invasive activity within the UAP’s scope.
+Q15. A nurse is caring for a newborn whose mother is HBsAg-positive. Which action should be taken first?
+A. Advise the mother against breastfeeding.
+B. Administer hepatitis B vaccine within 12 hours.
+C. Test the newborn for HBV immediately.
+D. Cleanse the skin before routine injections.
+Correct Answer: B
+Rationale:
+                                          * Administering hepatitis B vaccine within 12 hours provides active immunity, critical with HBIG to prevent perinatal HBV transmission.
+Incorrect Answers:
+                                          * Advising the mother against breastfeeding: Breastfeeding is safe with HBIG and vaccine administration.
+                                          * Testing the newborn for HBV immediately: Testing is done later (e.g., 9–12 months) to assess immunity, not at birth.
+                                          * Cleansing the skin before routine injections: This is standard but not specific to HBV prevention.
+Q16. A nurse is managing a newborn of an HBsAg-positive mother. Which intervention is most urgent?
+A. Delay breastfeeding until HBV testing.
+B. Give hepatitis B immune globulin (HBIG) within 12 hours.
+C. Monitor for jaundice at birth.
+D. Perform HBV serology at birth.
+Correct Answer: B
+Rationale:
+                                             * Giving hepatitis B immune globulin (HBIG) within 12 hours provides passive immunity, critical to prevent HBV transmission in newborns of HBsAg-positive mothers.
+Incorrect Answers:
+                                             * Delaying breastfeeding until HBV testing: Breastfeeding is safe with HBIG and vaccine.
+                                             * Monitoring for jaundice at birth: Jaundice monitoring is routine but not specific to HBV prevention.
+                                             * Performing HBV serology at birth: Testing is done later to confirm immunity, not immediately.
+Q17. A nurse observes an elderly client with unexplained bruises and rope marks on the arms. Which action is the priority?
+A. Document the injuries thoroughly.
+B. Report suspected abuse to protective services.
+C. Question the caregiver about the injuries.
+D. Assess the client’s pain level.
+Correct Answer: B
+Rationale:
+                                                * Reporting suspected abuse to protective services is the priority, as nurses are mandated reporters and must ensure immediate client safety through protective measures.
+Incorrect Answers:
+                                                * Documenting the injuries thoroughly: Documentation is essential but secondary to reporting for prompt intervention.
+                                                * Questioning the caregiver: This risks escalation and is inappropriate before reporting.
+                                                * Assessing the client’s pain level: Pain assessment is important but not as urgent as reporting abuse.
+Q18. A nurse is caring for an elderly client with ligature marks and burns on the legs. Which action should be prioritized?
+A. Notify adult protective services immediately.
+B. Interview the family about the injuries.
+C. Photograph the injuries for documentation.
+D. Perform a complete physical assessment.
+Correct Answer: A
+Rationale:
+                                                   * Notifying adult protective services immediately ensures prompt intervention to protect the client, fulfilling the nurse’s legal and ethical duty as a mandated reporter.
+Incorrect Answers:
+                                                   * Interviewing the family: This may compromise safety and interfere with official investigations.
+                                                   * Photographing the injuries: While useful, this is secondary to reporting for immediate protection.
+                                                   * Performing a complete physical assessment: Assessment is important but does not take precedence over reporting.
+Q19. A nurse is assessing a 12-hour-old newborn. Which finding requires urgent follow-up?
+A. Yellow discoloration of the skin.
+B. Pulsating anterior fontanelle.
+C. Blue-tinted sclerae.
+D. Plantar crease on the foot.
+Correct Answer: A
+Rationale:
+                                                      * Yellow discoloration of the skin indicates possible pathological jaundice in a 12-hour-old newborn, requiring immediate follow-up to prevent complications like kernicterus.
+Incorrect Answers:
+                                                      * Pulsating anterior fontanelle: This is a normal finding reflecting intracranial pressure.
+                                                      * Blue-tinted sclerae: This is common due to thin sclerae and does not require urgent action.
+                                                      * Plantar crease on the foot: This is a normal maturity sign and does not warrant follow-up.
+Q20. A nurse is evaluating a 16-hour-old newborn. Which observation should be prioritized for follow-up?
+A. Jaundice on the face and trunk.
+B. Soft, pulsating fontanelle during rest.
+C. Slate-gray marks on the back.
+D. White coating on the tongue.
+Correct Answer: A
+Rationale:
+                                                         * Jaundice on the face and trunk in a 16-hour-old newborn suggests early pathological jaundice, requiring urgent evaluation to assess bilirubin levels and prevent severe complications.
+Incorrect Answers:
+                                                         * Soft, pulsating fontanelle during rest: This is normal unless accompanied by other symptoms like bulging.
+                                                         * Slate-gray marks on the back: These are benign birthmarks and do not require follow-up.
+                                                         * White coating on the tongue: This may indicate milk residue or thrush, but jaundice is more urgent.
+Q21. A nurse is educating a client with calcium oxalate kidney stones about dietary restrictions. Which foods should the client avoid? Select all that apply:
+A. Rhubarb
+B. Turkey
+C. Nuts
+D. Yogurt
+E. Tea
+Correct Answers: A, C, E
+Rationale:
+                                                            * Rhubarb is high in oxalate, contributing to calcium oxalate stone formation.
+                                                            * Nuts are high in oxalate and should be avoided to reduce stone risk.
+                                                            * Tea contains significant oxalate levels, increasing the risk of stone formation.
+Incorrect Answers:
+                                                            * Turkey: Poultry is not high in oxalate, though excessive animal protein may contribute to uric acid stones.
+                                                            * Yogurt: Dairy provides calcium, which binds oxalate in the intestines, reducing stone formation.
+Q22. A nurse is counseling a client with a history of oxalate kidney stones. Which foods should the client limit? Select all that apply:
+A. Strawberries
+B. Eggs
+C. Cocoa powder
+D. Milk
+E. Sweet potatoes
+Correct Answers: A, C, E
+Rationale:
+                                                               * Strawberries are high in oxalate and should be limited to prevent stone formation.
+                                                               * Cocoa powder contains oxalate, increasing the risk of calcium oxalate stones.
+                                                               * Sweet potatoes have moderate to high oxalate levels and should be restricted.
+Incorrect Answers:
+                                                               * Eggs: These are low in oxalate and do not contribute to stone formation.
+                                                               * Milk: Dairy products provide calcium, which helps reduce oxalate absorption.
+Q23. A nurse is discussing delayed cord clamping with expectant parents. Which benefits should the nurse highlight? Select all that apply:
+A. Improves newborn hemoglobin levels.
+B. Decreases risk of maternal postpartum hemorrhage.
+C. Enhances newborn iron reserves.
+D. Reduces incidence of neonatal sepsis.
+E. Boosts newborn immune function.
+Correct Answers: A, C, E
+Rationale:
+                                                                  * Improving newborn hemoglobin levels: Delayed clamping allows more blood transfer, increasing hemoglobin.
+                                                                  * Enhancing newborn iron reserves: Additional iron-rich blood improves stores, reducing anemia risk.
+                                                                  * Boosting newborn immune function: Stem cells and immunoglobulins from the placenta enhance immunity.
+Incorrect Answers:
+                                                                  * Decreasing risk of maternal postpartum hemorrhage: No evidence supports this effect.
+                                                                  * Reducing incidence of neonatal sepsis: Delayed clamping does not directly reduce sepsis risk.
+Q24. A nurse is teaching about delayed cord clamping during prenatal care. Which statements should be included? Select all that apply:
+A. Increases red blood cell volume in the newborn.
+B. Prevents neonatal jaundice.
+C. Supports long-term iron stores.
+D. Reduces maternal bleeding after delivery.
+E. Enhances transfer of stem cells to the newborn.
+Correct Answers: A, C, E
+Rationale:
+                                                                     * Increasing red blood cell volume: Delayed clamping boosts blood transfer, raising red cell counts.
+                                                                     * Supporting long-term iron stores: Iron-rich blood transfer reduces anemia risk.
+                                                                     * Enhancing transfer of stem cells: Stem cells from the placenta support immune and regenerative functions.
+Incorrect Answers:
+                                                                     * Preventing neonatal jaundice: Delayed clamping may increase jaundice risk due to higher bilirubin.
+                                                                     * Reducing maternal bleeding: No direct link exists with postpartum hemorrhage reduction.
+Q25. A nurse is conducting a preoperative assessment for a client scheduled for a splenectomy. Which client statement requires immediate follow-up?
+A. “I ate a light breakfast 7 hours ago.”
+B. “I stopped taking ginseng supplements 4 weeks ago.”
+C. “I had swelling and hives after eating bananas last month.”
+D. “I had a pacemaker implanted 3 years ago.”
+Correct Answer: C
+Rationale:
+                                                                        * Swelling and hives after eating bananas suggests a possible latex allergy due to cross-reactivity, requiring latex-free precautions during surgery.
+Incorrect Answers:
+                                                                        * Eating a light breakfast 7 hours ago: This aligns with fasting guidelines (6–8 hours for solids).
+                                                                        * Stopping ginseng supplements 4 weeks ago: Ginseng affects clotting but is unlikely to impact surgery after 4 weeks.
+                                                                        * Having a pacemaker implanted: This should be documented, but it’s likely already in the medical record.
+Q26. A nurse is assessing a client before a splenectomy. Which statement by the client needs further investigation?
+A. “I had a glass of water 3 hours ago.”
+B. “I stopped taking St. John’s wort 2 weeks ago.”
+C. “I developed a rash after eating avocados last week.”
+D. “I had a coronary stent placed 1 year ago.”
+Correct Answer: C
+Rationale:
+                                                                           * Developing a rash after eating avocados indicates a potential latex allergy, necessitating latex-free equipment in surgery.
+Incorrect Answers:
+                                                                           * Having a glass of water 3 hours ago: Clear liquids are allowed up to 2 hours before surgery.
+                                                                           * Stopping St. John’s wort 2 weeks ago: This herb affects drug metabolism but is unlikely to impact surgery after 2 weeks.
+                                                                           * Having a coronary stent: This is relevant but should already be in the medical record.
+Q27. A nurse is monitoring a newborn for respiratory distress. Which findings should be reported to the healthcare provider? Select all that apply:
+A. Flaring of the nares
+B. Respiratory rate of 45 breaths per minute
+C. Expiratory grunting
+D. Blue hands and feet
+E. Substernal retractions
+Correct Answers: A, C, E
+Rationale:
+                                                                              * Flaring of the nares indicates increased respiratory effort, a sign of distress.
+                                                                              * Expiratory grunting is a compensatory mechanism to maintain airway pressure, signaling distress.
+                                                                              * Substernal retractions show increased work of breathing, indicating respiratory compromise.
+Incorrect Answers:
+                                                                              * Respiratory rate of 45 breaths per minute: This is within the normal newborn range (30–60).
+                                                                              * Blue hands and feet: Acrocyanosis is common and not typically a distress sign.
+Q28. A nurse is assessing a newborn for signs of respiratory distress. Which observations require reporting? Select all that apply:
+A. Nasal flaring during breathing
+B. Respiratory rate of 55 breaths per minute
+C. Grunting on exhalation
+D. Cyanosis of the extremities
+E. Retractions between ribs
+Correct Answers: A, C, E
+Rationale:
+                                                                                 * Nasal flaring during breathing signals increased effort to breathe, indicating distress.
+                                                                                 * Grunting on exhalation helps maintain lung pressure, a sign of respiratory distress.
+                                                                                 * Retractions between ribs show accessory muscle use, indicating breathing difficulty.
+Incorrect Answers:
+                                                                                 * Respiratory rate of 55 breaths per minute: This is normal for newborns (30–60).
+                                                                                 * Cyanosis of the extremities: Acrocyanosis is common and not a distress indicator.
+Q29. A nurse is evaluating a client on haloperidol for schizophrenia. Which symptoms suggest akathisia? Select all that apply:
+A. Constant pacing in the room
+B. Involuntary chewing movements
+C. Fidgeting with hands while seated
+D. Stiff posture and slow movements
+E. Difficulty staying seated during group therapy
+Correct Answers: A, C, E
+Rationale:
+                                                                                    * Constant pacing in the room reflects the restlessness and urge to move characteristic of akathisia.
+                                                                                    * Fidgeting with hands while seated is a sign of motor restlessness associated with akathisia.
+                                                                                    * Difficulty staying seated during group therapy indicates the inability to remain still, a hallmark of akathisia.
+Incorrect Answers:
+                                                                                    * Involuntary chewing movements: These suggest tardive dyskinesia, not akathisia.
+                                                                                    * Stiff posture and slow movements: These indicate parkinsonism, another extrapyramidal side effect.
+Q30. A nurse assesses a client taking haloperidol for signs of akathisia. Which findings are consistent with this condition? Select all that apply:
+A. Restless leg movements while sitting
+B. Involuntary tongue thrusting
+C. Feeling of inner agitation
+D. Tremors and muscle stiffness
+E. Inability to sit through a meal
+Correct Answers: A, C, E
+Rationale:
+                                                                                       * Restless leg movements while sitting are a common motor manifestation of akathisia.
+                                                                                       * Feeling of inner agitation is a hallmark subjective symptom of akathisia.
+                                                                                       * Inability to sit through a meal reflects the restlessness and urge to move in akathisia.
+Incorrect Answers:
+                                                                                       * Involuntary tongue thrusting: This is indicative of tardive dyskinesia, not akathisia.
+                                                                                       * Tremors and muscle stiffness: These are signs of parkinsonism, not akathisia.
+Q31. A nurse attends a seminar on UGI bleeding. Which statement by the nurse requires correction?
+A. “Hematemesis suggests rapid upper GI bleeding.”
+B. “Smoking cessation helps prevent recurrent GI bleeding.”
+C. “Melena indicates a fast gastrointestinal hemorrhage.”
+D. “Bleeding can originate from esophageal varices.”
+Correct Answer: C
+Rationale:
+                                                                                          * Melena indicating a fast gastrointestinal hemorrhage: Melena suggests slow bleeding, as blood is digested, causing black, tarry stools; rapid bleeding causes hematemesis or hematochezia.
+Incorrect Answers:
+                                                                                          * Hematemesis suggesting rapid bleeding: This is accurate, as rapid bleeding often presents as vomiting blood.
+                                                                                          * Smoking cessation preventing recurrent bleeding: Smoking worsens mucosal healing, so cessation is beneficial.
+                                                                                          * Bleeding from esophageal varices: This is a common cause of UGI bleeding.
+
+Q32. A nurse’s statement after a UGI bleeding workshop needs follow-up. Which statement is incorrect?
+A. “Peptic ulcers can cause arterial bleeding.”
+B. “Melena results from rapid GI blood loss.”
+C. “Avoiding NSAIDs reduces bleeding risk.”
+D. “H. pylori treatment helps prevent rebleeding.”
+Correct Answer: B
+Rationale:
+                                                                                             * Melena resulting from rapid GI blood loss: Melena indicates slow bleeding, allowing digestion of blood; rapid bleeding causes hematemesis or hematochezia.
+Incorrect Answers:
+                                                                                             * Peptic ulcers causing arterial bleeding: This is correct, as ulcers often erode arteries.
+                                                                                             * Avoiding NSAIDs reducing bleeding risk: NSAIDs increase bleeding risk, so avoidance is beneficial.
+                                                                                             * H. pylori treatment preventing rebleeding: Treating H. pylori reduces ulcer recurrence and bleeding.
+Q33. A nurse is teaching a client with type 2 diabetes on metformin about an upcoming CT scan with contrast. Which instruction should be included?
+A. Take metformin as usual on the procedure day.
+B. Stop metformin 48 hours before the procedure.
+C. Withhold metformin for 48 hours after the procedure.
+D. Take metformin 1 hour before the scan.
+Correct Answer: C
+Rationale:
+                                                                                                * Withholding metformin for 48 hours after the procedure prevents lactic acidosis due to potential contrast-induced nephropathy, with renal function assessed before restarting.
+Incorrect Answers:
+                                                                                                * Taking metformin as usual: Continuing metformin risks lactic acidosis if renal function is impaired.
+                                                                                                * Stopping metformin 48 hours before: Stopping before is unnecessary unless renal issues exist.
+                                                                                                * Taking metformin 1 hour before: Timing does not address post-procedure renal risks.
+Q34. A client with type 2 diabetes on metformin is scheduled for an angiogram with contrast. What should the nurse advise?
+A. Continue metformin without interruption.
+B. Omit metformin only on the procedure day.
+C. Hold metformin for 2 days post-procedure.
+D. Take metformin immediately after the procedure.
+Correct Answer: C
+Rationale:
+                                                                                                   * Holding metformin for 2 days post-procedure minimizes lactic acidosis risk by allowing renal function assessment after contrast exposure.
+Incorrect Answers:
+                                                                                                   * Continuing metformin without interruption: This risks lactic acidosis if contrast impairs kidneys.
+                                                                                                   * Omitting metformin only on the procedure day: This is insufficient; it must be held for 48 hours post-procedure.
+                                                                                                   * Taking metformin immediately after: This increases lactic acidosis risk if renal function is compromised.
+Q35. A nurse is developing a care plan for a client with Cushing syndrome. Which intervention should be included?
+A. Monitor skin integrity twice daily.
+B. Limit exposure to infectious individuals.
+C. Reduce dietary protein intake.
+D. Teach about oral antidiabetic medications.
+Correct Answer: B
+Rationale:
+                                                                                                      * Limiting exposure to infectious individuals is critical due to immunosuppression from excess cortisol, reducing infection risk.
+Incorrect Answers:
+                                                                                                      * Monitoring skin integrity twice daily: More frequent monitoring is needed due to fragile skin.
+                                                                                                      * Reducing dietary protein intake: Adequate protein is needed to counter muscle wasting.
+                                                                                                      * Teaching about oral antidiabetic medications: Insulin is often required for steroid-induced hyperglycemia.
+
+Q36. A nurse is caring for a client with Cushing syndrome. Which action should be prioritized in the care plan?
+A. Check skin for breakdown once daily.
+B. Advise avoiding contact with sick people.
+C. Encourage low-protein diet adherence.
+D. Educate on oral hypoglycemic therapy.
+Correct Answer: B
+Rationale:
+                                                                                                         * Advising avoiding contact with sick people prevents infections, critical due to cortisol-induced immunosuppression.
+Incorrect Answers:
+                                                                                                         * Checking skin for breakdown once daily: More frequent checks are needed for fragile skin.
+                                                                                                         * Encouraging low-protein diet: Protein is essential to combat muscle wasting.
+                                                                                                         * Educating on oral hypoglycemic therapy: Insulin is typically needed for hyperglycemia.
+Q37. A nurse is caring for a client at 37 weeks gestation reporting severe headache, visual disturbances, and epigastric pain. Which action should be prioritized?
+A. Administer antihypertensive medication as ordered.
+B. Assess deep tendon reflexes.
+C. Prepare for an emergency cesarean delivery.
+D. Check urine protein levels.
+Correct Answer: C
+Rationale:
+                                                                                                            * Preparing for an emergency cesarean delivery is the priority for preeclampsia with severe symptoms (headache, visual disturbances, epigastric pain) to prevent complications like eclampsia or HELLP syndrome.
+Incorrect Answers:
+                                                                                                            * Administering antihypertensive medication: Blood pressure management is secondary to delivery in severe cases.
+                                                                                                            * Assessing deep tendon reflexes: This is relevant but not the priority over delivery.
+                                                                                                            * Checking urine protein levels: Proteinuria assessment is diagnostic but not urgent compared to delivery.
+Q38. A client at 39 weeks gestation presents with severe headache, blurred vision, and right upper quadrant pain. Which nursing action is most urgent?
+A. Start prescribed blood pressure medication.
+B. Evaluate deep tendon reflexes.
+C. Ready the client for urgent cesarean birth.
+D. Test urine for protein presence.
+Correct Answer: C
+Rationale:
+                                                                                                               * Readying the client for urgent cesarean birth addresses severe preeclampsia symptoms to prevent life-threatening complications like eclampsia or placental abruption.
+Incorrect Answers:
+                                                                                                               * Starting blood pressure medication: This is important but secondary to delivery.
+                                                                                                               * Evaluating deep tendon reflexes: This supports diagnosis but is not the priority.
+                                                                                                               * Testing urine for protein: This confirms preeclampsia but is less urgent than delivery.
+Q39. A registered nurse is assigning tasks to an LPN on a medical-surgical unit. Which tasks are appropriate? Select all that apply:
+A. Perform initial admission assessment for a client.
+B. Administer oral antihypertensive medication.
+C. Reinforce wound care teaching for a client.
+D. Develop a care plan for a new client.
+E. Monitor vital signs in a stable client.
+Correct Answers: B, C, E
+Rationale:
+                                                                                                                  * Administering oral antihypertensive medication is within the LPN’s scope for prescribed medications.
+                                                                                                                  * Reinforcing wound care teaching involves reiterating established education, suitable for LPNs.
+                                                                                                                  * Monitoring vital signs in a stable client is a routine LPN task for stable patients.
+Incorrect Answers:
+                                                                                                                  * Performing initial admission assessment: This requires RN-level clinical judgment.
+                                                                                                                  * Developing a care plan: Care plan creation involves complex decision-making, reserved for RNs.
+
+Q40. A registered nurse is delegating tasks to an LPN in a medical-surgical unit. Which tasks can the LPN perform? Select all that apply:
+A. Provide discharge education to a client.
+B. Give oral pain medication to a postoperative client.
+C. Reinforce dietary instructions for heart failure.
+D. Document initial findings for a client with chest pain.
+E. Check blood pressure in a stable client.
+Correct Answers: B, C, E
+Rationale:
+                                                                                                                     * Giving oral pain medication to a postoperative client is within the LPN’s scope for prescribed drugs.
+                                                                                                                     * Reinforcing dietary instructions for heart failure involves reiterating RN-provided education, suitable for LPNs.
+                                                                                                                     * Checking blood pressure in a stable client is a routine monitoring task for LPNs.
+Incorrect Answers:
+                                                                                                                     * Providing discharge education: Comprehensive discharge teaching requires RN expertise.
+                                                                                                                     * Documenting initial findings for chest pain: Initial assessments require RN-level judgment.
+Q41. A nurse demonstrates understanding of infection control guidelines by:
+A. Using a surgical mask for a client with active tuberculosis after one week of treatment.
+B. Assigning a client with hepatitis A to share a room with a client with pneumonia.
+C. Wearing a gown and mask for routine care of a client with hepatitis C.
+D. Placing a client with a standard E. coli UTI on droplet precautions.
+Correct Answer: B
+Rationale:
+                                                                                                                        * Assigning a client with hepatitis A to share a room with a client with pneumonia is appropriate, as hepatitis A is transmitted via the fecal-oral route, not respiratory droplets, and does not require isolation, making it safe to cohort with a non-infectious patient like one with pneumonia.
+Incorrect Answers:
+                                                                                                                        * Using a surgical mask for a client with active tuberculosis: TB requires airborne precautions with an N95 respirator, not a surgical mask, even after treatment begins.
+                                                                                                                        * Wearing a gown and mask for routine care of a client with hepatitis C: Hepatitis C requires standard precautions unless significant blood exposure is expected.
+                                                                                                                        * Placing a client with a standard E. coli UTI on droplet precautions: Standard E. coli UTIs require only standard precautions, not droplet precautions.
+Q42. A nurse shows correct application of infection control guidelines by:
+A. Cohorting a client with hepatitis B with a client with heart failure.
+B. Wearing a surgical mask when entering the room of a client with measles.
+C. Using contact precautions for a client with a routine E. coli UTI.
+D. Wearing a gown for routine care of a client with HIV.
+Correct Answer: A
+Rationale:
+                                                                                                                           * Cohorting a client with hepatitis B with a client with heart failure is safe, as hepatitis B is transmitted through blood and body fluids, not casual contact, and does not require isolation precautions.
+Incorrect Answers:
+                                                                                                                           * Wearing a surgical mask for a client with measles: Measles requires airborne precautions with an N95 respirator, not a surgical mask.
+                                                                                                                           * Using contact precautions for a routine E. coli UTI: Standard precautions are sufficient unless the strain is multidrug-resistant.
+                                                                                                                           * Wearing a gown for routine care of a client with HIV: HIV requires standard precautions, not a gown for routine care.
+Q43. A nurse observes a staff member caring for a client with a tracheostomy 24 hours post-radical neck dissection. The nurse should intervene if the staff member:
+A. Checks the sputum for blood or pus.
+B. Uses cotton-tipped applicators to clean around the tracheostomy site.
+C. Elevates the head of the bed to 45 degrees.
+D. Suctions the tracheostomy as needed based on secretions.
+Correct Answer: B
+Rationale:
+                                                                                                                              * Using cotton-tipped applicators to clean around the tracheostomy site risks dislodging cotton fibers into the airway, potentially causing obstruction or aspiration; sterile gauze with saline is preferred.
+Incorrect Answers:
+                                                                                                                              * Checking the sputum for blood or pus: Monitoring sputum is essential to detect infection or bleeding.
+                                                                                                                              * Elevating the head of the bed to 45 degrees: This promotes drainage and reduces edema, aiding breathing.
+                                                                                                                              * Suctioning as needed based on secretions: Suctioning PRN is appropriate to manage secretions.
+
+Q44. A nurse is supervising tracheostomy care for a client post-radical neck dissection. Intervention is needed if the staff member:
+A. Monitors sputum color and consistency.
+B. Cleans under the tracheostomy plate with cotton swabs.
+C. Keeps the bed at a 30-degree angle.
+D. Suctions the tracheostomy when secretions are excessive.
+Correct Answer: B
+Rationale:
+                                                                                                                                 * Cleaning under the tracheostomy plate with cotton swabs can introduce fibers into the airway, risking obstruction; sterile gauze or tracheostomy dressings should be used.
+Incorrect Answers:
+                                                                                                                                 * Monitoring sputum color and consistency: This is critical to identify infection or bleeding.
+                                                                                                                                 * Keeping the bed at a 30-degree angle: This helps with drainage and breathing.
+                                                                                                                                 * Suctioning when secretions are excessive: PRN suctioning is appropriate for secretion management.
+Q45. A nurse notices an increase in CAUTIs on a medical-surgical unit. What should the nurse do first?
+A. Survey clients with indwelling catheters about their symptoms.
+B. Review evidence-based guidelines for CAUTI prevention.
+C. Conduct a full literature search on catheter care.
+D. Propose a new catheter care protocol.
+Correct Answer: B
+Rationale:
+                                                                                                                                    * Reviewing evidence-based guidelines for CAUTI prevention is the first step in evidence-based practice to identify proven strategies before implementing changes.
+Incorrect Answers:
+                                                                                                                                    * Surveying clients about symptoms: This provides anecdotal data but should follow evidence review.
+                                                                                                                                    * Conducting a full literature search: This is part of evidence appraisal but follows initial guideline review.
+                                                                                                                                    * Proposing a new protocol: Practice changes must be evidence-based, requiring prior guideline review.
+Q46. A nurse is concerned about rising CAUTI rates in clients with indwelling catheters. What is the initial action?
+A. Interview staff about catheter care practices.
+B. Evaluate current research on CAUTI prevention.
+C. Search for studies on catheter materials.
+D. Implement a new catheter insertion technique.
+Correct Answer: B
+Rationale:
+                                                                                                                                       * Evaluating current research on CAUTI prevention ensures interventions are based on the best available evidence, the first step in evidence-based practice.
+Incorrect Answers:
+                                                                                                                                       * Interviewing staff about practices: This is useful but secondary to reviewing evidence.
+                                                                                                                                       * Searching for studies on catheter materials: This is too specific and follows broader evidence review.
+                                                                                                                                       * Implementing a new technique: Changes require evidence review first to ensure effectiveness.
+Q47. A nurse is teaching a caregiver about intermittent catheterization for an infant with spina bifida. Which instructions should be included? Select all that apply:
+A. Wash the catheter with soap and water after each use.
+B. Catheterize every 12 hours.
+C. Use clean hands for the procedure.
+D. Lubricate the catheter before insertion.
+E. Replace the catheter every 2 weeks.
+Correct Answers: A, C, D
+Rationale:
+                                                                                                                                          * Washing the catheter with soap and water after each use ensures cleanliness and reduces infection risk.
+                                                                                                                                          * Using clean hands for the procedure is sufficient for home settings to minimize infection.
+                                                                                                                                          * Lubricating the catheter before insertion reduces urethral trauma and discomfort.
+Incorrect Answers:
+                                                                                                                                          * Catheterizing every 12 hours: Catheterization is typically needed every 3–4 hours to prevent bladder overdistension.
+                                                                                                                                          * Replacing the catheter every 2 weeks: Reusable catheters should be replaced more frequently, often daily or every 48 hours, to reduce infection risk.
+Q48. A nurse is educating a caregiver on home intermittent catheterization for an infant with spina bifida. Which statements should be included? Select all that apply:
+A. Clean the catheter with mild soap after use.
+B. Perform catheterization every 6 hours.
+C. Use sterile gloves for the procedure.
+D. Apply lubricant to the catheter tip.
+E. Use a new catheter weekly.
+Correct Answers: A, D
+Rationale:
+                                                                                                                                             * Cleaning the catheter with mild soap after use maintains hygiene and prevents infection.
+                                                                                                                                             * Applying lubricant to the catheter tip minimizes trauma and eases insertion.
+Incorrect Answers:
+                                                                                                                                             * Performing catheterization every 6 hours: Frequency is typically every 3–4 hours based on bladder needs.
+                                                                                                                                             * Using sterile gloves for the procedure: Clean technique with washed hands is sufficient at home.
+                                                                                                                                             * Using a new catheter weekly: Catheters should be replaced more often, typically daily or every 48 hours.
+Q49. A nurse’s statements after a cardiac catheterization education program indicate understanding if they say: Select all that apply:
+A. “Monitor the insertion site for bleeding or swelling.”
+B. “Encourage fluids to flush out contrast dye.”
+C. “Expect groin pain for the first 24 hours.”
+D. “Use high-Fowler’s position to aid recovery.”
+E. “Watch for hematoma formation at the site.”
+F. “Ambulate the client 1 hour post-procedure.”
+Correct Answers: A, B, E
+Rationale:
+                                                                                                                                                * Monitoring the insertion site for bleeding or swelling is critical to detect complications.
+                                                                                                                                                * Encouraging fluids to flush out contrast dye prevents contrast-induced nephropathy.
+                                                                                                                                                * Watching for hematoma formation at the site is essential due to bleeding risks.
+Incorrect Answers:
+                                                                                                                                                * Expecting groin pain for 24 hours: Persistent pain may indicate complications like bleeding, not routine recovery.
+                                                                                                                                                * Using high-Fowler’s position: Supine or semi-Fowler’s is preferred to avoid pressure on the insertion site.
+                                                                                                                                                * Ambulating 1 hour post-procedure: Femoral access requires 2–6 hours of bed rest; radial access allows earlier ambulation.
+
+Q50. A nurse demonstrates correct post-cardiac catheterization care knowledge by stating: Select all that apply:
+A. “Check vital signs and insertion site frequently.”
+B. “Withhold fluids for 4 hours post-procedure.”
+C. “Monitor for signs of bleeding at the access site.”
+D. “Keep the client in high-Fowler’s position.”
+E. “Encourage early ambulation within 2 hours.”
+F. “Promote hydration to clear contrast media.”
+Correct Answers: A, C, F
+Rationale:
+                                                                                                                                                   * Checking vital signs and insertion site frequently detects complications like bleeding or instability.
+                                                                                                                                                   * Monitoring for signs of bleeding at the access site is crucial for patient safety.
+                                                                                                                                                   * Promoting hydration to clear contrast media reduces risk of kidney injury.
+Incorrect Answers:
+                                                                                                                                                   * Withholding fluids for 4 hours: Fluids are encouraged to flush contrast dye unless contraindicated.
+                                                                                                                                                   * Keeping the client in high-Fowler’s position: This risks bleeding at the femoral site; supine or semi-Fowler’s is preferred.
+                                                                                                                                                   * Encouraging early ambulation within 2 hours: Bed rest is needed longer for femoral access.
+Q51. A nurse preparing a staff education program on the nurse-client therapeutic relationship should include:
+A. “The termination phase involves intense interactions and expressions of guilt.”
+B. “The pre-interaction phase shapes client perceptions of the nurse’s competence.”
+C. “The orientation phase focuses on sharing personal nurse experiences.”
+D. “The working phase is marked by initial client ambivalence.”
+Correct Answer: B
+Rationale:
+                                                                                                                                                      * The pre-interaction phase shapes client perceptions of the nurse’s competence through the nurse’s professional demeanor and reputation, setting expectations for the relationship.
+Incorrect Answers:
+                                                                                                                                                      * Termination phase involving intense interactions and guilt: Intensity decreases in termination, with possible anxiety but not typically guilt.
+                                                                                                                                                      * Orientation phase focusing on sharing personal experiences: Limited self-disclosure may occur, but the focus is on rapport and goal-setting.
+                                                                                                                                                      * Working phase marked by initial ambivalence: Ambivalence is more common in orientation or termination, not the working phase.
+
+Q52. A nurse teaching about the nurse-client therapeutic relationship should state:
+A. “The pre-interaction phase builds client trust through nurse self-disclosure.”
+B. “The orientation phase involves resolving client issues.”
+C. “The pre-interaction phase influences client views of nurse professionalism.”
+D. “The termination phase increases interaction intensity.”
+Correct Answer: C
+Rationale:
+                                                                                                                                                         * The pre-interaction phase influences client views of nurse professionalism through the nurse’s reputation and demeanor, impacting relationship expectations.
+Incorrect Answers:
+                                                                                                                                                         * Pre-interaction phase building trust through self-disclosure: Trust-building occurs in the orientation phase, not pre-interaction.
+                                                                                                                                                         * Orientation phase involving resolving client issues: Issue resolution occurs in the working phase.
+                                                                                                                                                         * Termination phase increasing interaction intensity: Intensity typically decreases as the relationship ends.
+Q53. A nurse assesses a client reporting bowel movements every 3 days with straining. Which client statement suggests a contributing factor?
+A. “I drink 2.5 liters of water daily.”
+B. “I eat 1 cup of vegetables each day.”
+C. “I drink herbal tea with meals.”
+D. “I use artificial sweeteners in my coffee.”
+Correct Answer: B
+Rationale:
+                                                                                                                                                            * Eating 1 cup of vegetables each day is below the recommended 2.5–3 cups, providing insufficient fiber to promote regular bowel movements, contributing to constipation.
+Incorrect Answers:
+                                                                                                                                                            * Drinking 2.5 liters of water daily: This supports stool softening and gut motility.
+                                                                                                                                                            * Drinking herbal tea with meals: Herbal tea does not significantly affect bowel motility.
+                                                                                                                                                            * Using artificial sweeteners: Some sweeteners may cause diarrhea, not constipation.
+Q54. A client reports infrequent bowel movements with straining. Which client habit may contribute?
+A. “I consume 2 liters of water daily.”
+B. “I eat half a cup of vegetables daily.”
+C. “I drink decaf coffee every morning.”
+D. “I use sugar substitutes in my tea.”
+Correct Answer: B
+Rationale:
+                                                                                                                                                               * Eating half a cup of vegetables daily is far below the recommended fiber intake, contributing to constipation due to low dietary fiber.
+Incorrect Answers:
+                                                                                                                                                               * Consuming 2 liters of water daily: Adequate hydration supports bowel regularity.
+                                                                                                                                                               * Drinking decaf coffee every morning: Decaf coffee has minimal impact on bowel motility.
+                                                                                                                                                               * Using sugar substitutes: These are more likely to cause loose stools than constipation.
+Q55. A home health nurse observes a caregiver managing a client’s tracheostomy. Intervention is needed if the caregiver:
+A. Uses clean technique to change the inner cannula.
+B. Applies suction while inserting the catheter.
+C. Secures the tracheostomy tube with Velcro ties.
+D. Cleans the catheter in sterile water after suctioning.
+Correct Answer: B
+Rationale:
+                                                                                                                                                                  * Applying suction while inserting the catheter risks mucosal trauma, hypoxia, and vagal stimulation; suction should only be applied during withdrawal.
+Incorrect Answers:
+                                                                                                                                                                  * Using clean technique to change the inner cannula: Clean technique is acceptable in home settings.
+                                                                                                                                                                  * Securing the tracheostomy tube with Velcro ties: This is appropriate to prevent dislodgement.
+                                                                                                                                                                  * Cleaning the catheter in sterile water after suctioning: This is correct for reusable catheters.
+
+Q56. A nurse visits a client with a tracheostomy and observes the caregiver’s actions. Which action requires intervention?
+A. Adjusting tracheostomy ties for secure fit.
+B. Suctioning during catheter insertion.
+C. Using clean gloves to handle the inner cannula.
+D. Rinsing the suction catheter with distilled water.
+Correct Answer: B
+Rationale:
+                                                                                                                                                                     * Suctioning during catheter insertion can cause mucosal damage and hypoxia; suction is only applied during withdrawal.
+Incorrect Answers:
+                                                                                                                                                                     * Adjusting tracheostomy ties for secure fit: This ensures tube stability and safety.
+                                                                                                                                                                     * Using clean gloves to handle the inner cannula: Clean technique is sufficient at home.
+                                                                                                                                                                     * Rinsing the suction catheter with distilled water: This is appropriate for cleaning reusable catheters.
+Q57. A nurse is assessing a client with major depressive disorder on sertraline. Which herbal supplement should the nurse advise discontinuing?
+A. Ginseng
+B. St. John’s Wort
+C. Chamomile
+D. Peppermint
+Correct Answer: B
+Rationale:
+                                                                                                                                                                        * St. John’s Wort increases serotonin activity and induces cytochrome P450 enzymes, risking serotonin syndrome when combined with sertraline, an SSRI.
+Incorrect Answers:
+                                                                                                                                                                        * Ginseng: May affect mood but does not significantly risk serotonin syndrome with sertraline.
+                                                                                                                                                                        * Chamomile: Generally safe, used for relaxation, with no major sertraline interactions.
+                                                                                                                                                                        * Peppermint: Used for digestive issues, it poses no significant risk with sertraline.
+
+Q58. A client on sertraline for depression reports using herbal supplements. Which should the nurse recommend stopping?
+A. Valerian root
+B. St. John’s Wort
+C. Ginkgo biloba
+D. Turmeric
+Correct Answer: B
+Rationale:
+                                                                                                                                                                           * St. John’s Wort can cause serotonin syndrome when taken with sertraline due to its serotonergic effects and enzyme induction.
+Incorrect Answers:
+                                                                                                                                                                           * Valerian root: Used for sleep, it has minimal interaction risk with sertraline.
+                                                                                                                                                                           * Ginkgo biloba: May affect bleeding but not serotonin syndrome with sertraline.
+                                                                                                                                                                           * Turmeric: Generally safe, with no significant sertraline interactions.
+Q59. A home health nurse assesses the home of a 15-year-old client. Which observation requires follow-up?
+A. Refrigerator temperature at 48°F (8.9°C).
+B. Water heater set to 118°F (47.8°C).
+C. Handrails installed along stairways.
+D. Carbon monoxide detectors on each floor.
+Correct Answer: A
+Rationale:
+                                                                                                                                                                              * Refrigerator temperature at 48°F (8.9°C) is too high; it should be ≤40°F (4°C) to prevent bacterial growth and food spoilage.
+Incorrect Answers:
+                                                                                                                                                                              * Water heater set to 118°F (47.8°C): This is safe (≤120°F) to prevent burns.
+                                                                                                                                                                              * Handrails installed along stairways: This enhances safety and requires no follow-up.
+                                                                                                                                                                              * Carbon monoxide detectors on each floor: This is appropriate for safety.
+
+Q60. A nurse conducts a home safety check for a 15-year-old client. Which finding needs intervention?
+A. Smoke alarms functioning on all levels.
+B. Refrigerator set to 45°F (7.2°C).
+C. Water heater at 120°F (48.9°C).
+D. Grab bars in the shower area.
+Correct Answer: B
+Rationale:
+                                                                                                                                                                                 * Refrigerator set to 45°F (7.2°C) is above the safe limit of ≤40°F (4°C), risking foodborne illness from bacterial growth.
+Incorrect Answers:
+                                                                                                                                                                                 * Smoke alarms functioning on all levels: This is a critical safety measure.
+                                                                                                                                                                                 * Water heater at 120°F (48.9°C): This is within the safe range to prevent scalding.
+                                                                                                                                                                                 * Grab bars in the shower area: These enhance safety and require no follow-up.
+Q61. A nurse is caring for a client with a COPD exacerbation whose culture values family presence, with many family members in the room, hindering access to another client. What is the best action?
+A. Arrange chairs around the client and explain the need for clear access to the other client.
+B. Discuss solutions with the client and their primary caregiver to accommodate family presence.
+C. Enforce a policy limiting visitors to two at a time and suggest rotating visits.
+D. Report the issue to the charge nurse to enforce visitor restrictions.
+Correct Answer: B
+Rationale:
+                                                                                                                                                                                    * Discussing solutions with the client and their primary caregiver respects cultural values while collaboratively addressing the need for access to the other client, ensuring patient-centered and safe care.
+Incorrect Answers:
+                                                                                                                                                                                    * Arranging chairs and explaining access needs: This may help but doesn’t fully address the crowding issue or involve the family in decision-making.
+                                                                                                                                                                                    * Enforcing a two-visitor policy: This disregards cultural preferences and may cause distress without first attempting collaboration.
+                                                                                                                                                                                    * Reporting to the charge nurse: Escalation is unnecessary if a discussion with the client and family can resolve the issue.
+Q62. A client with a COPD exacerbation has many family members in the room due to cultural importance, obstructing access to another client. What should the nurse do first?
+A. Provide seating and request clear pathways for staff access.
+B. Meet with the client and their adult child to explore solutions.
+C. Inform the family of a two-visitor limit and suggest taking turns.
+D. Ask the nursing supervisor to enforce visitor restrictions.
+Correct Answer: B
+Rationale:
+                                                                                                                                                                                       * Meeting with the client and their adult child promotes culturally sensitive care by involving key family members in finding solutions to ensure access to both clients.
+Incorrect Answers:
+                                                                                                                                                                                       * Providing seating and requesting pathways: This is less effective without family collaboration to address the root issue.
+                                                                                                                                                                                       * Informing of a two-visitor limit: This may alienate the family and ignores cultural needs.
+                                                                                                                                                                                       * Asking the supervisor to enforce restrictions: This bypasses collaborative problem-solving with the family.
+Q63. A nurse is preparing a transfer report for a client with moderate Alzheimer’s disease moving to a hospital for pneumonia treatment. Which statement is most important to include?
+A. “Maintain a consistent daily schedule to reduce confusion.”
+B. “Avoid sudden movements to prevent client agitation.”
+C. “Acknowledge the client’s favorite blanket to reduce anxiety.”
+D. “Introduce yourself and use the client’s name at each interaction.”
+Correct Answer: D
+Rationale:
+                                                                                                                                                                                          * Introducing yourself and using the client’s name fosters trust, reduces anxiety, and aids communication in clients with Alzheimer’s who struggle with recognition.
+Incorrect Answers:
+                                                                                                                                                                                          * Maintaining a consistent schedule: This is helpful but less critical than effective communication strategies.
+                                                                                                                                                                                          * Avoiding sudden movements: This reduces agitation but is secondary to communication needs.
+                                                                                                                                                                                          * Acknowledging the favorite blanket: This is a useful strategy but not the most essential for initial interactions.
+
+Q64. A nurse is transferring a client with moderate Alzheimer’s disease to a hospital for an infection. Which information is most critical for the transfer report?
+A. “Keep routines consistent to minimize disorientation.”
+B. “Use slow movements to avoid startling the client.”
+C. “Greet the client by name and identify yourself each time.”
+D. “Recognize the client’s stuffed animal to ease anxiety.”
+Correct Answer: C
+Rationale:
+                                                                                                                                                                                             * Greeting the client by name and identifying yourself is essential to establish trust and reduce anxiety, addressing memory deficits in Alzheimer’s disease.
+Incorrect Answers:
+                                                                                                                                                                                             * Keeping routines consistent: This is important but secondary to communication strategies.
+                                                                                                                                                                                             * Using slow movements: This helps but is not the most critical information.
+                                                                                                                                                                                             * Recognizing the stuffed animal: This is a secondary comfort measure compared to communication.
+Q65. A nurse is speaking with a parent whose 16-year-old child died in a car accident 2 hours ago, stating, “This feels like a bad dream.” What is the most appropriate response?
+A. “Try to recall coping methods you’ve used for past challenges.”
+B. “Share some favorite memories of your child.”
+C. “I can stay with you or accompany you to see your child when you’re ready.”
+D. “I can give you information on local grief support groups.”
+Correct Answer: C
+Rationale:
+                                                                                                                                                                                                * Offering to stay or accompany to see the child provides emotional support and facilitates the grieving process without pressuring the parent, respecting their acute grief.
+Incorrect Answers:
+                                                                                                                                                                                                * Recalling past coping methods: This is premature for a parent in shock and acute grief.
+                                                                                                                                                                                                * Sharing favorite memories: Storytelling may be too overwhelming at this stage.
+                                                                                                                                                                                                * Providing grief support group information: This is helpful later but not immediately appropriate.
+
+Q66. A parent’s 18-year-old child died 1 hour ago in a crash, and they say, “I can’t believe this is real.” Which response is most therapeutic?
+A. “Think about strategies that helped you through tough times before.”
+B. “Tell me about a special moment with your child.”
+C. “I’m here and can go with you to see your child when you feel ready.”
+D. “I can connect you with community support groups for grief.”
+Correct Answer: C
+Rationale:
+                                                                                                                                                                                                   * Offering presence and support to see the child validates the parent’s grief and aids acceptance without forcing action, providing compassionate care.
+Incorrect Answers:
+                                                                                                                                                                                                   * Thinking about past strategies: This is inappropriate during acute grief.
+                                                                                                                                                                                                   * Telling a special moment: This may overwhelm the parent in early grief.
+                                                                                                                                                                                                   * Connecting with support groups: This is premature for immediate emotional needs.
+Q67. A nurse is educating a client with hepatic cirrhosis and ascites about diet. Which recommendation should be included?
+A. “Limit meals to three per day without snacks.”
+B. “Use herbs like basil and thyme to flavor food.”
+C. “Reduce alcohol to one drink per day.”
+D. “Decrease intake of leafy greens like kale.”
+Correct Answer: B
+Rationale:
+                                                                                                                                                                                                      * Using herbs like basil and thyme enhances flavor in a low-sodium diet, helping manage ascites by reducing fluid retention.
+Incorrect Answers:
+                                                                                                                                                                                                      * Limiting meals to three without snacks: Small, frequent meals are needed to prevent malnutrition.
+                                                                                                                                                                                                      * Reducing alcohol to one drink: Complete abstinence is required to avoid liver damage.
+                                                                                                                                                                                                      * Decreasing leafy greens: These are nutrient-rich and beneficial for cirrhosis patients.
+Q68. A nurse is teaching a client with cirrhosis and ascites about dietary changes. Which advice is appropriate?
+A. “Eat three large meals daily to meet nutritional needs.”
+B. “Season food with rosemary or lemon zest instead of salt.”
+C. “Limit alcohol to one glass of wine daily.”
+D. “Avoid vegetables like spinach and broccoli.”
+Correct Answer: B
+Rationale:
+                                                                                                                                                                                                         * Seasoning with rosemary or lemon zest supports a low-sodium diet, critical for managing ascites and fluid retention.
+Incorrect Answers:
+                                                                                                                                                                                                         * Eating three large meals: Small, frequent meals are preferred to prevent muscle loss.
+                                                                                                                                                                                                         * Limiting alcohol to one glass: Alcohol must be completely avoided in cirrhosis.
+                                                                                                                                                                                                         * Avoiding spinach and broccoli: These provide essential nutrients and are beneficial.
+Q69. A nurse is preparing a client for a TEE in 3 hours. Which instruction should be included?
+A. “The procedure will last about 1 hour.”
+B. “You’ll need a peripheral IV for sedation.”
+C. “You’ll be discharged 5 hours after the procedure.”
+D. “Remove all jewelry before the procedure.”
+Correct Answer: B
+Rationale:
+                                                                                                                                                                                                            * Needing a peripheral IV for sedation is essential, as TEE requires IV access for conscious sedation to ensure comfort.
+Incorrect Answers:
+                                                                                                                                                                                                            * Procedure lasting 1 hour: TEE typically takes 10–30 minutes, not 1 hour.
+                                                                                                                                                                                                            * Discharged 5 hours after: Recovery is usually 1–2 hours unless complications arise.
+                                                                                                                                                                                                            * Removing all jewelry: Jewelry removal is not required for TEE, though it may be advised for comfort.
+
+Q70. A client is scheduled for a TEE in 2 hours. What should the nurse teach?
+A. “Expect the procedure to take 45 minutes.”
+B. “A peripheral IV will be placed for the procedure.”
+C. “You’ll need to stay 6 hours post-procedure.”
+D. “Remove metal necklaces before the TEE.”
+Correct Answer: B
+Rationale:
+                                                                                                                                                                                                               * Placing a peripheral IV is necessary for administering sedation and fluids during TEE.
+Incorrect Answers:
+                                                                                                                                                                                                               * Expecting 45 minutes: The procedure takes 10–30 minutes.
+                                                                                                                                                                                                               * Staying 6 hours post-procedure: Recovery is typically 1–2 hours.
+                                                                                                                                                                                                               * Removing metal necklaces: Not required for TEE, though comfort may warrant removal.
+Q71. A nurse is caring for a pediatric client in sickle cell crisis with chest pain and hip pain (8/10). Which order should be implemented first?
+A. Provide oxygen as prescribed.
+B. Administer IV hydromorphone as ordered.
+C. Start IV fluids with normal saline.
+D. Draw blood for a sickle cell screen.
+Correct Answer: A
+Rationale:
+                                                                                                                                                                                                                  * Providing oxygen as prescribed is the priority to address hypoxia, which worsens sickling and vaso-occlusion, especially with chest pain indicating possible acute chest syndrome.
+Incorrect Answers:
+                                                                                                                                                                                                                  * Administering IV hydromorphone: Pain management is critical but secondary to oxygenation.
+                                                                                                                                                                                                                  * Starting IV fluids: Hydration supports circulation but follows oxygen administration.
+                                                                                                                                                                                                                  * Drawing blood for a sickle cell screen: Diagnostic tests are less urgent than treating hypoxia.
+Q72. A child in sickle cell crisis reports chest and knee pain (7/10). Which order should the nurse prioritize?
+A. Administer oxygen per protocol.
+B. Give IV fentanyl as prescribed.
+C. Infuse IV normal saline as ordered.
+D. Collect blood for hemoglobin electrophoresis.
+Correct Answer: A
+Rationale:
+                                                                                                                                                                                                                     * Administering oxygen per protocol addresses hypoxia, a priority to prevent further sickling and complications like acute chest syndrome.
+Incorrect Answers:
+                                                                                                                                                                                                                     * Giving IV fentanyl: Pain relief is important but follows oxygenation.
+                                                                                                                                                                                                                     * Infusing IV normal saline: Hydration is secondary to oxygen therapy.
+                                                                                                                                                                                                                     * Collecting blood for hemoglobin electrophoresis: Diagnostics are not the immediate priority.
+Q73. A nurse is teaching nursing students about lifting heavy objects. Which practice is correct?
+A. Bend at the waist with straight legs to lift.
+B. Keep feet together for better balance.
+C. Bend knees and keep back straight while lifting.
+D. Twist the torso to lift the object smoothly.
+Correct Answer: C
+Rationale:
+                                                                                                                                                                                                                        * Bending knees and keeping back straight uses leg muscles, reducing spinal strain and preventing injury during lifting.
+Incorrect Answers:
+                                                                                                                                                                                                                        * Bending at the waist with straight legs: This strains the back, increasing injury risk.
+                                                                                                                                                                                                                        * Keeping feet together: A narrow stance reduces stability; feet should be shoulder-width apart.
+                                                                                                                                                                                                                        * Twisting the torso: This can cause spinal or muscle injuries; pivoting with feet is safer.
+Q74. A nurse demonstrates lifting techniques to students. Which is the best practice for lifting a heavy item?
+A. Lean forward at the hips with locked knees.
+B. Stand with feet close together for stability.
+C. Squat with knees bent and back aligned.
+D. Rotate the spine while lifting to gain leverage.
+Correct Answer: C
+Rationale:
+                                                                                                                                                                                                                           * Squatting with knees bent and back aligned minimizes back strain by using leg strength, ensuring safe lifting.
+Incorrect Answers:
+                                                                                                                                                                                                                           * Leaning forward at the hips with locked knees: This risks back injury by straining the spine.
+                                                                                                                                                                                                                           * Standing with feet close together: This reduces balance; a wider stance is needed.
+                                                                                                                                                                                                                           * Rotating the spine: Twisting during lifting can cause spinal or muscle damage.
+Q75. A nurse is caring for a client on TPN with lipids. Which interventions should be included? Select all that apply:
+A. Monitor laboratory results regularly.
+B. Check blood glucose every 4–6 hours.
+C. Replace TPN tubing and filter daily.
+D. Mix prescribed antibiotics into the TPN bag.
+E. Use normal saline if TPN is delayed.
+Correct Answers: A, B, C
+Rationale:
+                                                                                                                                                                                                                              * Monitoring laboratory results regularly ensures detection of metabolic or liver issues.
+                                                                                                                                                                                                                              * Checking blood glucose every 4–6 hours prevents hyperglycemia from TPN’s high glucose content.
+                                                                                                                                                                                                                              * Replacing TPN tubing and filter daily reduces infection risk due to high dextrose levels.
+Incorrect Answers:
+                                                                                                                                                                                                                              * Mixing antibiotics into the TPN bag: Medications must not be added to TPN to avoid incompatibility and contamination.
+                                                                                                                                                                                                                              * Using normal saline if TPN is delayed: D10W is needed to prevent hypoglycemia, not saline.
+Q76. A nurse plans care for a client receiving TPN with lipids. Which actions are appropriate? Select all that apply:
+A. Review electrolyte and liver function tests.
+B. Perform capillary glucose checks every 6 hours.
+C. Change TPN tubing every 24 hours.
+D. Add insulin to the TPN solution as ordered.
+E. Infuse normal saline during TPN delays.
+Correct Answers: A, B, C
+Rationale:
+                                                                                                                                                                                                                                 * Reviewing electrolyte and liver function tests monitors for TPN-related complications.
+                                                                                                                                                                                                                                 * Performing capillary glucose checks every 6 hours manages hyperglycemia risks.
+                                                                                                                                                                                                                                 * Changing TPN tubing every 24 hours minimizes infection risk.
+Incorrect Answers:
+                                                                                                                                                                                                                                 * Adding insulin to the TPN solution: Insulin should be given separately to avoid instability.
+                                                                                                                                                                                                                                 * Infusing normal saline during TPN delays: D10W is required to maintain glucose levels.
+Q77. A nurse is speaking with a parent whose 16-year-old child died in a car accident 2 hours ago, stating, “This feels like a bad dream.” What is the most appropriate response?
+A. “Try to recall coping methods you’ve used for past challenges.”
+B. “Share some favorite memories of your child.”
+C. “I can stay with you or accompany you to see your child when you’re ready.”
+D. “I can give you information on local grief support groups.”
+Correct Answer: C
+Rationale:
+                                                                                                                                                                                                                                    * Offering to stay or accompany to see the child provides emotional support and facilitates the grieving process without pressuring the parent, respecting their acute grief.
+Incorrect Answers:
+                                                                                                                                                                                                                                    * Recalling past coping methods: This is premature for a parent in shock and acute grief.
+                                                                                                                                                                                                                                    * Sharing favorite memories: Storytelling may be too overwhelming at this stage.
+                                                                                                                                                                                                                                    * Providing grief support group information: This is helpful later but not immediately appropriate.
+Q78. A parent’s 18-year-old child died 1 hour ago in a crash, and they say, “I can’t believe this is real.” Which response is most therapeutic?
+A. “Think about strategies that helped you through tough times before.”
+B. “Tell me about a special moment with your child.”
+C. “I’m here and can go with you to see your child when you feel ready.”
+D. “I can connect you with community support groups for grief.”
+Correct Answer: C
+Rationale:
+                                                                                                                                                                                                                                       * Offering presence and support to see the child validates the parent’s grief and aids acceptance without forcing action, providing compassionate care.
+Incorrect Answers:
+                                                                                                                                                                                                                                       * Thinking about past strategies: This is inappropriate during acute grief.
+                                                                                                                                                                                                                                       * Telling a special moment: This may overwhelm the parent in early grief.
+                                                                                                                                                                                                                                       * Connecting with support groups: This is premature for immediate emotional needs.
+Q79. A nurse is speaking with a parent whose 16-year-old child died in a car accident 2 hours ago, stating, “This feels like a bad dream.” What is the most appropriate response?
+A. “Try to recall coping methods you’ve used for past challenges.”
+B. “Share some favorite memories of your child.”
+C. “I can stay with you or accompany you to see your child when you’re ready.”
+D. “I can give you information on local grief support groups.”
+Correct Answer: C
+Rationale:
+                                                                                                                                                                                                                                          * Offering to stay or accompany to see the child provides emotional support and facilitates the grieving process without pressuring the parent, respecting their acute grief.
+Incorrect Answers:
+                                                                                                                                                                                                                                          * Recalling past coping methods: This is premature for a parent in shock and acute grief.
+                                                                                                                                                                                                                                          * Sharing favorite memories: Storytelling may be too overwhelming at this stage.
+                                                                                                                                                                                                                                          * Providing grief support group information: This is helpful later but not immediately appropriate.
+Q80. A parent’s 18-year-old child died 1 hour ago in a crash, and they say, “I can’t believe this is real.” Which response is most therapeutic?
+A. “Think about strategies that helped you through tough times before.”
+B. “Tell me about a special moment with your child.”
+C. “I’m here and can go with you to see your child when you feel ready.”
+D. “I can connect you with community support groups for grief.”
+Correct Answer: C
+Rationale:
+                                                                                                                                                                                                                                             * Offering presence and support to see the child validates the parent’s grief and aids acceptance without forcing action, providing compassionate care.
+Incorrect Answers:
+                                                                                                                                                                                                                                             * Thinking about past strategies: This is inappropriate during acute grief.
+                                                                                                                                                                                                                                             * Telling a special moment: This may overwhelm the parent in early grief.
+                                                                                                                                                                                                                                             * Connecting with support groups: This is premature for immediate emotional needs.
+Q81. A nurse receives a shift report. Which client should be assessed first?
+A. A client with depression reporting feelings of hopelessness.
+B. A client on risperidone with high fever and muscle stiffness.
+C. A client with panic disorder experiencing rapid breathing and shakiness.
+D. A client with mania refusing food for 8 hours.
+Correct Answer: B
+Rationale:
+                                                                                                                                                                                                                                                * A client on risperidone with high fever and muscle stiffness shows signs of neuroleptic malignant syndrome (NMS), a life-threatening emergency requiring immediate assessment to prevent complications like organ failure.
+Incorrect Answers:
+                                                                                                                                                                                                                                                * Reporting feelings of hopelessness: This requires attention but is less urgent than NMS.
+                                                                                                                                                                                                                                                * Experiencing rapid breathing and shakiness: These are distressing but not immediately life-threatening.
+                                                                                                                                                                                                                                                * Refusing food for 8 hours: This is concerning but less critical than NMS symptoms.
+
+Q82. A nurse in an outpatient clinic needs to escort clients to examination rooms. Which client should be prioritized for a private room?
+A. A client with fever, facial rash, and joint pain.
+B. A client with weak leg pulses and pain during walking.
+C. A client with a painful vesicular rash on the back and tingling.
+D. A client with a circular rash on the arm and fatigue.
+Correct Answer: C
+Rationale:
+                                                                                                                                                                                                                                                   * A painful vesicular rash on the back and tingling suggests herpes zoster, which is contagious and requires immediate isolation in a private room to prevent transmission.
+Incorrect Answers:
+                                                                                                                                                                                                                                                   * Fever, facial rash, and joint pain: Suggests lupus, which is not contagious and doesn’t require isolation.
+                                                                                                                                                                                                                                                   * Weak leg pulses and pain during walking: Indicates peripheral artery disease, not requiring immediate isolation.
+                                                                                                                                                                                                                                                   * Circular rash and fatigue: Suggests Lyme disease, which is not contagious and less urgent for isolation.
+Q83. A nurse is planning care for a child with cystic fibrosis. Which interventions should be included? Select all that apply:
+A. Perform chest physiotherapy with postural drainage.
+B. Administer fat-soluble vitamin supplements.
+C. Provide dornase alfa as prescribed.
+D. Implement a low-fat diet.
+E. Give pancreatic enzymes before meals.
+Correct Answers: A, B, C, E
+Rationale:
+                                                                                                                                                                                                                                                      * Performing chest physiotherapy with postural drainage clears mucus from lungs, reducing infection risk.
+                                                                                                                                                                                                                                                      * Administering fat-soluble vitamin supplements addresses malabsorption due to pancreatic insufficiency.
+                                                                                                                                                                                                                                                      * Providing dornase alfa breaks down lung mucus, improving airway clearance.
+                                                                                                                                                                                                                                                      * Giving pancreatic enzymes before meals aids digestion of nutrients.
+Incorrect Answer:
+                                                                                                                                                                                                                                                      * Implementing a low-fat diet: A high-calorie, high-protein diet is needed to meet energy demands.
+
+Q84. A registered nurse is delegating tasks to a UAP. Which tasks are appropriate? Select all that apply:
+A. Check blood glucose for a client with diabetes.
+B. Collect a urine specimen for testing.
+C. Administer subcutaneous insulin to a client.
+D. Perform a sterile catheter insertion.
+E. Help a client with hygiene tasks.
+Correct Answers: A, B, E
+Rationale:
+                                                                                                                                                                                                                                                         * Checking blood glucose is a trained, non-judgmental task suitable for UAPs.
+                                                                                                                                                                                                                                                         * Collecting a urine specimen is routine and within UAP scope.
+                                                                                                                                                                                                                                                         * Helping with hygiene tasks is a standard UAP duty involving daily care.
+Incorrect Answers:
+                                                                                                                                                                                                                                                         * Administering subcutaneous insulin: Requires clinical judgment and is reserved for licensed nurses.
+                                                                                                                                                                                                                                                         * Performing sterile catheter insertion: Involves aseptic technique and assessment, beyond UAP scope.
+Q85. A nurse assesses a client with bipolar disorder on valproic acid. Which findings suggest toxicity? Select all that apply:
+A. Tremors in both hands at rest.
+B. Reports of lethargy and confusion.
+C. Difficulty walking with ataxia.
+D. Elevated mood with rapid speech.
+E. Weight gain of 3 kg (6.6 lbs) in 1 month.
+Correct Answers: A, B, C
+Rationale:
+                                                                                                                                                                                                                                                            * Tremors in both hands at rest indicate neurological toxicity from valproic acid.
+                                                                                                                                                                                                                                                            * Lethargy and confusion reflect central nervous system depression, a toxicity sign.
+                                                                                                                                                                                                                                                            * Difficulty walking with ataxia is a neurological manifestation of toxicity.
+Incorrect Answers:
+                                                                                                                                                                                                                                                            * Elevated mood with rapid speech: Suggests mania, not toxicity.
+                                                                                                                                                                                                                                                            * Weight gain of 3 kg in 1 month: A side effect of long-term use, not acute toxicity.
+Q86. A nurse is monitoring a client right after ECT for depression. Which intervention should be prioritized?
+A. Evaluate the client’s orientation and recall.
+B. Ensure airway patency and adequate oxygenation.
+C. Record the duration of the induced seizure.
+D. Monitor for signs of restlessness or confusion.
+Correct Answer: B
+Rationale:
+                                                                                                                                                                                                                                                               * Ensuring airway patency and adequate oxygenation is critical post-ECT due to anesthesia and muscle relaxant use, preventing respiratory complications.
+Incorrect Answers:
+                                                                                                                                                                                                                                                               * Evaluating orientation and recall: Important but secondary to airway management.
+                                                                                                                                                                                                                                                               * Recording seizure duration: Done during the procedure, not post-ECT.
+                                                                                                                                                                                                                                                               * Monitoring for restlessness or confusion: Relevant but not the immediate priority.
+Q87. A nurse is teaching about dietary modifications for diarrhea. Which information should be included?
+A. “Avoid caffeine to prevent worsening diarrhea.”
+B. “Increase consumption of raw vegetables.”
+C. “Snack on high-fiber nuts daily.”
+D. “Drink fruit-flavored soda for hydration.”
+Correct Answer: A
+Rationale:
+                                                                                                                                                                                                                                                                  * Avoiding caffeine prevents increased gut motility, which can exacerbate diarrhea.
+Incorrect Answers:
+                                                                                                                                                                                                                                                                  * Increasing raw vegetables: High-fiber foods can worsen diarrhea.
+                                                                                                                                                                                                                                                                  * Snacking on high-fiber nuts: Fiber aggravates diarrhea symptoms.
+                                                                                                                                                                                                                                                                  * Drinking fruit-flavored soda: Lacks electrolytes needed for proper rehydration.
+Q88. A nurse is triaging clients in a psychiatric unit. Which client should be prioritized?
+A. A client with schizophrenia showing catatonic posturing for 10 hours.
+B. A client with depression refusing food and water for 48 hours.
+C. A client with mania giving away personal items impulsively.
+D. A client with anxiety experiencing tremors after 60 hours without sleep.
+Correct Answer: B
+Rationale:
+                                                                                                                                                                                                                                                                     * Refusing food and water for 48 hours poses an immediate risk of dehydration and malnutrition, requiring urgent assessment to prevent physiological complications.
+Incorrect Answers:
+                                                                                                                                                                                                                                                                     * Catatonic posturing for 10 hours: Concerning but less urgent than dehydration.
+                                                                                                                                                                                                                                                                     * Giving away personal items: Indicates mania but is not immediately life-threatening.
+                                                                                                                                                                                                                                                                     * Tremors after 60 hours without sleep: Serious but secondary to hydration needs.
+Q89. A nurse is teaching a client with depression about relapse prevention. Which information should be included? Select all that apply:
+A. Identify personal stress triggers.
+B. Adhere to prescribed antidepressants.
+C. Engage in daily exercise.
+D. Use exposure therapy for mood regulation.
+E. Delay seeking help until symptoms worsen.
+Correct Answers: A, B, C
+Rationale:
+                                                                                                                                                                                                                                                                        * Identifying personal stress triggers helps manage stress to prevent relapse.
+                                                                                                                                                                                                                                                                        * Adhering to prescribed antidepressants maintains symptom control.
+                                                                                                                                                                                                                                                                        * Engaging in daily exercise boosts mood through endorphin release.
+Incorrect Answers:
+                                                                                                                                                                                                                                                                        * Using exposure therapy: Suitable for anxiety, not depression.
+                                                                                                                                                                                                                                                                        * Delaying seeking help: Early intervention is crucial to prevent worsening symptoms.
+Q90. A nurse is educating a parent about kangaroo care for their preterm newborn. Which benefits should be included? Select all that apply:
+A. Stabilizes the newborn’s body temperature.
+B. Strengthens parent-infant bonding.
+C. Prevents neonatal hypoglycemia.
+D. Enhances respiratory stability.
+E. Increases infection risk if hygiene is poor.
+Correct Answers: A, B, D
+Rationale:
+                                                                                                                                                                                                                                                                           * Stabilizing body temperature occurs through parental warmth in kangaroo care.
+                                                                                                                                                                                                                                                                           * Strengthening parent-infant bonding is facilitated by close contact.
+                                                                                                                                                                                                                                                                           * Enhancing respiratory stability improves breathing patterns and oxygenation.
+Incorrect Answers:
+                                                                                                                                                                                                                                                                           * Preventing neonatal hypoglycemia: Kangaroo care doesn’t directly address blood glucose.
+                                                                                                                                                                                                                                                                           * Increasing infection risk: Proper hygiene prevents infection during kangaroo care.
+Q91. A nurse is teaching a client prescribed naltrexone for alcohol use disorder. Which client statement shows correct understanding?
+A. “Naltrexone reduces my urge to drink, but I need ongoing therapy and support groups.”
+B. “I’ll take naltrexone only when I’m tempted to drink to avoid relapse.”
+C. “This medication will stop withdrawal symptoms if I quit drinking abruptly.”
+D. “I can drink alcohol safely as long as I’m on naltrexone.”
+Correct Answer: A
+Rationale:
+                                                                                                                                                                                                                                                                              * Stating that naltrexone reduces urges but requires ongoing therapy and support accurately reflects its role in reducing cravings while emphasizing the need for comprehensive treatment, including counseling and support groups.
+Incorrect Answers:
+                                                                                                                                                                                                                                                                              * Taking naltrexone only when tempted: Naltrexone requires consistent daily use, not as-needed dosing.
+                                                                                                                                                                                                                                                                              * Stopping withdrawal symptoms: Naltrexone does not manage alcohol withdrawal; other medications are needed.
+                                                                                                                                                                                                                                                                              * Drinking safely on naltrexone: Alcohol consumption remains harmful and counteracts treatment goals.
+Q92. A nurse is caring for a toddler 2 days post-cleft lip repair. Which interventions are appropriate? Select all that apply:
+A. Apply prescribed antibiotic cream to the suture line.
+B. Position the toddler prone on a firm mattress.
+C. Clean the suture line with saline as ordered.
+D. Use a full-body restraint as prescribed.
+E. Place adhesive strips on the cheeks per order.
+Correct Answers: A, C, E
+Rationale:
+                                                                                                                                                                                                                                                                                 * Applying antibiotic cream prevents infection at the suture line.
+                                                                                                                                                                                                                                                                                 * Cleaning with saline maintains site cleanliness and promotes healing.
+                                                                                                                                                                                                                                                                                 * Placing adhesive strips supports alignment and protects the repair.
+Incorrect Answers:
+                                                                                                                                                                                                                                                                                 * Positioning prone: This risks pressure on the suture line; back or side positioning is preferred.
+                                                                                                                                                                                                                                                                                 * Using a full-body restraint: Elbow restraints are typically used, not full-body restraints.
+Q93. A client on antipsychotics for schizophrenia develops a sudden high fever. What should the nurse prioritize?
+A. Give an antipyretic to lower the fever.
+B. Check for muscle rigidity and autonomic instability.
+C. Contact the healthcare provider about the fever.
+D. Arrange for ICU transfer for fever management.
+Correct Answer: B
+Rationale:
+                                                                                                                                                                                                                                                                                    * Checking for muscle rigidity and autonomic instability is critical to identify neuroleptic malignant syndrome, a life-threatening condition requiring immediate intervention.
+Incorrect Answers:
+                                                                                                                                                                                                                                                                                    * Giving an antipyretic: This treats symptoms but delays NMS diagnosis.
+                                                                                                                                                                                                                                                                                    * Contacting the provider: Necessary but secondary to assessing NMS signs.
+                                                                                                                                                                                                                                                                                    * Arranging ICU transfer: Premature without confirming NMS through assessment.
+
+Q94. A nurse reviews orders for a client with new chest pain and SpO₂ of 95%. Which order should be clarified?
+A. Start a peripheral IV line.
+B. Administer oxygen at 3 L/min via nasal cannula.
+C. Obtain troponin levels and an ECG.
+D. Give nitroglycerin 0.4 mg every 5 minutes up to 3 doses.
+Correct Answer: B
+Rationale:
+                                                                                                                                                                                                                                                                                       * Administering oxygen at 3 L/min is unnecessary with SpO₂ of 95%, as oxygen is only indicated for SpO₂ < 90% or respiratory distress to avoid hyperoxia risks.
+Incorrect Answers:
+                                                                                                                                                                                                                                                                                       * Starting a peripheral IV: Essential for medication administration in chest pain.
+                                                                                                                                                                                                                                                                                       * Obtaining troponin and ECG: Critical for diagnosing myocardial infarction.
+                                                                                                                                                                                                                                                                                       * Giving nitroglycerin: Appropriate for relieving chest pain in suspected ACS.
+Q95. A nurse is assessing a client with newly diagnosed atrial fibrillation. Which finding requires immediate action?
+A. Slurred speech.
+B. Leg swelling.
+C. Dizziness when standing.
+D. Widening pulse pressure.
+Correct Answer: A
+Rationale:
+                                                                                                                                                                                                                                                                                          * Slurred speech suggests a possible stroke, a critical complication of atrial fibrillation requiring immediate stroke protocol activation.
+Incorrect Answers:
+                                                                                                                                                                                                                                                                                          * Leg swelling: Common in heart failure but not an immediate emergency.
+                                                                                                                                                                                                                                                                                          * Dizziness when standing: Indicates orthostatic hypotension, less urgent than stroke.
+                                                                                                                                                                                                                                                                                          * Widening pulse pressure: Not a priority unless linked to shock or heart failure.
+Q96. A nurse is teaching about food-drug interactions. Which medication is significantly affected by grapefruit juice?
+A. Lisinopril.
+B. Amlodipine.
+C. Terazosin.
+D. Minoxidil.
+Correct Answer: B
+Rationale:
+                                                                                                                                                                                                                                                                                             * Amlodipine, a calcium channel blocker, is metabolized by CYP3A4, which grapefruit juice inhibits, leading to increased drug levels and risks like hypotension.
+Incorrect Answers:
+                                                                                                                                                                                                                                                                                             * Lisinopril: An ACE inhibitor not significantly affected by grapefruit juice.
+                                                                                                                                                                                                                                                                                             * Terazosin: An alpha-1 blocker with minimal grapefruit juice interaction.
+                                                                                                                                                                                                                                                                                             * Minoxidil: A vasodilator not impacted by grapefruit juice metabolism.
+Q97. A nurse is educating caregivers of a 15-month-old with stunted growth. Which diets are appropriate? Select all that apply:
+A. High healthy fat diet.
+B. High protein foods.
+C. High-sugar treats.
+D. Low-iron diet.
+E. Calcium-rich foods.
+Correct Answers: A, B, E
+Rationale:
+                                                                                                                                                                                                                                                                                                * High healthy fat diet: Supports calorie needs and brain development.
+                                                                                                                                                                                                                                                                                                * High protein foods: Essential for muscle and tissue growth.
+                                                                                                                                                                                                                                                                                                * Calcium-rich foods: Promote bone development and growth.
+Incorrect Answers:
+                                                                                                                                                                                                                                                                                                * High-sugar treats: Provide empty calories, risking poor nutrition.
+                                                                                                                                                                                                                                                                                                * Low-iron diet: Iron is needed to prevent anemia and support growth.
+Q98. A nurse reviews orders for a client with chronic renal failure 3 hours post-knee replacement. Which order should be clarified?
+A. Lovenox 40 mg subcutaneously every 12 hours.
+B. Lasix 20 mg orally daily.
+C. Ibuprofen 400 mg orally every 6 hours.
+D. Tylenol 500 mg orally every 6 hours PRN.
+Correct Answer: C
+Rationale:
+                                                                                                                                                                                                                                                                                                   * Ibuprofen, an NSAID, is contraindicated in chronic renal failure due to risks of worsening renal function and nephrotoxicity.
+Incorrect Answers:
+                                                                                                                                                                                                                                                                                                   * Lovenox: Appropriate for thromboprophylaxis, with dose adjustments for renal impairment.
+                                                                                                                                                                                                                                                                                                   * Lasix: Used to manage fluid overload in renal failure, appropriate with monitoring.
+                                                                                                                                                                                                                                                                                                   * Tylenol: Safe for pain management in renal failure at proper doses.
+Q99. A nurse is caring for a client at 39 weeks gestation reporting a sudden gush of vaginal fluid. What should the nurse prioritize?
+A. Conduct a ferning test to confirm amniotic fluid.
+B. Monitor fetal heart rate with a doppler.
+C. Prepare for immediate delivery.
+D. Start oxytocin to induce labor.
+Correct Answer: B
+Rationale:
+                                                                                                                                                                                                                                                                                                      * Monitoring fetal heart rate is the priority to detect distress from potential complications like cord prolapse in suspected rupture of membranes.
+Incorrect Answers:
+                                                                                                                                                                                                                                                                                                      * Conducting a ferning test: Confirms ROM but is secondary to fetal assessment.
+                                                                                                                                                                                                                                                                                                      * Preparing for immediate delivery: Premature without assessing fetal status.
+                                                                                                                                                                                                                                                                                                      * Starting oxytocin: Inappropriate without confirming fetal well-being.
+Q100. A nurse reviews orders for a 13-year-old with nephrotic syndrome. Which medication should be clarified?
+A. Epinephrine.
+B. Prednisolone.
+C. Lasix.
+D. Paracetamol.
+Correct Answer: A
+Rationale:
+                                                                                                                                                                                                                                                                                                         * Epinephrine is not a standard treatment for nephrotic syndrome and may cause harmful cardiovascular effects, requiring clarification.
+Incorrect Answers:
+                                                                                                                                                                                                                                                                                                         * Prednisolone: A corticosteroid, first-line for reducing proteinuria.
+                                                                                                                                                                                                                                                                                                         * Lasix: A diuretic, appropriate for managing edema.
+                                                                                                                                                                                                                                                                                                         * Paracetamol: Safe for pain or fever management in nephrotic syndrome.
+Q101. A nurse is caring for a client with pancreatic cancer receiving oxycodone. What is the priority action?
+A. Encourage fluid intake to prevent dehydration.
+B. Monitor respiratory rate and depth regularly.
+C. Assess for bladder distension.
+D. Check for signs of bowel obstruction.
+Correct Answer: B
+Rationale:
+                                                                                                                                                                                                                                                                                                            * Monitoring respiratory rate and depth is critical due to oxycodone’s risk of causing respiratory depression, a life-threatening side effect requiring immediate attention.
+Incorrect Answers:
+                                                                                                                                                                                                                                                                                                            * Encouraging fluid intake: Important for general health but not the priority over respiratory monitoring.
+                                                                                                                                                                                                                                                                                                            * Assessing for bladder distension: Urinary retention is a concern but less urgent than respiratory depression.
+                                                                                                                                                                                                                                                                                                            * Checking for bowel obstruction: Constipation is common but not immediately life-threatening.
+
+Q102. A nurse is evaluating a 5-month-old in the pediatric clinic. Which milestones should be expected? Select all that apply:
+A. Sits independently.
+B. Begins to crawl.
+C. Uses a pincer grasp.
+D. Raises head during tummy time.
+E. Produces cooing sounds.
+Correct Answers: D, E
+Rationale:
+                                                                                                                                                                                                                                                                                                               * Raising head during tummy time is expected at 5 months, showing neck strength.
+                                                                                                                                                                                                                                                                                                               * Producing cooing sounds indicates early language development at this age.
+Incorrect Answers:
+                                                                                                                                                                                                                                                                                                               * Sitting independently: Typically occurs at 6–8 months, not 5 months.
+                                                                                                                                                                                                                                                                                                               * Beginning to crawl: Develops around 6–10 months.
+                                                                                                                                                                                                                                                                                                               * Using a pincer grasp: Emerges around 9–12 months.
+Q103. A nurse is assessing a client suspected of an opioid overdose. Which symptoms should be anticipated? Select all that apply:
+A. Cyanotic lips and fingertips.
+B. Increased bowel motility.
+C. Slow, shallow breathing.
+D. Tachypnea with deep breaths.
+E. Elevated blood pressure.
+Correct Answers: A, C
+Rationale:
+                                                                                                                                                                                                                                                                                                                  * Cyanotic lips and fingertips indicate hypoxia from respiratory depression.
+                                                                                                                                                                                                                                                                                                                  * Slow, shallow breathing is a hallmark of opioid overdose due to CNS depression.
+Incorrect Answers:
+                                                                                                                                                                                                                                                                                                                  * Increased bowel motility: Opioids cause constipation, not hyperactive bowels.
+                                                                                                                                                                                                                                                                                                                  * Tachypnea with deep breaths: Breathing is typically slow and shallow, not rapid.
+                                                                                                                                                                                                                                                                                                                  * Elevated blood pressure: Hypotension is more common due to opioid effects.
+Q104. An ED nurse is triaging clients. Which client should be escorted to a private room first?
+A. A client with abdominal pain and nausea.
+B. A client with a stiff neck and petechial rash.
+C. A client with a wrist injury from a fall 2 hours ago.
+D. A client with leg pain 6 days post-hip surgery.
+Correct Answer: B
+Rationale:
+                                                                                                                                                                                                                                                                                                                     * A stiff neck and petechial rash suggest meningococcal meningitis, requiring immediate isolation to prevent transmission and urgent treatment to avoid complications.
+Incorrect Answers:
+                                                                                                                                                                                                                                                                                                                     * Abdominal pain and nausea: May indicate appendicitis, but not contagious.
+                                                                                                                                                                                                                                                                                                                     * Wrist injury from a fall: Requires assessment but is not life-threatening or contagious.
+                                                                                                                                                                                                                                                                                                                     * Leg pain post-surgery: Suggests possible DVT, serious but not requiring isolation.
+Q105. A nurse is instructing a client on warfarin. Which statements should be included? Select all that apply:
+A. “Check PT/INR levels regularly.”
+B. “Eliminate leafy greens from your diet.”
+C. “Monitor aPTT levels weekly.”
+D. “Brush teeth with a soft toothbrush.”
+E. “Discontinue warfarin if minor bruising occurs.”
+Correct Answers: A, D
+Rationale:
+                                                                                                                                                                                                                                                                                                                        * Checking PT/INR levels regularly ensures therapeutic anticoagulation.
+                                                                                                                                                                                                                                                                                                                        * Brushing with a soft toothbrush prevents gum bleeding.
+Incorrect Answers:
+                                                                                                                                                                                                                                                                                                                        * Eliminating leafy greens: Consistent vitamin K intake is needed, not elimination.
+                                                                                                                                                                                                                                                                                                                        * Monitoring aPTT levels: Relevant for heparin, not warfarin.
+                                                                                                                                                                                                                                                                                                                        * Discontinuing warfarin for minor bruising: Requires provider consultation, not cessation.
+Q106. A registered nurse is delegating tasks to an LPN. Which tasks are appropriate? Select all that apply:
+A. Administering IV chemotherapy.
+B. Monitoring casted limbs for circulation.
+C. Starting a blood transfusion.
+D. Giving IV antibiotics.
+E. Calculating IV drip rates.
+Correct Answers: B, E
+Rationale:
+                                                                                                                                                                                                                                                                                                                           * Monitoring casted limbs is within LPN scope, involving routine assessments.
+                                                                                                                                                                                                                                                                                                                           * Calculating IV drip rates is a mathematical task LPNs are trained for.
+Incorrect Answers:
+                                                                                                                                                                                                                                                                                                                           * Administering IV chemotherapy: Requires specialized RN training.
+                                                                                                                                                                                                                                                                                                                           * Starting a blood transfusion: Needs RN-level assessment for reactions.
+                                                                                                                                                                                                                                                                                                                           * Giving IV antibiotics: Typically reserved for RNs due to monitoring needs.
+Q107. A nurse is teaching a client scheduled for posterior hip replacement. Which client statement requires follow-up?
+A. “I’ll use an abduction pillow to keep my legs apart in bed.”
+B. “I shouldn’t elevate my legs with pillows while in bed.”
+C. “I’ll use a raised toilet seat to avoid bending too much.”
+D. “A popping sound with pain might mean my hip is dislocated.”
+Correct Answer: B
+Rationale:
+                                                                                                                                                                                                                                                                                                                              * Stating no leg elevation with pillows is incorrect; leg elevation is allowed if hip precautions are maintained, requiring clarification.
+Incorrect Answers:
+                                                                                                                                                                                                                                                                                                                              * Using an abduction pillow: Correct to prevent adduction and dislocation.
+                                                                                                                                                                                                                                                                                                                              * Using a raised toilet seat: Appropriate to avoid excessive hip flexion.
+                                                                                                                                                                                                                                                                                                                              * Popping sound with pain: Accurately describes possible dislocation signs.
+Q108. A nurse is teaching a caregiver about peritoneal dialysis for a child. Which statements indicate correct understanding? Select all that apply:
+A. “I’ll report clear, yellow output to the doctor.”
+B. “I’ll keep the dialysate at room temperature before use.”
+C. “The drainage bag should be at chest level during dialysis.”
+D. “I’ll notify the provider if outflow is less than inflow.”
+E. “I’ll turn the child to their side if the flow is slow.”
+Correct Answers: B, D, E
+Rationale:
+                                                                                                                                                                                                                                                                                                                                 * Keeping dialysate at room temperature ensures comfort and proper flow.
+                                                                                                                                                                                                                                                                                                                                 * Notifying if outflow is less than inflow indicates potential complications.
+                                                                                                                                                                                                                                                                                                                                 * Turning to the side for slow flow aids dialysate flow dynamics.
+Incorrect Answers:
+                                                                                                                                                                                                                                                                                                                                 * Reporting clear, yellow output: Normal output doesn’t require reporting.
+                                                                                                                                                                                                                                                                                                                                 * Drainage bag at chest level: Should be below the abdomen for gravity drainage.
+Q109. A nurse is educating a client at 17 weeks gestation about amniocentesis. What should be prioritized?
+A. Mention possible mild spotting post-procedure.
+B. Discuss the small risk of miscarriage or infection.
+C. Assure the procedure is typically safe with rare issues.
+D. Recommend avoiding heavy lifting for 48 hours after.
+Correct Answer: B
+Rationale:
+                                                                                                                                                                                                                                                                                                                                    * Discussing the small risk of miscarriage or infection ensures informed consent by addressing critical procedure risks.
+Incorrect Answers:
+                                                                                                                                                                                                                                                                                                                                    * Mentioning mild spotting: Informative but less critical than risk discussion.
+                                                                                                                                                                                                                                                                                                                                    * Assuring typical safety: Too general, not prioritizing specific risks.
+                                                                                                                                                                                                                                                                                                                                    * Avoiding heavy lifting: Post-procedure advice, not the primary concern.
+Q110. A nurse is caring for a client newly diagnosed with gastroparesis. Which medication is likely to be prescribed?
+A. Domperidone.
+B. Pantoprazole.
+C. Bismuth subsalicylate.
+D. Dicyclomine.
+Correct Answer: A
+Rationale:
+                                                                                                                                                                                                                                                                                                                                       * Domperidone, a prokinetic agent, enhances gastric motility, alleviating gastroparesis symptoms like nausea and bloating.
+Incorrect Answers:
+                                                                                                                                                                                                                                                                                                                                       * Pantoprazole: A PPI, reduces acid but doesn’t improve motility.
+                                                                                                                                                                                                                                                                                                                                       * Bismuth subsalicylate: Treats diarrhea, not gastroparesis.
+                                                                                                                                                                                                                                                                                                                                       * Dicyclomine: An antispasmodic, may worsen gastric emptying.
+Q111. A nurse is caring for a client with laryngeal cancer undergoing external radiation therapy. What should the nurse monitor for?
+A. Constipation
+B. Loss of appetite
+C. Liver dysfunction
+D. Low platelet count
+Correct Answer: B
+Rationale:
+                                                                                                                                                                                                                                                                                                                                          * Loss of appetite is a common side effect of head and neck radiation due to mucositis and dysphagia, which can lead to reduced oral intake and malnutrition.
+Incorrect Answers:
+                                                                                                                                                                                                                                                                                                                                          * Constipation: Not typically associated with laryngeal radiation, which affects the throat, not the gastrointestinal tract.
+                                                                                                                                                                                                                                                                                                                                          * Liver dysfunction: More related to systemic chemotherapy or abdominal radiation, not laryngeal radiation.
+                                                                                                                                                                                                                                                                                                                                          * Low platelet count: Linked to chemotherapy or extensive bone marrow radiation, not localized laryngeal radiation.
+
+Q112. A nurse is assessing a client with bipolar I disorder. Which presentation indicates a manic episode?
+A. Persistent sadness and low energy.
+B. Rapid speech about launching a global business.
+C. Frequent anxiety attacks and social withdrawal.
+D. Slow movements and fixed posturing for hours.
+Correct Answer: B
+Rationale:
+                                                                                                                                                                                                                                                                                                                                             * Rapid speech about launching a global business reflects pressured speech and grandiose ideas, key features of a manic episode in bipolar I disorder.
+Incorrect Answers:
+                                                                                                                                                                                                                                                                                                                                             * Persistent sadness and low energy: Indicates a depressive episode, not mania.
+                                                                                                                                                                                                                                                                                                                                             * Frequent anxiety attacks and social withdrawal: Suggests an anxiety disorder, not mania.
+                                                                                                                                                                                                                                                                                                                                             * Slow movements and fixed posturing: Points to catatonia, not a manic episode.
+Q113. A nurse is assessing an infant with suspected meningitis. Which are early signs of increased intracranial pressure? Select all that apply:
+A. Tense fontanelle
+B. Increased fussiness
+C. Slow heart rate
+D. Projectile vomiting
+E. Fixed pupils
+Correct Answers: A, B, D
+Rationale:
+                                                                                                                                                                                                                                                                                                                                                * Tense fontanelle indicates rising pressure in infants with open fontanelles.
+                                                                                                                                                                                                                                                                                                                                                * Increased fussiness reflects discomfort from neurological changes.
+                                                                                                                                                                                                                                                                                                                                                * Projectile vomiting is caused by stimulation of the brain’s vomiting center.
+Incorrect Answers:
+                                                                                                                                                                                                                                                                                                                                                * Slow heart rate: A late sign of increased ICP, not early.
+                                                                                                                                                                                                                                                                                                                                                * Fixed pupils: Indicates severe, late-stage neurological deterioration.
+Q114. A nurse is teaching a client newly diagnosed with epilepsy. Which information should be included?
+A. “A high-fat, low-carb diet may reduce seizure frequency.”
+B. “Take an extra dose of medication if you sense an aura.”
+C. “Daily warm baths can help prevent seizures.”
+D. “Monitor cholesterol levels to check medication efficacy.”
+Correct Answer: A
+Rationale:
+                                                                                                                                                                                                                                                                                                                                                   * A high-fat, low-carb diet (ketogenic diet) can help control seizures, particularly in drug-resistant epilepsy, under medical supervision.
+Incorrect Answers:
+                                                                                                                                                                                                                                                                                                                                                   * Taking extra medication for an aura: Not recommended; consistent dosing is critical.
+                                                                                                                                                                                                                                                                                                                                                   * Daily warm baths: May trigger seizures due to temperature changes.
+                                                                                                                                                                                                                                                                                                                                                   * Monitoring cholesterol levels: Not relevant for assessing epilepsy medication efficacy.
+Q115. A nurse is teaching a client prescribed nitrofurantoin for a UTI. Which client statement requires follow-up?
+A. “This medication will treat my bladder infection.”
+B. “I’ll stop the medication if I feel numbness in my hands.”
+C. “I need to report dark brown urine to my doctor.”
+D. “I won’t take antidiarrheal drugs if I get diarrhea.”
+Correct Answer: C
+Rationale:
+                                                                                                                                                                                                                                                                                                                                                      * Reporting dark brown urine is unnecessary, as nitrofurantoin commonly causes harmless urine discoloration.
+Incorrect Answers:
+                                                                                                                                                                                                                                                                                                                                                      * Treating bladder infection: Correct, as nitrofurantoin is used for UTIs.
+                                                                                                                                                                                                                                                                                                                                                      * Stopping for numbness: Appropriate, as it may indicate peripheral neuropathy.
+                                                                                                                                                                                                                                                                                                                                                      * Avoiding antidiarrheals: Correct to prevent masking serious issues like C. difficile.
+Q116. A nurse is teaching a parent of a 4-year-old scheduled for a voiding cystourethrography. Which parent statement requires follow-up?
+A. “I’ll encourage my child to drink more fluids after the test.”
+B. “My child may need a laxative before the procedure.”
+C. “Contrast dye will be used to see the bladder.”
+D. “No catheter is needed for this test.”
+Correct Answer: D
+Rationale:
+                                                                                                                                                                                                                                                                                                                                                         * Stating no catheter is needed is incorrect; a temporary catheter is required to instill contrast dye during VCUG.
+Incorrect Answers:
+                                                                                                                                                                                                                                                                                                                                                         * Encouraging more fluids: Correct to flush out contrast dye.
+                                                                                                                                                                                                                                                                                                                                                         * Needing a laxative: Appropriate to clear bowels for better imaging.
+                                                                                                                                                                                                                                                                                                                                                         * Using contrast dye: Accurate for visualizing the bladder.
+Q117. A client on oxycodone has a respiratory rate of 6 breaths per minute. What is the nurse’s priority action?
+A. Decrease the oxycodone dose.
+B. Administer naloxone immediately.
+C. Notify the healthcare provider.
+D. Position the client in high-Fowler’s.
+Correct Answer: B
+Rationale:
+                                                                                                                                                                                                                                                                                                                                                            * Administering naloxone immediately reverses life-threatening respiratory depression caused by oxycodone, restoring normal breathing.
+Incorrect Answers:
+                                                                                                                                                                                                                                                                                                                                                            * Decreasing the dose: Not immediate enough for severe respiratory depression.
+                                                                                                                                                                                                                                                                                                                                                            * Notifying the provider: Secondary to administering naloxone in an emergency.
+                                                                                                                                                                                                                                                                                                                                                            * Positioning in high-Fowler’s: Less critical than reversing opioid effects.
+Q118. A nurse is screening for latex allergy risk at a health fair. Who is at highest risk?
+A. A client with psoriasis.
+B. A client with recurrent bladder infections.
+C. A client allergic to bananas.
+D. A nurse aide in a hospital.
+Correct Answer: D
+Rationale:
+                                                                                                                                                                                                                                                                                                                                                               * A nurse aide in a hospital has frequent latex exposure from gloves, increasing allergy risk.
+Incorrect Answers:
+                                                                                                                                                                                                                                                                                                                                                               * Psoriasis: Not directly linked to latex allergy, though atopy may increase general allergy risk.
+                                                                                                                                                                                                                                                                                                                                                               * Recurrent bladder infections: Only increases risk with frequent latex catheter use.
+                                                                                                                                                                                                                                                                                                                                                               * Allergic to bananas: Linked to latex-fruit syndrome, but less direct than occupational exposure.
+Q119. A nurse is teaching a client post-subarachnoid hemorrhage about a transcranial Doppler. What should be included?
+A. “A contrast agent will be injected into your spine.”
+B. “It will assess for vasospasm after the hemorrhage.”
+C. “A probe will scan along your neck arteries.”
+D. “It will measure brain metabolism with imaging.”
+Correct Answer: B
+Rationale:
+                                                                                                                                                                                                                                                                                                                                                                  * Assessing for vasospasm is the primary purpose of transcranial Doppler, detecting increased cerebral blood flow velocity post-hemorrhage.
+Incorrect Answers:
+                                                                                                                                                                                                                                                                                                                                                                  * Injecting contrast into the spine: Not used in TCD; it’s non-invasive ultrasound.
+                                                                                                                                                                                                                                                                                                                                                                  * Scanning neck arteries: TCD focuses on intracranial arteries via skull windows.
+                                                                                                                                                                                                                                                                                                                                                                  * Measuring brain metabolism: Relevant to PET scans, not TCD.
+Q120. A nurse is assessing a client on levothyroxine for hypothyroidism. Which findings suggest overdose? Select all that apply:
+A. Rapid weight loss
+B. Slow pulse rate
+C. Sensitivity to heat
+D. Infrequent bowel movements
+E. Lethargy
+Correct Answers: A, C
+Rationale:
+                                                                                                                                                                                                                                                                                                                                                                     * Rapid weight loss: Reflects hyperthyroidism from excessive levothyroxine, increasing metabolism.
+                                                                                                                                                                                                                                                                                                                                                                     * Sensitivity to heat: A sign of hyperthyroidism due to overdose, causing heat intolerance.
+Incorrect Answers:
+                                                                                                                                                                                                                                                                                                                                                                     * Slow pulse rate: Indicates hypothyroidism, not overdose.
+                                                                                                                                                                                                                                                                                                                                                                     * Infrequent bowel movements: Suggests hypothyroidism, not hyperthyroidism.
+                                                                                                                                                                                                                                                                                                                                                                     * Lethargy: Associated with under-dosing, not overdose.
