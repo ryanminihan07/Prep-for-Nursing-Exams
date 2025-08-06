@@ -84,8 +84,8 @@ export default function PerformanceTracking() {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm text-gray-600">Overall Score</p>
-                  <p className="text-3xl font-bold text-brand-navy">{data.overallScore}%</p>
-                  <p className="text-sm text-brand-teal mt-1">+{data.improvement}% this week</p>
+                  <p className="text-3xl font-bold text-brand-navy">{(data as any).overallScore}%</p>
+                  <p className="text-sm text-brand-teal mt-1">+{(data as any).improvement}% this week</p>
                 </div>
                 <Trophy className="w-12 h-12 text-brand-coral" />
               </div>
@@ -97,8 +97,8 @@ export default function PerformanceTracking() {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm text-gray-600">Questions Answered</p>
-                  <p className="text-3xl font-bold text-brand-navy">{data.totalQuestions}</p>
-                  <p className="text-sm text-gray-500 mt-1">{data.correctAnswers} correct</p>
+                  <p className="text-3xl font-bold text-brand-navy">{(data as any).totalQuestions}</p>
+                  <p className="text-sm text-gray-500 mt-1">{(data as any).correctAnswers} correct</p>
                 </div>
                 <Target className="w-12 h-12 text-brand-blue" />
               </div>
@@ -110,8 +110,8 @@ export default function PerformanceTracking() {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm text-gray-600">Study Time</p>
-                  <p className="text-3xl font-bold text-brand-navy">{Math.floor(data.studyTime / 60)}h</p>
-                  <p className="text-sm text-gray-500 mt-1">{data.studyTime % 60}m this week</p>
+                  <p className="text-3xl font-bold text-brand-navy">{Math.floor((data as any).studyTime / 60)}h</p>
+                  <p className="text-sm text-gray-500 mt-1">{(data as any).studyTime % 60}m this week</p>
                 </div>
                 <Clock className="w-12 h-12 text-brand-teal" />
               </div>
@@ -124,7 +124,7 @@ export default function PerformanceTracking() {
                 <div>
                   <p className="text-sm text-gray-600">Accuracy Rate</p>
                   <p className="text-3xl font-bold text-brand-navy">
-                    {Math.round((data.correctAnswers / data.totalQuestions) * 100)}%
+                    {Math.round(((data as any).correctAnswers / (data as any).totalQuestions) * 100)}%
                   </p>
                   <p className="text-sm text-gray-500 mt-1">Keep it up!</p>
                 </div>
@@ -143,7 +143,7 @@ export default function PerformanceTracking() {
             </CardHeader>
             <CardContent>
               <ResponsiveContainer width="100%" height={300}>
-                <LineChart data={data.progressData}>
+                <LineChart data={(data as any).progressData}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
                   <XAxis dataKey="date" stroke="#1B2A41" />
                   <YAxis stroke="#1B2A41" />
@@ -167,7 +167,7 @@ export default function PerformanceTracking() {
             </CardHeader>
             <CardContent>
               <ResponsiveContainer width="100%" height={300}>
-                <BarChart data={data.categoryPerformance}>
+                <BarChart data={(data as any).categoryPerformance}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
                   <XAxis dataKey="name" angle={-45} textAnchor="end" height={80} stroke="#1B2A41" />
                   <YAxis stroke="#1B2A41" />

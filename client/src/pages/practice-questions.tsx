@@ -28,7 +28,8 @@ interface PassageGroup {
 
 interface PracticeQuestionsProps {
   params: {
-    topicId: string;
+    topicId?: string;
+    exam?: string;
   };
 }
 

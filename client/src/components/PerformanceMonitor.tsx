@@ -109,7 +109,7 @@ export const PerformanceMonitor = ({
             if (fidEntry) {
               setMetrics(prev => ({
                 ...prev,
-                fid: fidEntry.processingStart - fidEntry.startTime
+                fid: (fidEntry as any).processingStart - fidEntry.startTime
               }));
             }
           });

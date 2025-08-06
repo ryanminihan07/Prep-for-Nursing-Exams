@@ -14,7 +14,8 @@ const PracticeFreeTrialPage = lazy(() => import("@/pages/practice-free-trial"));
 // Authenticated pages - only load when user is logged in
 const Dashboard = lazy(() => import("@/pages/dashboard"));
 const PracticeQuestions = lazy(() => import("@/pages/practice-questions"));
-const Chat = lazy(() => import("@/pages/chat"));
+// Chat page doesn't exist yet - removing from imports
+// const Chat = lazy(() => import("@/pages/chat"));
 const Admin = lazy(() => import("@/pages/admin"));
 
 const NotFound = lazy(() => import("@/pages/not-found"));
@@ -90,17 +91,18 @@ function Router() {
             </Suspense>
           </Route>
 
-          <Route path="/practice-questions">
+          <Route path="/practice-questions/:exam?">
             <Suspense fallback={<LoadingFallback text="Loading practice questions..." />}>
-              <PracticeQuestions />
+              <PracticeQuestions params={{}} />
             </Suspense>
           </Route>
 
-          <Route path="/chat">
+          {/* Chat feature temporarily disabled */}
+          {/* <Route path="/chat">
             <Suspense fallback={<LoadingFallback text="Starting AI mentor..." />}>
               <Chat />
             </Suspense>
-          </Route>
+          </Route> */}
 
           <Route path="/admin/:rest*">
             <Suspense fallback={<LoadingFallback text="Loading admin panel..." />}>

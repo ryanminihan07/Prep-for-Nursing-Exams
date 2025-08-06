@@ -49,7 +49,7 @@ export default function FreeTrial() {
     } catch (error) {
       toast({
         title: "Error",
-        description: error.message || "Failed to start free trial",
+        description: (error as Error).message || "Failed to start free trial",
         variant: "destructive"
       });
     } finally {

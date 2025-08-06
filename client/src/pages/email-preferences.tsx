@@ -32,14 +32,14 @@ export default function EmailPreferences() {
   const queryClient = useQueryClient();
   const [isTestEmailSending, setIsTestEmailSending] = useState(false);
 
-  const { data: preferences, isLoading } = useQuery({
+  const { data: preferences = {}, isLoading } = useQuery<EmailPreferences>({
     queryKey: ['/api/email-preferences'],
     enabled: !!user,
   });
 
   const updatePreferencesMutation = useMutation({
     mutationFn: (prefs: Partial<EmailPreferences>) => 
-      apiRequest('/api/email-preferences', { method: 'PATCH', body: prefs }),
+      apiRequest('PATCH', '/api/email-preferences', prefs),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/email-preferences'] });
       toast({
@@ -50,7 +50,7 @@ export default function EmailPreferences() {
   });
 
   const sendTestEmailMutation = useMutation({
-    mutationFn: () => apiRequest('/api/email/test', { method: 'POST' }),
+    mutationFn: () => apiRequest('POST', '/api/email/test'),
     onSuccess: () => {
       toast({
         title: "Test Email Sent",
@@ -162,7 +162,7 @@ export default function EmailPreferences() {
               </div>
               <Switch
                 id="study-reminders"
-                checked={preferences?.studyReminders || false}
+                checked={(preferences as EmailPreferences)?.studyReminders || false}
                 onCheckedChange={(checked) => handlePreferenceChange('studyReminders', checked)}
               />
             </div>
@@ -178,7 +178,7 @@ export default function EmailPreferences() {
               </div>
               <Switch
                 id="progress-updates"
-                checked={preferences?.progressUpdates || false}
+                checked={(preferences as EmailPreferences)?.progressUpdates || false}
                 onCheckedChange={(checked) => handlePreferenceChange('progressUpdates', checked)}
               />
             </div>
@@ -194,7 +194,7 @@ export default function EmailPreferences() {
               </div>
               <Switch
                 id="exam-tips"
-                checked={preferences?.examTips || false}
+                checked={(preferences as EmailPreferences)?.examTips || false}
                 onCheckedChange={(checked) => handlePreferenceChange('examTips', checked)}
               />
             </div>
@@ -210,7 +210,7 @@ export default function EmailPreferences() {
               </div>
               <Switch
                 id="weekly-reports"
-                checked={preferences?.weeklyReports || false}
+                checked={(preferences as EmailPreferences)?.weeklyReports || false}
                 onCheckedChange={(checked) => handlePreferenceChange('weeklyReports', checked)}
               />
             </div>
@@ -226,7 +226,7 @@ export default function EmailPreferences() {
               </div>
               <Switch
                 id="marketing-emails"
-                checked={preferences?.marketingEmails || false}
+                checked={(preferences as EmailPreferences)?.marketingEmails || false}
                 onCheckedChange={(checked) => handlePreferenceChange('marketingEmails', checked)}
               />
             </div>
@@ -249,7 +249,7 @@ export default function EmailPreferences() {
               <div className="space-y-2">
                 <Label htmlFor="reminder-time">Reminder Time</Label>
                 <Select 
-                  value={preferences?.reminderTime || '09:00'}
+                  value={(preferences as EmailPreferences)?.reminderTime || '09:00'}
                   onValueChange={(value) => handlePreferenceChange('reminderTime', value)}
                 >
                   <SelectTrigger>
@@ -277,7 +277,7 @@ export default function EmailPreferences() {
               <div className="space-y-2">
                 <Label htmlFor="frequency">Email Frequency</Label>
                 <Select 
-                  value={preferences?.frequency || 'daily'}
+                  value={(preferences as EmailPreferences)?.frequency || 'daily'}
                   onValueChange={(value) => handlePreferenceChange('frequency', value)}
                 >
                   <SelectTrigger>
@@ -317,8 +317,8 @@ export default function EmailPreferences() {
               <div className="flex items-center justify-between">
                 <span className="text-sm text-gray-600">Last Updated</span>
                 <span className="text-sm text-gray-900">
-                  {preferences?.updatedAt 
-                    ? new Date(preferences.updatedAt).toLocaleDateString()
+                  {(preferences as EmailPreferences)?.updatedAt 
+                    ? new Date((preferences as EmailPreferences).updatedAt).toLocaleDateString()
                     : 'Never'
                   }
                 </span>

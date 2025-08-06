@@ -75,7 +75,7 @@ export default function GamificationPage() {
     );
   }
 
-  const { progress, achievements, milestones, rewards, stats } = dashboardData;
+  const { progress, achievements, milestones, rewards, stats } = dashboardData as any;
 
   return (
     <div className="min-h-screen bg-gray-50">

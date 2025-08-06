@@ -71,7 +71,7 @@ export default function VirtualRewards({ rewards }: VirtualRewardsProps) {
                       
                       <div className="flex items-center justify-between">
                         <div className="text-xs text-gray-500">
-                          Earned {new Date(reward.earnedAt).toLocaleDateString()}
+                          Earned {reward.earnedAt ? new Date(reward.earnedAt).toLocaleDateString() : 'Recently'}
                         </div>
                         
                         {reward.isEquipped && (

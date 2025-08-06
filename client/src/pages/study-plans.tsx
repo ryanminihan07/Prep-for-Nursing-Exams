@@ -53,7 +53,7 @@ export default function StudyPlans() {
   });
 
   const createPlanMutation = useMutation({
-    mutationFn: (planData: any) => apiRequest('/api/study-plans', { method: 'POST', body: planData }),
+    mutationFn: (planData: any) => apiRequest('POST', '/api/study-plans', planData),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/study-plans'] });
     },
@@ -61,7 +61,7 @@ export default function StudyPlans() {
 
   const updateTaskMutation = useMutation({
     mutationFn: ({ taskId, progress }: { taskId: number; progress: any }) => 
-      apiRequest(`/api/study-plans/tasks/${taskId}`, { method: 'PATCH', body: progress }),
+      apiRequest('PATCH', `/api/study-plans/tasks/${taskId}`, progress),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/study-plans', selectedPlan?.id, 'tasks'] });
     },
