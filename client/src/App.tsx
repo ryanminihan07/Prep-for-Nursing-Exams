@@ -1,4 +1,4 @@
-import { useEffect, lazy, Suspense } from "react";
+import { useEffect, lazy, Suspense, startTransition } from "react";
 import { Switch, Route } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
@@ -16,6 +16,7 @@ import PerformanceOptimized from "@/components/PerformanceOptimized";
 import { LoadingScreen } from "@/components/LoadingScreen";
 import { useFOUCPrevention } from "@/hooks/useFOUCPrevention";
 import CriticalResourceHints from "@/components/CriticalResourceHints";
+import { SafeRoute } from "@/components/SafeRoute";
 
 // ONLY load critical pages immediately to reduce initial bundle
 import { Home, NotFound } from '@/utils/lazyImports';
@@ -70,78 +71,98 @@ function Router() {
       <main className="flex-1">
         <Switch>
           <Route path="/" component={Home} />
-          <Route path="/courses" component={Courses} />
-          <Route path="/courses/:id" component={CourseDetail} />
+          <Route path="/courses">
+            {() => <SafeRoute><Courses /></SafeRoute>}
+          </Route>
+          <Route path="/courses/:id">
+            {() => <SafeRoute><CourseDetail /></SafeRoute>}
+          </Route>
           <Route path="/dashboard">
-            {() => <PaymentProtectedRoute><Dashboard /></PaymentProtectedRoute>}
+            {() => <SafeRoute><PaymentProtectedRoute><Dashboard /></PaymentProtectedRoute></SafeRoute>}
           </Route>
           <Route path="/quiz/:id">
-            {() => <PaymentProtectedRoute><Quiz /></PaymentProtectedRoute>}
+            {() => <SafeRoute><PaymentProtectedRoute><Quiz /></PaymentProtectedRoute></SafeRoute>}
           </Route>
           <Route path="/practice-topics">
-            {() => <PaymentProtectedRoute><PracticeTopics /></PaymentProtectedRoute>}
+            {() => <SafeRoute><PaymentProtectedRoute><PracticeTopics /></PaymentProtectedRoute></SafeRoute>}
           </Route>
           <Route path="/practice/:topicId">
-            {(params) => <PaymentProtectedRoute><PracticeQuestions params={params} /></PaymentProtectedRoute>}
+            {(params) => <SafeRoute><PaymentProtectedRoute><PracticeQuestions params={params} /></PaymentProtectedRoute></SafeRoute>}
           </Route>
-          <Route path="/free-trial" component={FreeTrial} />
-          <Route path="/practice-free-trial" component={PracticeFreeTrial} />
+          <Route path="/free-trial">
+            {() => <SafeRoute><FreeTrial /></SafeRoute>}
+          </Route>
+          <Route path="/practice-free-trial">
+            {() => <SafeRoute><PracticeFreeTrial /></SafeRoute>}
+          </Route>
           <Route path="/performance">
-            {() => <PaymentProtectedRoute><PerformanceTracking /></PaymentProtectedRoute>}
+            {() => <SafeRoute><PaymentProtectedRoute><PerformanceTracking /></PaymentProtectedRoute></SafeRoute>}
           </Route>
           <Route path="/bookmarks">
-            {() => <PaymentProtectedRoute><Bookmarks /></PaymentProtectedRoute>}
+            {() => <SafeRoute><PaymentProtectedRoute><Bookmarks /></PaymentProtectedRoute></SafeRoute>}
           </Route>
           <Route path="/study-plans">
-            {() => <PaymentProtectedRoute><StudyPlans /></PaymentProtectedRoute>}
+            {() => <SafeRoute><PaymentProtectedRoute><StudyPlans /></PaymentProtectedRoute></SafeRoute>}
           </Route>
           <Route path="/email-preferences">
-            {() => <PaymentProtectedRoute><EmailPreferences /></PaymentProtectedRoute>}
+            {() => <SafeRoute><PaymentProtectedRoute><EmailPreferences /></PaymentProtectedRoute></SafeRoute>}
           </Route>
           <Route path="/referrals">
-            {() => <PaymentProtectedRoute><Referrals /></PaymentProtectedRoute>}
+            {() => <SafeRoute><PaymentProtectedRoute><Referrals /></PaymentProtectedRoute></SafeRoute>}
           </Route>
           <Route path="/ai-mentor">
-            {() => <PaymentProtectedRoute><AIMentor /></PaymentProtectedRoute>}
+            {() => <SafeRoute><PaymentProtectedRoute><AIMentor /></PaymentProtectedRoute></SafeRoute>}
           </Route>
           <Route path="/gamification">
-            {() => <PaymentProtectedRoute><GamificationPage /></PaymentProtectedRoute>}
+            {() => <SafeRoute><PaymentProtectedRoute><GamificationPage /></PaymentProtectedRoute></SafeRoute>}
           </Route>
           <Route path="/login" component={Login} />
           <Route path="/admin">
-            {() => <AdminProtectedRoute><Admin /></AdminProtectedRoute>}
+            {() => <SafeRoute><AdminProtectedRoute><Admin /></AdminProtectedRoute></SafeRoute>}
           </Route>
           <Route path="/admin/courses">
-            {() => <AdminProtectedRoute><AdminCourses /></AdminProtectedRoute>}
+            {() => <SafeRoute><AdminProtectedRoute><AdminCourses /></AdminProtectedRoute></SafeRoute>}
           </Route>
           <Route path="/admin/quizzes">
-            {() => <AdminProtectedRoute><AdminQuizzes /></AdminProtectedRoute>}
+            {() => <SafeRoute><AdminProtectedRoute><AdminQuizzes /></AdminProtectedRoute></SafeRoute>}
           </Route>
           <Route path="/admin/questions">
-            {() => <AdminProtectedRoute><AdminQuestions /></AdminProtectedRoute>}
+            {() => <SafeRoute><AdminProtectedRoute><AdminQuestions /></AdminProtectedRoute></SafeRoute>}
           </Route>
           <Route path="/admin/course-questions">
-            {() => <AdminProtectedRoute><AdminCourseQuestions /></AdminProtectedRoute>}
+            {() => <SafeRoute><AdminProtectedRoute><AdminCourseQuestions /></AdminProtectedRoute></SafeRoute>}
           </Route>
           <Route path="/admin/upload">
-            {() => <AdminProtectedRoute><AdminUpload /></AdminProtectedRoute>}
+            {() => <SafeRoute><AdminProtectedRoute><AdminUpload /></AdminProtectedRoute></SafeRoute>}
           </Route>
           <Route path="/admin/users">
-            {() => <AdminProtectedRoute><AdminUsers /></AdminProtectedRoute>}
+            {() => <SafeRoute><AdminProtectedRoute><AdminUsers /></AdminProtectedRoute></SafeRoute>}
           </Route>
           <Route path="/admin/analytics">
-            {() => <AdminProtectedRoute><AdminAnalytics /></AdminProtectedRoute>}
+            {() => <SafeRoute><AdminProtectedRoute><AdminAnalytics /></AdminProtectedRoute></SafeRoute>}
           </Route>
           <Route path="/admin/enrollments">
-            {() => <AdminProtectedRoute><AdminUsers /></AdminProtectedRoute>}
+            {() => <SafeRoute><AdminProtectedRoute><AdminUsers /></AdminProtectedRoute></SafeRoute>}
           </Route>
 
-          <Route path="/about" component={About} />
-          <Route path="/contact" component={Contact} />
-          <Route path="/teas-test-prep" component={TeasTestPrep} />
-          <Route path="/ngn-nclex-rn" component={NgnNclexRn} />
-          <Route path="/hesi-test-prep" component={HesiTestPrep} />
-          <Route path="/hesi-a2-test-prep" component={HesiA2TestPrep} />
+          <Route path="/about">
+            {() => <SafeRoute><About /></SafeRoute>}
+          </Route>
+          <Route path="/contact">
+            {() => <SafeRoute><Contact /></SafeRoute>}
+          </Route>
+          <Route path="/teas-test-prep">
+            {() => <SafeRoute><TeasTestPrep /></SafeRoute>}
+          </Route>
+          <Route path="/ngn-nclex-rn">
+            {() => <SafeRoute><NgnNclexRn /></SafeRoute>}
+          </Route>
+          <Route path="/hesi-test-prep">
+            {() => <SafeRoute><HesiTestPrep /></SafeRoute>}
+          </Route>
+          <Route path="/hesi-a2-test-prep">
+            {() => <SafeRoute><HesiA2TestPrep /></SafeRoute>}
+          </Route>
 
           {/* Removed Stripe-based routes - using IntaSend instead */}
           {/* <Route path="/checkout" component={Checkout} />
@@ -159,10 +180,10 @@ function Router() {
           <Route path="/terms-of-service" component={TermsOfService} />
           <Route path="/learning-progress" component={LearningProgress} />
           <Route path="/test-banks">
-            {() => <PaymentProtectedRoute><TestBanks /></PaymentProtectedRoute>}
+            {() => <SafeRoute><PaymentProtectedRoute><TestBanks /></PaymentProtectedRoute></SafeRoute>}
           </Route>
           <Route path="/packages">
-            {() => <PaymentProtectedRoute><Packages /></PaymentProtectedRoute>}
+            {() => <SafeRoute><PaymentProtectedRoute><Packages /></PaymentProtectedRoute></SafeRoute>}
           </Route>
           <Route path="/test-images" component={TestImageComponent} />
           <Route path="/image-test" component={ImageTestPage} />
