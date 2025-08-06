@@ -1,26 +1,11 @@
 import type { Express } from "express";
 import express from "express";
 import { createServer, type Server } from "http";
-import session from "express-session";
 import IntaSend from "intasend-node";
 import bcrypt from "bcrypt";
-import multer from "multer";
-import path from "path";
-import fs from "fs/promises";
 import { storage } from "./storage";
 import { freeTrialStorage } from "./freeTrialStorage";
-import { logoStorage } from "./logoStorage";
-// Traditional authentication instead of Replit OAuth
-// import { setupAuth, isAuthenticated } from "./replitAuth";
-
-// Traditional session-based authentication middleware
-const isAuthenticated = (req: any, res: any, next: any) => {
-  if (req.session && req.session.userId) {
-    return next();
-  } else {
-    return res.status(401).json({ message: "Not authenticated" });
-  }
-};
+import { setupAuth, isAuthenticated } from "./replitAuth";
 import { registerProductRoutes } from "./routes/productRoutes";
 
 import { insertCourseSchema, insertQuizSchema, insertEnrollmentSchema, insertQuizAttemptSchema, insertQuestionSchema, insertChatConversationSchema, insertChatMessageSchema, questions, studyPlans, studyPlanTasks, users } from "@shared/schema";
@@ -214,16 +199,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   }));
   
   // Auth middleware
-  // Traditional session-based authentication
-  app.use(session({
-    secret: process.env.SESSION_SECRET || 'dev-secret-please-change',
-    resave: false,
-    saveUninitialized: false,
-    cookie: {
-      secure: false, // Set to true in production with HTTPS
-      maxAge: 7 * 24 * 60 * 60 * 1000 // 1 week
-    }
-  }));
+  await setupAuth(app);
 
   // Manual Authentication Routes
   app.post("/api/auth/login", async (req, res) => {
@@ -447,15 +423,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Payment verification endpoint
   app.get("/api/payment/verify", async (req: any, res) => {
     try {
-      if (!req.session || !req.session.userId) {
+      if (!req.isAuthenticated()) {
         return res.status(401).json({ 
           isVerified: false,
           message: "Authentication required",
-          redirectTo: "/login"
+          redirectTo: "/api/login"
         });
       }
 
-      const userId = req.session.userId;
+      const userId = req.user?.claims?.sub;
       if (!userId) {
         return res.status(401).json({ 
           isVerified: false,
@@ -526,7 +502,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Auth routes
   app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.session.userId;
+      const userId = req.user?.claims?.sub;
       const user = await storage.getUser(userId);
       res.json(user);
     } catch (error: unknown) {
@@ -534,38 +510,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
       console.error("Error fetching user:", errorMessage);
       res.status(500).json({ message: "Failed to fetch user" });
     }
-  });
-
-  // Get current authenticated user
-  app.get('/api/auth/me', async (req: any, res) => {
-    try {
-      if (!req.session || !req.session.userId) {
-        return res.status(401).json({ message: "Not authenticated" });
-      }
-      
-      const user = await storage.getUser(req.session.userId);
-      if (!user) {
-        return res.status(401).json({ message: "User not found" });
-      }
-      
-      // Remove password hash before sending
-      const { passwordHash, ...safeUser } = user;
-      res.json(safeUser);
-    } catch (error: unknown) {
-      const errorMessage = error instanceof Error ? error.message : "Failed to fetch user";
-      console.error("Error fetching user:", errorMessage);
-      res.status(500).json({ message: "Failed to fetch user" });
-    }
-  });
-
-  // Logout endpoint
-  app.post('/api/auth/logout', (req: any, res) => {
-    req.session.destroy((err: any) => {
-      if (err) {
-        return res.status(500).json({ message: "Could not log out" });
-      }
-      res.json({ message: "Logged out successfully" });
-    });
   });
 
   // Admin bypass route - temporary for testing
@@ -1543,8 +1487,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         // recipient: user.email, // Not required field
         subject: 'Test Email from Nursing Exam Center',
         // content: 'This is a test email to verify your email settings are working correctly.', // Not required field
-        status: 'sent'
-        // sentAt field removed as it doesn't exist in the schema
+        status: 'sent',
+        sentAt: new Date().toISOString()
       });
       
       res.json({ success: true, message: "Test email sent successfully" });
@@ -2053,97 +1997,6 @@ Sitemap: https://prepfornursingexams.com/sitemap.xml`);
 
   // Register product-specific routes
   registerProductRoutes(app, intasend);
-
-  // Configure multer for file uploads
-  const uploadsDir = path.join(process.cwd(), 'uploads');
-  await fs.mkdir(uploadsDir, { recursive: true });
-
-  const upload = multer({
-    dest: uploadsDir,
-    limits: {
-      fileSize: 5 * 1024 * 1024, // 5MB
-    },
-    fileFilter: (req, file, cb) => {
-      // Accept only image files
-      if (file.mimetype.startsWith('image/')) {
-        cb(null, true);
-      } else {
-        cb(new Error('Only image files are allowed'));
-      }
-    },
-  });
-
-  // Logo upload routes
-  app.post("/api/upload-logo", isAuthenticated, upload.single('logo'), async (req, res) => {
-    try {
-      if (!req.file) {
-        return res.status(400).json({ error: "No file uploaded" });
-      }
-
-      const file = req.file;
-      const fileName = `logo-${Date.now()}${path.extname(file.originalname)}`;
-      const publicPath = path.join(process.cwd(), 'public', fileName);
-
-      // Move file to public directory
-      await fs.rename(file.path, publicPath);
-
-      const logoUrl = `/${fileName}`;
-      res.json({ logoUrl });
-    } catch (error) {
-      console.error('Logo upload error:', error);
-      res.status(500).json({ error: "Failed to upload logo" });
-    }
-  });
-
-  // Logo settings routes
-  app.get("/api/admin/logo-settings", isAuthenticated, async (req, res) => {
-    try {
-      const settings = await logoStorage.getLogoSettings();
-      res.json(settings);
-    } catch (error) {
-      console.error('Error fetching logo settings:', error);
-      res.status(500).json({ error: "Failed to fetch logo settings" });
-    }
-  });
-
-  app.post("/api/admin/set-header-logo", isAuthenticated, async (req, res) => {
-    try {
-      const { logoUrl } = req.body;
-      if (!logoUrl) {
-        return res.status(400).json({ error: "Logo URL is required" });
-      }
-
-      await logoStorage.setHeaderLogo(logoUrl);
-      res.json({ success: true });
-    } catch (error) {
-      console.error('Error setting header logo:', error);
-      res.status(500).json({ error: "Failed to set header logo" });
-    }
-  });
-
-  app.delete("/api/admin/remove-header-logo", isAuthenticated, async (req, res) => {
-    try {
-      await logoStorage.removeHeaderLogo();
-      res.json({ success: true });
-    } catch (error) {
-      console.error('Error removing header logo:', error);
-      res.status(500).json({ error: "Failed to remove header logo" });
-    }
-  });
-
-  // Get current logo for header component
-  app.get("/api/current-logo", async (req, res) => {
-    try {
-      const settings = await logoStorage.getLogoSettings();
-      res.json({ 
-        headerLogo: settings.headerLogo || null,
-        socialLogo: settings.socialLogo || settings.headerLogo || null 
-      });
-    } catch (error) {
-      console.error('Error fetching current logo:', error);
-      res.json({ headerLogo: null, socialLogo: null });
-    }
-  });
 
   const httpServer = createServer(app);
   return httpServer;

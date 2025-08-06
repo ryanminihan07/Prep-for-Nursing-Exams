@@ -6,7 +6,7 @@ import { initGA } from "./lib/analytics";
 import { useAnalytics } from "./hooks/use-analytics";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import Header from "@/components/layout/header";
+import HeaderNaxlex from "@/components/layout/header-naxlex";
 import Footer from "@/components/layout/footer";
 import { initializeOptimizations } from "@/utils/bundleOptimizer";
 import { initializeCSSOptimizations } from "@/utils/cssOptimizer";
@@ -14,7 +14,7 @@ import { initializeBundleAnalysis } from "@/utils/bundleAnalyzer";
 import { useAuth } from "@/hooks/useAuth";
 import PerformanceOptimized from "@/components/PerformanceOptimized";
 import { LoadingScreen } from "@/components/LoadingScreen";
-
+import { useFOUCPrevention } from "@/hooks/useFOUCPrevention";
 import CriticalResourceHints from "@/components/CriticalResourceHints";
 
 // ONLY load critical pages immediately to reduce initial bundle
@@ -27,11 +27,8 @@ import {
   MultiPayment, PaymentOptions, EmbeddedPayment, IntaSendInlinePayment, PaymentSuccess,
   Register, CheckoutSummary, FreeTrial, PracticeFreeTrial,
   Blog, BlogPost, PrivacyPolicy, TermsOfService, LearningProgress,
-  Courses
+  Courses, TestBanks, Packages
 } from '@/utils/lazyImports';
-
-// Import test pages separately to debug
-import { TestBanks, Packages } from '@/utils/testLazyImports';
 
 // Additional lazy-loaded pages
 const PracticeTopics = lazy(() => import("@/pages/practice-topics"));
@@ -60,7 +57,6 @@ import AdminUpload from "@/pages/admin-upload";
 
 import AdminUsers from "@/pages/admin-users";
 import AdminAnalytics from "@/pages/admin-analytics";
-import AdminLogo from "@/pages/admin-logo";
 import AIMentor from "@/pages/ai-mentor";
 import GamificationPage from "@/pages/gamification";
 
@@ -70,7 +66,7 @@ function Router() {
   
   return (
     <div className="min-h-screen flex flex-col">
-      <Header />
+      <HeaderNaxlex />
       <main className="flex-1">
         <Switch>
           <Route path="/" component={Home} />
@@ -139,9 +135,6 @@ function Router() {
           <Route path="/admin/enrollments">
             {() => <AdminProtectedRoute><AdminUsers /></AdminProtectedRoute>}
           </Route>
-          <Route path="/admin/logo">
-            {() => <AdminProtectedRoute><AdminLogo /></AdminProtectedRoute>}
-          </Route>
 
           <Route path="/about" component={About} />
           <Route path="/contact" component={Contact} />
@@ -166,22 +159,10 @@ function Router() {
           <Route path="/terms-of-service" component={TermsOfService} />
           <Route path="/learning-progress" component={LearningProgress} />
           <Route path="/test-banks">
-            {() => (
-              <PaymentProtectedRoute>
-                <Suspense fallback={<div className="p-8 text-center">Loading...</div>}>
-                  <TestBanks />
-                </Suspense>
-              </PaymentProtectedRoute>
-            )}
+            {() => <PaymentProtectedRoute><TestBanks /></PaymentProtectedRoute>}
           </Route>
           <Route path="/packages">
-            {() => (
-              <PaymentProtectedRoute>
-                <Suspense fallback={<div className="p-8 text-center">Loading...</div>}>
-                  <Packages />
-                </Suspense>
-              </PaymentProtectedRoute>
-            )}
+            {() => <PaymentProtectedRoute><Packages /></PaymentProtectedRoute>}
           </Route>
           <Route path="/test-images" component={TestImageComponent} />
           <Route path="/image-test" component={ImageTestPage} />
@@ -196,7 +177,10 @@ function Router() {
 }
 
 function App() {
-  // Initialize Google Analytics and optimizations first
+  // Prevent FOUC
+  useFOUCPrevention();
+  
+  // Initialize Google Analytics when app loads
   useEffect(() => {
     // Verify required environment variable is present
     if (!import.meta.env.VITE_GA_MEASUREMENT_ID) {
@@ -210,9 +194,6 @@ function App() {
     initializeCSSOptimizations();
     initializeBundleAnalysis();
   }, []);
-
-
-
 
   return (
     <QueryClientProvider client={queryClient}>

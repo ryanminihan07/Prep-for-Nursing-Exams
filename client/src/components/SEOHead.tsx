@@ -10,7 +10,7 @@ interface SEOHeadProps {
 }
 
 export const SEOHead = ({ 
-  title = "NCLEX Practice Questions & Nursing Exam Prep - 95% Pass Rate | Prep for Nursing Exams",
+  title = "NCLEX Practice Questions & Nursing Exam Prep - 95% Pass Rate | NEC",
   description = "Master NCLEX, TEAS & HESI exams with 5000+ practice questions. Join 50K+ students with 95% pass rates. Start free trial today!",
   keywords = "NCLEX practice questions, nursing exam prep, TEAS test practice, HESI A2 practice test, nursing school test bank, NCLEX-RN prep",
   canonicalUrl = "https://prepfornursingexams.com",

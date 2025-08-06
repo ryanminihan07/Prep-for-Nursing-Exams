@@ -20,7 +20,7 @@ const StructuredData = () => {
       "name": "Prep for Nursing Exams",
       "url": "https://prepfornursingexams.com"
     },
-    "courseCode": "PFNE-001",
+    "courseCode": "NEC-001",
     "courseModeList": ["Online"],
     "educationalCredentialAwarded": "Certificate of Completion",
     "teaches": [
@@ -66,7 +66,7 @@ export default function Landing() {
                 <span className="text-white font-bold text-sm sm:text-lg">+</span>
               </div>
               <span className={`font-bold text-gray-900 ${isMobile ? 'text-lg' : 'text-xl'}`}>
-                {isMobile ? 'Prep for Nursing Exams' : 'Prep for Nursing Exams'}
+                {isMobile ? 'PrepNursing' : 'Prep for Nursing Exams'}
               </span>
             </div>
             <div className="flex items-center gap-3">

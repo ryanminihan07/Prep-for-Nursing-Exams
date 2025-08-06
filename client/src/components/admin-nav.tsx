@@ -48,12 +48,6 @@ export default function AdminNav() {
         { name: "Performance", path: "/admin/analytics", icon: BarChart3, description: "Student performance data" },
         { name: "Site Preview", path: "/", icon: Eye, description: "View live website" }
       ]
-    },
-    {
-      title: "Platform Settings",
-      items: [
-        { name: "Logo Management", path: "/admin/logo", icon: Settings, description: "Upload and manage logos" }
-      ]
     }
   ];
 

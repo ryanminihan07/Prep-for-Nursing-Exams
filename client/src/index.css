@@ -3,17 +3,6 @@
 @tailwind components;
 @tailwind utilities;
 
-/* FOUC Prevention - Simple CSS-only approach */
-html {
-  visibility: visible !important;
-  opacity: 1 !important;
-}
-
-#root {
-  opacity: 1;
-  visibility: visible;
-}
-
 /* CRITICAL MOBILE FIXES */
 html {
   -webkit-text-size-adjust: 100%;

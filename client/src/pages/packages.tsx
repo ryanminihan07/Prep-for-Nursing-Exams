@@ -316,7 +316,7 @@ export default function Packages() {
       <section className="px-4 sm:px-6 lg:px-8 py-16 bg-white">
         <div className="max-w-6xl mx-auto">
           <h2 className="text-3xl font-bold text-center text-gray-900 mb-12">
-            Why Students Choose Prep for Nursing Exams
+            Why Students Choose NEC
           </h2>
           
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -433,7 +433,7 @@ export default function Packages() {
             Ready to Pass Your Nursing Exams?
           </h2>
           <p className="text-xl text-white/90 mb-8">
-            Join over 50,000 students who achieved their dreams with Prep for Nursing Exams
+            Join over 50,000 students who achieved their dreams with NEC
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/register">

@@ -1,7 +1,7 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { BookOpen, FileText, Users, BarChart3, Settings } from "lucide-react";
+import { BookOpen, FileText, Users, BarChart3 } from "lucide-react";
 
 export default function Admin() {
   return (
@@ -77,23 +77,6 @@ export default function Admin() {
             <Button className="w-full" variant="outline" disabled>
               Coming Soon
             </Button>
-          </CardContent>
-        </Card>
-
-        <Card className="hover:shadow-lg transition-shadow">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Settings className="h-5 w-5 text-green-600" />
-              Logo Management
-            </CardTitle>
-            <CardDescription>
-              Upload and manage platform logos and branding
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Link href="/admin/logo">
-              <Button className="w-full">Manage Logos</Button>
-            </Link>
           </CardContent>
         </Card>
       </div>
