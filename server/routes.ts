@@ -305,7 +305,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Admin authentication check endpoint
   app.get("/api/admin/auth", requireAdmin, async (req, res) => {
     try {
-      const adminUser = req.adminUser;
+      const adminUser = (req as any).adminUser;
       const { passwordHash, ...safeAdminUser } = adminUser || {};
       res.json({ ...safeAdminUser, role: 'admin' });
     } catch (error: any) {
@@ -1323,7 +1323,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get("/api/bookmarks", requirePaymentVerification, async (req, res) => {
     try {
       // For now, allow unauthenticated access for testing
-      const userId = req.session?.userId || "test-user";
+      const userId = (req.session as any)?.userId || "test-user";
       const bookmarks = await storage.getBookmarkedQuestions(userId);
       res.json(bookmarks);
     } catch (error: any) {
@@ -1334,7 +1334,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post("/api/bookmarks/:questionId", requirePaymentVerification, async (req, res) => {
     try {
-      const userId = req.session?.userId || "test-user";
+      const userId = (req.session as any)?.userId || "test-user";
       const questionId = parseInt(req.params.questionId);
       const { notes } = req.body;
 
@@ -1348,7 +1348,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get("/api/bookmarks/:questionId/status", requirePaymentVerification, async (req, res) => {
     try {
-      const userId = req.session?.userId || "test-user";
+      const userId = (req.session as any)?.userId || "test-user";
       const questionId = parseInt(req.params.questionId);
       const isBookmarked = await storage.isQuestionBookmarked(userId, questionId);
       res.json({ isBookmarked });
@@ -1392,14 +1392,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
       });
     } catch (error) {
       console.error("Error bulk uploading questions:", error);
-      res.status(500).json({ message: "Failed to upload questions", error: error.message });
+      res.status(500).json({ message: "Failed to upload questions", error: (error as any).message });
     }
   });
 
   // Study Plans routes
   app.get("/api/study-plans", requirePaymentVerification, async (req, res) => {
     try {
-      const userId = req.user!.id;
+      const userId = (req.user as any)?.id;
       const studyPlans = await storage.getStudyPlans(userId);
       res.json(studyPlans);
     } catch (error) {
@@ -1410,7 +1410,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get("/api/study-plans/active", isAuthenticated, async (req, res) => {
     try {
-      const userId = req.user!.id;
+      const userId = (req.user as any)?.id;
       const activePlan = await storage.getActiveStudyPlan(userId);
       res.json(activePlan);
     } catch (error) {
@@ -1421,7 +1421,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post("/api/study-plans", isAuthenticated, async (req, res) => {
     try {
-      const userId = req.user!.id;
+      const userId = (req.user as any)?.id;
       const planData = { ...req.body, userId };
       const studyPlan = await storage.createStudyPlan(planData);
       res.json(studyPlan);
@@ -1456,7 +1456,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Email Preferences routes
   app.get("/api/email-preferences", isAuthenticated, async (req, res) => {
     try {
-      const userId = req.user!.id;
+      const userId = (req.user as any)?.id;
       const preferences = await storage.getEmailPreferences(userId);
       res.json(preferences);
     } catch (error) {
@@ -1467,7 +1467,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.patch("/api/email-preferences", isAuthenticated, async (req, res) => {
     try {
-      const userId = req.user!.id;
+      const userId = (req.user as any)?.id;
       const updatedPreferences = await storage.updateEmailPreferences(userId, req.body);
       res.json(updatedPreferences);
     } catch (error) {
@@ -1478,15 +1478,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post("/api/email/test", isAuthenticated, async (req, res) => {
     try {
-      const user = req.user!;
+      const user = (req.user as any);
       
       // Log the test email attempt
       await storage.createEmailLog({
-        userId: user.id,
+        userId: (user as any)?.id,
         emailType: 'test',
-        recipient: user.email,
+        // recipient: user.email, // Not required field
         subject: 'Test Email from Nursing Exam Center',
-        content: 'This is a test email to verify your email settings are working correctly.',
+        // content: 'This is a test email to verify your email settings are working correctly.', // Not required field
         status: 'sent',
         sentAt: new Date().toISOString()
       });
@@ -1501,7 +1501,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // AI Chatbot routes
   app.get("/api/chat/conversations", requirePaymentVerification, async (req, res) => {
     try {
-      const userId = req.user!.id;
+      const userId = (req.user as any)?.id;
       const conversations = await storage.getChatConversations(userId);
       res.json(conversations);
     } catch (error) {
@@ -1512,7 +1512,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post("/api/chat/conversations", requirePaymentVerification, async (req, res) => {
     try {
-      const userId = req.user!.id;
+      const userId = (req.user as any)?.id;
       const { title, category = "general" } = req.body;
       
       const conversation = await storage.createChatConversation({
@@ -1538,7 +1538,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
       
       // Check if user owns this conversation
-      if (conversation.userId !== req.user!.id) {
+      if (conversation.userId !== (req.user as any)?.id) {
         return res.status(403).json({ error: "Access denied" });
       }
       
@@ -1558,7 +1558,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const conversationId = parseInt(req.params.id);
       const { message, category, userContext } = req.body;
-      const userId = req.user!.id;
+      const userId = (req.user as any)?.id;
       
       // Verify user owns the conversation
       const conversation = await storage.getChatConversation(conversationId);
@@ -1620,7 +1620,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.delete("/api/chat/conversations/:id", isAuthenticated, async (req, res) => {
     try {
       const conversationId = parseInt(req.params.id);
-      const userId = req.user!.id;
+      const userId = (req.user as any)?.id;
       
       const success = await storage.deleteChatConversation(conversationId, userId);
       
@@ -1638,7 +1638,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post("/api/chat/quick-chat", requirePaymentVerification, async (req, res) => {
     try {
       const { message, category = "general", userContext } = req.body;
-      const userId = req.user!.id;
+      const userId = (req.user as any)?.id;
       
       // Generate conversation title from first message
       const title = await generateConversationTitle(message);
@@ -1733,7 +1733,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Get user milestones
   app.get("/api/gamification/milestones", isAuthenticated, async (req, res) => {
     try {
-      const userId = req.user!.id;
+      const userId = (req.user as any)?.id;
       const milestones = await storage.getUserMilestones(userId);
       res.json(milestones);
     } catch (error) {
@@ -1745,7 +1745,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Create daily milestones for user
   app.post("/api/gamification/milestones/daily", isAuthenticated, async (req, res) => {
     try {
-      const userId = req.user!.id;
+      const userId = (req.user as any)?.id;
       const milestones = await gamificationService.createDailyMilestones(userId);
       res.json(milestones);
     } catch (error) {
@@ -1757,7 +1757,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Get user virtual rewards
   app.get("/api/gamification/rewards", isAuthenticated, async (req, res) => {
     try {
-      const userId = req.user!.id;
+      const userId = (req.user as any)?.id;
       const rewards = await storage.getUserRewards(userId);
       res.json(rewards);
     } catch (error) {
@@ -1770,14 +1770,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post("/api/gamification/question-progress", async (req, res) => {
     try {
       // Allow unauthenticated access for testing - just return success without updating
-      if (!req.user || !req.user.id) {
+      if (!req.user || !(req.user as any).id) {
         return res.json({ 
           success: true, 
           dashboardData: null 
         });
       }
       
-      const userId = req.user.id;
+      const userId = (req.user as any).id;
       const { isCorrect, timeSpent } = req.body;
       
       // Update gamification progress
@@ -1802,7 +1802,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Study Plan API Routes
   app.get("/api/study-plans", isAuthenticated, async (req, res) => {
     try {
-      const userId = req.user!.id;
+      const userId = (req.user as any)?.id;
       const plans = await storage.getStudyPlans(userId);
       res.json(plans);
     } catch (error) {
@@ -1813,7 +1813,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get("/api/study-plans/active", isAuthenticated, async (req, res) => {
     try {
-      const userId = req.user!.id;
+      const userId = (req.user as any)?.id;
       const plan = await storage.getActiveStudyPlan(userId);
       if (!plan) {
         return res.json({ plan: null });
@@ -1828,7 +1828,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post("/api/study-plans", isAuthenticated, async (req, res) => {
     try {
-      const userId = req.user!.id;
+      const userId = (req.user as any)?.id;
       const { title, examType, duration, startDate } = req.body;
       
       // Deactivate any existing active study plans
