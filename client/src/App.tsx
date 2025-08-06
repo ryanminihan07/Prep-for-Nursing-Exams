@@ -27,8 +27,11 @@ import {
   MultiPayment, PaymentOptions, EmbeddedPayment, IntaSendInlinePayment, PaymentSuccess,
   Register, CheckoutSummary, FreeTrial, PracticeFreeTrial,
   Blog, BlogPost, PrivacyPolicy, TermsOfService, LearningProgress,
-  Courses, TestBanks, Packages
+  Courses
 } from '@/utils/lazyImports';
+
+// Import test pages separately to debug
+import { TestBanks, Packages } from '@/utils/testLazyImports';
 
 // Additional lazy-loaded pages
 const PracticeTopics = lazy(() => import("@/pages/practice-topics"));
@@ -159,10 +162,22 @@ function Router() {
           <Route path="/terms-of-service" component={TermsOfService} />
           <Route path="/learning-progress" component={LearningProgress} />
           <Route path="/test-banks">
-            {() => <PaymentProtectedRoute><TestBanks /></PaymentProtectedRoute>}
+            {() => (
+              <PaymentProtectedRoute>
+                <Suspense fallback={<div className="p-8 text-center">Loading...</div>}>
+                  <TestBanks />
+                </Suspense>
+              </PaymentProtectedRoute>
+            )}
           </Route>
           <Route path="/packages">
-            {() => <PaymentProtectedRoute><Packages /></PaymentProtectedRoute>}
+            {() => (
+              <PaymentProtectedRoute>
+                <Suspense fallback={<div className="p-8 text-center">Loading...</div>}>
+                  <Packages />
+                </Suspense>
+              </PaymentProtectedRoute>
+            )}
           </Route>
           <Route path="/test-images" component={TestImageComponent} />
           <Route path="/image-test" component={ImageTestPage} />
