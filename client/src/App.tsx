@@ -12,6 +12,7 @@ import { initializeOptimizations } from "@/utils/bundleOptimizer";
 import { useAuth } from "@/hooks/useAuth";
 import PerformanceOptimized from "@/components/PerformanceOptimized";
 import { LoadingScreen } from "@/components/LoadingScreen";
+import { useFOUCPrevention } from "@/hooks/useFOUCPrevention";
 
 // Critical pages (load immediately)
 import Home from "@/pages/home";
@@ -197,6 +198,9 @@ function Router() {
 }
 
 function App() {
+  // Prevent FOUC
+  useFOUCPrevention();
+  
   // Initialize Google Analytics when app loads
   useEffect(() => {
     // Verify required environment variable is present

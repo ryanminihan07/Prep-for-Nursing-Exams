@@ -201,13 +201,17 @@
         100% { transform: rotate(360deg); }
       }
       
-      /* FOUC Prevention: Hide root initially */
+      /* FOUC Prevention: Hide EVERYTHING initially */
+      html {
+        visibility: hidden;
+        opacity: 0;
+      }
+      
       #root { 
         background-color: #ffffff !important;
         min-height: 100vh !important;
         visibility: hidden;
         opacity: 0;
-        transition: opacity 0.2s ease-in-out, visibility 0.2s ease-in-out;
       }
       
       /* Force immediate styling for key elements */
@@ -216,7 +220,13 @@
       }
       
       /* Show content when React is ready */
-      body.app-ready #root {
+      html.app-ready {
+        visibility: visible !important;
+        opacity: 1 !important;
+        transition: opacity 0.15s ease-in;
+      }
+      
+      html.app-ready #root {
         visibility: visible !important;
         opacity: 1 !important;
       }
@@ -241,10 +251,32 @@
         pointer-events: none;
       }
       
-      body.app-ready #initial-loader {
+      html.app-ready #initial-loader {
         display: none;
       }
     </style>
+    
+    <!-- Prevent FOUC by hiding page until ready -->
+    <noscript>
+      <style>
+        html { visibility: visible !important; opacity: 1 !important; }
+        #initial-loader { display: none !important; }
+      </style>
+    </noscript>
+    <script>
+      // Hide page immediately to prevent FOUC
+      document.documentElement.style.visibility = 'hidden';
+      document.documentElement.style.opacity = '0';
+      
+      // Fallback: Show content after max wait time to prevent permanent blank page
+      setTimeout(function() {
+        if (!document.documentElement.classList.contains('app-ready')) {
+          document.documentElement.classList.add('app-ready');
+          document.documentElement.style.visibility = 'visible';
+          document.documentElement.style.opacity = '1';
+        }
+      }, 3000);
+    </script>
   </head>
   <body>
     <!-- Initial loader shown immediately while React loads -->

@@ -18,7 +18,9 @@ const waitForStyles = () => {
   if (computedColor && computedColor !== 'rgba(0, 0, 0, 0)') {
     // Remove initial loader and show app
     setTimeout(() => {
-      document.body.classList.add('app-ready');
+      document.documentElement.classList.add('app-ready');
+      document.documentElement.style.visibility = 'visible';
+      document.documentElement.style.opacity = '1';
       const loader = document.getElementById('initial-loader');
       if (loader) {
         loader.classList.add('fade-out');
