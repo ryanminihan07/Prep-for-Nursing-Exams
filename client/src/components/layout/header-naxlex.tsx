@@ -35,7 +35,7 @@ export default function HeaderNaxlex() {
                   <div className="bg-green-600 p-2 rounded-full mr-3 group-hover:scale-105 transition-transform">
                     <GraduationCap className="text-white h-5 w-5" />
                   </div>
-                  <span className="text-lg font-bold text-gray-900">PrepNursing</span>
+                  <span className="text-lg font-bold text-gray-900">Prep for Nursing Exams</span>
                 </div>
               </Link>
             </div>

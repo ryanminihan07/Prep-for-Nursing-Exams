@@ -6,7 +6,7 @@ import { initGA } from "./lib/analytics";
 import { useAnalytics } from "./hooks/use-analytics";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import HeaderNaxlex from "@/components/layout/header-naxlex";
+import Header from "@/components/layout/header";
 import Footer from "@/components/layout/footer";
 import { initializeOptimizations } from "@/utils/bundleOptimizer";
 import { initializeCSSOptimizations } from "@/utils/cssOptimizer";
@@ -69,7 +69,7 @@ function Router() {
   
   return (
     <div className="min-h-screen flex flex-col">
-      <HeaderNaxlex />
+      <Header />
       <main className="flex-1">
         <Switch>
           <Route path="/" component={Home} />
