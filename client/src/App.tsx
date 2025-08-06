@@ -14,7 +14,7 @@ import { initializeBundleAnalysis } from "@/utils/bundleAnalyzer";
 import { useAuth } from "@/hooks/useAuth";
 import PerformanceOptimized from "@/components/PerformanceOptimized";
 import { LoadingScreen } from "@/components/LoadingScreen";
-import { useFOUCPrevention } from "@/hooks/useFOUCPrevention";
+
 import CriticalResourceHints from "@/components/CriticalResourceHints";
 
 // ONLY load critical pages immediately to reduce initial bundle
@@ -207,8 +207,7 @@ function App() {
     initializeBundleAnalysis();
   }, []);
 
-  // Prevent FOUC
-  useFOUCPrevention();
+
 
 
   return (
