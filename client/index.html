@@ -301,6 +301,12 @@
         }
       }
       
+      /* Hide content initially to prevent FOUC */
+      html {
+        visibility: hidden;
+        opacity: 0;
+      }
+      
       /* Show content when React is ready */
       html.app-ready {
         visibility: visible !important;
@@ -349,6 +355,13 @@
       // Hide page immediately to prevent FOUC
       document.documentElement.style.visibility = 'hidden';
       document.documentElement.style.opacity = '0';
+      
+      // Show content when DOM loads
+      document.addEventListener('DOMContentLoaded', function() {
+        document.documentElement.classList.add('app-ready');
+        document.documentElement.style.visibility = 'visible';
+        document.documentElement.style.opacity = '1';
+      });
       
       // Fallback: Show content after max wait time to prevent permanent blank page
       setTimeout(function() {

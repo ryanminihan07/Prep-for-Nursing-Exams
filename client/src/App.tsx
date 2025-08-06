@@ -14,7 +14,7 @@ import { initializeBundleAnalysis } from "@/utils/bundleAnalyzer";
 import { useAuth } from "@/hooks/useAuth";
 import PerformanceOptimized from "@/components/PerformanceOptimized";
 import { LoadingScreen } from "@/components/LoadingScreen";
-import { useFOUCPrevention } from "@/hooks/useFOUCPrevention";
+// Removed useFOUCPrevention - handled in index.html instead
 import CriticalResourceHints from "@/components/CriticalResourceHints";
 import ErrorBoundary from "@/components/ErrorBoundary";
 
@@ -188,8 +188,7 @@ function Router() {
 }
 
 function App() {
-  // Prevent FOUC
-  useFOUCPrevention();
+  // FOUC prevention is now handled in index.html
   
   // Initialize Google Analytics when app loads
   useEffect(() => {
