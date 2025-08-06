@@ -27,7 +27,7 @@ import {
   MultiPayment, PaymentOptions, EmbeddedPayment, IntaSendInlinePayment, PaymentSuccess,
   Register, CheckoutSummary, FreeTrial, PracticeFreeTrial,
   Blog, BlogPost, PrivacyPolicy, TermsOfService, LearningProgress,
-  Courses
+  Courses, TestBanks, Packages
 } from '@/utils/lazyImports';
 
 // Additional lazy-loaded pages
