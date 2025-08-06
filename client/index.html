@@ -68,32 +68,104 @@
         background-color: #ffffff;
       }
       
-      /* Critical layout styles */
+      /* Comprehensive critical layout styles for immediate rendering */
       .min-h-screen { min-height: 100vh; }
-      .bg-white { background-color: #ffffff; }
-      .text-green-600 { color: #16a34a; }
-      .bg-green-600 { background-color: #16a34a; }
-      .text-white { color: #ffffff; }
+      .h-screen { height: 100vh; }
+      .bg-white { background-color: #ffffff !important; }
+      .text-green-600 { color: #16a34a !important; }
+      .bg-green-600 { background-color: #16a34a !important; }
+      .text-white { color: #ffffff !important; }
+      .text-black { color: #000000 !important; }
+      .text-gray-600 { color: #4b5563; }
+      .text-gray-800 { color: #1f2937; }
       .flex { display: flex; }
+      .flex-col { flex-direction: column; }
       .justify-center { justify-content: center; }
+      .justify-between { justify-content: space-between; }
       .items-center { align-items: center; }
       .text-center { text-align: center; }
       .font-bold { font-weight: 700; }
+      .font-semibold { font-weight: 600; }
+      .text-sm { font-size: 0.875rem; }
+      .text-base { font-size: 1rem; }
+      .text-lg { font-size: 1.125rem; }
       .text-xl { font-size: 1.25rem; }
       .text-2xl { font-size: 1.5rem; }
       .text-3xl { font-size: 1.875rem; }
+      .text-4xl { font-size: 2.25rem; }
+      .p-2 { padding: 0.5rem; }
       .p-4 { padding: 1rem; }
+      .p-6 { padding: 1.5rem; }
+      .px-4 { padding-left: 1rem; padding-right: 1rem; }
       .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .px-8 { padding-left: 2rem; padding-right: 2rem; }
       .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+      .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+      .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+      .py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+      .py-12 { padding-top: 3rem; padding-bottom: 3rem; }
+      .py-16 { padding-top: 4rem; padding-bottom: 4rem; }
       .rounded { border-radius: 0.25rem; }
       .rounded-lg { border-radius: 0.5rem; }
+      .rounded-xl { border-radius: 0.75rem; }
       .mx-auto { margin-left: auto; margin-right: auto; }
+      .my-4 { margin-top: 1rem; margin-bottom: 1rem; }
       .my-8 { margin-top: 2rem; margin-bottom: 2rem; }
+      .mb-2 { margin-bottom: 0.5rem; }
       .mb-4 { margin-bottom: 1rem; }
+      .mb-6 { margin-bottom: 1.5rem; }
       .mb-8 { margin-bottom: 2rem; }
+      .mt-4 { margin-top: 1rem; }
+      .mt-8 { margin-top: 2rem; }
+      .max-w-md { max-width: 28rem; }
+      .max-w-lg { max-width: 32rem; }
       .max-w-4xl { max-width: 56rem; }
+      .max-w-6xl { max-width: 72rem; }
       .w-full { width: 100%; }
+      .h-full { height: 100%; }
       .container { width: 100%; margin-left: auto; margin-right: auto; padding-left: 1rem; padding-right: 1rem; }
+      .grid { display: grid; }
+      .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+      .gap-4 { gap: 1rem; }
+      .gap-6 { gap: 1.5rem; }
+      .gap-8 { gap: 2rem; }
+      .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); }
+      .border { border-width: 1px; }
+      .border-gray-200 { border-color: #e5e7eb; }
+      .hover\:bg-green-700:hover { background-color: #15803d; }
+      .transition { transition-property: color, background-color, border-color, text-decoration-color, fill, stroke; }
+      .duration-200 { transition-duration: 200ms; }
+      .cursor-pointer { cursor: pointer; }
+      .block { display: block; }
+      .inline-block { display: inline-block; }
+      .hidden { display: none; }
+      .relative { position: relative; }
+      .absolute { position: absolute; }
+      .top-0 { top: 0; }
+      .left-0 { left: 0; }
+      .right-0 { right: 0; }
+      .bottom-0 { bottom: 0; }
+      .z-10 { z-index: 10; }
+      
+      /* Header and navigation styles */
+      header { background-color: #ffffff; border-bottom: 1px solid #e5e7eb; }
+      nav { display: flex; justify-content: space-between; align-items: center; }
+      
+      /* Button styles */
+      button { 
+        display: inline-flex; 
+        align-items: center; 
+        justify-content: center;
+        padding: 0.75rem 1.5rem;
+        background-color: #16a34a;
+        color: #ffffff;
+        border: none;
+        border-radius: 0.5rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 200ms;
+      }
+      button:hover { background-color: #15803d; }
       
       /* Loading state */
       .loading-spinner {
@@ -111,30 +183,54 @@
         100% { transform: rotate(360deg); }
       }
       
-      /* Hide content until styles load */
+      /* CRITICAL: Hide content until styles load - stronger approach */
       .fouc-hidden { 
-        opacity: 0; 
-        transition: opacity 0.1s ease-in;
+        visibility: hidden !important;
+        opacity: 0 !important; 
       }
       .fouc-visible { 
-        opacity: 1; 
+        visibility: visible !important;
+        opacity: 1 !important;
+        transition: opacity 0.15s ease-out;
+      }
+      
+      /* Fallback for immediate visibility if JS fails */
+      .no-js #root {
+        visibility: visible !important;
+        opacity: 1 !important;
       }
     </style>
   </head>
-  <body>
+  <body class="no-js">
     <div id="root" class="fouc-hidden"></div>
+    <script>
+      // Remove no-js class immediately
+      document.body.classList.remove('no-js');
+    </script>
     <script type="module" src="/src/main.tsx"></script>
     
-    <!-- Ensure critical CSS loads before content is visible -->
+    <!-- Enhanced FOUC prevention with multiple fallbacks -->
     <script>
-      // Show content after critical styles are applied
-      setTimeout(() => {
+      // Immediate attempt to show content
+      function showContent() {
         const root = document.getElementById('root');
         if (root) {
           root.classList.remove('fouc-hidden');
           root.classList.add('fouc-visible');
         }
-      }, 50);
+      }
+      
+      // Multiple triggers for content visibility
+      document.addEventListener('DOMContentLoaded', showContent);
+      window.addEventListener('load', showContent);
+      
+      // Fallback timer
+      setTimeout(showContent, 100);
+      
+      // React-ready detection
+      if (window.React) {
+        showContent();
+      }
     </script>
   </body>
 </html>

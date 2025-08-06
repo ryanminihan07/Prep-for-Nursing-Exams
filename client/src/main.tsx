@@ -2,15 +2,25 @@ import { createRoot } from "react-dom/client";
 import App from "./App";
 import "./index.css";
 
-// Fix FOUC by ensuring styles are loaded
+// Enhanced FOUC fix with better timing
 const root = document.getElementById("root")!;
 
-// Show content after React mounts
+// Create React root
 const reactRoot = createRoot(root);
-reactRoot.render(<App />);
 
-// Ensure content is visible after mounting
-setTimeout(() => {
+// Show content function
+function showContent() {
   root.classList.remove('fouc-hidden');
   root.classList.add('fouc-visible');
-}, 100);
+}
+
+// Render React app
+reactRoot.render(<App />);
+
+// Multiple fallbacks for showing content
+document.readyState === 'loading' 
+  ? document.addEventListener('DOMContentLoaded', showContent)
+  : showContent();
+
+// Additional fallback timer
+setTimeout(showContent, 50);
