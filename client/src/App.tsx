@@ -164,12 +164,8 @@ function Router() {
           <Route path="/privacy-policy" component={PrivacyPolicy} />
           <Route path="/terms-of-service" component={TermsOfService} />
           <Route path="/learning-progress" component={LearningProgress} />
-          <Route path="/test-banks">
-            {() => <PaymentProtectedRoute><TestBanks /></PaymentProtectedRoute>}
-          </Route>
-          <Route path="/packages">
-            {() => <PaymentProtectedRoute><Packages /></PaymentProtectedRoute>}
-          </Route>
+          <Route path="/test-banks" component={TestBanks} />
+          <Route path="/packages" component={Packages} />
           <Route path="/test-images" component={TestImageComponent} />
           <Route path="/image-test" component={ImageTestPage} />
           <Route path="/register" component={Register} />
