@@ -1,62 +1,70 @@
+// Aggressive lazy loading to reduce initial bundle size
 import { lazy } from 'react';
 
-// Lazy load heavy components to reduce initial bundle size
-export const LazyDashboard = lazy(() => import('@/pages/dashboard'));
-export const LazyPracticeQuestions = lazy(() => import('@/pages/practice-questions'));
-export const LazyAdmin = lazy(() => import('@/pages/admin'));
-// export const LazyChat = lazy(() => import('@/pages/chat')); // Module not found
-export const LazyRegister = lazy(() => import('@/pages/register'));
-export const LazyFreeTrial = lazy(() => import('@/pages/free-trial'));
-export const LazyPracticeFreeTrialPage = lazy(() => import('@/pages/practice-free-trial'));
+// Core components that should NOT be lazy loaded (critical path)
+export { default as Home } from '@/pages/home';
+export { default as NotFound } from '@/pages/not-found';
 
-// Lazy load UI components that are not immediately visible
-export const LazyChart = lazy(() => import('recharts').then(module => ({ default: module.LineChart })));
-// export const LazyPaymentForm = lazy(() => import('@/components/PaymentForm')); // Module not found
+// Everything else should be lazy loaded to reduce initial bundle
+export const Dashboard = lazy(() => import('@/pages/dashboard'));
+export const Quiz = lazy(() => import('@/pages/quiz'));
+export const CourseDetail = lazy(() => import('@/pages/course-detail'));
+export const Admin = lazy(() => import('@/pages/admin'));
+export const AdminCourses = lazy(() => import('@/pages/admin-courses'));
+export const AdminQuizzes = lazy(() => import('@/pages/admin-quizzes'));
+export const PracticeQuestions = lazy(() => import('@/pages/practice-questions'));
 
-// Code splitting for different exam types
-// export const LazyNCLEXContent = lazy(() => import('@/components/exam-content/NCLEXContent')); // Module not found
-// export const LazyTEASContent = lazy(() => import('@/components/exam-content/TEASContent')); // Module not found
-// export const LazyHESIContent = lazy(() => import('@/components/exam-content/HESIContent')); // Module not found
+// Feature pages (high priority for lazy loading)
+export const About = lazy(() => import('@/pages/about'));
+export const Contact = lazy(() => import('@/pages/contact'));
+export const TeasTestPrep = lazy(() => import('@/pages/teas-test-prep'));
+export const NgnNclexRn = lazy(() => import('@/pages/ngn-nclex-rn'));
+export const HesiA2TestPrep = lazy(() => import('@/pages/hesi-a2-test-prep'));
+export const HesiTestPrep = lazy(() => import('@/pages/hesi-test-prep'));
 
-// Utility for dynamic imports with error handling
-export const dynamicImport = async <T>(importFn: () => Promise<T>): Promise<T> => {
-  try {
-    return await importFn();
-  } catch (error) {
-    console.error('Dynamic import failed:', error);
-    throw error;
+// Payment pages (defer until needed)
+export const MultiPayment = lazy(() => import('@/pages/multi-payment'));
+export const PaymentOptions = lazy(() => import('@/pages/payment-options'));
+export const EmbeddedPayment = lazy(() => import('@/pages/embedded-payment'));
+export const IntaSendInlinePayment = lazy(() => import('@/pages/intasend-inline-payment'));
+export const PaymentSuccess = lazy(() => import('@/pages/payment-success'));
+export const Register = lazy(() => import('@/pages/register'));
+export const CheckoutSummary = lazy(() => import('@/pages/checkout-summary'));
+export const FreeTrial = lazy(() => import('@/pages/free-trial'));
+export const PracticeFreeTrial = lazy(() => import('@/pages/practice-free-trial'));
+
+// Content pages (lowest priority)
+export const Blog = lazy(() => import('@/pages/blog'));
+export const BlogPost = lazy(() => import('@/pages/blog-post'));
+export const PrivacyPolicy = lazy(() => import('@/pages/privacy-policy'));
+export const TermsOfService = lazy(() => import('@/pages/terms-of-service'));
+export const LearningProgress = lazy(() => import('@/pages/learning-progress'));
+
+// Only load courses if user needs them
+export const Courses = lazy(() => import('@/pages/courses'));
+
+// Test pages (defer completely) - removed non-existent test-image
+export const TestBanks = lazy(() => import('@/pages/test-banks'));
+export const Packages = lazy(() => import('@/pages/packages'));
+
+// Mobile-specific lazy loading helper
+export const loadComponentByScreenSize = (isMobile: boolean) => {
+  if (isMobile) {
+    // On mobile, prioritize core functionality
+    return {
+      Dashboard: lazy(() => import('@/pages/dashboard')),
+      Quiz: lazy(() => import('@/pages/quiz')),
+      PracticeQuestions: lazy(() => import('@/pages/practice-questions'))
+    };
   }
-};
-
-// Preload critical routes for better perceived performance
-export const preloadCriticalRoutes = () => {
-  // Preload landing page components
-  import('@/pages/landing');
-  import('@/pages/courses');
   
-  // Preload authentication components
-  import('@/components/ui/button');
-  import('@/components/ui/card');
-};
-
-// Conditional imports based on user authentication
-export const loadAuthenticatedComponents = async () => {
-  const [Dashboard, PracticeQuestions] = await Promise.all([
-    import('@/pages/dashboard'),
-    import('@/pages/practice-questions')
-  ]);
-  
-  return { Dashboard, PracticeQuestions };
-};
-
-export default {
-  LazyDashboard,
-  LazyPracticeQuestions,
-  LazyAdmin,
-  // LazyChat, // Module not found
-  LazyRegister,
-  LazyFreeTrial,
-  LazyPracticeFreeTrialPage,
-  preloadCriticalRoutes,
-  loadAuthenticatedComponents
+  // Desktop can handle more concurrent loading
+  return {
+    Dashboard: lazy(() => import('@/pages/dashboard')),
+    Quiz: lazy(() => import('@/pages/quiz')),
+    CourseDetail: lazy(() => import('@/pages/course-detail')),
+    PracticeQuestions: lazy(() => import('@/pages/practice-questions')),
+    About: lazy(() => import('@/pages/about')),
+    Contact: lazy(() => import('@/pages/contact'))
+  };
 };

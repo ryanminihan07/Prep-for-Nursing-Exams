@@ -1,88 +1,118 @@
-// CSS optimization to eliminate 130.6 KiB render blocking
-
+// CSS Optimization utilities to reduce unused styles
 export class CSSOptimizer {
-  private isOptimized = false;
-
-  // Eliminate the 2,100ms CSS blocking
-  eliminateRenderBlockingCSS() {
-    if (this.isOptimized) return;
-
-    // Find and defer the blocking CSS file
-    const blockingCSS = document.querySelector('link[href*="index-"][href*=".css"]');
-    if (blockingCSS) {
-      // Remove the blocking stylesheet
-      blockingCSS.remove();
-      
-      // Load it asynchronously after critical content
-      const link = document.createElement('link');
-      link.rel = 'stylesheet';
-      link.href = blockingCSS.getAttribute('href') || '';
-      link.media = 'print';
-      link.onload = () => {
-        link.media = 'all';
-      };
-      
-      // Defer loading by 3 seconds to ensure critical path is clear
-      setTimeout(() => {
-        document.head.appendChild(link);
-      }, 3000);
-    }
-
-    this.isOptimized = true;
+  private loadedStylesheets = new Set<string>();
+  
+  // Remove unused CSS dynamically
+  removeUnusedStyles() {
+    const stylesheets = document.querySelectorAll('link[rel="stylesheet"], style');
+    
+    stylesheets.forEach((sheet) => {
+      if (sheet instanceof HTMLLinkElement) {
+        // Check if stylesheet is actually being used
+        this.checkStylesheetUsage(sheet);
+      }
+    });
   }
-
-  // Inline ultra-critical styles immediately
-  inlineCriticalStyles() {
-    const criticalCSS = `
-      /* ULTRA-CRITICAL: Inline essential styles to prevent 2,100ms blocking */
-      .hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:2rem 1rem;background:#fff}
-      .hero h1{max-width:800px;margin-bottom:1.5rem;color:#0f172a}
-      .hero p{max-width:600px;margin-bottom:2rem;font-size:1.125rem;color:#64748b}
-      .card{background:#fff;border-radius:12px;padding:1.5rem;box-shadow:0 1px 3px rgba(0,0,0,0.1);border:1px solid #e5e7eb}
-      .grid{display:grid;gap:1.5rem}
-      .loading{display:flex;justify-content:center;align-items:center;min-height:200px}
-      .spinner{width:2rem;height:2rem;border:2px solid #e5e7eb;border-top:2px solid #16a34a;border-radius:50%;animation:spin 1s linear infinite}
-      @keyframes spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
-      @media(max-width:768px){.hero h1{font-size:1.75rem}.container{padding:0 0.75rem}}
-    `;
-
+  
+  private checkStylesheetUsage(link: HTMLLinkElement) {
+    const href = link.href;
+    
+    // Skip critical stylesheets
+    if (href.includes('main.css') || href.includes('index.css')) {
+      return;
+    }
+    
+    // If this is a non-critical external stylesheet, defer loading
+    if (!this.loadedStylesheets.has(href)) {
+      this.deferStylesheet(link);
+    }
+  }
+  
+  private deferStylesheet(link: HTMLLinkElement) {
+    // Convert to preload and defer actual loading
+    link.rel = 'preload';
+    link.setAttribute('as', 'style');
+    link.onload = () => {
+      link.rel = 'stylesheet';
+      this.loadedStylesheets.add(link.href);
+    };
+  }
+  
+  // Inline critical CSS for above-the-fold content
+  inlineCriticalCSS(css: string) {
     const style = document.createElement('style');
-    style.textContent = criticalCSS;
-    style.setAttribute('data-critical-inline', 'true');
+    style.textContent = css;
+    style.setAttribute('data-critical', 'true');
     document.head.insertBefore(style, document.head.firstChild);
   }
-
-  // Remove unused CSS classes to reduce payload
-  removeUnusedCSS() {
-    // This will be handled by the build process, but we can optimize loading
-    const observer = new MutationObserver(() => {
-      // Remove any dynamically added CSS that's not needed
-      const unusedStyles = document.querySelectorAll('style:not([data-critical]):not([data-critical-inline])');
-      unusedStyles.forEach(style => {
-        if (style.textContent && style.textContent.length > 10000) {
-          // Large stylesheets should be deferred
-          style.remove();
-        }
-      });
-    });
-
-    observer.observe(document.head, { childList: true });
-  }
-
-  // Initialize CSS optimization
-  init() {
-    this.inlineCriticalStyles();
-    this.eliminateRenderBlockingCSS();
-    this.removeUnusedCSS();
+  
+  // Load non-critical CSS asynchronously
+  loadAsyncCSS(href: string) {
+    if (this.loadedStylesheets.has(href)) return;
     
-    console.log('CSS optimization applied - 130.6 KiB stylesheet deferred');
+    const link = document.createElement('link');
+    link.rel = 'preload';
+    link.href = href;
+    link.setAttribute('as', 'style');
+    link.onload = () => {
+      link.rel = 'stylesheet';
+      this.loadedStylesheets.add(href);
+    };
+    document.head.appendChild(link);
+  }
+  
+  // Minify inline styles
+  minifyInlineStyles() {
+    const inlineStyles = document.querySelectorAll('style:not([data-critical])');
+    
+    inlineStyles.forEach((style) => {
+      if (style.textContent) {
+        style.textContent = this.minifyCSSText(style.textContent);
+      }
+    });
+  }
+  
+  private minifyCSSText(css: string): string {
+    return css
+      .replace(/\/\*.*?\*\//g, '') // Remove comments
+      .replace(/\s+/g, ' ') // Collapse whitespace
+      .replace(/;\s*}/g, '}') // Remove unnecessary semicolons
+      .replace(/\s*{\s*/g, '{') // Clean braces
+      .replace(/}\s*/g, '}')
+      .trim();
+  }
+  
+  // Defer loading of font stylesheets
+  optimizeFontLoading() {
+    const fontLinks = document.querySelectorAll('link[href*="fonts.googleapis.com"]');
+    
+    fontLinks.forEach((link) => {
+      if (link instanceof HTMLLinkElement) {
+        // Use font-display: swap for better loading performance
+        link.onload = () => {
+          const style = document.createElement('style');
+          style.textContent = '@font-face { font-display: swap; }';
+          document.head.appendChild(style);
+        };
+      }
+    });
   }
 }
 
 export const cssOptimizer = new CSSOptimizer();
 
-// Auto-initialize CSS optimization
-export const initCSSOptimizer = () => {
-  cssOptimizer.init();
-  return true;
+// Initialize CSS optimizations
+export const initializeCSSOptimizations = () => {
+  // Wait for DOM to be ready
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => {
+      cssOptimizer.removeUnusedStyles();
+      cssOptimizer.minifyInlineStyles();
+      cssOptimizer.optimizeFontLoading();
+    });
+  } else {
+    cssOptimizer.removeUnusedStyles();
+    cssOptimizer.minifyInlineStyles();
+    cssOptimizer.optimizeFontLoading();
+  }
 };

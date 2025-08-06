@@ -9,65 +9,39 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import HeaderNaxlex from "@/components/layout/header-naxlex";
 import Footer from "@/components/layout/footer";
 import { initializeOptimizations } from "@/utils/bundleOptimizer";
+import { initializeCSSOptimizations } from "@/utils/cssOptimizer";
+import { initializeBundleAnalysis } from "@/utils/bundleAnalyzer";
 import { useAuth } from "@/hooks/useAuth";
 import PerformanceOptimized from "@/components/PerformanceOptimized";
 import { LoadingScreen } from "@/components/LoadingScreen";
 import { useFOUCPrevention } from "@/hooks/useFOUCPrevention";
 import CriticalResourceHints from "@/components/CriticalResourceHints";
 
-// Critical pages (load immediately)
-import Home from "@/pages/home";
-import Courses from "@/pages/courses";
-import NotFound from "@/pages/not-found";
+// ONLY load critical pages immediately to reduce initial bundle
+import { Home, NotFound } from '@/utils/lazyImports';
 
-// Lazy load heavy components to reduce initial bundle
-const Dashboard = lazy(() => import("@/pages/dashboard"));
-const Quiz = lazy(() => import("@/pages/quiz"));
-const CourseDetail = lazy(() => import("@/pages/course-detail"));
-const Admin = lazy(() => import("@/pages/admin"));
-const AdminCourses = lazy(() => import("@/pages/admin-courses"));
-const AdminQuizzes = lazy(() => import("@/pages/admin-quizzes"));
-const PracticeQuestions = lazy(() => import("@/pages/practice-questions"));
-// Chat page doesn't exist yet - removing from imports
+// All other imports are lazy-loaded through lazyImports
+import {
+  Dashboard, Quiz, CourseDetail, Admin, AdminCourses, AdminQuizzes, PracticeQuestions,
+  About, Contact, TeasTestPrep, NgnNclexRn, HesiA2TestPrep, HesiTestPrep,
+  MultiPayment, PaymentOptions, EmbeddedPayment, IntaSendInlinePayment, PaymentSuccess,
+  Register, CheckoutSummary, FreeTrial, PracticeFreeTrial,
+  Blog, BlogPost, PrivacyPolicy, TermsOfService, LearningProgress,
+  Courses
+} from '@/utils/lazyImports';
 
-// Feature pages (load on demand)
-const About = lazy(() => import("@/pages/about"));
-const Contact = lazy(() => import("@/pages/contact"));
-const TeasTestPrep = lazy(() => import("@/pages/teas-test-prep"));
-const NgnNclexRn = lazy(() => import("@/pages/ngn-nclex-rn"));
-const HesiA2TestPrep = lazy(() => import("@/pages/hesi-a2-test-prep"));
-const HesiTestPrep = lazy(() => import("@/pages/hesi-test-prep"));
-
-// Lazy load payment and feature pages
-const MultiPayment = lazy(() => import("@/pages/multi-payment"));
-const PaymentOptions = lazy(() => import("@/pages/payment-options"));
-const EmbeddedPayment = lazy(() => import("@/pages/embedded-payment"));
-const IntaSendInlinePayment = lazy(() => import("@/pages/intasend-inline-payment"));
-const PaymentSuccess = lazy(() => import("@/pages/payment-success"));
-const Register = lazy(() => import("@/pages/register"));
-const CheckoutSummary = lazy(() => import("@/pages/checkout-summary"));
-const FreeTrial = lazy(() => import("@/pages/free-trial"));
-const PracticeFreeTrial = lazy(() => import("@/pages/practice-free-trial"));
-
-// Content and feature pages
-const Blog = lazy(() => import("@/pages/blog"));
-const BlogPost = lazy(() => import("@/pages/blog-post"));
-const PrivacyPolicy = lazy(() => import("@/pages/privacy-policy"));
-const TermsOfService = lazy(() => import("@/pages/terms-of-service"));
-const LearningProgress = lazy(() => import("@/pages/learning-progress"));
-const TestBanks = lazy(() => import("@/pages/test-banks"));
-const Packages = lazy(() => import("@/pages/packages"));
+// Additional lazy-loaded pages
 const PracticeTopics = lazy(() => import("@/pages/practice-topics"));
 const PerformanceTracking = lazy(() => import("@/pages/performance-tracking"));
 const Bookmarks = lazy(() => import("@/pages/bookmarks"));
 const StudyPlans = lazy(() => import("@/pages/study-plans"));
 const EmailPreferences = lazy(() => import("@/pages/email-preferences"));
 
-// Test components (development only)
-const TestImage = lazy(() => import("@/components/TestImage"));
-const ImageTest = lazy(() => import("@/pages/image-test"));
-const TestInlinePayment = lazy(() => import("@/pages/test-inline-payment"));
-const TestPayment = lazy(() => import("@/pages/test-payment"));
+// Test components (development only) - separate from imported ones
+const TestImageComponent = lazy(() => import("@/components/TestImage"));
+const ImageTestPage = lazy(() => import("@/pages/image-test"));
+const TestInlinePaymentPage = lazy(() => import("@/pages/test-inline-payment"));
+const TestPaymentPage = lazy(() => import("@/pages/test-payment"));
 // Additional imports - keep as direct imports for critical functionality
 import Referrals from "@/pages/referrals";
 import Login from "@/pages/login";
@@ -176,18 +150,22 @@ function Router() {
           <Route path="/payment-options" component={PaymentOptions} />
           <Route path="/embedded-payment" component={EmbeddedPayment} />
           <Route path="/inline-payment" component={IntaSendInlinePayment} />
-          <Route path="/test-inline-payment" component={TestInlinePayment} />
-          <Route path="/test-payment" component={TestPayment} />
+          <Route path="/test-inline-payment" component={TestInlinePaymentPage} />
+          <Route path="/test-payment" component={TestPaymentPage} />
           <Route path="/payment-success" component={PaymentSuccess} />
           <Route path="/blog" component={Blog} />
           <Route path="/blog/:slug" component={BlogPost} />
           <Route path="/privacy-policy" component={PrivacyPolicy} />
           <Route path="/terms-of-service" component={TermsOfService} />
           <Route path="/learning-progress" component={LearningProgress} />
-          <Route path="/test-banks" component={TestBanks} />
-          <Route path="/packages" component={Packages} />
-          <Route path="/test-images" component={TestImage} />
-          <Route path="/image-test" component={ImageTest} />
+          <Route path="/test-banks">
+            {() => <PaymentProtectedRoute><TestBanks /></PaymentProtectedRoute>}
+          </Route>
+          <Route path="/packages">
+            {() => <PaymentProtectedRoute><Packages /></PaymentProtectedRoute>}
+          </Route>
+          <Route path="/test-images" component={TestImageComponent} />
+          <Route path="/image-test" component={ImageTestPage} />
           <Route path="/register" component={Register} />
           <Route path="/checkout-summary" component={CheckoutSummary} />
           <Route component={NotFound} />
@@ -210,6 +188,11 @@ function App() {
     } else {
       initGA();
     }
+    
+    // Initialize performance optimizations
+    initializeOptimizations();
+    initializeCSSOptimizations();
+    initializeBundleAnalysis();
   }, []);
 
   return (
