@@ -74,7 +74,7 @@ async function requirePaymentVerification(req: any, res: any, next: any) {
     return res.status(402).json({ 
       message: "Payment verification required",
       paymentStatus: user.paymentStatus,
-      subscriptionEndDate: user.subscriptionEndDate,
+      subscriptionEndDate: user.hesiSubscriptionEndDate || user.teasSubscriptionEndDate || user.nclexSubscriptionEndDate,
       trialEndDate: user.trialEndDate,
       redirectTo: "/register?package=3-month&exam=NCLEX"
     });
@@ -305,7 +305,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Admin authentication check endpoint
   app.get("/api/admin/auth", requireAdmin, async (req, res) => {
     try {
-      const adminUser = req.user?.claims;
+      const adminUser = req.adminUser;
       const { passwordHash, ...safeAdminUser } = adminUser || {};
       res.json({ ...safeAdminUser, role: 'admin' });
     } catch (error: any) {
@@ -884,7 +884,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           id: updatedUser.id,
           email: updatedUser.email,
           paymentStatus: updatedUser.paymentStatus,
-          subscriptionEndDate: updatedUser.subscriptionEndDate,
+          subscriptionEndDate: updatedUser.hesiSubscriptionEndDate || updatedUser.teasSubscriptionEndDate || updatedUser.nclexSubscriptionEndDate,
           trialEndDate: updatedUser.trialEndDate
         }
       });

@@ -41,7 +41,7 @@ export class UltraMobileOptimizer {
     if (this.optimizations.has('lcp')) return;
 
     // Preload critical images immediately
-    const criticalImages = [
+    const criticalImages: string[] = [
       // Add any hero images here
     ];
 
@@ -81,9 +81,9 @@ export class UltraMobileOptimizer {
 
     // Ensure no main thread blocking
     const breakUpLongTasks = () => {
-      if ('scheduler' in window && 'postTask' in window.scheduler) {
+      if ('scheduler' in window && window.scheduler && 'postTask' in (window.scheduler as any)) {
         // Use modern scheduler API
-        return (window.scheduler as any).postTask(() => {}, { priority: 'background' });
+        return (window as any).scheduler.postTask(() => {}, { priority: 'background' });
       } else if ('requestIdleCallback' in window) {
         return requestIdleCallback(() => {}, { timeout: 1000 });
       }

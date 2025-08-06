@@ -120,7 +120,7 @@ export default function StudyPlans() {
         </div>
 
         {/* Active Study Plan */}
-        {activePlan && typeof activePlan === 'object' && (
+        {activePlan && typeof activePlan === 'object' && (activePlan as any) && (
           <Card className="mb-8 border-teal-200 bg-teal-50">
             <CardHeader>
               <div className="flex items-center justify-between">
@@ -147,7 +147,7 @@ export default function StudyPlans() {
                 </div>
               </div>
               <Button 
-                onClick={() => setSelectedPlan(activePlan)}
+                onClick={() => setSelectedPlan(activePlan as StudyPlan)}
                 className="bg-teal-600 hover:bg-teal-700 text-white"
               >
                 View Details
@@ -256,7 +256,7 @@ export default function StudyPlans() {
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
-                {planTasks.map((task: StudyPlanTask) => (
+                {((planTasks as any) || []).map((task: StudyPlanTask) => (
                   <div key={task.id} className="flex items-center justify-between p-4 border rounded-lg">
                     <div className="flex items-center gap-3">
                       <div className="w-8 h-8 bg-teal-100 rounded-full flex items-center justify-center">
@@ -297,7 +297,7 @@ export default function StudyPlans() {
 
         {/* All Study Plans */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {studyPlans.map((plan: StudyPlan) => (
+          {((studyPlans as any) || []).map((plan: StudyPlan) => (
             <Card key={plan.id} className="hover:shadow-lg transition-shadow">
               <CardHeader>
                 <div className="flex items-center justify-between">
@@ -332,7 +332,7 @@ export default function StudyPlans() {
           ))}
         </div>
 
-        {studyPlans.length === 0 && (
+        {((studyPlans as any) || []).length === 0 && (
           <Card className="text-center py-12">
             <CardContent>
               <BookOpen className="h-16 w-16 text-gray-400 mx-auto mb-4" />

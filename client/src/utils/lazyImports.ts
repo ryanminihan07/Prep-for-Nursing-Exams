@@ -4,19 +4,19 @@ import { lazy } from 'react';
 export const LazyDashboard = lazy(() => import('@/pages/dashboard'));
 export const LazyPracticeQuestions = lazy(() => import('@/pages/practice-questions'));
 export const LazyAdmin = lazy(() => import('@/pages/admin'));
-export const LazyChat = lazy(() => import('@/pages/chat'));
+// export const LazyChat = lazy(() => import('@/pages/chat')); // Module not found
 export const LazyRegister = lazy(() => import('@/pages/register'));
 export const LazyFreeTrial = lazy(() => import('@/pages/free-trial'));
 export const LazyPracticeFreeTrialPage = lazy(() => import('@/pages/practice-free-trial'));
 
 // Lazy load UI components that are not immediately visible
 export const LazyChart = lazy(() => import('recharts').then(module => ({ default: module.LineChart })));
-export const LazyPaymentForm = lazy(() => import('@/components/PaymentForm'));
+// export const LazyPaymentForm = lazy(() => import('@/components/PaymentForm')); // Module not found
 
 // Code splitting for different exam types
-export const LazyNCLEXContent = lazy(() => import('@/components/exam-content/NCLEXContent'));
-export const LazyTEASContent = lazy(() => import('@/components/exam-content/TEASContent'));
-export const LazyHESIContent = lazy(() => import('@/components/exam-content/HESIContent'));
+// export const LazyNCLEXContent = lazy(() => import('@/components/exam-content/NCLEXContent')); // Module not found
+// export const LazyTEASContent = lazy(() => import('@/components/exam-content/TEASContent')); // Module not found
+// export const LazyHESIContent = lazy(() => import('@/components/exam-content/HESIContent')); // Module not found
 
 // Utility for dynamic imports with error handling
 export const dynamicImport = async <T>(importFn: () => Promise<T>): Promise<T> => {
@@ -53,7 +53,7 @@ export default {
   LazyDashboard,
   LazyPracticeQuestions,
   LazyAdmin,
-  LazyChat,
+  // LazyChat, // Module not found
   LazyRegister,
   LazyFreeTrial,
   LazyPracticeFreeTrialPage,
