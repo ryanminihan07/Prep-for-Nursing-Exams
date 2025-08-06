@@ -177,7 +177,7 @@ export default function HesiTestPrep() {
               Choose Your Plan
             </h2>
             <p className="text-gray-600 text-lg">
-              One subscription, full access to all exam content
+              HESI A2 Test Preparation Plans - Choose What Works Best For You
             </p>
           </div>
 
@@ -192,27 +192,31 @@ export default function HesiTestPrep() {
               </CardHeader>
               <CardContent className="text-center">
                 <div className="mb-6">
-                  <span className="text-4xl font-bold text-brand-navy">$39</span>
-                  <span className="text-gray-500 line-through ml-2">$59</span>
+                  <span className="text-4xl font-bold text-brand-navy">$56</span>
+                  <span className="text-gray-500 line-through ml-2">$79</span>
                 </div>
                 <p className="text-gray-600 mb-6">Perfect for focused exam preparation</p>
-                <Link href="/register?exam=teas-hesi&package=1-month" className="block">
+                <Link href="/register?exam=hesi&package=1-month" className="block">
                   <Button className="w-full bg-brand-coral hover:bg-brand-coral-alt text-white">
-                    Get 1 Month of Access
+                    Get 1 Month HESI Access
                   </Button>
                 </Link>
                 <div className="mt-6 space-y-3 text-left">
                   <div className="flex items-start gap-3">
                     <CheckCircle2 className="h-5 w-5 text-brand-teal mt-0.5 flex-shrink-0" />
-                    <span className="text-sm text-gray-600">Full access to TEAS, NCLEX & HESI content</span>
+                    <span className="text-sm text-gray-600">Full access to HESI A2 content</span>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <CheckCircle2 className="h-5 w-5 text-brand-teal mt-0.5 flex-shrink-0" />
+                    <span className="text-sm text-gray-600">All 7 HESI A2 subject areas covered</span>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <CheckCircle2 className="h-5 w-5 text-brand-teal mt-0.5 flex-shrink-0" />
+                    <span className="text-sm text-gray-600">900+ practice questions with explanations</span>
                   </div>
                   <div className="flex items-start gap-3">
                     <CheckCircle2 className="h-5 w-5 text-brand-teal mt-0.5 flex-shrink-0" />
                     <span className="text-sm text-gray-600">Performance tracking and analytics</span>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <CheckCircle2 className="h-5 w-5 text-brand-teal mt-0.5 flex-shrink-0" />
-                    <span className="text-sm text-gray-600">Questions with detailed explanations</span>
                   </div>
                 </div>
               </CardContent>
@@ -233,13 +237,13 @@ export default function HesiTestPrep() {
               </CardHeader>
               <CardContent className="text-center">
                 <div className="mb-6">
-                  <span className="text-4xl font-bold text-brand-navy">$79</span>
-                  <span className="text-gray-500 line-through ml-2">$129</span>
+                  <span className="text-4xl font-bold text-brand-navy">$92</span>
+                  <span className="text-gray-500 line-through ml-2">$149</span>
                 </div>
                 <p className="text-gray-600 mb-6">Most popular choice for comprehensive prep</p>
-                <Link href="/register?exam=teas-hesi&package=3-month" className="block">
+                <Link href="/register?exam=hesi&package=3-month" className="block">
                   <Button className="w-full bg-brand-blue hover:bg-blue-700 text-white">
-                    Get 3 Months of Access
+                    Get 3 Months HESI Access
                   </Button>
                 </Link>
                 <div className="mt-6 space-y-3 text-left">
@@ -249,7 +253,11 @@ export default function HesiTestPrep() {
                   </div>
                   <div className="flex items-start gap-3">
                     <CheckCircle2 className="h-5 w-5 text-brand-teal mt-0.5 flex-shrink-0" />
-                    <span className="text-sm text-gray-600">1000+ questions with 99% accuracy prediction</span>
+                    <span className="text-sm text-gray-600">Advanced study guides and materials</span>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <CheckCircle2 className="h-5 w-5 text-brand-teal mt-0.5 flex-shrink-0" />
+                    <span className="text-sm text-gray-600">Multiple practice tests and assessments</span>
                   </div>
                   <div className="flex items-start gap-3">
                     <CheckCircle2 className="h-5 w-5 text-brand-teal mt-0.5 flex-shrink-0" />
@@ -269,13 +277,13 @@ export default function HesiTestPrep() {
               </CardHeader>
               <CardContent className="text-center">
                 <div className="mb-6">
-                  <span className="text-4xl font-bold text-brand-navy">$129</span>
+                  <span className="text-4xl font-bold text-brand-navy">$159</span>
                   <span className="text-gray-500 line-through ml-2">$249</span>
                 </div>
                 <p className="text-gray-600 mb-6">Best value for nursing program students</p>
-                <Link href="/register?exam=teas-hesi&package=6-month" className="block">
+                <Link href="/register?exam=hesi&package=6-month" className="block">
                   <Button className="w-full bg-brand-coral hover:bg-brand-coral-alt text-white">
-                    Get 6 Months of Access
+                    Get 6 Months HESI Access
                   </Button>
                 </Link>
                 <div className="mt-6 space-y-3 text-left">
