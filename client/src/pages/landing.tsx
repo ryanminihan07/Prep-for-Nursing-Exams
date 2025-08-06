@@ -158,7 +158,7 @@ export default function Landing() {
       {/* Social Proof Testimonials - Lazy loaded for performance */}
       <LazySection 
         className="py-16 bg-gray-50"
-        rootMargin="200px"
+        rootMargin={isMobile ? "50px" : "200px"}
         fallback={<div className="py-16 bg-gray-50"><div className="h-64 bg-gray-100 animate-pulse rounded-lg mx-4"></div></div>}
       >
         <section id="testimonials">
@@ -268,7 +268,7 @@ export default function Landing() {
       {/* Benefits Section - Lazy loaded for performance */}
       <LazySection 
         className="py-20 bg-white"
-        rootMargin="150px"
+        rootMargin={isMobile ? "25px" : "150px"}
         fallback={<div className="py-20 bg-white"><div className="h-96 bg-gray-50 animate-pulse rounded-lg mx-4"></div></div>}
       >
         <section id="features">

@@ -1,27 +1,62 @@
 import { useEffect } from 'react';
 
-export function useFOUCPrevention() {
+export const useFOUCPrevention = () => {
   useEffect(() => {
-    // Double-check that styles are loaded and show content
-    const ensureVisible = () => {
-      // Check if Tailwind styles are working
-      const testEl = document.createElement('div');
-      testEl.className = 'text-green-600';
-      document.body.appendChild(testEl);
-      const computedColor = window.getComputedStyle(testEl).color;
-      document.body.removeChild(testEl);
-      
-      // If styles are applied
-      if (computedColor && computedColor !== 'rgba(0, 0, 0, 0)') {
+    // Check if styles are loaded by testing a Tailwind class
+    const checkStylesLoaded = () => {
+      const testElement = document.createElement('div');
+      testElement.className = 'bg-green-600 text-white p-4';
+      testElement.style.visibility = 'hidden';
+      testElement.style.position = 'absolute';
+      testElement.style.top = '-9999px';
+      document.body.appendChild(testElement);
+
+      const styles = window.getComputedStyle(testElement);
+      const hasStyles = styles.backgroundColor === 'rgb(34, 197, 94)' || 
+                       styles.backgroundColor === '#16a34a' ||
+                       styles.color === 'rgb(255, 255, 255)' ||
+                       styles.color === '#ffffff';
+
+      document.body.removeChild(testElement);
+      return hasStyles;
+    };
+
+    // Show content when styles are ready
+    const showContent = () => {
+      if (checkStylesLoaded()) {
         document.documentElement.classList.add('app-ready');
         document.documentElement.style.visibility = 'visible';
         document.documentElement.style.opacity = '1';
+        
+        // Also show the root element
+        const root = document.getElementById('root');
+        if (root) {
+          root.style.visibility = 'visible';
+          root.style.opacity = '1';
+        }
+        
+        return true;
       }
+      return false;
     };
-    
-    // Run check after a short delay to ensure everything is loaded
-    const timer = setTimeout(ensureVisible, 50);
-    
-    return () => clearTimeout(timer);
+
+    // Try immediately
+    if (!showContent()) {
+      // If not ready, check periodically
+      const checkInterval = setInterval(() => {
+        if (showContent()) {
+          clearInterval(checkInterval);
+        }
+      }, 50);
+
+      // Cleanup interval after 3 seconds max
+      setTimeout(() => {
+        clearInterval(checkInterval);
+        // Force show after 3 seconds regardless
+        if (!document.documentElement.classList.contains('app-ready')) {
+          showContent();
+        }
+      }, 3000);
+    }
   }, []);
-}
+};

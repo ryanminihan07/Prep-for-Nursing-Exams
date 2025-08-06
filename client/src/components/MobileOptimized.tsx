@@ -1,5 +1,6 @@
 import { ReactNode } from 'react';
 import { useMobileOptimization, useMobilePerformance } from '@/hooks/useMobileOptimization';
+import { useNetworkSpeed } from '@/hooks/useNetworkSpeed';
 
 interface MobileOptimizedProps {
   children: ReactNode;
@@ -8,6 +9,7 @@ interface MobileOptimizedProps {
 
 export const MobileOptimized = ({ children, className = '' }: MobileOptimizedProps) => {
   const { isMobile, isTablet, touchDevice, screenSize } = useMobileOptimization();
+  const { isSlowConnection } = useNetworkSpeed();
   useMobilePerformance();
 
   const mobileClasses = [
@@ -16,8 +18,10 @@ export const MobileOptimized = ({ children, className = '' }: MobileOptimizedPro
     // Screen size optimization
     isMobile ? 'mobile-optimized' : '',
     isTablet ? 'tablet-optimized' : '',
-    // Performance optimization
-    'will-change-auto',
+    // Performance optimization based on network
+    isSlowConnection ? 'reduced-motion' : 'will-change-auto',
+    // Additional mobile classes
+    isMobile ? 'scroll-smooth' : '',
     className
   ].filter(Boolean).join(' ');
 
@@ -25,13 +29,17 @@ export const MobileOptimized = ({ children, className = '' }: MobileOptimizedPro
     <div 
       className={mobileClasses}
       style={{
-        WebkitTapHighlightColor: 'transparent',
+        WebkitTapHighlightColor: 'rgba(34, 197, 94, 0.2)',
         WebkitTouchCallout: 'none',
         WebkitUserSelect: 'none',
         userSelect: 'none',
-        touchAction: 'manipulation'
+        touchAction: 'manipulation',
+        WebkitOverflowScrolling: 'touch',
+        transform: isMobile ? 'translateZ(0)' : 'none',
+        willChange: isSlowConnection ? 'auto' : 'transform'
       }}
       data-screen-size={screenSize}
+      data-network-speed={isSlowConnection ? 'slow' : 'fast'}
     >
       {children}
     </div>

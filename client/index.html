@@ -2,7 +2,15 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover" />
+    <!-- Critical mobile performance optimizations -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="theme-color" content="#16a34a" />
+    <meta name="format-detection" content="telephone=no" />
+    <!-- PWA manifest -->
+    <link rel="manifest" href="/manifest.json" />
     <title>NCLEX Practice Questions & Nursing Exam Prep - 95% Pass Rate | Prep for Nursing Exams</title>
     <meta name="description" content="Master NCLEX, TEAS & HESI exams with 5000+ practice questions. Join 50K+ students with 95% pass rates. Start free trial today!" />
     <meta name="keywords" content="NCLEX practice questions, nursing exam prep, TEAS test practice, HESI A2 practice test, nursing school test bank, NCLEX-RN prep" />
@@ -72,6 +80,11 @@
         color: #000000 !important;
         height: 100%;
         overflow-x: hidden;
+        /* Mobile performance optimizations */
+        -webkit-overflow-scrolling: touch;
+        -webkit-tap-highlight-color: rgba(34, 197, 94, 0.2);
+        touch-action: manipulation;
+        overscroll-behavior: none;
       }
       
       #root { 
@@ -217,6 +230,75 @@
       /* Force immediate styling for key elements */
       * { 
         box-sizing: border-box !important; 
+      }
+      
+      /* Critical mobile performance styles */
+      @media screen and (max-width: 768px) {
+        .mobile-sticky {
+          position: -webkit-sticky;
+          position: sticky;
+        }
+        
+        .mobile-optimized {
+          transform: translateZ(0);
+          -webkit-transform: translateZ(0);
+        }
+        
+        .safe-area-top {
+          padding-top: env(safe-area-inset-top);
+        }
+        
+        .safe-area-left {
+          padding-left: env(safe-area-inset-left);
+        }
+        
+        .safe-area-right {
+          padding-right: env(safe-area-inset-right);
+        }
+        
+        .safe-area-bottom {
+          padding-bottom: env(safe-area-inset-bottom);
+        }
+        
+        /* Optimize touch targets for mobile */
+        button, a, input, select, textarea {
+          min-height: 44px;
+          min-width: 44px;
+        }
+        
+        /* Prevent 300ms tap delay on mobile */
+        button, a, input, select, textarea, [role="button"] {
+          touch-action: manipulation;
+        }
+        
+        /* Improve scrolling performance */
+        .scroll-smooth {
+          -webkit-overflow-scrolling: touch;
+          scroll-behavior: smooth;
+        }
+        
+        /* Reduce animations on slow connections */
+        @media (prefers-reduced-motion: reduce) {
+          *, *::before, *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+          }
+        }
+        
+        /* Network-aware optimizations */
+        .reduced-motion * {
+          animation-duration: 0.1s !important;
+          transition-duration: 0.1s !important;
+        }
+        
+        /* GPU acceleration for smooth animations */
+        .mobile-optimized {
+          -webkit-backface-visibility: hidden;
+          backface-visibility: hidden;
+          -webkit-perspective: 1000;
+          perspective: 1000;
+        }
       }
       
       /* Show content when React is ready */

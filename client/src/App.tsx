@@ -13,6 +13,7 @@ import { useAuth } from "@/hooks/useAuth";
 import PerformanceOptimized from "@/components/PerformanceOptimized";
 import { LoadingScreen } from "@/components/LoadingScreen";
 import { useFOUCPrevention } from "@/hooks/useFOUCPrevention";
+import CriticalResourceHints from "@/components/CriticalResourceHints";
 
 // Critical pages (load immediately)
 import Home from "@/pages/home";
@@ -216,6 +217,7 @@ function App() {
       <AccessibilityProvider>
         <ThemeProvider>
           <TooltipProvider>
+            <CriticalResourceHints />
             <LoadingScreen />
             <Toaster />
             <Router />

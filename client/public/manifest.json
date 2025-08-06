@@ -1,0 +1,19 @@
+{
+  "name": "Prep for Nursing Exams",
+  "short_name": "PrepNursing",
+  "description": "NCLEX, TEAS & HESI exam preparation platform",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#16a34a",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "48x48",
+      "type": "image/x-icon"
+    }
+  ],
+  "categories": ["education", "medical"],
+  "lang": "en-US"
+}

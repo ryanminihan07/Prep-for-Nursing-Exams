@@ -70,6 +70,10 @@ export const useMobileOptimization = (): MobileOptimization => {
 // Mobile performance optimization hook
 export const useMobilePerformance = () => {
   useEffect(() => {
+    const isMobile = window.innerWidth < 768;
+    
+    if (!isMobile) return;
+
     // Optimize for mobile performance
     if ('serviceWorker' in navigator) {
       // Enable service worker for mobile caching
@@ -78,18 +82,58 @@ export const useMobilePerformance = () => {
       });
     }
 
-    // Reduce animations on slow connections
-    const connection = (navigator as any).connection;
-    if (connection && (connection.effectiveType === '2g' || connection.effectiveType === '3g')) {
-      document.documentElement.style.setProperty('--animation-duration', '0ms');
-    }
+    // Critical mobile optimizations
+    const mobileOptimizations = () => {
+      // Prevent zoom on input focus (iOS)
+      const preventZoom = (e: Event) => {
+        const target = e.target as HTMLInputElement;
+        if (target && target.tagName === 'INPUT') {
+          const fontSize = parseInt(window.getComputedStyle(target).fontSize);
+          if (fontSize < 16) {
+            target.style.fontSize = '16px';
+          }
+        }
+      };
 
-    // Optimize scroll performance
-    const optimizeScroll = () => {
+      // Optimize scrolling performance
       document.body.style.overscrollBehavior = 'none';
+      (document.body.style as any).WebkitOverflowScrolling = 'touch';
+      
+      // Remove 300ms tap delay
+      document.body.style.touchAction = 'manipulation';
+      
+      // Optimize paint performance
+      document.documentElement.style.setProperty('--webkit-font-smoothing', 'antialiased');
+      
+      // Reduce animations on slow connections
+      const connection = (navigator as any).connection;
+      if (connection) {
+        if (connection.effectiveType === '2g' || connection.effectiveType === '3g') {
+          document.documentElement.style.setProperty('--animation-duration', '0ms');
+          document.documentElement.classList.add('reduced-motion');
+        }
+        
+        // Preload hint for better performance
+        if (connection.effectiveType === '4g') {
+          const link = document.createElement('link');
+          link.rel = 'dns-prefetch';
+          link.href = '//fonts.googleapis.com';
+          document.head.appendChild(link);
+        }
+      }
+
+      // Add event listeners
+      document.addEventListener('focusin', preventZoom);
+      
+      return () => {
+        document.removeEventListener('focusin', preventZoom);
+      };
     };
 
-    optimizeScroll();
+    const cleanup = mobileOptimizations();
+    
+    // Cleanup on component unmount
+    return cleanup;
   }, []);
 };
 
