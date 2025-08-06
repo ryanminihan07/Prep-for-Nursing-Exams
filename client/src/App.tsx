@@ -16,6 +16,7 @@ import PerformanceOptimized from "@/components/PerformanceOptimized";
 import { LoadingScreen } from "@/components/LoadingScreen";
 import { useFOUCPrevention } from "@/hooks/useFOUCPrevention";
 import CriticalResourceHints from "@/components/CriticalResourceHints";
+import ErrorBoundary from "@/components/ErrorBoundary";
 
 // ONLY load critical pages immediately to reduce initial bundle
 import { Home, NotFound } from '@/utils/lazyImports';
@@ -68,7 +69,12 @@ function Router() {
     <div className="min-h-screen flex flex-col">
       <HeaderNaxlex />
       <main className="flex-1">
-        <Switch>
+        <Suspense fallback={
+          <div className="flex items-center justify-center min-h-screen">
+            <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-green-600"></div>
+          </div>
+        }>
+          <Switch>
           <Route path="/" component={Home} />
           <Route path="/courses" component={Courses} />
           <Route path="/courses/:id" component={CourseDetail} />
@@ -169,7 +175,8 @@ function Router() {
           <Route path="/register" component={Register} />
           <Route path="/checkout-summary" component={CheckoutSummary} />
           <Route component={NotFound} />
-        </Switch>
+          </Switch>
+        </Suspense>
       </main>
       <Footer />
     </div>
@@ -196,19 +203,21 @@ function App() {
   }, []);
 
   return (
-    <QueryClientProvider client={queryClient}>
-      <AccessibilityProvider>
-        <ThemeProvider>
-          <TooltipProvider>
-            <CriticalResourceHints />
-            <LoadingScreen />
-            <Toaster />
-            <Router />
-            <AdminNav />
-          </TooltipProvider>
-        </ThemeProvider>
-      </AccessibilityProvider>
-    </QueryClientProvider>
+    <ErrorBoundary>
+      <QueryClientProvider client={queryClient}>
+        <AccessibilityProvider>
+          <ThemeProvider>
+            <TooltipProvider>
+              <CriticalResourceHints />
+              <LoadingScreen />
+              <Toaster />
+              <Router />
+              <AdminNav />
+            </TooltipProvider>
+          </ThemeProvider>
+        </AccessibilityProvider>
+      </QueryClientProvider>
+    </ErrorBoundary>
   );
 }
 
