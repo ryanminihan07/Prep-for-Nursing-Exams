@@ -32,7 +32,8 @@ export default function AdminNav() {
         { name: "Course Questions", path: "/admin/course-questions", icon: HelpCircle, description: "Add questions to specific courses" },
         { name: "Quiz Management", path: "/admin/quizzes", icon: Database, description: "Create and edit quizzes" },
         { name: "Question Bank", path: "/admin/questions", icon: FileText, description: "View all questions" },
-        { name: "Upload Questions", path: "/admin/upload", icon: Upload, description: "Bulk upload questions" }
+        { name: "Upload Questions", path: "/admin/upload", icon: Upload, description: "Bulk upload questions" },
+        { name: "NCLEX Materials", path: "/admin/nclex-upload", icon: BookOpen, description: "Upload NCLEX readiness assessments" }
       ]
     },
     {

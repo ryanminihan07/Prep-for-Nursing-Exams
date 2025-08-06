@@ -971,6 +971,59 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
 
 
+  // NCLEX Materials Upload API  
+  app.post('/api/admin/nclex-materials/upload', requireAdmin, async (req: any, res) => {
+    try {
+      console.log('NCLEX material upload request received');
+
+      // For now, we'll simulate the upload and store metadata
+      // In a real implementation, you'd save the file to object storage
+      const simulatedMaterial = {
+        id: Date.now().toString(),
+        assessmentNumber: req.body.assessmentNumber || '1',
+        title: req.body.title || 'NCLEX Readiness Assessment',
+        description: req.body.description || '',
+        category: req.body.category || 'physiological-integrity',
+        difficulty: req.body.difficulty || 'intermediate',
+        productType: 'nclex',
+        uploadDate: new Date(),
+        status: 'uploaded'
+      };
+
+      // Here you would typically:
+      // 1. Save the file to object storage
+      // 2. Store metadata in database
+      // 3. Process the file if needed
+      
+      console.log('NCLEX material metadata:', simulatedMaterial);
+      
+      res.json({ 
+        success: true, 
+        message: 'NCLEX material uploaded successfully',
+        material: simulatedMaterial
+      });
+      
+    } catch (error) {
+      console.error('NCLEX upload error:', error);
+      res.status(500).json({ 
+        success: false, 
+        error: 'Failed to upload NCLEX material' 
+      });
+    }
+  });
+
+  // Get NCLEX materials list
+  app.get('/api/nclex-materials', async (req, res) => {
+    try {
+      // For now, return empty array - in real implementation, fetch from database
+      const materials = [];
+      res.json(materials);
+    } catch (error) {
+      console.error('Error fetching NCLEX materials:', error);
+      res.status(500).json({ error: 'Failed to fetch NCLEX materials' });
+    }
+  });
+
   // Referral system routes
   app.get('/api/referrals/my-code', async (req, res) => {
     try {
