@@ -104,19 +104,19 @@ export default function LogoUploader({ onUploadComplete }: LogoUploaderProps) {
   };
 
   return (
-    <Card className="w-full max-w-md mx-auto">
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2">
+    <Card className="w-full max-w-md mx-auto border-gray-200 shadow-lg">
+      <CardHeader className="bg-gray-50 border-b border-gray-200">
+        <CardTitle className="flex items-center gap-2 text-gray-800">
           <Image className="h-5 w-5 text-green-600" />
           Upload Logo
         </CardTitle>
-        <CardDescription>
+        <CardDescription className="text-gray-600">
           Upload your organization's logo. Recommended: PNG or SVG format, max 5MB
         </CardDescription>
       </CardHeader>
-      <CardContent className="space-y-4">
+      <CardContent className="space-y-4 bg-white">
         {!preview ? (
-          <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-green-500 transition-colors">
+          <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-green-500 transition-colors bg-white">
             <input
               type="file"
               accept="image/*"
@@ -140,19 +140,28 @@ export default function LogoUploader({ onUploadComplete }: LogoUploaderProps) {
           </div>
         ) : (
           <div className="space-y-4">
-            <div className="relative border rounded-lg p-4 bg-gray-50">
+            <div className="relative border-2 border-gray-200 rounded-lg p-6 bg-white shadow-sm">
               <button
                 onClick={clearPreview}
-                className="absolute top-2 right-2 p-1 bg-white rounded-full shadow-sm hover:bg-gray-100"
+                className="absolute top-2 right-2 p-1 bg-gray-100 rounded-full shadow-sm hover:bg-gray-200 transition-colors"
                 disabled={uploading}
               >
-                <X className="h-4 w-4" />
+                <X className="h-4 w-4 text-gray-600" />
               </button>
-              <img
-                src={preview}
-                alt="Logo preview"
-                className="max-h-32 mx-auto object-contain"
-              />
+              <div className="flex items-center justify-center min-h-[120px]">
+                <img
+                  src={preview}
+                  alt="Logo preview"
+                  className="max-h-32 max-w-full object-contain"
+                  style={{ 
+                    filter: preview ? 'none' : 'brightness(0.5)',
+                    transition: 'filter 0.3s ease'
+                  }}
+                />
+              </div>
+              <div className="mt-3 text-center">
+                <p className="text-xs text-gray-500">Preview of your uploaded logo</p>
+              </div>
             </div>
             
             {uploading && (
