@@ -192,10 +192,7 @@ function Router() {
 }
 
 function App() {
-  // Prevent FOUC
-  useFOUCPrevention();
-  
-  // Initialize Google Analytics when app loads
+  // Initialize Google Analytics and optimizations first
   useEffect(() => {
     // Verify required environment variable is present
     if (!import.meta.env.VITE_GA_MEASUREMENT_ID) {
@@ -209,6 +206,10 @@ function App() {
     initializeCSSOptimizations();
     initializeBundleAnalysis();
   }, []);
+
+  // Prevent FOUC
+  useFOUCPrevention();
+
 
   return (
     <QueryClientProvider client={queryClient}>
