@@ -188,12 +188,8 @@ function Router() {
 }
 
 function App() {
-  // Debug: Log when App component renders
-  console.log("App.tsx: App component rendering");
-  
   // Initialize Google Analytics when app loads
   useEffect(() => {
-    console.log("App.tsx: useEffect running");
     // Verify required environment variable is present
     if (!import.meta.env.VITE_GA_MEASUREMENT_ID) {
       console.warn('Missing required Google Analytics key: VITE_GA_MEASUREMENT_ID');
@@ -207,19 +203,21 @@ function App() {
     initializeBundleAnalysis();
   }, []);
 
-  // Simplified render to debug the white screen issue
   return (
-    <div style={{ padding: '20px', backgroundColor: '#fff' }}>
-      <h1 style={{ color: '#16a34a', fontSize: '24px' }}>
-        Debug: App is rendering!
-      </h1>
-      <p style={{ color: '#333' }}>
-        If you can see this, React is working.
-      </p>
+    <ErrorBoundary>
       <QueryClientProvider client={queryClient}>
-        <Router />
+        <AccessibilityProvider>
+          <ThemeProvider>
+            <TooltipProvider>
+              <CriticalResourceHints />
+              <Toaster />
+              <Router />
+              <AdminNav />
+            </TooltipProvider>
+          </ThemeProvider>
+        </AccessibilityProvider>
       </QueryClientProvider>
-    </div>
+    </ErrorBoundary>
   );
 }
 
