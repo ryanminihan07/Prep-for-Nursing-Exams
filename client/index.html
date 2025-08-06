@@ -201,10 +201,13 @@
         100% { transform: rotate(360deg); }
       }
       
-      /* CRITICAL: Immediate visibility control - no delays */
+      /* FOUC Prevention: Hide root initially */
       #root { 
         background-color: #ffffff !important;
         min-height: 100vh !important;
+        visibility: hidden;
+        opacity: 0;
+        transition: opacity 0.2s ease-in-out, visibility 0.2s ease-in-out;
       }
       
       /* Force immediate styling for key elements */
@@ -212,34 +215,62 @@
         box-sizing: border-box !important; 
       }
       
-      /* Remove FOUC entirely by styling immediately */
-      .fouc-ready #root {
+      /* Show content when React is ready */
+      body.app-ready #root {
         visibility: visible !important;
         opacity: 1 !important;
+      }
+      
+      /* Initial loading screen */
+      #initial-loader {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 99999;
+        transition: opacity 0.3s ease-out;
+      }
+      
+      #initial-loader.fade-out {
+        opacity: 0;
+        pointer-events: none;
+      }
+      
+      body.app-ready #initial-loader {
+        display: none;
       }
     </style>
   </head>
   <body>
-    <div id="root"></div>
-    <script>
-      // Mark as ready immediately - no hiding needed
-      document.body.classList.add('fouc-ready');
-    </script>
-    <script type="module" src="/src/main.tsx"></script>
+    <!-- Initial loader shown immediately while React loads -->
+    <div id="initial-loader">
+      <div style="text-align: center;">
+        <div style="
+          width: 40px;
+          height: 40px;
+          border: 3px solid #f3f4f6;
+          border-top: 3px solid #16a34a;
+          border-radius: 50%;
+          animation: spin 1s linear infinite;
+          margin: 0 auto 16px;
+        "></div>
+        <p style="
+          color: #16a34a;
+          font-size: 18px;
+          font-weight: 600;
+          margin: 0;
+          font-family: system-ui, -apple-system, sans-serif;
+        ">Loading Prep for Nursing Exams...</p>
+      </div>
+    </div>
     
-    <!-- Direct approach: Don't hide content, just ensure styles are ready -->
-    <script>
-      // Ensure critical CSS is applied immediately
-      document.documentElement.style.setProperty('--tw-bg-opacity', '1');
-      document.documentElement.style.setProperty('--tw-text-opacity', '1');
-      
-      // Apply critical styles directly via JavaScript
-      const root = document.getElementById('root');
-      if (root) {
-        root.style.backgroundColor = '#ffffff';
-        root.style.minHeight = '100vh';
-        root.style.color = '#000000';
-      }
-    </script>
+    <div id="root"></div>
+    
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
