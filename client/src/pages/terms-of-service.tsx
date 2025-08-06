@@ -24,7 +24,7 @@ export default function TermsOfService() {
           
           <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-4">Payment Terms</h2>
           <ul className="list-disc list-inside text-gray-600 dark:text-gray-300 mb-6 space-y-2">
-            <li>Course fees are payable in advance via PayPal</li>
+            <li>Course fees are payable in advance via IntaSend payment gateway</li>
             <li>All payments are in USD unless otherwise specified</li>
             <li>Refunds are provided according to our refund policy</li>
             <li>Course access is activated upon successful payment verification</li>
@@ -38,20 +38,13 @@ export default function TermsOfService() {
           <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-4">Refund Policy</h2>
           <ul className="list-disc list-inside text-gray-600 dark:text-gray-300 mb-6 space-y-2">
             <li>Full refund within 7 days of purchase if less than 20% of content accessed</li>
-            <li>No refunds after 30 days from purchase date</li>
-            <li>Refunds processed via original payment method within 5-10 business days</li>
+            <li>No refunds after 30 days of purchase</li>
+            <li>Course access will be revoked upon refund approval</li>
           </ul>
           
-          <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-4">Limitation of Liability</h2>
-          <p className="text-gray-600 dark:text-gray-300 mb-6">
-            Prep for Nursing Exams provides educational materials and practice questions. We do not guarantee exam success and are not liable for exam results.
-          </p>
-          
-          <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-4">Contact Information</h2>
+          <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-4">Contact Us</h2>
           <p className="text-gray-600 dark:text-gray-300">
-            For questions about these Terms of Service, contact us at:
-            <br />
-            Email: support@prepfornursingexams.com
+            If you have any questions about these Terms of Service, please contact us at support@prepfornursingexams.com
           </p>
         </div>
       </div>
