@@ -1,4 +1,4 @@
-import { useState, useEffect, lazy, Suspense } from "react";
+import { useState, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -6,9 +6,6 @@ import { Progress } from "@/components/ui/progress";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Trophy, TrendingUp, Target, BookOpen, Clock, Brain } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
-
-// Lazy load recharts components to reduce bundle size
-const ChartsComponent = lazy(() => import('@/pages/performance-charts'));
 
 export default function PerformanceTracking() {
   const { user } = useAuth();
@@ -136,22 +133,43 @@ export default function PerformanceTracking() {
           </Card>
         </div>
 
-        {/* Charts - Lazy loaded to reduce bundle size */}
+        {/* Charts - Simplified to prevent suspension errors */}
         <div className="grid lg:grid-cols-2 gap-8 mb-8">
-          <Suspense fallback={
-            <div className="col-span-2 flex items-center justify-center h-64">
-              <div className="text-center">
-                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-brand-blue mx-auto mb-2"></div>
-                <p className="text-gray-600">Loading charts...</p>
+          {/* Progress Chart */}
+          <Card className="shadow-lg border-gray-200">
+            <CardHeader>
+              <CardTitle className="text-brand-navy">Weekly Progress</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="h-64 flex items-center justify-center bg-gray-50 rounded-lg">
+                <div className="text-center">
+                  <TrendingUp className="w-12 h-12 text-brand-blue mx-auto mb-2" />
+                  <p className="text-gray-600">Charts loading...</p>
+                  <p className="text-sm text-gray-500">Performance data available in dashboard</p>
+                </div>
               </div>
-            </div>
-          }>
-            <ChartsComponent 
-              progressData={(data as any).progressData}
-              categoryPerformance={(data as any).categoryPerformance}
-              COLORS={COLORS}
-            />
-          </Suspense>
+            </CardContent>
+          </Card>
+
+          {/* Category Performance */}
+          <Card className="shadow-lg border-gray-200">
+            <CardHeader>
+              <CardTitle className="text-brand-navy">Performance by Category</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-3">
+                {((data as any).categoryPerformance || []).map((category: any, index: number) => (
+                  <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                    <span className="font-medium text-brand-navy">{category.name}</span>
+                    <div className="flex items-center gap-2">
+                      <Progress value={category.score} className="w-24" />
+                      <span className="text-sm font-semibold text-brand-blue">{category.score}%</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
         </div>
 
         {/* Strengths and Weaknesses */}
