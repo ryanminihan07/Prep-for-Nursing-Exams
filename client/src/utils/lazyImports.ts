@@ -43,7 +43,7 @@ export const LearningProgress = lazy(() => import('@/pages/learning-progress'));
 // Only load courses if user needs them
 export const Courses = lazy(() => import('@/pages/courses'));
 
-// Test pages (defer completely) - removed non-existent test-image
+// Test pages (defer completely)
 export const TestBanks = lazy(() => import('@/pages/test-banks'));
 export const Packages = lazy(() => import('@/pages/packages'));
 
