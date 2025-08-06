@@ -4,8 +4,12 @@ import { createServer, type Server } from "http";
 import session from "express-session";
 import IntaSend from "intasend-node";
 import bcrypt from "bcrypt";
+import multer from "multer";
+import path from "path";
+import fs from "fs/promises";
 import { storage } from "./storage";
 import { freeTrialStorage } from "./freeTrialStorage";
+import { logoStorage } from "./logoStorage";
 // Traditional authentication instead of Replit OAuth
 // import { setupAuth, isAuthenticated } from "./replitAuth";
 
@@ -1539,8 +1543,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         // recipient: user.email, // Not required field
         subject: 'Test Email from Nursing Exam Center',
         // content: 'This is a test email to verify your email settings are working correctly.', // Not required field
-        status: 'sent',
-        sentAt: new Date().toISOString()
+        status: 'sent'
+        // sentAt field removed as it doesn't exist in the schema
       });
       
       res.json({ success: true, message: "Test email sent successfully" });
@@ -2049,6 +2053,97 @@ Sitemap: https://prepfornursingexams.com/sitemap.xml`);
 
   // Register product-specific routes
   registerProductRoutes(app, intasend);
+
+  // Configure multer for file uploads
+  const uploadsDir = path.join(process.cwd(), 'uploads');
+  await fs.mkdir(uploadsDir, { recursive: true });
+
+  const upload = multer({
+    dest: uploadsDir,
+    limits: {
+      fileSize: 5 * 1024 * 1024, // 5MB
+    },
+    fileFilter: (req, file, cb) => {
+      // Accept only image files
+      if (file.mimetype.startsWith('image/')) {
+        cb(null, true);
+      } else {
+        cb(new Error('Only image files are allowed'));
+      }
+    },
+  });
+
+  // Logo upload routes
+  app.post("/api/upload-logo", isAuthenticated, upload.single('logo'), async (req, res) => {
+    try {
+      if (!req.file) {
+        return res.status(400).json({ error: "No file uploaded" });
+      }
+
+      const file = req.file;
+      const fileName = `logo-${Date.now()}${path.extname(file.originalname)}`;
+      const publicPath = path.join(process.cwd(), 'public', fileName);
+
+      // Move file to public directory
+      await fs.rename(file.path, publicPath);
+
+      const logoUrl = `/${fileName}`;
+      res.json({ logoUrl });
+    } catch (error) {
+      console.error('Logo upload error:', error);
+      res.status(500).json({ error: "Failed to upload logo" });
+    }
+  });
+
+  // Logo settings routes
+  app.get("/api/admin/logo-settings", isAuthenticated, async (req, res) => {
+    try {
+      const settings = await logoStorage.getLogoSettings();
+      res.json(settings);
+    } catch (error) {
+      console.error('Error fetching logo settings:', error);
+      res.status(500).json({ error: "Failed to fetch logo settings" });
+    }
+  });
+
+  app.post("/api/admin/set-header-logo", isAuthenticated, async (req, res) => {
+    try {
+      const { logoUrl } = req.body;
+      if (!logoUrl) {
+        return res.status(400).json({ error: "Logo URL is required" });
+      }
+
+      await logoStorage.setHeaderLogo(logoUrl);
+      res.json({ success: true });
+    } catch (error) {
+      console.error('Error setting header logo:', error);
+      res.status(500).json({ error: "Failed to set header logo" });
+    }
+  });
+
+  app.delete("/api/admin/remove-header-logo", isAuthenticated, async (req, res) => {
+    try {
+      await logoStorage.removeHeaderLogo();
+      res.json({ success: true });
+    } catch (error) {
+      console.error('Error removing header logo:', error);
+      res.status(500).json({ error: "Failed to remove header logo" });
+    }
+  });
+
+  // Get current logo for header component
+  app.get("/api/current-logo", async (req, res) => {
+    try {
+      const settings = await logoStorage.getLogoSettings();
+      res.json({ 
+        headerLogo: settings.headerLogo || null,
+        socialLogo: settings.socialLogo || settings.headerLogo || null 
+      });
+    } catch (error) {
+      console.error('Error fetching current logo:', error);
+      res.json({ headerLogo: null, socialLogo: null });
+    }
+  });
 
   const httpServer = createServer(app);
   return httpServer;

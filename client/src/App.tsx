@@ -60,6 +60,7 @@ import AdminUpload from "@/pages/admin-upload";
 
 import AdminUsers from "@/pages/admin-users";
 import AdminAnalytics from "@/pages/admin-analytics";
+import AdminLogo from "@/pages/admin-logo";
 import AIMentor from "@/pages/ai-mentor";
 import GamificationPage from "@/pages/gamification";
 
@@ -137,6 +138,9 @@ function Router() {
           </Route>
           <Route path="/admin/enrollments">
             {() => <AdminProtectedRoute><AdminUsers /></AdminProtectedRoute>}
+          </Route>
+          <Route path="/admin/logo">
+            {() => <AdminProtectedRoute><AdminLogo /></AdminProtectedRoute>}
           </Route>
 
           <Route path="/about" component={About} />
