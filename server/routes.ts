@@ -1,11 +1,22 @@
 import type { Express } from "express";
 import express from "express";
 import { createServer, type Server } from "http";
+import session from "express-session";
 import IntaSend from "intasend-node";
 import bcrypt from "bcrypt";
 import { storage } from "./storage";
 import { freeTrialStorage } from "./freeTrialStorage";
-import { setupAuth, isAuthenticated } from "./replitAuth";
+// Traditional authentication instead of Replit OAuth
+// import { setupAuth, isAuthenticated } from "./replitAuth";
+
+// Traditional session-based authentication middleware
+const isAuthenticated = (req: any, res: any, next: any) => {
+  if (req.session && req.session.userId) {
+    return next();
+  } else {
+    return res.status(401).json({ message: "Not authenticated" });
+  }
+};
 import { registerProductRoutes } from "./routes/productRoutes";
 
 import { insertCourseSchema, insertQuizSchema, insertEnrollmentSchema, insertQuizAttemptSchema, insertQuestionSchema, insertChatConversationSchema, insertChatMessageSchema, questions, studyPlans, studyPlanTasks, users } from "@shared/schema";
@@ -199,7 +210,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
   }));
   
   // Auth middleware
-  await setupAuth(app);
+  // Traditional session-based authentication
+  app.use(session({
+    secret: process.env.SESSION_SECRET || 'dev-secret-please-change',
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+      secure: false, // Set to true in production with HTTPS
+      maxAge: 7 * 24 * 60 * 60 * 1000 // 1 week
+    }
+  }));
 
   // Manual Authentication Routes
   app.post("/api/auth/login", async (req, res) => {
@@ -423,15 +443,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Payment verification endpoint
   app.get("/api/payment/verify", async (req: any, res) => {
     try {
-      if (!req.isAuthenticated()) {
+      if (!req.session || !req.session.userId) {
         return res.status(401).json({ 
           isVerified: false,
           message: "Authentication required",
-          redirectTo: "/api/login"
+          redirectTo: "/login"
         });
       }
 
-      const userId = req.user?.claims?.sub;
+      const userId = req.session.userId;
       if (!userId) {
         return res.status(401).json({ 
           isVerified: false,
@@ -502,7 +522,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Auth routes
   app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user?.claims?.sub;
+      const userId = req.session.userId;
       const user = await storage.getUser(userId);
       res.json(user);
     } catch (error: unknown) {
@@ -510,6 +530,38 @@ export async function registerRoutes(app: Express): Promise<Server> {
       console.error("Error fetching user:", errorMessage);
       res.status(500).json({ message: "Failed to fetch user" });
     }
+  });
+
+  // Get current authenticated user
+  app.get('/api/auth/me', async (req: any, res) => {
+    try {
+      if (!req.session || !req.session.userId) {
+        return res.status(401).json({ message: "Not authenticated" });
+      }
+      
+      const user = await storage.getUser(req.session.userId);
+      if (!user) {
+        return res.status(401).json({ message: "User not found" });
+      }
+      
+      // Remove password hash before sending
+      const { passwordHash, ...safeUser } = user;
+      res.json(safeUser);
+    } catch (error: unknown) {
+      const errorMessage = error instanceof Error ? error.message : "Failed to fetch user";
+      console.error("Error fetching user:", errorMessage);
+      res.status(500).json({ message: "Failed to fetch user" });
+    }
+  });
+
+  // Logout endpoint
+  app.post('/api/auth/logout', (req: any, res) => {
+    req.session.destroy((err: any) => {
+      if (err) {
+        return res.status(500).json({ message: "Could not log out" });
+      }
+      res.json({ message: "Logged out successfully" });
+    });
   });
 
   // Admin bypass route - temporary for testing
