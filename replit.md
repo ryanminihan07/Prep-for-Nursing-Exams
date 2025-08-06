@@ -3,8 +3,6 @@
 ## Overview
 Prep for Nursing Exams is a comprehensive online education platform designed for NCLEX, TEAS, and HESI exam preparation. It targets nursing students in Kenya and internationally, providing practice questions, courses, and study materials. The platform aims to be a leading resource for nursing exam success, featuring extensive study guides and practice content, supported by integrated payment processing.
 
-**Recent Major Achievement (August 2025)**: Successfully implemented comprehensive NCLEX Readiness Assessment system with 1,075 practice questions from 9 RAT files, complete with automated parsing system and admin dashboard.
-
 ## User Preferences
 Preferred communication style: Simple, everyday language.
 Business model: Fully online operation targeting US nursing students (single email contact: support@prepfornursingexams.com, no physical address or phone).
@@ -30,7 +28,6 @@ The application uses a full-stack architecture with distinct frontend and backen
 
 ### Key Components
 - **Database Schema (Drizzle ORM)**: Manages Users, Courses, Quizzes, Enrollments, and Quiz Attempts.
-- **NCLEX Content Management**: Comprehensive upload system for NCLEX Readiness Assessments with automated parsing of RAT files, admin dashboard, and 1,075+ practice questions across 9 assessments.
 - **Payment Integration**: Primarily uses IntaSend for credit/debit cards, Apple Pay, Google Pay, and CashApp, with USD currency support.
 - **UI/UX Design**: Features a medical blue (#3B82F6) theme, responsive mobile-first design, and consistent component styling using Radix primitives. SEO optimization includes meta tags and structured data.
 

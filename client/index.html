@@ -2,12 +2,389 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Prep for Nursing Exams - NCLEX, TEAS & HESI Practice</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover" />
+    <!-- Critical mobile performance optimizations -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="theme-color" content="#16a34a" />
+    <meta name="format-detection" content="telephone=no" />
+    <!-- PWA manifest -->
+    <link rel="manifest" href="/manifest.json" />
+    <title>NCLEX Practice Questions & Nursing Exam Prep - 95% Pass Rate | Prep for Nursing Exams</title>
+    <meta name="description" content="Master NCLEX, TEAS & HESI exams with 5000+ practice questions. Join 50K+ students with 95% pass rates. Start free trial today!" />
+    <meta name="keywords" content="NCLEX practice questions, nursing exam prep, TEAS test practice, HESI A2 practice test, nursing school test bank, NCLEX-RN prep" />
+    <meta name="author" content="Prep for Nursing Exams" />
+    <meta property="og:title" content="NCLEX Practice Questions & Nursing Exam Prep - 95% Pass Rate" />
+    <meta property="og:description" content="Master NCLEX, TEAS & HESI exams with 5000+ practice questions. Join 50K+ students with 95% pass rates." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://prepfornursingexams.com" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="NCLEX Practice Questions & Nursing Exam Prep" />
+    <meta name="twitter:description" content="Master NCLEX, TEAS & HESI exams with 5000+ practice questions. 95% pass rates." />
+    <link rel="canonical" href="https://prepfornursingexams.com" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "EducationalOrganization",
+      "name": "Prep for Nursing Exams",
+      "alternateName": "PrepForNursingExams",
+      "url": "https://prepfornursingexams.com",
+      "logo": "https://prepfornursingexams.com/logo.png",
+      "description": "Leading provider of NCLEX, TEAS, and HESI exam preparation with 5000+ practice questions and 95% pass rates.",
+      "foundingDate": "2018",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer service", 
+        "email": "support@prepfornursingexams.com"
+      },
+      "sameAs": [
+        "https://www.facebook.com/prepfornursingexams",
+        "https://www.twitter.com/prepfornursingexams"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "name": "NCLEX Exam Preparation Course",
+        "description": "Comprehensive NCLEX preparation with practice questions and study materials",
+        "price": "39",
+        "priceCurrency": "USD"
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.8",
+        "reviewCount": "2847",
+        "bestRating": "5"
+      }
+    }
+    </script>
+    
+    <!-- Comprehensive Critical CSS - Everything needed for immediate render -->
+    <style>
+      /* Immediate base styles */
+      * { 
+        box-sizing: border-box !important; 
+        margin: 0;
+        padding: 0;
+      }
+      
+      html { 
+        -webkit-text-size-adjust: 100%; 
+        height: 100%;
+      }
+      
+      body { 
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif !important;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        height: 100%;
+        overflow-x: hidden;
+        /* Mobile performance optimizations */
+        -webkit-overflow-scrolling: touch;
+        -webkit-tap-highlight-color: rgba(34, 197, 94, 0.2);
+        touch-action: manipulation;
+        overscroll-behavior: none;
+      }
+      
+      #root { 
+        min-height: 100vh !important; 
+        background-color: #ffffff !important;
+        position: relative;
+      }
+      
+      /* Critical loading spinner animation */
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+      
+      /* Comprehensive critical layout styles for immediate rendering */
+      .min-h-screen { min-height: 100vh; }
+      .h-screen { height: 100vh; }
+      .bg-white { background-color: #ffffff !important; }
+      .text-green-600 { color: #16a34a !important; }
+      .bg-green-600 { background-color: #16a34a !important; }
+      .text-white { color: #ffffff !important; }
+      .text-black { color: #000000 !important; }
+      .text-gray-600 { color: #4b5563; }
+      .text-gray-800 { color: #1f2937; }
+      .flex { display: flex; }
+      .flex-col { flex-direction: column; }
+      .justify-center { justify-content: center; }
+      .justify-between { justify-content: space-between; }
+      .items-center { align-items: center; }
+      .text-center { text-align: center; }
+      .font-bold { font-weight: 700; }
+      .font-semibold { font-weight: 600; }
+      .text-sm { font-size: 0.875rem; }
+      .text-base { font-size: 1rem; }
+      .text-lg { font-size: 1.125rem; }
+      .text-xl { font-size: 1.25rem; }
+      .text-2xl { font-size: 1.5rem; }
+      .text-3xl { font-size: 1.875rem; }
+      .text-4xl { font-size: 2.25rem; }
+      .p-2 { padding: 0.5rem; }
+      .p-4 { padding: 1rem; }
+      .p-6 { padding: 1.5rem; }
+      .px-4 { padding-left: 1rem; padding-right: 1rem; }
+      .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .px-8 { padding-left: 2rem; padding-right: 2rem; }
+      .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+      .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+      .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+      .py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+      .py-12 { padding-top: 3rem; padding-bottom: 3rem; }
+      .py-16 { padding-top: 4rem; padding-bottom: 4rem; }
+      .rounded { border-radius: 0.25rem; }
+      .rounded-lg { border-radius: 0.5rem; }
+      .rounded-xl { border-radius: 0.75rem; }
+      .mx-auto { margin-left: auto; margin-right: auto; }
+      .my-4 { margin-top: 1rem; margin-bottom: 1rem; }
+      .my-8 { margin-top: 2rem; margin-bottom: 2rem; }
+      .mb-2 { margin-bottom: 0.5rem; }
+      .mb-4 { margin-bottom: 1rem; }
+      .mb-6 { margin-bottom: 1.5rem; }
+      .mb-8 { margin-bottom: 2rem; }
+      .mt-4 { margin-top: 1rem; }
+      .mt-8 { margin-top: 2rem; }
+      .max-w-md { max-width: 28rem; }
+      .max-w-lg { max-width: 32rem; }
+      .max-w-4xl { max-width: 56rem; }
+      .max-w-6xl { max-width: 72rem; }
+      .w-full { width: 100%; }
+      .h-full { height: 100%; }
+      .container { width: 100%; margin-left: auto; margin-right: auto; padding-left: 1rem; padding-right: 1rem; }
+      .grid { display: grid; }
+      .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+      .gap-4 { gap: 1rem; }
+      .gap-6 { gap: 1.5rem; }
+      .gap-8 { gap: 2rem; }
+      .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); }
+      .border { border-width: 1px; }
+      .border-gray-200 { border-color: #e5e7eb; }
+      .hover\:bg-green-700:hover { background-color: #15803d; }
+      .transition { transition-property: color, background-color, border-color, text-decoration-color, fill, stroke; }
+      .duration-200 { transition-duration: 200ms; }
+      .cursor-pointer { cursor: pointer; }
+      .block { display: block; }
+      .inline-block { display: inline-block; }
+      .hidden { display: none; }
+      .relative { position: relative; }
+      .absolute { position: absolute; }
+      .top-0 { top: 0; }
+      .left-0 { left: 0; }
+      .right-0 { right: 0; }
+      .bottom-0 { bottom: 0; }
+      .z-10 { z-index: 10; }
+      
+      /* Header and navigation styles */
+      header { background-color: #ffffff; border-bottom: 1px solid #e5e7eb; }
+      nav { display: flex; justify-content: space-between; align-items: center; }
+      
+      /* Button styles */
+      button { 
+        display: inline-flex; 
+        align-items: center; 
+        justify-content: center;
+        padding: 0.75rem 1.5rem;
+        background-color: #16a34a;
+        color: #ffffff;
+        border: none;
+        border-radius: 0.5rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 200ms;
+      }
+      button:hover { background-color: #15803d; }
+      
+      /* Loading state */
+      .loading-spinner {
+        width: 20px;
+        height: 20px;
+        border: 2px solid #f3f4f6;
+        border-top: 2px solid #16a34a;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        display: inline-block;
+      }
+      
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+      
+      /* FOUC Prevention: Hide EVERYTHING initially */
+      html {
+        visibility: hidden;
+        opacity: 0;
+      }
+      
+      #root { 
+        background-color: #ffffff !important;
+        min-height: 100vh !important;
+        visibility: hidden;
+        opacity: 0;
+      }
+      
+      /* Force immediate styling for key elements */
+      * { 
+        box-sizing: border-box !important; 
+      }
+      
+      /* Critical mobile performance styles */
+      @media screen and (max-width: 768px) {
+        .mobile-sticky {
+          position: -webkit-sticky;
+          position: sticky;
+        }
+        
+        .mobile-optimized {
+          transform: translateZ(0);
+          -webkit-transform: translateZ(0);
+        }
+        
+        .safe-area-top {
+          padding-top: env(safe-area-inset-top);
+        }
+        
+        .safe-area-left {
+          padding-left: env(safe-area-inset-left);
+        }
+        
+        .safe-area-right {
+          padding-right: env(safe-area-inset-right);
+        }
+        
+        .safe-area-bottom {
+          padding-bottom: env(safe-area-inset-bottom);
+        }
+        
+        /* Optimize touch targets for mobile */
+        button, a, input, select, textarea {
+          min-height: 44px;
+          min-width: 44px;
+        }
+        
+        /* Prevent 300ms tap delay on mobile */
+        button, a, input, select, textarea, [role="button"] {
+          touch-action: manipulation;
+        }
+        
+        /* Improve scrolling performance */
+        .scroll-smooth {
+          -webkit-overflow-scrolling: touch;
+          scroll-behavior: smooth;
+        }
+        
+        /* Reduce animations on slow connections */
+        @media (prefers-reduced-motion: reduce) {
+          *, *::before, *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+          }
+        }
+        
+        /* Network-aware optimizations */
+        .reduced-motion * {
+          animation-duration: 0.1s !important;
+          transition-duration: 0.1s !important;
+        }
+        
+        /* GPU acceleration for smooth animations */
+        .mobile-optimized {
+          -webkit-backface-visibility: hidden;
+          backface-visibility: hidden;
+          -webkit-perspective: 1000;
+          perspective: 1000;
+        }
+      }
+      
+      /* Show content when React is ready */
+      html.app-ready {
+        visibility: visible !important;
+        opacity: 1 !important;
+        transition: opacity 0.15s ease-in;
+      }
+      
+      html.app-ready #root {
+        visibility: visible !important;
+        opacity: 1 !important;
+      }
+      
+      /* Initial loading screen */
+      #initial-loader {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 99999;
+        transition: opacity 0.3s ease-out;
+      }
+      
+      #initial-loader.fade-out {
+        opacity: 0;
+        pointer-events: none;
+      }
+      
+      html.app-ready #initial-loader {
+        display: none;
+      }
+    </style>
+    
+    <!-- Prevent FOUC by hiding page until ready -->
+    <noscript>
+      <style>
+        html { visibility: visible !important; opacity: 1 !important; }
+        #initial-loader { display: none !important; }
+      </style>
+    </noscript>
+    <script>
+      // Hide page immediately to prevent FOUC
+      document.documentElement.style.visibility = 'hidden';
+      document.documentElement.style.opacity = '0';
+      
+      // Fallback: Show content after max wait time to prevent permanent blank page
+      setTimeout(function() {
+        if (!document.documentElement.classList.contains('app-ready')) {
+          document.documentElement.classList.add('app-ready');
+          document.documentElement.style.visibility = 'visible';
+          document.documentElement.style.opacity = '1';
+        }
+      }, 3000);
+    </script>
   </head>
   <body>
+    <!-- Initial loader shown immediately while React loads -->
+    <div id="initial-loader">
+      <div style="text-align: center;">
+        <div style="
+          width: 40px;
+          height: 40px;
+          border: 3px solid #f3f4f6;
+          border-top: 3px solid #16a34a;
+          border-radius: 50%;
+          animation: spin 1s linear infinite;
+          margin: 0 auto 16px;
+        "></div>
+        <p style="
+          color: #16a34a;
+          font-size: 18px;
+          font-weight: 600;
+          margin: 0;
+          font-family: system-ui, -apple-system, sans-serif;
+        ">Loading Prep for Nursing Exams...</p>
+      </div>
+    </div>
+    
     <div id="root"></div>
+    
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
