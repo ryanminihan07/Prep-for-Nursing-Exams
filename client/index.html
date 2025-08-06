@@ -301,20 +301,13 @@
         }
       }
       
-      /* Hide content initially to prevent FOUC */
+      /* Content is visible by default - no FOUC prevention */
       html {
-        visibility: hidden;
-        opacity: 0;
-      }
-      
-      /* Show content when React is ready */
-      html.app-ready {
         visibility: visible !important;
         opacity: 1 !important;
-        transition: opacity 0.15s ease-in;
       }
       
-      html.app-ready #root {
+      #root {
         visibility: visible !important;
         opacity: 1 !important;
       }
@@ -339,9 +332,7 @@
         pointer-events: none;
       }
       
-      html.app-ready #initial-loader {
-        display: none;
-      }
+
     </style>
     
     <!-- Prevent FOUC by hiding page until ready -->
@@ -352,25 +343,18 @@
       </style>
     </noscript>
     <script>
-      // Hide page immediately to prevent FOUC
-      document.documentElement.style.visibility = 'hidden';
-      document.documentElement.style.opacity = '0';
-      
-      // Show content when DOM loads
-      document.addEventListener('DOMContentLoaded', function() {
-        document.documentElement.classList.add('app-ready');
-        document.documentElement.style.visibility = 'visible';
-        document.documentElement.style.opacity = '1';
-      });
-      
-      // Fallback: Show content after max wait time to prevent permanent blank page
-      setTimeout(function() {
-        if (!document.documentElement.classList.contains('app-ready')) {
-          document.documentElement.classList.add('app-ready');
-          document.documentElement.style.visibility = 'visible';
-          document.documentElement.style.opacity = '1';
+      // Remove loader when React loads
+      window.addEventListener('load', function() {
+        var loader = document.getElementById('initial-loader');
+        if (loader) {
+          loader.classList.add('fade-out');
+          setTimeout(function() {
+            if (loader && loader.parentNode) {
+              loader.parentNode.removeChild(loader);
+            }
+          }, 300);
         }
-      }, 3000);
+      });
     </script>
   </head>
   <body>
