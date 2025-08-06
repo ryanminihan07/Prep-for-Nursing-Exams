@@ -22,8 +22,8 @@ export default function HesiA2TestPrep() {
   const plans = [
     {
       name: "1 Month Access",
-      price: "$39",
-      originalPrice: "$59",
+      price: "$56",
+      originalPrice: "$79",
       popular: false,
       features: [
         "2,500+ HESI A2 Practice Questions",
@@ -36,8 +36,8 @@ export default function HesiA2TestPrep() {
     },
     {
       name: "3 Month Access",
-      price: "$79",
-      originalPrice: "$129",
+      price: "$92",
+      originalPrice: "$149",
       popular: true,
       features: [
         "2,500+ HESI A2 Practice Questions",

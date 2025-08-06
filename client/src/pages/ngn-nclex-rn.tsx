@@ -66,23 +66,23 @@ export default function NgnNclexRn() {
     {
       name: "1 Month Access",
       description: "Perfect for focused NCLEX-RN exam preparation",
-      price: "$39",
-      originalPrice: "$59",
+      price: "$59",
+      originalPrice: "$89",
       duration: "30 days",
       recommended: false
     },
     {
       name: "3 Months Access",
       description: "Most popular choice for comprehensive prep",
-      price: "$79",
-      originalPrice: "$129",
+      price: "$96",
+      originalPrice: "$149",
       duration: "90 days",
       recommended: true
     },
     {
       name: "6 Months Access",
       description: "Best value for nursing program students",
-      price: "$129",
+      price: "$149",
       originalPrice: "$249",
       duration: "180 days",
       recommended: false

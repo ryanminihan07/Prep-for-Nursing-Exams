@@ -22,8 +22,8 @@ export default function TeasTestPrep() {
   const plans = [
     {
       name: "1 Month Access",
-      price: "$39",
-      originalPrice: "$59",
+      price: "$64",
+      originalPrice: "$89",
       duration: "30 Days",
       features: [
         "Full access to TEAS, NCLEX & HESI content",
@@ -38,8 +38,8 @@ export default function TeasTestPrep() {
     },
     {
       name: "3 Months Access",
-      price: "$79",
-      originalPrice: "$129",
+      price: "$98",
+      originalPrice: "$149",
       duration: "90 Days",
       features: [
         "Full access to TEAS, NCLEX & HESI content",
