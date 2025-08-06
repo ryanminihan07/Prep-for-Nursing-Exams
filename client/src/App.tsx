@@ -203,21 +203,21 @@ function App() {
     initializeBundleAnalysis();
   }, []);
 
+  // Progressive testing - start with just the basic structure
   return (
-    <ErrorBoundary>
+    <div>
+      <div style={{ backgroundColor: '#16a34a', color: 'white', padding: '20px' }}>
+        <h1>Prep for Nursing Exams</h1>
+        <p>Testing: Basic structure is rendering</p>
+      </div>
       <QueryClientProvider client={queryClient}>
-        <AccessibilityProvider>
-          <ThemeProvider>
-            <TooltipProvider>
-              <CriticalResourceHints />
-              <Toaster />
-              <Router />
-              <AdminNav />
-            </TooltipProvider>
-          </ThemeProvider>
-        </AccessibilityProvider>
+        <div style={{ padding: '20px' }}>
+          <h2>Router Test</h2>
+          <p>If you see this, QueryClientProvider is working</p>
+          <Router />
+        </div>
       </QueryClientProvider>
-    </ErrorBoundary>
+    </div>
   );
 }
 
