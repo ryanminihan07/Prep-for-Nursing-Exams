@@ -5,7 +5,8 @@ import IntaSend from "intasend-node";
 import bcrypt from "bcrypt";
 import { storage } from "./storage";
 import { freeTrialStorage } from "./freeTrialStorage";
-// Removed Replit Auth - using simple session-based auth
+// Session configuration
+import { getSession } from "./replitAuth";
 import { registerProductRoutes } from "./routes/productRoutes";
 
 import { insertCourseSchema, insertQuizSchema, insertEnrollmentSchema, insertQuizAttemptSchema, insertQuestionSchema, insertChatConversationSchema, insertChatMessageSchema, questions, studyPlans, studyPlanTasks, users } from "@shared/schema";
@@ -58,8 +59,8 @@ async function requirePaymentVerification(req: any, res: any, next: any) {
       });
     }
 
-    // Admins have full access to all content - bypass payment checks
-    if (user.role === 'admin') {
+    // Admins with bypass have full access to all content - bypass payment checks
+    if (user.role === 'admin' && user.adminBypass) {
       return next();
     }
 
@@ -204,6 +205,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   }));
   
   // Session configuration for auth
+  app.use(getSession());
 
   // Manual Authentication Routes
   app.post("/api/auth/login", async (req, res) => {
@@ -548,6 +550,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
           isVerified: false,
           message: "User not found",
           redirectTo: "/api/login"
+        });
+      }
+
+      // Admin bypass check
+      if (user.role === 'admin' && user.adminBypass) {
+        return res.json({
+          isVerified: true,
+          paymentStatus: 'admin_bypass',
+          hasAdminBypass: true
         });
       }
 
