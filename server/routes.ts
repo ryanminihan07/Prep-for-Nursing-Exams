@@ -523,7 +523,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Payment verification endpoint
   app.get("/api/payment/verify", async (req: any, res) => {
     try {
-      if (!req.()) {
+      if (!(req.session as any).userId) {
         return res.status(401).json({ 
           isVerified: false,
           message: "Authentication required",
@@ -531,12 +531,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
         });
       }
 
-      const userId = req.user?.claims?.sub;
+      const userId = (req.session as any).userId;
       if (!userId) {
         return res.status(401).json({ 
           isVerified: false,
           message: "User ID not found",
-          redirectTo: "/api/login"
+          redirectTo: "/login"
         });
       }
 
@@ -1516,9 +1516,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/study-plans/active", // removed async (req, res) => {
+  app.get("/api/study-plans/active", requirePaymentVerification, async (req, res) => {
     try {
-      const userId = (req.user as any)?.id;
+      const userId = (req.session as any)?.userId;
       const activePlan = await storage.getActiveStudyPlan(userId);
       res.json(activePlan);
     } catch (error) {
@@ -1527,9 +1527,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/study-plans", // removed async (req, res) => {
+  app.post("/api/study-plans", requirePaymentVerification, async (req, res) => {
     try {
-      const userId = (req.user as any)?.id;
+      const userId = (req.session as any)?.userId;
       const planData = { ...req.body, userId };
       const studyPlan = await storage.createStudyPlan(planData);
       res.json(studyPlan);
@@ -1539,7 +1539,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/study-plans/:planId/tasks", // removed async (req, res) => {
+  app.get("/api/study-plans/:planId/tasks", requirePaymentVerification, async (req, res) => {
     try {
       const planId = parseInt(req.params.planId);
       const tasks = await storage.getStudyPlanTasks(planId);
@@ -1550,7 +1550,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.patch("/api/study-plans/tasks/:taskId", // removed async (req, res) => {
+  app.patch("/api/study-plans/tasks/:taskId", requirePaymentVerification, async (req, res) => {
     try {
       const taskId = parseInt(req.params.taskId);
       const updatedTask = await storage.updateStudyPlanTask(taskId, req.body);
@@ -1562,9 +1562,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Email Preferences routes
-  app.get("/api/email-preferences", // removed async (req, res) => {
+  app.get("/api/email-preferences", requirePaymentVerification, async (req, res) => {
     try {
-      const userId = (req.user as any)?.id;
+      const userId = (req.session as any)?.userId;
       const preferences = await storage.getEmailPreferences(userId);
       res.json(preferences);
     } catch (error) {
@@ -1573,9 +1573,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.patch("/api/email-preferences", // removed async (req, res) => {
+  app.patch("/api/email-preferences", requirePaymentVerification, async (req, res) => {
     try {
-      const userId = (req.user as any)?.id;
+      const userId = (req.session as any)?.userId;
       const updatedPreferences = await storage.updateEmailPreferences(userId, req.body);
       res.json(updatedPreferences);
     } catch (error) {
@@ -1584,17 +1584,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/email/test", // removed async (req, res) => {
+  app.post("/api/email/test", requirePaymentVerification, async (req, res) => {
     try {
-      const user = (req.user as any);
+      const userId = (req.session as any)?.userId;
       
       // Log the test email attempt
       await storage.createEmailLog({
-        userId: (user as any)?.id,
+        userId: userId,
         emailType: 'test',
-        // recipient: user.email, // Not required field
         subject: 'Test Email from Nursing Exam Center',
-        // content: 'This is a test email to verify your email settings are working correctly.', // Not required field
         status: 'sent',
         sentAt: new Date().toISOString()
       });
@@ -1609,7 +1607,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // AI Chatbot routes
   app.get("/api/chat/conversations", requirePaymentVerification, async (req, res) => {
     try {
-      const userId = (req.user as any)?.id;
+      const userId = (req.session as any)?.userId;
       const conversations = await storage.getChatConversations(userId);
       res.json(conversations);
     } catch (error) {
@@ -1620,7 +1618,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post("/api/chat/conversations", requirePaymentVerification, async (req, res) => {
     try {
-      const userId = (req.user as any)?.id;
+      const userId = (req.session as any)?.userId;
       const { title, category = "general" } = req.body;
       
       const conversation = await storage.createChatConversation({
@@ -1636,7 +1634,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/chat/conversations/:id", // removed async (req, res) => {
+  app.get("/api/chat/conversations/:id", requirePaymentVerification, async (req, res) => {
     try {
       const conversationId = parseInt(req.params.id);
       const conversation = await storage.getChatConversation(conversationId);
@@ -1646,7 +1644,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
       
       // Check if user owns this conversation
-      if (conversation.userId !== (req.user as any)?.id) {
+      if (conversation.userId !== (req.session as any)?.userId) {
         return res.status(403).json({ error: "Access denied" });
       }
       
@@ -1662,11 +1660,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/chat/conversations/:id/messages", // removed async (req, res) => {
+  app.post("/api/chat/conversations/:id/messages", requirePaymentVerification, async (req, res) => {
     try {
       const conversationId = parseInt(req.params.id);
       const { message, category, userContext } = req.body;
-      const userId = (req.user as any)?.id;
+      const userId = (req.session as any)?.userId;
       
       // Verify user owns the conversation
       const conversation = await storage.getChatConversation(conversationId);
@@ -1725,10 +1723,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.delete("/api/chat/conversations/:id", // removed async (req, res) => {
+  app.delete("/api/chat/conversations/:id", requirePaymentVerification, async (req, res) => {
     try {
       const conversationId = parseInt(req.params.id);
-      const userId = (req.user as any)?.id;
+      const userId = (req.session as any)?.userId;
       
       const success = await storage.deleteChatConversation(conversationId, userId);
       
@@ -1746,7 +1744,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post("/api/chat/quick-chat", requirePaymentVerification, async (req, res) => {
     try {
       const { message, category = "general", userContext } = req.body;
-      const userId = (req.user as any)?.id;
+      const userId = (req.session as any)?.userId;
       
       // Generate conversation title from first message
       const title = await generateConversationTitle(message);
@@ -1839,9 +1837,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Get user milestones
-  app.get("/api/gamification/milestones", // removed async (req, res) => {
+  app.get("/api/gamification/milestones", requirePaymentVerification, async (req, res) => {
     try {
-      const userId = (req.user as any)?.id;
+      const userId = (req.session as any)?.userId;
       const milestones = await storage.getUserMilestones(userId);
       res.json(milestones);
     } catch (error) {
@@ -1851,9 +1849,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Create daily milestones for user
-  app.post("/api/gamification/milestones/daily", // removed async (req, res) => {
+  app.post("/api/gamification/milestones/daily", requirePaymentVerification, async (req, res) => {
     try {
-      const userId = (req.user as any)?.id;
+      const userId = (req.session as any)?.userId;
       const milestones = await gamificationService.createDailyMilestones(userId);
       res.json(milestones);
     } catch (error) {
@@ -1863,9 +1861,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Get user virtual rewards
-  app.get("/api/gamification/rewards", // removed async (req, res) => {
+  app.get("/api/gamification/rewards", requirePaymentVerification, async (req, res) => {
     try {
-      const userId = (req.user as any)?.id;
+      const userId = (req.session as any)?.userId;
       const rewards = await storage.getUserRewards(userId);
       res.json(rewards);
     } catch (error) {
