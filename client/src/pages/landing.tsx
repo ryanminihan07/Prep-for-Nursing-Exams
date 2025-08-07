@@ -21,7 +21,7 @@ const StructuredData = () => {
       "name": "Prep for Nursing Exams",
       "url": "https://prepfornursingexams.com"
     },
-    "courseCode": "NEC-001",
+    "courseCode": "PREP-001",
     "courseModeList": ["Online"],
     "educationalCredentialAwarded": "Certificate of Completion",
     "teaches": [

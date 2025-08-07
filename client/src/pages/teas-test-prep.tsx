@@ -78,7 +78,7 @@ export default function TeasTestPrep() {
     {
       name: "Maria Kate",
       role: "Nurse",
-      content: "Thanks to NEC, I aced my TEAS 7 test with flying colors! Their comprehensive resources and expert guidance made all the difference. From practice exams to in-depth study materials, everything was top-notch. Highly recommended for anyone gearing up for the TEAS 7 exam!",
+      content: "Thanks to Prep for Nursing Exams, I aced my TEAS 7 test with flying colors! Their comprehensive resources and expert guidance made all the difference. From practice exams to in-depth study materials, everything was top-notch. Highly recommended for anyone gearing up for the TEAS 7 exam!",
       avatar: "MK"
     },
     {
