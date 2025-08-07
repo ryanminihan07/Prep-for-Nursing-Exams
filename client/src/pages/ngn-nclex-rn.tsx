@@ -311,10 +311,38 @@ export default function NgnNclexRn() {
             </div>
 
             <div className="rounded-xl p-8" style={{ backgroundColor: '#F7EAEA' }}>
-              <div className="aspect-video bg-white rounded-lg flex items-center justify-center shadow-inner">
-                <div className="text-center">
-                  <LineChart className="h-16 w-16 text-green-600 mx-auto mb-4" />
-                  <p className="text-black">Dashboard Analytics Preview</p>
+              <div className="aspect-video bg-white rounded-lg p-6 shadow-inner">
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <h4 className="font-bold text-black">Study Progress</h4>
+                    <Badge className="bg-green-600 text-white">On Track</Badge>
+                  </div>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="bg-green-50 p-3 rounded">
+                      <div className="text-2xl font-bold text-green-600">842</div>
+                      <div className="text-sm text-gray-600">Questions Answered</div>
+                    </div>
+                    <div className="bg-blue-50 p-3 rounded">
+                      <div className="text-2xl font-bold text-blue-600">78%</div>
+                      <div className="text-sm text-gray-600">Pass Probability</div>
+                    </div>
+                  </div>
+                  <div className="space-y-2">
+                    <div className="flex justify-between text-sm">
+                      <span>Pharmacology</span>
+                      <span className="text-green-600">85%</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2">
+                      <div className="bg-green-600 h-2 rounded-full" style={{width: '85%'}}></div>
+                    </div>
+                    <div className="flex justify-between text-sm">
+                      <span>Med-Surg</span>
+                      <span className="text-yellow-600">68%</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2">
+                      <div className="bg-yellow-500 h-2 rounded-full" style={{width: '68%'}}></div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -327,10 +355,40 @@ export default function NgnNclexRn() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div className="rounded-xl p-8" style={{ backgroundColor: '#F7EAEA' }}>
-              <div className="aspect-video bg-white rounded-lg flex items-center justify-center shadow-inner">
-                <div className="text-center">
-                  <Brain className="h-16 w-16 text-green-600 mx-auto mb-4" />
-                  <p className="text-black">Question Interface Preview</p>
+              <div className="aspect-video bg-white rounded-lg p-6 shadow-inner">
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm text-gray-600">Question 15 of 25</span>
+                    <div className="flex items-center gap-2">
+                      <Clock className="h-4 w-4 text-gray-600" />
+                      <span className="text-sm text-gray-600">02:34</span>
+                    </div>
+                  </div>
+                  <div className="bg-blue-50 p-4 rounded border-l-4 border-blue-500">
+                    <p className="text-black font-medium text-sm">
+                      A nurse is caring for a client with acute myocardial infarction. Which intervention should be prioritized?
+                    </p>
+                  </div>
+                  <div className="space-y-2">
+                    <div className="flex items-center gap-3 p-2 rounded hover:bg-gray-50">
+                      <div className="w-6 h-6 border-2 border-gray-300 rounded-full flex items-center justify-center">
+                        <span className="text-xs">A</span>
+                      </div>
+                      <span className="text-sm text-black">Administer oxygen therapy</span>
+                    </div>
+                    <div className="flex items-center gap-3 p-2 rounded bg-green-100 border border-green-300">
+                      <div className="w-6 h-6 bg-green-600 rounded-full flex items-center justify-center">
+                        <span className="text-xs text-white">B</span>
+                      </div>
+                      <span className="text-sm text-black">Monitor cardiac rhythm</span>
+                    </div>
+                    <div className="flex items-center gap-3 p-2 rounded hover:bg-gray-50">
+                      <div className="w-6 h-6 border-2 border-gray-300 rounded-full flex items-center justify-center">
+                        <span className="text-xs">C</span>
+                      </div>
+                      <span className="text-sm text-black">Check vital signs</span>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -425,10 +483,46 @@ export default function NgnNclexRn() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div className="rounded-xl p-8" style={{ backgroundColor: '#F7EAEA' }}>
-              <div className="aspect-video bg-white rounded-lg flex items-center justify-center shadow-inner">
-                <div className="text-center">
-                  <BarChart3 className="h-16 w-16 text-green-600 mx-auto mb-4" />
-                  <p className="text-black">Performance Report Preview</p>
+              <div className="aspect-video bg-white rounded-lg p-6 shadow-inner">
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <h4 className="font-bold text-black">Performance Summary</h4>
+                    <Badge className="bg-green-600 text-white">Strong</Badge>
+                  </div>
+                  <div className="grid grid-cols-3 gap-3">
+                    <div className="text-center">
+                      <div className="text-lg font-bold text-green-600">78%</div>
+                      <div className="text-xs text-gray-600">Pass Likelihood</div>
+                    </div>
+                    <div className="text-center">
+                      <div className="text-lg font-bold text-blue-600">1,842</div>
+                      <div className="text-xs text-gray-600">Total Questions</div>
+                    </div>
+                    <div className="text-center">
+                      <div className="text-lg font-bold text-purple-600">67th</div>
+                      <div className="text-xs text-gray-600">Percentile</div>
+                    </div>
+                  </div>
+                  <div className="space-y-3">
+                    <div>
+                      <div className="flex justify-between text-xs mb-1">
+                        <span>Strongest: Pharmacology</span>
+                        <span className="text-green-600">92%</span>
+                      </div>
+                      <div className="w-full bg-gray-200 rounded-full h-1.5">
+                        <div className="bg-green-600 h-1.5 rounded-full" style={{width: '92%'}}></div>
+                      </div>
+                    </div>
+                    <div>
+                      <div className="flex justify-between text-xs mb-1">
+                        <span>Focus Area: Pediatrics</span>
+                        <span className="text-red-600">58%</span>
+                      </div>
+                      <div className="w-full bg-gray-200 rounded-full h-1.5">
+                        <div className="bg-red-500 h-1.5 rounded-full" style={{width: '58%'}}></div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
