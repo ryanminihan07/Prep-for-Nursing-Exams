@@ -116,7 +116,9 @@ function Router() {
           <Route path="/gamification">
             {() => <SafeRoute><PaymentProtectedRoute><GamificationPage /></PaymentProtectedRoute></SafeRoute>}
           </Route>
-          <Route path="/login" component={Login} />
+          <Route path="/login">
+            {() => <SafeRoute><Login /></SafeRoute>}
+          </Route>
           <Route path="/admin">
             {() => <SafeRoute><AdminProtectedRoute><Admin /></AdminProtectedRoute></SafeRoute>}
           </Route>
@@ -167,29 +169,63 @@ function Router() {
           {/* Removed Stripe-based routes - using IntaSend instead */}
           {/* <Route path="/checkout" component={Checkout} />
           <Route path="/subscribe" component={Subscribe} /> */}
-          <Route path="/payment" component={MultiPayment} />
-          <Route path="/payment-options" component={PaymentOptions} />
-          <Route path="/embedded-payment" component={EmbeddedPayment} />
-          <Route path="/inline-payment" component={IntaSendInlinePayment} />
-          <Route path="/test-inline-payment" component={TestInlinePaymentPage} />
-          <Route path="/test-payment" component={TestPaymentPage} />
-          <Route path="/payment-success" component={PaymentSuccess} />
-          <Route path="/blog" component={Blog} />
-          <Route path="/blog/:slug" component={BlogPost} />
-          <Route path="/privacy-policy" component={PrivacyPolicy} />
-          <Route path="/terms-of-service" component={TermsOfService} />
-          <Route path="/learning-progress" component={LearningProgress} />
+          <Route path="/payment">
+            {() => <SafeRoute><MultiPayment /></SafeRoute>}
+          </Route>
+          <Route path="/payment-options">
+            {() => <SafeRoute><PaymentOptions /></SafeRoute>}
+          </Route>
+          <Route path="/embedded-payment">
+            {() => <SafeRoute><EmbeddedPayment /></SafeRoute>}
+          </Route>
+          <Route path="/inline-payment">
+            {() => <SafeRoute><IntaSendInlinePayment /></SafeRoute>}
+          </Route>
+          <Route path="/test-inline-payment">
+            {() => <SafeRoute><TestInlinePaymentPage /></SafeRoute>}
+          </Route>
+          <Route path="/test-payment">
+            {() => <SafeRoute><TestPaymentPage /></SafeRoute>}
+          </Route>
+          <Route path="/payment-success">
+            {() => <SafeRoute><PaymentSuccess /></SafeRoute>}
+          </Route>
+          <Route path="/blog">
+            {() => <SafeRoute><Blog /></SafeRoute>}
+          </Route>
+          <Route path="/blog/:slug">
+            {() => <SafeRoute><BlogPost /></SafeRoute>}
+          </Route>
+          <Route path="/privacy-policy">
+            {() => <SafeRoute><PrivacyPolicy /></SafeRoute>}
+          </Route>
+          <Route path="/terms-of-service">
+            {() => <SafeRoute><TermsOfService /></SafeRoute>}
+          </Route>
+          <Route path="/learning-progress">
+            {() => <SafeRoute><LearningProgress /></SafeRoute>}
+          </Route>
           <Route path="/test-banks">
             {() => <SafeRoute><PaymentProtectedRoute><TestBanks /></PaymentProtectedRoute></SafeRoute>}
           </Route>
           <Route path="/packages">
             {() => <SafeRoute><PaymentProtectedRoute><Packages /></PaymentProtectedRoute></SafeRoute>}
           </Route>
-          <Route path="/test-images" component={TestImageComponent} />
-          <Route path="/image-test" component={ImageTestPage} />
-          <Route path="/register" component={Register} />
-          <Route path="/checkout-summary" component={CheckoutSummary} />
-          <Route component={NotFound} />
+          <Route path="/test-images">
+            {() => <SafeRoute><TestImageComponent /></SafeRoute>}
+          </Route>
+          <Route path="/image-test">
+            {() => <SafeRoute><ImageTestPage /></SafeRoute>}
+          </Route>
+          <Route path="/register">
+            {() => <SafeRoute><Register /></SafeRoute>}
+          </Route>
+          <Route path="/checkout-summary">
+            {() => <SafeRoute><CheckoutSummary /></SafeRoute>}
+          </Route>
+          <Route>
+            {() => <SafeRoute><NotFound /></SafeRoute>}
+          </Route>
         </Switch>
       </main>
       <Footer />
