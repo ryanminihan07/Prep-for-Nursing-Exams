@@ -186,7 +186,6 @@ export default function Footer() {
               <Link href="/cookie-policy">
                 <span className="text-white opacity-75 hover:text-white transition-colors cursor-pointer">Cookie Policy</span>
               </Link>
-              <span className="text-white opacity-75 hover:text-white transition-colors cursor-pointer">Accessibility</span>
             </div>
           </div>
         </div>
