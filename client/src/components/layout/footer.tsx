@@ -67,7 +67,7 @@ export default function Footer() {
       {/* Main Footer Content */}
       <div className="py-16">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
             {/* Brand */}
             <div className="lg:col-span-2">
               <div className="flex items-center mb-6">
@@ -97,74 +97,6 @@ export default function Footer() {
                   <Linkedin className="h-5 w-5" />
                 </div>
               </div>
-            </div>
-
-            {/* Exam Preparation */}
-            <div>
-              <h3 className="text-lg font-semibold mb-6 flex items-center">
-                <BookOpen className="h-5 w-5 mr-2 text-white" />
-                Exam Prep
-              </h3>
-              <ul className="space-y-3">
-                <li>
-                  <Link href="/courses?category=NCLEX-RN">
-                    <span className="text-white opacity-75 hover:text-white transition-colors cursor-pointer">NCLEX-RN</span>
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/courses?category=NCLEX-PN">
-                    <span className="text-white opacity-75 hover:text-white transition-colors cursor-pointer">NCLEX-PN</span>
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/courses?category=Fundamentals">
-                    <span className="text-white opacity-75 hover:text-white transition-colors cursor-pointer">Fundamentals</span>
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/courses?category=Medical-Surgical">
-                    <span className="text-white opacity-75 hover:text-white transition-colors cursor-pointer">Med-Surg</span>
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/courses?category=Pediatrics">
-                    <span className="text-white opacity-75 hover:text-white transition-colors cursor-pointer">Pediatrics</span>
-                  </Link>
-                </li>
-              </ul>
-            </div>
-
-            {/* Practice Tests */}
-            <div>
-              <h3 className="text-lg font-semibold mb-6 flex items-center">
-                <FileText className="h-5 w-5 mr-2 text-white" />
-                Practice Tests
-              </h3>
-              <ul className="space-y-3">
-                <li>
-                  <Link href="/quiz/1">
-                    <span className="text-white opacity-75 hover:text-white transition-colors cursor-pointer">Quick Practice</span>
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/quiz/2">
-                    <span className="text-white opacity-75 hover:text-white transition-colors cursor-pointer">Timed Practice</span>
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/quiz/3">
-                    <span className="text-white opacity-75 hover:text-white transition-colors cursor-pointer">Subject Review</span>
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/dashboard">
-                    <span className="text-white opacity-75 hover:text-white transition-colors cursor-pointer">Performance Analytics</span>
-                  </Link>
-                </li>
-                <li>
-                  <span className="text-white opacity-75 hover:text-white transition-colors cursor-pointer">Custom Tests</span>
-                </li>
-              </ul>
             </div>
 
             {/* Support & Resources */}
