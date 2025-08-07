@@ -1,6 +1,7 @@
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import logoUrl from "@assets/generated_images/Medical_nursing_logo_design_8e5ea4e9.png";
 import { 
   GraduationCap, 
   Menu, 
@@ -14,30 +15,14 @@ import {
   Clock
 } from "lucide-react";
 
-// Medical Cross with Book Logo Component
-const MedicalBookLogo = ({ className = "w-8 h-8" }: { className?: string }) => {
+// Logo Component
+const Logo = ({ className = "w-8 h-8" }: { className?: string }) => {
   return (
-    <svg 
-      className={className} 
-      viewBox="0 0 100 100" 
-      fill="none" 
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      {/* Book base */}
-      <rect x="20" y="30" width="60" height="45" fill="#3B82F6" rx="3"/>
-      <rect x="22" y="32" width="56" height="41" fill="#E5F3FF" rx="2"/>
-      
-      {/* Medical Cross on book */}
-      <rect x="46" y="40" width="8" height="25" fill="#3B82F6" rx="1"/>
-      <rect x="37" y="49" width="26" height="8" fill="#3B82F6" rx="1"/>
-      
-      {/* Pages effect */}
-      <rect x="25" y="27" width="50" height="3" fill="#10B981" rx="1"/>
-      <rect x="27" y="24" width="46" height="3" fill="#F59E0B" rx="1"/>
-      
-      {/* Book spine line */}
-      <rect x="49" y="32" width="2" height="41" fill="#2563EB" rx="1"/>
-    </svg>
+    <img 
+      src={logoUrl} 
+      alt="Prep for Nursing Exams Logo" 
+      className={`${className} object-contain`}
+    />
   );
 };
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
@@ -83,7 +68,7 @@ export default function Header() {
             <Link href="/">
               <div className="flex-shrink-0 flex items-center cursor-pointer group">
                 <div className="mr-2 md:mr-3 group-hover:scale-105 transition-transform">
-                  <MedicalBookLogo className="w-8 h-8 md:w-12 md:h-12" />
+                  <Logo className="w-8 h-8 md:w-12 md:h-12" />
                 </div>
                 <div className="hidden sm:block">
                   <span className="text-xl md:text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
@@ -203,7 +188,7 @@ export default function Header() {
                   {/* Mobile Logo */}
                   <div className="flex items-center pb-4 border-b">
                     <div className="mr-3">
-                      <MedicalBookLogo className="w-10 h-10" />
+                      <Logo className="w-10 h-10" />
                     </div>
                     <div>
                       <span className="text-xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">

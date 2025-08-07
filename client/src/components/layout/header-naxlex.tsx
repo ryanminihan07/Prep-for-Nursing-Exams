@@ -7,6 +7,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { GraduationCap, ChevronDown, Menu, User, LogOut, Brain } from "lucide-react";
+import logoUrl from "@assets/generated_images/Medical_nursing_logo_design_8e5ea4e9.png";
 import { useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { QuickThemeToggle } from "@/components/ThemeSelector";
@@ -32,8 +33,12 @@ export default function HeaderNaxlex() {
             <div className="flex items-center">
               <Link href="/">
                 <div className="flex items-center cursor-pointer group">
-                  <div className="bg-green-600 p-2 rounded-full mr-3 group-hover:scale-105 transition-transform">
-                    <GraduationCap className="text-white h-5 w-5" />
+                  <div className="mr-3 group-hover:scale-105 transition-transform">
+                    <img 
+                      src={logoUrl} 
+                      alt="Prep for Nursing Exams Logo" 
+                      className="w-8 h-8 object-contain"
+                    />
                   </div>
                   <span className="text-lg font-bold text-gray-900">Prep for Nursing Exams</span>
                 </div>

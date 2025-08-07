@@ -12,31 +12,16 @@ import {
   Mail,
   ArrowRight
 } from "lucide-react";
+import logoUrl from "@assets/generated_images/Medical_nursing_logo_design_8e5ea4e9.png";
 
-// Medical Cross with Book Logo Component
-const MedicalBookLogo = ({ className = "w-8 h-8" }: { className?: string }) => {
+// Logo Component
+const Logo = ({ className = "w-8 h-8" }: { className?: string }) => {
   return (
-    <svg 
-      className={className} 
-      viewBox="0 0 100 100" 
-      fill="none" 
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      {/* Book base */}
-      <rect x="20" y="30" width="60" height="45" fill="#16a34a" rx="3"/>
-      <rect x="22" y="32" width="56" height="41" fill="#f0fdf4" rx="2"/>
-      
-      {/* Medical Cross on book */}
-      <rect x="46" y="40" width="8" height="25" fill="#16a34a" rx="1"/>
-      <rect x="37" y="49" width="26" height="8" fill="#16a34a" rx="1"/>
-      
-      {/* Pages effect */}
-      <rect x="25" y="27" width="50" height="3" fill="#22c55e" rx="1"/>
-      <rect x="27" y="24" width="46" height="3" fill="#22c55e" rx="1"/>
-      
-      {/* Book spine line */}
-      <rect x="49" y="32" width="2" height="41" fill="#15803d" rx="1"/>
-    </svg>
+    <img 
+      src={logoUrl} 
+      alt="Prep for Nursing Exams Logo" 
+      className={`${className} object-contain`}
+    />
   );
 };
 import { Button } from "@/components/ui/button";
@@ -72,7 +57,7 @@ export default function Footer() {
             <div className="lg:col-span-2">
               <div className="flex items-center mb-6">
                 <div className="mr-3">
-                  <MedicalBookLogo className="w-10 h-10" />
+                  <Logo className="w-10 h-10" />
                 </div>
                 <div>
                   <span className="text-2xl font-bold text-white">Prep for Nursing Exams</span>

@@ -3,6 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 // Only import icons that are actually used to reduce bundle size
 import { CheckCircle, Star, Users, BookOpen, Trophy, ArrowRight, Clock, Target, Shield } from "lucide-react";
+import logoUrl from "@assets/generated_images/Medical_nursing_logo_design_8e5ea4e9.png";
 import { MobileOptimized, MobileButton } from "@/components/MobileOptimized";
 import { useMobileOptimization } from "@/hooks/useMobileOptimization";
 import LazySection from "@/components/LazySection";
@@ -62,9 +63,11 @@ export default function Landing() {
         <div className="container mx-auto px-4 py-3 sm:py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-2">
-              <div className="w-8 h-8 sm:w-10 sm:h-10 bg-green-600 rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-sm sm:text-lg">+</span>
-              </div>
+              <img 
+                src={logoUrl} 
+                alt="Prep for Nursing Exams Logo" 
+                className="w-8 h-8 sm:w-10 sm:h-10 object-contain"
+              />
               <span className={`font-bold text-gray-900 ${isMobile ? 'text-lg' : 'text-xl'}`}>
                 {isMobile ? 'PrepNursing' : 'Prep for Nursing Exams'}
               </span>
@@ -681,9 +684,11 @@ export default function Landing() {
         <div className="container mx-auto px-4">
           <div className="text-center">
             <div className="flex items-center justify-center space-x-2 mb-6">
-              <div className="w-8 h-8 bg-green-600 rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold">+</span>
-              </div>
+              <img 
+                src={logoUrl} 
+                alt="Prep for Nursing Exams Logo" 
+                className="w-8 h-8 object-contain"
+              />
               <span className="text-lg font-bold">PrepForNursingExams</span>
             </div>
             
