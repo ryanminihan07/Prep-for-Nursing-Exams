@@ -84,17 +84,17 @@ export default function Footer() {
                 Our AI-powered adaptive learning helps you pass on your first try with a 95.8% success rate.
               </p>
               <div className="flex space-x-4">
-                <div className="w-10 h-10 bg-white bg-opacity-20 rounded-lg flex items-center justify-center hover:bg-white hover:text-green-600 transition-colors cursor-pointer">
-                  <Facebook className="h-5 w-5" />
+                <div className="w-10 h-10 bg-white bg-opacity-30 rounded-lg flex items-center justify-center hover:bg-white hover:text-green-600 transition-all duration-200 cursor-pointer border border-white border-opacity-20">
+                  <Facebook className="h-5 w-5 text-white" />
                 </div>
-                <div className="w-10 h-10 bg-white bg-opacity-20 rounded-lg flex items-center justify-center hover:bg-white hover:text-green-600 transition-colors cursor-pointer">
-                  <Twitter className="h-5 w-5" />
+                <div className="w-10 h-10 bg-white bg-opacity-30 rounded-lg flex items-center justify-center hover:bg-white hover:text-green-600 transition-all duration-200 cursor-pointer border border-white border-opacity-20">
+                  <Twitter className="h-5 w-5 text-white" />
                 </div>
-                <div className="w-10 h-10 bg-white bg-opacity-20 rounded-lg flex items-center justify-center hover:bg-white hover:text-green-600 transition-colors cursor-pointer">
-                  <Instagram className="h-5 w-5" />
+                <div className="w-10 h-10 bg-white bg-opacity-30 rounded-lg flex items-center justify-center hover:bg-white hover:text-green-600 transition-all duration-200 cursor-pointer border border-white border-opacity-20">
+                  <Instagram className="h-5 w-5 text-white" />
                 </div>
-                <div className="w-10 h-10 bg-white bg-opacity-20 rounded-lg flex items-center justify-center hover:bg-white hover:text-green-600 transition-colors cursor-pointer">
-                  <Linkedin className="h-5 w-5" />
+                <div className="w-10 h-10 bg-white bg-opacity-30 rounded-lg flex items-center justify-center hover:bg-white hover:text-green-600 transition-all duration-200 cursor-pointer border border-white border-opacity-20">
+                  <Linkedin className="h-5 w-5 text-white" />
                 </div>
               </div>
             </div>
