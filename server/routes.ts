@@ -342,6 +342,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       // Set session
       (req.session as any).userId = user.id;
+      await new Promise((resolve) => {
+        (req.session as any).save(resolve);
+      });
       
       // Update last login
       await storage.updateUser(user.id, { lastLoginAt: new Date() });
@@ -351,6 +354,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error: any) {
       console.error("Admin login error:", error);
       res.status(500).json({ message: "Login failed" });
+    }
+  });
+
+  // Admin logout route
+  app.post("/api/admin/logout", async (req, res) => {
+    try {
+      (req.session as any).destroy((err: any) => {
+        if (err) {
+          console.error("Session destroy error:", err);
+          return res.status(500).json({ message: "Logout failed" });
+        }
+        res.clearCookie('connect.sid');
+        res.json({ message: "Logged out successfully" });
+      });
+    } catch (error: any) {
+      console.error("Admin logout error:", error);
+      res.status(500).json({ message: "Logout failed" });
     }
   });
 

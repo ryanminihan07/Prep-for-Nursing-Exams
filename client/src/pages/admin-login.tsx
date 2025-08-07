@@ -23,14 +23,16 @@ export default function AdminLogin() {
     setError("");
 
     try {
-      await apiRequest("POST", "/api/admin/login", { email, password });
+      const response = await apiRequest("POST", "/api/admin/login", { email, password });
+      console.log("Admin login response:", response);
       
       toast({
         title: "Login Successful",
         description: "Welcome to the admin panel!",
       });
       
-      setLocation("/admin");
+      // Force page reload to ensure session is properly recognized
+      window.location.href = "/admin";
     } catch (error: any) {
       console.error("Admin login error:", error);
       setError(error.message || "Login failed. Please check your credentials.");
