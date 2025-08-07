@@ -176,7 +176,7 @@ function Router() {
             {() => <SafeRoute><NgnNclexRn /></SafeRoute>}
           </Route>
           <Route path="/hesi-test-prep">
-            {() => <SafeRoute><HesiTestPrep /></SafeRoute>}
+            {() => <SafeRoute><HesiA2TestPrep /></SafeRoute>}
           </Route>
           <Route path="/hesi-a2-test-prep">
             {() => <SafeRoute><HesiA2TestPrep /></SafeRoute>}
