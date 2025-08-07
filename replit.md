@@ -42,6 +42,7 @@ The application uses a full-stack architecture with distinct frontend and backen
 - **Monetization Strategy**: Product-specific pricing with HESI ($56/$92), TEAS ($64/$98), NCLEX ($59/$96) for 1-month/3-month subscriptions. Each product requires separate purchase and has isolated access controls.
 - **Design Consistency**: The platform maintains a strict clean green (#16a34a) and white color scheme only, with no other colors or themes throughout the application.
 - **Analytics Integration**: Comprehensive Google Analytics 4 implementation with automatic page view tracking, custom event tracking for pricing plans, CTA clicks, and user engagement metrics across all products.
+- **Visual Assets**: Custom SVG illustrations integrated throughout the platform including nurse-hero.svg (landing page), study-dashboard.svg (home page), medical-team.svg (about page), and exam-preparation.svg. All images are nursing education-themed and professionally designed for optimal engagement.
 
 ## External Dependencies
 
