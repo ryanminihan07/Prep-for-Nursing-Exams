@@ -21,6 +21,7 @@ export const users = pgTable("users", {
   lastName: varchar("last_name"),
   profileImageUrl: varchar("profile_image_url"),
   role: text("role").notNull().default("student"), // student, admin
+  adminBypass: boolean("admin_bypass").notNull().default(false), // allows admin to access student features without payment
   passwordHash: varchar("password_hash"), // For manual auth
   phoneNumber: varchar("phone_number"),
   lastLoginAt: timestamp("last_login_at"),

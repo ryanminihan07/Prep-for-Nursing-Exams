@@ -7,6 +7,7 @@ export interface User {
   firstName: string;
   lastName: string;
   role: "student" | "admin";
+  adminBypass?: boolean;
   phoneNumber?: string;
   createdAt: string;
 }

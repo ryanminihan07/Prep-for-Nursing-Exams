@@ -14,12 +14,13 @@ export function PaymentProtectedRoute({ children }: PaymentProtectedRouteProps) 
   const [, setLocation] = useLocation();
   const { toast } = useToast();
 
-  // Admins bypass all payment protection
+  // Admins with bypass flag can access student features without payment
   const isAdmin = user?.role === 'admin';
+  const hasAdminBypass = user?.role === 'admin' && user?.adminBypass === true;
 
   useEffect(() => {
-    // Admins bypass all checks
-    if (isAdmin) return;
+    // Admins with bypass flag skip all checks
+    if (hasAdminBypass) return;
 
     if (!isLoading && needsAuth) {
       toast({
@@ -44,7 +45,7 @@ export function PaymentProtectedRoute({ children }: PaymentProtectedRouteProps) 
       }, 1000);
       return;
     }
-  }, [isLoading, needsAuth, needsPayment, setLocation, toast, isAdmin]);
+  }, [isLoading, needsAuth, needsPayment, setLocation, toast, hasAdminBypass]);
 
   if (isLoading) {
     return (
@@ -57,7 +58,7 @@ export function PaymentProtectedRoute({ children }: PaymentProtectedRouteProps) 
     );
   }
 
-  if ((needsAuth || needsPayment) && !isAdmin) {
+  if ((needsAuth || needsPayment) && !hasAdminBypass) {
     return (
       <div className="min-h-screen bg-white flex items-center justify-center">
         <div className="text-center max-w-md mx-auto p-6">

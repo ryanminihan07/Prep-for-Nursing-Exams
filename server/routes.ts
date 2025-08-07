@@ -944,6 +944,27 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Admin bypass management endpoint
+  app.post("/api/admin/toggle-bypass", requireAdmin, async (req, res) => {
+    try {
+      const { userId, bypass } = req.body;
+      
+      if (!userId) {
+        return res.status(400).json({ error: "userId is required" });
+      }
+
+      const user = await storage.updateUser(userId, { adminBypass: bypass });
+      if (!user) {
+        return res.status(404).json({ error: "User not found" });
+      }
+
+      res.json({ success: true, user: { id: user.id, email: user.email, role: user.role, adminBypass: user.adminBypass } });
+    } catch (error: any) {
+      console.error("Error updating admin bypass:", error);
+      res.status(500).json({ error: "Failed to update admin bypass" });
+    }
+  });
+
   // Payment status update endpoint (for admin testing)
   app.post("/api/admin/update-payment-status", requireAdmin, async (req, res) => {
     try {

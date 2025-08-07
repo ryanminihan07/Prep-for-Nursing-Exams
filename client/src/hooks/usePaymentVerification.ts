@@ -10,7 +10,7 @@ interface PaymentStatus {
 }
 
 export function usePaymentVerification() {
-  const { isAuthenticated, isLoading: authLoading } = useAuth();
+  const { user, isAuthenticated, isLoading: authLoading } = useAuth();
 
   const { data: paymentData, isLoading: paymentLoading, error } = useQuery<PaymentStatus>({
     queryKey: ["/api/payment/verify"],
@@ -24,14 +24,18 @@ export function usePaymentVerification() {
     },
   });
 
-  const hasValidPayment = paymentData?.isVerified || false;
-  const needsPayment = error?.message?.includes('402') || paymentData?.paymentStatus === 'unpaid';
+  // Admin bypass check
+  const hasAdminBypass = user?.role === 'admin' && user?.adminBypass === true;
+  
+  const hasValidPayment = paymentData?.isVerified || hasAdminBypass;
+  const needsPayment = !hasAdminBypass && (error?.message?.includes('402') || paymentData?.paymentStatus === 'unpaid');
   const needsAuth = error?.message?.includes('401') || !isAuthenticated;
 
   return {
     hasValidPayment,
     needsPayment,
     needsAuth,
+    hasAdminBypass,
     paymentStatus: paymentData?.paymentStatus || 'unpaid',
     subscriptionEndDate: paymentData?.subscriptionEndDate,
     trialEndDate: paymentData?.trialEndDate,
