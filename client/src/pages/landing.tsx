@@ -155,16 +155,15 @@ export default function Landing() {
               💳 No Credit Card Required • Cancel Anytime • Join 50,000+ Students
             </p>
             
-            {/* Hero Image */}
-            {!isMobile && (
-              <div className="mt-12 relative">
-                <img
-                  src={nurseHeroSvg}
-                  alt="Professional nurse illustration with medical equipment, study materials, and achievement indicators"
-                  className="relative rounded-xl shadow-2xl w-full h-auto max-w-3xl mx-auto"
-                />
-              </div>
-            )}
+            {/* Hero Image - Display on all devices */}
+            <div className="mt-12 relative">
+              <img
+                src={nurseHeroSvg}
+                alt="Professional nurse illustration with medical equipment, study materials, and achievement indicators"
+                className="relative rounded-xl shadow-2xl w-full h-auto max-w-3xl mx-auto"
+                loading="eager"
+              />
+            </div>
           </div>
         </div>
       </section>

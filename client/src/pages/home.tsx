@@ -195,12 +195,10 @@ export default function Home() {
             </div>
             <div className="lg:order-1">
               <img 
-                src="/images/exam-prep.svg" 
-                alt="Comprehensive Exam Preparation" 
+                src={examPreparationSvg}
+                alt="Comprehensive Exam Preparation - Study environment with computer, exam materials, and focused learning atmosphere" 
                 className="w-full h-auto rounded-lg shadow-lg"
-                width="600"
-                height="338"
-                style={{ aspectRatio: '16/9', objectFit: 'contain' }}
+                loading="eager"
               />
             </div>
           </div>
@@ -222,12 +220,10 @@ export default function Home() {
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
               <img 
-                src="/images/success-student.svg" 
-                alt="Successful Nursing Graduate" 
-                className="w-full h-auto rounded-lg"
-                width="600"
-                height="338"
-                style={{ aspectRatio: '16/9', objectFit: 'contain' }}
+                src={nurseHeroSvg}
+                alt="Successful Nursing Graduate - Professional nurse with achievement indicators" 
+                className="w-full h-auto rounded-lg shadow-lg"
+                loading="lazy"
               />
             </div>
             <div className="space-y-8">
