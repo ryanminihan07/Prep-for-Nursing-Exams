@@ -466,6 +466,177 @@ export default function HesiA2TestPrep() {
         </div>
       </section>
 
+      {/* Performance Dashboard Preview */}
+      <section className="py-20 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div className="rounded-xl p-8" style={{ backgroundColor: '#F7EAEA' }}>
+              <div className="aspect-video bg-white rounded-lg p-6 shadow-inner">
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between mb-4">
+                    <h4 className="font-bold text-black">Performance Dashboard</h4>
+                    <div className="flex items-center gap-2">
+                      <div className="w-3 h-3 bg-green-500 rounded-full"></div>
+                      <span className="text-sm text-gray-600">Live</span>
+                    </div>
+                  </div>
+                  
+                  <div className="grid grid-cols-4 gap-2 mb-4">
+                    <div className="bg-gradient-to-br from-blue-50 to-blue-100 p-2 rounded text-center">
+                      <div className="text-sm font-bold text-blue-600">Math</div>
+                      <div className="text-xs text-gray-600">94%</div>
+                    </div>
+                    <div className="bg-gradient-to-br from-green-50 to-green-100 p-2 rounded text-center">
+                      <div className="text-sm font-bold text-green-600">Science</div>
+                      <div className="text-xs text-gray-600">88%</div>
+                    </div>
+                    <div className="bg-gradient-to-br from-yellow-50 to-yellow-100 p-2 rounded text-center">
+                      <div className="text-sm font-bold text-yellow-600">Reading</div>
+                      <div className="text-xs text-gray-600">76%</div>
+                    </div>
+                    <div className="bg-gradient-to-br from-red-50 to-red-100 p-2 rounded text-center">
+                      <div className="text-sm font-bold text-red-600">English</div>
+                      <div className="text-xs text-gray-600">65%</div>
+                    </div>
+                  </div>
+                  
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between text-sm">
+                      <span>Weekly Goal</span>
+                      <span className="text-green-600">8/10 hrs</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2">
+                      <div className="bg-green-600 h-2 rounded-full" style={{width: '80%'}}></div>
+                    </div>
+                    
+                    <div className="flex items-center justify-between text-xs mt-3">
+                      <span>Streak: 12 days</span>
+                      <span className="text-blue-600">Next milestone: 15 days</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h3 className="text-lg text-green-600 mb-2">Real-Time Performance Dashboard</h3>
+              <h2 className="text-3xl font-bold text-gray-900 mb-6">
+                Monitor your HESI A2 study progress in real-time
+              </h2>
+              
+              <div className="space-y-6">
+                <div>
+                  <h4 className="text-xl font-semibold text-gray-900 mb-2">Live Score Tracking</h4>
+                  <p className="text-gray-600">
+                    Watch your scores improve in real-time across all 8 HESI A2 subjects with instant feedback.
+                  </p>
+                </div>
+                <div>
+                  <h4 className="text-xl font-semibold text-gray-900 mb-2">Study Goals & Streaks</h4>
+                  <p className="text-gray-600">
+                    Set weekly study goals and maintain learning streaks to stay motivated and on track.
+                  </p>
+                </div>
+                <div>
+                  <h4 className="text-xl font-semibold text-gray-900 mb-2">Visual Progress Maps</h4>
+                  <p className="text-gray-600">
+                    See your improvement journey with color-coded subject performance and milestone tracking.
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-8">
+                <Link href="/register?exam=hesi">
+                  <Button size="lg" className="bg-green-600 hover:bg-green-700 text-white">
+                    View Live Dashboard
+                  </Button>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Performance Analytics Dashboard */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <h3 className="text-lg text-green-600 mb-2">Advanced Performance Analytics</h3>
+              <h2 className="text-3xl font-bold text-gray-900 mb-6">
+                Deep insights into your HESI A2 preparation strategy
+              </h2>
+              
+              <div className="space-y-6">
+                <div>
+                  <h4 className="text-xl font-semibold text-gray-900 mb-2">Predictive Analytics</h4>
+                  <p className="text-gray-600">
+                    Advanced algorithms predict your HESI A2 pass probability based on your current performance trends.
+                  </p>
+                </div>
+                <div>
+                  <h4 className="text-xl font-semibold text-gray-900 mb-2">Learning Pattern Analysis</h4>
+                  <p className="text-gray-600">
+                    Understand your optimal study times, question types, and learning patterns for maximum efficiency.
+                  </p>
+                </div>
+                <div>
+                  <h4 className="text-xl font-semibold text-gray-900 mb-2">Weakness Detection</h4>
+                  <p className="text-gray-600">
+                    Identify specific topics and question types that need more focus with AI-powered analysis.
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-8">
+                <Link href="/register?exam=hesi">
+                  <Button size="lg" className="bg-green-600 hover:bg-green-700 text-white">
+                    Access Analytics
+                  </Button>
+                </Link>
+              </div>
+            </div>
+
+            <div className="rounded-xl p-8" style={{ backgroundColor: '#F7EAEA' }}>
+              <div className="aspect-video bg-white rounded-lg p-6 shadow-inner">
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <h4 className="font-bold text-black">Analytics Dashboard</h4>
+                    <Badge className="bg-blue-600 text-white">AI Powered</Badge>
+                  </div>
+                  
+                  <div className="space-y-3">
+                    <div className="bg-gradient-to-r from-green-50 to-green-100 p-3 rounded border-l-4 border-green-500">
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm font-semibold text-gray-900">Pass Prediction</span>
+                        <span className="text-lg font-bold text-green-600">89%</span>
+                      </div>
+                      <div className="text-xs text-gray-600 mt-1">↑ 4% from last week</div>
+                    </div>
+                    
+                    <div className="bg-gradient-to-r from-blue-50 to-blue-100 p-3 rounded border-l-4 border-blue-500">
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm font-semibold text-gray-900">Study Efficiency</span>
+                        <span className="text-lg font-bold text-blue-600">92%</span>
+                      </div>
+                      <div className="text-xs text-gray-600 mt-1">Optimal study pattern detected</div>
+                    </div>
+                    
+                    <div className="bg-gradient-to-r from-yellow-50 to-yellow-100 p-3 rounded border-l-4 border-yellow-500">
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm font-semibold text-gray-900">Focus Areas</span>
+                        <span className="text-sm font-bold text-yellow-600">3 topics</span>
+                      </div>
+                      <div className="text-xs text-gray-600 mt-1">Grammar, Chemistry, Vocabulary</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Pricing Section */}
       <section id="pricing" className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
