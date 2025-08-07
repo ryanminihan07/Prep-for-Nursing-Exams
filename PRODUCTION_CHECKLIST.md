@@ -1,4 +1,4 @@
-# Production Deployment Checklist - Nursing Exams Centre
+# Production Deployment Checklist - Prep for Nursing Exams
 
 ## ✅ Completed Items
 

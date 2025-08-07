@@ -1,4 +1,4 @@
-# Complete SEO Optimization Guide for Nursing Exams Centre
+# Complete SEO Optimization Guide for Prep for Nursing Exams
 *Based on Semrush Best Practices & Google Ranking Factors*
 
 ## 1. Keyword Research & Strategy
@@ -30,7 +30,7 @@
 
 ### Title Tag Optimization
 **Current:** "Nursing Exams Centre - NCLEX & Nursing Exam Prep"
-**Optimized:** "NCLEX Practice Questions & Nursing Exam Prep - 95% Pass Rate | NEC"
+**Optimized:** "NCLEX Practice Questions & Nursing Exam Prep - 95% Pass Rate | Prep for Nursing Exams"
 
 ### Meta Descriptions (155 chars max)
 **Homepage:** "Master NCLEX, TEAS & HESI exams with 5000+ practice questions. Join 50K+ students with 95% pass rates. Start free trial today!"

@@ -101,7 +101,7 @@ export default function Home() {
             {/* Left Content */}
             <div className="space-y-8 z-10">
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-gray-900">
-                NEC is your <span className="text-green-600">key</span> to
+                Prep for Nursing Exams is your <span className="text-green-600">key</span> to
                 <br />
                 <span className="text-green-600">mastering</span> nursing school content
               </h1>

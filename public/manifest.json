@@ -1,6 +1,6 @@
 {
-  "name": "Nursing Exams Centre - NCLEX, TEAS & HESI Prep",
-  "short_name": "NursingExams",
+  "name": "Prep for Nursing Exams - NCLEX, TEAS & HESI Prep",
+  "short_name": "PrepNursing",
   "description": "Master NCLEX, TEAS & HESI exams with 5000+ practice questions. 95% pass rate guaranteed.",
   "start_url": "/",
   "display": "standalone",
