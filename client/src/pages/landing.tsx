@@ -3,9 +3,9 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 // Only import icons that are actually used to reduce bundle size
 import { CheckCircle, Star, Users, BookOpen, Trophy, ArrowRight, Clock, Target, Shield } from "lucide-react";
-import { MobileOptimized, MobileButton } from "@/components/MobileOptimized";
+import { MobileOptimized } from "@/components/MobileOptimized";
 import { useMobileOptimization } from "@/hooks/useMobileOptimization";
-import LazySection from "@/components/LazySection";
+import { LazySection } from "@/components/LazySection";
 import { OptimizedImage } from "@/components/OptimizedImage";
 
 // SEO Component for structured data
@@ -66,25 +66,29 @@ export default function Landing() {
                 src="/logo-custom.png"
                 alt="Prep for Nursing Exams - Passing Assured" 
                 className={`${isMobile ? 'h-8 w-auto' : 'h-10 w-auto'}`}
+                loading="eager"
+                decoding="async"
+                width={isMobile ? "32" : "120"}
+                height={isMobile ? "32" : "40"}
               />
             </div>
             <div className="flex items-center gap-3">
-              <MobileButton 
+              <Button 
                 variant="outline"
                 onClick={() => window.location.href = '/api/login'}
                 className="border-green-600 text-green-600 hover:bg-green-50 px-3 py-2 text-sm"
                 aria-label="Sign in to your account"
               >
                 Sign In
-              </MobileButton>
-              <MobileButton 
-                variant="primary"
+              </Button>
+              <Button 
+                variant="default"
                 onClick={() => window.location.href = '/register?package=3-month&exam=NCLEX'}
                 className="bg-green-600 hover:bg-green-700 text-white px-3 py-2 text-sm"
                 aria-label="Start free trial for NCLEX preparation"
               >
                 {isMobile ? 'Trial' : 'Start Free Trial'}
-              </MobileButton>
+              </Button>
             </div>
           </div>
         </div>
@@ -128,14 +132,14 @@ export default function Landing() {
             </div>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center mb-6 sm:mb-8 px-4 sm:px-0">
-              <MobileButton 
-                variant="primary"
+              <Button 
+                variant="default"
                 className="bg-green-600 hover:bg-green-700 text-white font-semibold shadow-lg hover:shadow-xl transition-all w-full sm:w-auto"
                 onClick={() => window.location.href = '/register?package=3-month&exam=NCLEX'}
                 aria-label="Start your free 7-day trial for NCLEX exam preparation"
               >
                 Start Free 7-Day Trial <ArrowRight className="ml-2 h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
-              </MobileButton>
+              </Button>
               <Button 
                 size="lg" 
                 variant="outline" 

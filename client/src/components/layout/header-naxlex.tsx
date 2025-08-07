@@ -36,6 +36,10 @@ export default function HeaderNaxlex() {
                     src="/logo-custom.png" 
                     alt="Prep for Nursing Exams - Passing Assured" 
                     className="h-10 w-auto group-hover:scale-105 transition-transform"
+                    loading="eager"
+                    decoding="async"
+                    width="120"
+                    height="40"
                   />
                 </div>
               </Link>
