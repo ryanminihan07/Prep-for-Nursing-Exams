@@ -1,6 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { GraduationCap, Users, Award, Target, Heart, BookOpen } from "lucide-react";
+import medicalTeamSvg from "@/assets/medical-team.svg";
 
 export default function AboutPage() {
   return (
@@ -45,25 +46,12 @@ export default function AboutPage() {
                 <span className="font-semibold text-gray-900">Proven Results</span>
               </div>
             </div>
-            <div className="bg-gradient-to-br from-green-50 to-emerald-50 p-8 rounded-2xl">
-              <div className="grid grid-cols-2 gap-6">
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-green-600 mb-2">10,000+</div>
-                  <div className="text-sm text-gray-600">Students Helped</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-green-600 mb-2">1,695</div>
-                  <div className="text-sm text-gray-600">Practice Questions</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-green-600 mb-2">95%</div>
-                  <div className="text-sm text-gray-600">Pass Rate</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-green-600 mb-2">24/7</div>
-                  <div className="text-sm text-gray-600">Support</div>
-                </div>
-              </div>
+            <div className="relative">
+              <img 
+                src={medicalTeamSvg} 
+                alt="Healthcare education team - doctors, nurses, and medical students working together"
+                className="w-full rounded-2xl shadow-lg"
+              />
             </div>
           </div>
         </div>

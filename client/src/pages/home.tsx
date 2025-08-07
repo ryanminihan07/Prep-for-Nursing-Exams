@@ -24,12 +24,10 @@ import {
 } from "lucide-react";
 import { PRODUCT_PRICING, PRODUCT_NAMES } from "@shared/pricing";
 import { trackEvent } from "@/lib/analytics";
-// Using public directory paths for images
-const nursingHeroSvg = "/nursing-hero.svg";
-const dashboardMockupSvg = "/nursing-dashboard-mockup.svg";
-const examTypesSvg = "/exam-types.svg";
-const studyFeaturesSvg = "/study-features.svg";
-const performanceChartSvg = "/performance-chart.svg";
+// Import SVG images
+import nurseHeroSvg from "@/assets/nurse-hero.svg";
+import studyDashboardSvg from "@/assets/study-dashboard.svg";
+import examPreparationSvg from "@/assets/exam-preparation.svg";
 
 export default function Home() {
 
@@ -140,56 +138,11 @@ export default function Home() {
             
             {/* Right Hero Image - Dashboard Mockup */}
             <div className="relative">
-              <div className="w-full max-w-lg mx-auto bg-white rounded-2xl shadow-xl border-2 border-gray-100 overflow-hidden">
-                {/* Dashboard Header */}
-                <div className="bg-green-600 px-6 py-4">
-                  <h3 className="text-white font-semibold text-lg">Student Dashboard</h3>
-                  <p className="text-green-100 text-sm">Progress Analytics</p>
-                </div>
-                
-                {/* Dashboard Content */}
-                <div className="p-6 space-y-6">
-                  {/* Progress Cards */}
-                  <div className="grid grid-cols-3 gap-4">
-                    <div className="text-center p-3 bg-gray-50 rounded-lg">
-                      <div className="text-2xl font-bold text-green-600">87%</div>
-                      <div className="text-xs text-gray-600">TEAS</div>
-                    </div>
-                    <div className="text-center p-3 bg-gray-50 rounded-lg">
-                      <div className="text-2xl font-bold text-green-600">72%</div>
-                      <div className="text-xs text-gray-600">NCLEX</div>
-                    </div>
-                    <div className="text-center p-3 bg-gray-50 rounded-lg">
-                      <div className="text-2xl font-bold text-green-600">94%</div>
-                      <div className="text-xs text-gray-600">HESI</div>
-                    </div>
-                  </div>
-                  
-                  {/* Study Streak */}
-                  <div className="flex items-center justify-between p-4 bg-green-50 rounded-lg">
-                    <div>
-                      <div className="font-semibold text-gray-800">Study Streak</div>
-                      <div className="text-sm text-gray-600">Keep it up!</div>
-                    </div>
-                    <div className="text-3xl font-bold text-green-600">12</div>
-                  </div>
-                  
-                  {/* Recent Activity */}
-                  <div className="space-y-3">
-                    <div className="text-sm font-semibold text-gray-800">Recent Activity</div>
-                    <div className="space-y-2">
-                      <div className="flex items-center gap-3 p-2 bg-gray-50 rounded">
-                        <div className="w-2 h-2 bg-green-600 rounded-full"></div>
-                        <div className="text-sm text-gray-700">TEAS Math Practice</div>
-                      </div>
-                      <div className="flex items-center gap-3 p-2 bg-gray-50 rounded">
-                        <div className="w-2 h-2 bg-green-600 rounded-full"></div>
-                        <div className="text-sm text-gray-700">NCLEX Reading</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+              <img 
+                src={studyDashboardSvg} 
+                alt="Student performance dashboard showing progress tracking, weekly analytics, and subject performance metrics"
+                className="w-full max-w-lg mx-auto rounded-2xl shadow-xl"
+              />
               
               {/* Simple floating badges */}
               <div className="absolute -top-4 -right-4 bg-white rounded-full shadow-lg p-3">

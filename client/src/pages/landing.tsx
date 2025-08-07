@@ -7,6 +7,8 @@ import { MobileOptimized, MobileButton } from "@/components/MobileOptimized";
 import { useMobileOptimization } from "@/hooks/useMobileOptimization";
 import LazySection from "@/components/LazySection";
 import { OptimizedImage } from "@/components/OptimizedImage";
+import nurseHeroSvg from "@/assets/nurse-hero.svg";
+import studyDashboardSvg from "@/assets/study-dashboard.svg";
 
 // SEO Component for structured data
 const StructuredData = () => {
@@ -151,6 +153,17 @@ export default function Landing() {
             <p className="text-sm text-gray-700">
               💳 No Credit Card Required • Cancel Anytime • Join 50,000+ Students
             </p>
+            
+            {/* Hero Image */}
+            {!isMobile && (
+              <div className="mt-12 relative">
+                <img
+                  src={nurseHeroSvg}
+                  alt="Professional nurse illustration with medical equipment, study materials, and achievement indicators"
+                  className="relative rounded-xl shadow-2xl w-full h-auto max-w-3xl mx-auto"
+                />
+              </div>
+            )}
           </div>
         </div>
       </section>
