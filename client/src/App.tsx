@@ -27,7 +27,7 @@ import {
   About, Contact, TeasTestPrep, NgnNclexRn, HesiA2TestPrep, HesiTestPrep,
   MultiPayment, PaymentOptions, EmbeddedPayment, IntaSendInlinePayment, PaymentSuccess,
   Register, CheckoutSummary, FreeTrial, PracticeFreeTrial,
-  Blog, BlogPost, PrivacyPolicy, TermsOfService, LearningProgress,
+  Blog, BlogPost, PrivacyPolicy, TermsOfService, CookiePolicy, LearningProgress,
   Courses, Packages
 } from '@/utils/lazyImports';
 
@@ -217,6 +217,9 @@ function Router() {
           </Route>
           <Route path="/terms-of-service">
             {() => <SafeRoute><TermsOfService /></SafeRoute>}
+          </Route>
+          <Route path="/cookie-policy">
+            {() => <SafeRoute><CookiePolicy /></SafeRoute>}
           </Route>
           <Route path="/learning-progress">
             {() => <SafeRoute><LearningProgress /></SafeRoute>}

@@ -177,11 +177,16 @@ export default function Footer() {
               © 2024 KeyStudy NCLEX Prep Platform. All rights reserved.
             </div>
             <div className="flex flex-wrap gap-6 text-sm">
-              <span className="text-white opacity-75 hover:text-white transition-colors cursor-pointer">Privacy Policy</span>
-              <span className="text-white opacity-75 hover:text-white transition-colors cursor-pointer">Terms of Service</span>
-              <span className="text-white opacity-75 hover:text-white transition-colors cursor-pointer">Cookie Policy</span>
+              <Link href="/privacy-policy">
+                <span className="text-white opacity-75 hover:text-white transition-colors cursor-pointer">Privacy Policy</span>
+              </Link>
+              <Link href="/terms-of-service">
+                <span className="text-white opacity-75 hover:text-white transition-colors cursor-pointer">Terms of Service</span>
+              </Link>
+              <Link href="/cookie-policy">
+                <span className="text-white opacity-75 hover:text-white transition-colors cursor-pointer">Cookie Policy</span>
+              </Link>
               <span className="text-white opacity-75 hover:text-white transition-colors cursor-pointer">Accessibility</span>
-
             </div>
           </div>
         </div>

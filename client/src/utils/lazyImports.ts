@@ -36,8 +36,9 @@ export const PracticeFreeTrial = lazy(() => import('@/pages/practice-free-trial'
 // Content pages (lowest priority)
 export const Blog = lazy(() => import('@/pages/blog'));
 export const BlogPost = lazy(() => import('@/pages/blog-post'));
-export const PrivacyPolicy = lazy(() => import('@/pages/privacy-policy'));
-export const TermsOfService = lazy(() => import('@/pages/terms-of-service'));
+export const PrivacyPolicy = lazy(() => import('@/pages/PrivacyPolicy'));
+export const TermsOfService = lazy(() => import('@/pages/TermsOfService'));
+export const CookiePolicy = lazy(() => import('@/pages/CookiePolicy'));
 export const LearningProgress = lazy(() => import('@/pages/learning-progress'));
 
 // Only load courses if user needs them
