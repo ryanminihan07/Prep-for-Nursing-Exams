@@ -79,10 +79,102 @@ const topicIcons: { [key: string]: string } = {
   "hesi-a2-anatomy-physiology-practice-2": "/anatomy-icon.svg",
   "hesi-a2-anatomy-physiology-practice-3": "/anatomy-icon.svg",
   "hesi-a2-anatomy-physiology-practice-4": "/anatomy-icon.svg",
-  "hesi-a2-anatomy-physiology-practice-5": "/anatomy-icon.svg"
+  "hesi-a2-anatomy-physiology-practice-5": "/anatomy-icon.svg",
+  // NCLEX icons
+  "nclex-readiness-assessment-1": "/nclex-icon.svg",
+  "nclex-readiness-assessment-2": "/nclex-icon.svg",
+  "nclex-readiness-assessment-3": "/nclex-icon.svg",
+  "nclex-readiness-assessment-4": "/nclex-icon.svg",
+  "nclex-readiness-assessment-5": "/nclex-icon.svg",
+  "nclex-readiness-assessment-9": "/nclex-icon.svg",
+  "nclex-readiness-assessment-10": "/nclex-icon.svg",
+  "nclex-readiness-assessment-11": "/nclex-icon.svg",
+  "nclex-readiness-assessment-12": "/nclex-icon.svg"
 };
 
 const practiceTopics: PracticeTopic[] = [
+  // NCLEX Readiness Assessments
+  {
+    id: "nclex-readiness-assessment-1",
+    title: "NCLEX Readiness Assessment 1",
+    description: "Comprehensive assessment covering all NCLEX-RN categories with detailed rationales",
+    questionCount: 244,
+    estimatedTime: "305 min",
+    difficulty: "Medium",
+    available: true
+  },
+  {
+    id: "nclex-readiness-assessment-2",
+    title: "NCLEX Readiness Assessment 2", 
+    description: "Advanced practice questions focusing on critical thinking and clinical judgment",
+    questionCount: 236,
+    estimatedTime: "295 min",
+    difficulty: "Medium",
+    available: true
+  },
+  {
+    id: "nclex-readiness-assessment-3",
+    title: "NCLEX Readiness Assessment 3",
+    description: "Next Generation NCLEX format questions with complex scenarios",
+    questionCount: 242,
+    estimatedTime: "302 min",
+    difficulty: "Hard",
+    available: true
+  },
+  {
+    id: "nclex-readiness-assessment-4",
+    title: "NCLEX Readiness Assessment 4",
+    description: "Comprehensive review of nursing fundamentals and clinical applications",
+    questionCount: 238,
+    estimatedTime: "297 min",
+    difficulty: "Medium",
+    available: true
+  },
+  {
+    id: "nclex-readiness-assessment-5",
+    title: "NCLEX Readiness Assessment 5",
+    description: "Advanced nursing concepts and complex patient care scenarios",
+    questionCount: 234,
+    estimatedTime: "292 min",
+    difficulty: "Hard",
+    available: true
+  },
+  {
+    id: "nclex-readiness-assessment-9",
+    title: "NCLEX Readiness Assessment 9",
+    description: "Focused practice on high-yield NCLEX topics and test-taking strategies",
+    questionCount: 120,
+    estimatedTime: "150 min",
+    difficulty: "Medium",
+    available: true
+  },
+  {
+    id: "nclex-readiness-assessment-10",
+    title: "NCLEX Readiness Assessment 10",
+    description: "Simulation of actual NCLEX exam conditions with adaptive questions",
+    questionCount: 119,
+    estimatedTime: "149 min",
+    difficulty: "Hard",
+    available: true
+  },
+  {
+    id: "nclex-readiness-assessment-11",
+    title: "NCLEX Readiness Assessment 11",
+    description: "Final preparation assessment with comprehensive content review",
+    questionCount: 119,
+    estimatedTime: "149 min",
+    difficulty: "Hard",
+    available: true
+  },
+  {
+    id: "nclex-readiness-assessment-12",
+    title: "NCLEX Readiness Assessment 12",
+    description: "Capstone assessment covering all nursing domains and competencies",
+    questionCount: 120,
+    estimatedTime: "150 min",
+    difficulty: "Hard",
+    available: true
+  },
   // Mathematics Practice Tests
   {
     id: "ati-teas-7-math-practice-1",
@@ -646,6 +738,69 @@ export default function PracticeTopics() {
                 style={{ aspectRatio: '16/9', objectFit: 'contain' }}
               />
             </div>
+          </div>
+        </div>
+
+        {/* NCLEX Section */}
+        <div className="mb-12">
+          <h2 className="text-2xl font-bold theme-text mb-6 flex items-center">
+            <BookOpen className="mr-3 h-6 w-6 icon-theme-primary" />
+            NCLEX Readiness Assessments
+          </h2>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {practiceTopics.filter(topic => topic.id.includes('nclex-readiness')).map((topic) => (
+              <Card key={topic.id} className="practice-question-card hover:border-green-500 transition-colors">
+                <CardHeader>
+                  <div className="flex items-center justify-between mb-2">
+                    <Badge className={getDifficultyColor(topic.difficulty)}>
+                      {topic.difficulty}
+                    </Badge>
+                    <Badge variant="outline" className="theme-text border-current">
+                      {topic.questionCount} questions
+                    </Badge>
+                  </div>
+                  <div className="flex items-center gap-3 mt-4">
+                    <img 
+                      src={topicIcons[topic.id] || "/images/nclex-icon.svg"} 
+                      alt={topic.title} 
+                      className="h-12 w-12"
+                    />
+                    <CardTitle className="text-xl theme-text">
+                      {topic.title}
+                    </CardTitle>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <p className="theme-text-secondary mb-4 text-sm">
+                    {topic.description}
+                  </p>
+                  
+                  <div className="flex items-center gap-4 mb-4 text-sm theme-text-secondary">
+                    <div className="flex items-center gap-1">
+                      <Clock className="h-4 w-4" />
+                      {topic.estimatedTime}
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <Target className="h-4 w-4" />
+                      Practice Test
+                    </div>
+                  </div>
+
+                  {topic.available ? (
+                    <Link href={`/practice/${topic.id}`} className="block">
+                      <Button className="w-full btn-primary">
+                        <BookOpen className="mr-2 h-4 w-4" />
+                        Start Practice
+                      </Button>
+                    </Link>
+                  ) : (
+                    <Button disabled className="w-full">
+                      Coming Soon
+                    </Button>
+                  )}
+                </CardContent>
+              </Card>
+            ))}
           </div>
         </div>
 
