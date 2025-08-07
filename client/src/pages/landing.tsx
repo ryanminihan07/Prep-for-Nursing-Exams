@@ -7,6 +7,7 @@ import { MobileOptimized } from "@/components/MobileOptimized";
 import { useMobileOptimization } from "@/hooks/useMobileOptimization";
 import { LazySection } from "@/components/LazySection";
 import { OptimizedImage } from "@/components/OptimizedImage";
+import { PerfectDisplay } from "@/components/PerfectDisplay";
 
 // SEO Component for structured data
 const StructuredData = () => {
@@ -55,21 +56,21 @@ export default function Landing() {
   const { isMobile, isTablet, screenSize } = useMobileOptimization();
   
   return (
-    <MobileOptimized className="min-h-screen bg-white">
-      <StructuredData />
+    <PerfectDisplay>
+      <MobileOptimized className="min-h-screen bg-white">
+        <StructuredData />
       {/* Mobile-Optimized Header */}
       <header className="border-b bg-white mobile-sticky top-0 z-50 shadow-sm safe-area-top">
         <div className="container mx-auto px-4 py-3 sm:py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-2">
-              <img 
+              <OptimizedImage 
                 src="/logo-custom.png"
                 alt="Prep for Nursing Exams - Passing Assured" 
                 className={`${isMobile ? 'h-8 w-auto' : 'h-10 w-auto'}`}
-                loading="eager"
-                decoding="async"
-                width={isMobile ? "32" : "120"}
-                height={isMobile ? "32" : "40"}
+                priority={true}
+                width={isMobile ? 32 : 120}
+                height={isMobile ? 32 : 40}
               />
             </div>
             <div className="flex items-center gap-3">
@@ -133,19 +134,21 @@ export default function Landing() {
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center mb-6 sm:mb-8 px-4 sm:px-0">
               <Button 
-                variant="default"
-                className="bg-green-600 hover:bg-green-700 text-white font-semibold shadow-lg hover:shadow-xl transition-all w-full sm:w-auto"
+                size="lg"
+                className="bg-green-600 hover:bg-green-700 text-white font-semibold shadow-lg hover:shadow-xl transition-all transform hover:scale-105 w-full sm:w-auto min-h-[48px] text-lg px-8 py-4"
                 onClick={() => window.location.href = '/register?package=3-month&exam=NCLEX'}
                 aria-label="Start your free 7-day trial for NCLEX exam preparation"
+                style={{ touchAction: 'manipulation' }}
               >
-                Start Free 7-Day Trial <ArrowRight className="ml-2 h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
+                Start Free 7-Day Trial <ArrowRight className="ml-2 h-5 w-5" aria-hidden="true" />
               </Button>
               <Button 
                 size="lg" 
                 variant="outline" 
-                className="text-lg px-8 py-4 border-gray-300 hover:bg-gray-50"
+                className="text-lg px-8 py-4 border-2 border-green-600 text-green-600 hover:bg-green-50 hover:border-green-700 transition-all min-h-[48px] w-full sm:w-auto"
                 onClick={() => document.getElementById('testimonials')?.scrollIntoView({ behavior: 'smooth' })}
                 aria-label="View success stories from other students"
+                style={{ touchAction: 'manipulation' }}
               >
                 See Success Stories
               </Button>
@@ -412,6 +415,7 @@ export default function Landing() {
           </div>
         </div>
       </footer>
-    </MobileOptimized>
+      </MobileOptimized>
+    </PerfectDisplay>
   );
 }

@@ -75,6 +75,7 @@ export default function Footer() {
                   src="/logo-custom.png" 
                   alt="Prep for Nursing Exams - Passing Assured" 
                   className="h-12 w-auto mr-3"
+                  style={{ aspectRatio: '5/2', objectFit: 'contain' }}
                 />
                 <div>
                   <span className="text-2xl font-bold text-white">Prep for Nursing Exams</span>

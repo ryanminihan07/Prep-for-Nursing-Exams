@@ -40,6 +40,12 @@ export default function HeaderNaxlex() {
                     decoding="async"
                     width="120"
                     height="40"
+                    style={{
+                      aspectRatio: '3/1',
+                      objectFit: 'contain',
+                      maxWidth: '100%',
+                      height: 'auto'
+                    }}
                   />
                 </div>
               </Link>
