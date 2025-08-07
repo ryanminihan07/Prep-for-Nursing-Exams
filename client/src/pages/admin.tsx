@@ -217,12 +217,6 @@ export default function Admin() {
             </CardContent>
           </Card>
         </div>
-          <CardContent>
-            <Button className="w-full" variant="outline" disabled>
-              Coming Soon
-            </Button>
-          </CardContent>
-        </Card>
       </div>
 
       <div className="mt-12">
