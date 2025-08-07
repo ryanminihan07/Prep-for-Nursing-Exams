@@ -23,8 +23,8 @@ export const useMobileOptimization = (): MobileOptimization => {
     const updateOptimization = () => {
       const width = window.innerWidth;
       const height = window.innerHeight;
-      const isMobile = width < 768;
-      const isTablet = width >= 768 && width < 1024;
+      const isMobile = width < 640;  // More restrictive mobile breakpoint
+      const isTablet = width >= 640 && width < 1024;
       const touchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
       
       let screenSize: 'mobile' | 'tablet' | 'desktop' = 'desktop';
@@ -70,7 +70,7 @@ export const useMobileOptimization = (): MobileOptimization => {
 // Mobile performance optimization hook
 export const useMobilePerformance = () => {
   useEffect(() => {
-    const isMobile = window.innerWidth < 768;
+    const isMobile = window.innerWidth < 640;
     
     if (!isMobile) return;
 

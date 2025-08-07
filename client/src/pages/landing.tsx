@@ -4,8 +4,6 @@ import { Badge } from "@/components/ui/badge";
 // Only import icons that are actually used to reduce bundle size
 import { CheckCircle, Star, Users, BookOpen, Trophy, ArrowRight, Clock, Target, Shield } from "lucide-react";
 import logoUrl from "@assets/generated_images/Medical_nursing_logo_design_8e5ea4e9.png";
-import { MobileOptimized, MobileButton } from "@/components/MobileOptimized";
-import { useMobileOptimization } from "@/hooks/useMobileOptimization";
 import LazySection from "@/components/LazySection";
 import { OptimizedImage } from "@/components/OptimizedImage";
 
@@ -53,70 +51,62 @@ const StructuredData = () => {
 };
 
 export default function Landing() {
-  const { isMobile, isTablet, screenSize } = useMobileOptimization();
-  
   return (
-    <MobileOptimized className="min-h-screen bg-white">
+    <div className="min-h-screen bg-white">
       <StructuredData />
-      {/* Mobile-Optimized Header */}
-      <header className="border-b bg-white mobile-sticky top-0 z-50 shadow-sm safe-area-top">
+      {/* Responsive Header */}
+      <header className="border-b bg-white sticky top-0 z-50 shadow-sm">
         <div className="container mx-auto px-4 py-3 sm:py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-2">
               <img 
                 src={logoUrl} 
                 alt="Prep for Nursing Exams Logo" 
-                className="w-8 h-8 sm:w-10 sm:h-10 object-contain"
+                className="w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 object-contain"
               />
-              <span className={`font-bold text-gray-900 ${isMobile ? 'text-lg' : 'text-xl'}`}>
-                {isMobile ? 'PrepNursing' : 'Prep for Nursing Exams'}
+              <span className="font-bold text-gray-900 text-lg sm:text-xl lg:text-2xl">
+                <span className="hidden sm:inline">Prep for Nursing Exams</span>
+                <span className="sm:hidden">PrepNursing</span>
               </span>
             </div>
             <div className="flex items-center gap-3">
-              <MobileButton 
+              <Button 
                 variant="outline"
                 onClick={() => window.location.href = '/api/login'}
-                className="border-green-600 text-green-600 hover:bg-green-50 px-3 py-2 text-sm"
-                aria-label="Sign in to your account"
+                className="border-green-600 text-green-600 hover:bg-green-50 px-4 py-2 text-sm lg:px-6 lg:py-3 lg:text-base"
               >
                 Sign In
-              </MobileButton>
-              <MobileButton 
-                variant="primary"
+              </Button>
+              <Button 
                 onClick={() => window.location.href = '/register?package=3-month&exam=NCLEX'}
-                className="bg-green-600 hover:bg-green-700 text-white px-3 py-2 text-sm"
-                aria-label="Start free trial for NCLEX preparation"
+                className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 text-sm lg:px-6 lg:py-3 lg:text-base"
               >
-                {isMobile ? 'Trial' : 'Start Free Trial'}
-              </MobileButton>
+                <span className="hidden sm:inline">Start Free Trial</span>
+                <span className="sm:hidden">Trial</span>
+              </Button>
             </div>
           </div>
         </div>
       </header>
 
-      {/* Mobile-Optimized Hero Section */}
-      <section className="py-12 sm:py-16 lg:py-24 safe-area-left safe-area-right">
+      {/* Hero Section */}
+      <section className="py-12 sm:py-16 lg:py-24">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center">
-            <Badge className="mb-4 sm:mb-6 bg-green-100 text-green-800 border-green-200 text-xs sm:text-sm px-3 py-1">
-              {isMobile ? '✅ 95.8% Pass Rate • 50K+ Students' : '✅ 95.8% Pass Rate • 50,000+ Students • 15,000+ Questions'}
+            <Badge className="mb-4 sm:mb-6 bg-green-100 text-green-800 border-green-200 text-xs sm:text-sm lg:text-base px-3 py-1">
+              <span className="hidden sm:inline">✅ 95.8% Pass Rate • 50,000+ Students • 15,000+ Questions</span>
+              <span className="sm:hidden">✅ 95.8% Pass Rate • 50K+ Students</span>
             </Badge>
-            <h1 className={`font-bold text-gray-900 mb-4 sm:mb-6 leading-tight ${
-              isMobile ? 'text-3xl' : 'text-4xl md:text-6xl'
-            }`}>
+            <h1 className="font-bold text-gray-900 mb-4 sm:mb-6 leading-tight text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl">
               Pass Your <span className="text-green-600">NCLEX</span> Exam<br />
               On The First Try
             </h1>
-            <p className={`text-gray-700 mb-6 sm:mb-8 max-w-3xl mx-auto leading-relaxed ${
-              isMobile ? 'text-lg px-2' : 'text-xl md:text-2xl'
-            }`}>
+            <p className="text-gray-700 mb-6 sm:mb-8 max-w-3xl mx-auto leading-relaxed text-lg sm:text-xl lg:text-2xl">
               Get instant access to 15,000+ practice questions, detailed explanations, and proven study strategies that have helped nursing students achieve a 95.8% first-time pass rate.
             </p>
             
-            {/* Mobile-Optimized Trust Indicators */}
-            <div className={`flex flex-wrap justify-center items-center gap-4 sm:gap-6 mb-8 sm:mb-10 text-xs sm:text-sm text-gray-700 ${
-              isMobile ? 'px-4' : ''
-            }`}>
+            {/* Trust Indicators */}
+            <div className="flex flex-wrap justify-center items-center gap-4 sm:gap-6 mb-8 sm:mb-10 text-xs sm:text-sm lg:text-base text-gray-700 px-4 sm:px-0">
               <div className="flex items-center gap-2 min-w-0">
                 <Shield className="h-4 w-4 sm:h-5 sm:w-5 text-green-600 flex-shrink-0" />
                 <span className="whitespace-nowrap">✓ Money-Back Guarantee</span>
@@ -132,14 +122,13 @@ export default function Landing() {
             </div>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center mb-6 sm:mb-8 px-4 sm:px-0">
-              <MobileButton 
-                variant="primary"
-                className="bg-green-600 hover:bg-green-700 text-white font-semibold shadow-lg hover:shadow-xl transition-all w-full sm:w-auto"
+              <Button 
+                size="lg"
+                className="bg-green-600 hover:bg-green-700 text-white font-semibold shadow-lg hover:shadow-xl transition-all w-full sm:w-auto text-lg px-8 py-4"
                 onClick={() => window.location.href = '/register?package=3-month&exam=NCLEX'}
-                aria-label="Start your free 7-day trial for NCLEX exam preparation"
               >
-                Start Free 7-Day Trial <ArrowRight className="ml-2 h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
-              </MobileButton>
+                Start Free 7-Day Trial <ArrowRight className="ml-2 h-5 w-5" />
+              </Button>
               <Button 
                 size="lg" 
                 variant="outline" 
@@ -163,7 +152,7 @@ export default function Landing() {
       {/* Social Proof Testimonials - Lazy loaded for performance */}
       <LazySection 
         className="py-16 bg-gray-50"
-        rootMargin={isMobile ? "50px" : "200px"}
+        rootMargin="200px"
         fallback={<div className="py-16 bg-gray-50"><div className="h-64 bg-gray-100 animate-pulse rounded-lg mx-4"></div></div>}
       >
         <section id="testimonials">
@@ -273,7 +262,7 @@ export default function Landing() {
       {/* Products Section with SEO-friendly content and pricing */}
       <LazySection 
         className="py-20 bg-gray-50"
-        rootMargin={isMobile ? "25px" : "150px"}
+        rootMargin="150px"
         fallback={<div className="py-20 bg-gray-50"><div className="h-96 bg-white animate-pulse rounded-lg mx-4"></div></div>}
       >
         <section id="products">
@@ -551,7 +540,7 @@ export default function Landing() {
       {/* Benefits Section - Lazy loaded for performance */}
       <LazySection 
         className="py-20 bg-white"
-        rootMargin={isMobile ? "25px" : "150px"}
+        rootMargin="150px"
         fallback={<div className="py-20 bg-white"><div className="h-96 bg-gray-50 animate-pulse rounded-lg mx-4"></div></div>}
       >
         <section id="features">
@@ -714,6 +703,6 @@ export default function Landing() {
           </div>
         </div>
       </footer>
-    </MobileOptimized>
+    </div>
   );
 }
