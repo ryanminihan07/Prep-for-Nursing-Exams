@@ -78,7 +78,24 @@ export default function Admin() {
         <Card className="hover:shadow-lg transition-shadow">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Users className="h-5 w-5 text-purple-600" />
+              <FileText className="h-5 w-5 text-purple-600" />
+              Question Management
+            </CardTitle>
+            <CardDescription>
+              Add and manage practice questions for all exams
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Link href="/admin/questions">
+              <Button className="w-full">Manage Questions</Button>
+            </Link>
+          </CardContent>
+        </Card>
+
+        <Card className="hover:shadow-lg transition-shadow">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Users className="h-5 w-5 text-orange-600" />
               User Management
             </CardTitle>
             <CardDescription>
@@ -86,22 +103,120 @@ export default function Admin() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <Button className="w-full" variant="outline" disabled>
-              Coming Soon
-            </Button>
+            <Link href="/admin/users">
+              <Button className="w-full">Manage Users</Button>
+            </Link>
           </CardContent>
         </Card>
 
         <Card className="hover:shadow-lg transition-shadow">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <BarChart3 className="h-5 w-5 text-orange-600" />
+              <BarChart3 className="h-5 w-5 text-green-600" />
               Analytics
             </CardTitle>
             <CardDescription>
               View platform statistics and performance metrics
             </CardDescription>
           </CardHeader>
+          <CardContent>
+            <Link href="/admin/analytics">
+              <Button className="w-full">View Analytics</Button>
+            </Link>
+          </CardContent>
+        </Card>
+
+        <Card className="hover:shadow-lg transition-shadow">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <FileText className="h-5 w-5 text-blue-600" />
+              Course Questions
+            </CardTitle>
+            <CardDescription>
+              Manage questions within specific courses
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Link href="/admin/course-questions">
+              <Button className="w-full">Course Questions</Button>
+            </Link>
+          </CardContent>
+        </Card>
+
+        <Card className="hover:shadow-lg transition-shadow">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <FileText className="h-5 w-5 text-purple-600" />
+              Upload Content
+            </CardTitle>
+            <CardDescription>
+              Bulk upload questions and course content
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Link href="/admin/upload">
+              <Button className="w-full">Upload Content</Button>
+            </Link>
+          </CardContent>
+        </Card>
+      </div>
+
+      <div className="mt-8">
+        <h2 className="text-2xl font-bold text-gray-900 mb-4">Student Experience (Admin Access)</h2>
+        <p className="text-gray-600 mb-6">Access all student areas to test the platform</p>
+        
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <Card className="hover:shadow-lg transition-shadow">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <BookOpen className="h-5 w-5 text-green-600" />
+                Test Banks
+              </CardTitle>
+              <CardDescription>
+                Access all practice questions as a student
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Link href="/test-banks">
+                <Button className="w-full" variant="outline">Access Test Banks</Button>
+              </Link>
+            </CardContent>
+          </Card>
+
+          <Card className="hover:shadow-lg transition-shadow">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <BarChart3 className="h-5 w-5 text-green-600" />
+                Performance Tracking
+              </CardTitle>
+              <CardDescription>
+                View student performance tracking
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Link href="/performance">
+                <Button className="w-full" variant="outline">View Performance</Button>
+              </Link>
+            </CardContent>
+          </Card>
+
+          <Card className="hover:shadow-lg transition-shadow">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <FileText className="h-5 w-5 text-green-600" />
+                Study Plans
+              </CardTitle>
+              <CardDescription>
+                Access student study plans
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Link href="/study-plans">
+                <Button className="w-full" variant="outline">View Study Plans</Button>
+              </Link>
+            </CardContent>
+          </Card>
+        </div>
           <CardContent>
             <Button className="w-full" variant="outline" disabled>
               Coming Soon
@@ -121,8 +236,8 @@ export default function Admin() {
               <Link href="/admin/courses">
                 <Button variant="outline">Add New Course</Button>
               </Link>
-              <Link href="/admin/quizzes">
-                <Button variant="outline">Upload New Quiz</Button>
+              <Link href="/admin/questions">
+                <Button variant="outline">Add Questions</Button>
               </Link>
               <Button variant="outline" disabled>
                 Generate Reports

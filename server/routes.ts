@@ -58,6 +58,11 @@ async function requirePaymentVerification(req: any, res: any, next: any) {
       });
     }
 
+    // Admins have full access to all content - bypass payment checks
+    if (user.role === 'admin') {
+      return next();
+    }
+
     const currentDate = new Date();
     
     // Check if user has valid payment or trial for any product

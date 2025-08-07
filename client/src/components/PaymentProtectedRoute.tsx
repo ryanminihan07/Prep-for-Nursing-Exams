@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { useLocation } from "wouter";
 import { usePaymentVerification } from "@/hooks/usePaymentVerification";
 import { useToast } from "@/hooks/use-toast";
+import { useAuth } from "@/hooks/useAuth";
 
 interface PaymentProtectedRouteProps {
   children: React.ReactNode;
@@ -9,10 +10,17 @@ interface PaymentProtectedRouteProps {
 
 export function PaymentProtectedRoute({ children }: PaymentProtectedRouteProps) {
   const { hasValidPayment, needsPayment, needsAuth, isLoading } = usePaymentVerification();
+  const { user } = useAuth();
   const [, setLocation] = useLocation();
   const { toast } = useToast();
 
+  // Admins bypass all payment protection
+  const isAdmin = user?.role === 'admin';
+
   useEffect(() => {
+    // Admins bypass all checks
+    if (isAdmin) return;
+
     if (!isLoading && needsAuth) {
       toast({
         title: "Authentication Required",
@@ -36,7 +44,7 @@ export function PaymentProtectedRoute({ children }: PaymentProtectedRouteProps) 
       }, 1000);
       return;
     }
-  }, [isLoading, needsAuth, needsPayment, setLocation, toast]);
+  }, [isLoading, needsAuth, needsPayment, setLocation, toast, isAdmin]);
 
   if (isLoading) {
     return (
@@ -49,7 +57,7 @@ export function PaymentProtectedRoute({ children }: PaymentProtectedRouteProps) 
     );
   }
 
-  if (needsAuth || needsPayment) {
+  if ((needsAuth || needsPayment) && !isAdmin) {
     return (
       <div className="min-h-screen bg-white flex items-center justify-center">
         <div className="text-center max-w-md mx-auto p-6">
