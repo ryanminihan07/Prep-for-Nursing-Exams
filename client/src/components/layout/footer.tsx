@@ -122,9 +122,6 @@ export default function Footer() {
                     <span className="text-white opacity-75 hover:text-white transition-colors cursor-pointer">Contact Us</span>
                   </Link>
                 </li>
-                <li>
-                  <span className="text-white opacity-75 hover:text-white transition-colors cursor-pointer">Study Groups</span>
-                </li>
               </ul>
             </div>
           </div>
