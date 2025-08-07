@@ -991,59 +991,7 @@ export default function PracticeTopics() {
             English and Language Usage Practice Tests
           </h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {practiceTopics.filter(topic => topic.id.includes('english')).map((topic) => (
-              <Card key={topic.id} className="practice-question-card hover:border-purple-500 transition-colors">
-                <CardHeader>
-                  <div className="flex items-center justify-between mb-2">
-                    <Badge className={getDifficultyColor(topic.difficulty)}>
-                      {topic.difficulty}
-                    </Badge>
-                    <Badge variant="outline" className="theme-text border-current">
-                      {topic.questionCount} questions
-                    </Badge>
-                  </div>
-                  <div className="flex items-center gap-3 mt-4">
-                    <img 
-                      src={topicIcons[topic.id] || "/images/english-icon.svg"} 
-                      alt={topic.title} 
-                      className="h-12 w-12"
-                    />
-                    <CardTitle className="text-xl theme-text">
-                      {topic.title}
-                    </CardTitle>
-                  </div>
-                </CardHeader>
-                <CardContent>
-                  <p className="theme-text-secondary mb-4 text-sm">
-                    {topic.description}
-                  </p>
-                  
-                  <div className="flex items-center gap-4 mb-4 text-sm theme-text-secondary">
-                    <div className="flex items-center gap-1">
-                      <Clock className="h-4 w-4" />
-                      {topic.estimatedTime}
-                    </div>
-                    <div className="flex items-center gap-1">
-                      <Target className="h-4 w-4" />
-                      Practice Test
-                    </div>
-                  </div>
-
-                  {topic.available ? (
-                    <Link href={`/practice/${topic.id}`} className="block">
-                      <Button className="w-full btn-primary">
-                        <BookOpen className="mr-2 h-4 w-4" />
-                        Start Practice
-                      </Button>
-                    </Link>
-                  ) : (
-                    <Button disabled className="w-full">
-                      Coming Soon
-                    </Button>
-                  )}
-                </CardContent>
-              </Card>
-            ))}
+            {getFilteredTopics('english').map((topic) => renderTopicCard(topic))}
           </div>
         </div>
 
@@ -1054,59 +1002,7 @@ export default function PracticeTopics() {
             Science Practice Tests
           </h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {practiceTopics.filter(topic => topic.id.includes('science')).map((topic) => (
-              <Card key={topic.id} className="practice-question-card hover:border-green-500 transition-colors">
-                <CardHeader>
-                  <div className="flex items-center justify-between mb-2">
-                    <Badge className={getDifficultyColor(topic.difficulty)}>
-                      {topic.difficulty}
-                    </Badge>
-                    <Badge variant="outline" className="theme-text border-current">
-                      {topic.questionCount} questions
-                    </Badge>
-                  </div>
-                  <div className="flex items-center gap-3 mt-4">
-                    <img 
-                      src={topicIcons[topic.id] || "/images/science-icon.svg"} 
-                      alt={topic.title} 
-                      className="h-12 w-12"
-                    />
-                    <CardTitle className="text-xl theme-text">
-                      {topic.title}
-                    </CardTitle>
-                  </div>
-                </CardHeader>
-                <CardContent>
-                  <p className="theme-text-secondary mb-4 text-sm">
-                    {topic.description}
-                  </p>
-                  
-                  <div className="flex items-center gap-4 mb-4 text-sm theme-text-secondary">
-                    <div className="flex items-center gap-1">
-                      <Clock className="h-4 w-4" />
-                      {topic.estimatedTime}
-                    </div>
-                    <div className="flex items-center gap-1">
-                      <Target className="h-4 w-4" />
-                      Practice Test
-                    </div>
-                  </div>
-
-                  {topic.available ? (
-                    <Link href={`/practice/${topic.id}`} className="block">
-                      <Button className="w-full btn-primary">
-                        <BookOpen className="mr-2 h-4 w-4" />
-                        Start Practice
-                      </Button>
-                    </Link>
-                  ) : (
-                    <Button disabled className="w-full">
-                      Coming Soon
-                    </Button>
-                  )}
-                </CardContent>
-              </Card>
-            ))}
+            {getFilteredTopics('science').map((topic) => renderTopicCard(topic))}
           </div>
         </div>
 
