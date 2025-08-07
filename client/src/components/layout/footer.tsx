@@ -132,7 +132,7 @@ export default function Footer() {
           {/* Contact Info */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 py-8 border-t border-white border-opacity-20 justify-center">
             <div className="flex items-center justify-center">
-              <div className="w-12 h-12 bg-white bg-opacity-20 rounded-lg flex items-center justify-center mr-4">
+              <div className="w-12 h-12 bg-green-700 rounded-lg flex items-center justify-center mr-4 border border-green-500">
                 <Mail className="h-6 w-6 text-white" />
               </div>
               <div>
@@ -141,7 +141,7 @@ export default function Footer() {
               </div>
             </div>
             <div className="flex items-center justify-center">
-              <div className="w-12 h-12 bg-white bg-opacity-20 rounded-lg flex items-center justify-center mr-4">
+              <div className="w-12 h-12 bg-green-700 rounded-lg flex items-center justify-center mr-4 border border-green-500">
                 <MessageCircle className="h-6 w-6 text-white" />
               </div>
               <div>
