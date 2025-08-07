@@ -457,6 +457,15 @@ export class DatabaseStorage implements IStorage {
       .from(questions)
       .where(eq(questions.topicId, topicId));
     
+    // If no questions exist for this topic, return early
+    if (topicQuestions.length === 0) {
+      return {
+        total: 0,
+        attempted: 0,
+        correct: 0,
+      };
+    }
+    
     const userProgress = await db
       .select()
       .from(userQuestionProgress)
