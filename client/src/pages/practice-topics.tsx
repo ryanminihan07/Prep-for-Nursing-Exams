@@ -141,7 +141,7 @@ const practiceTopics: PracticeTopic[] = [
   },
   {
     id: "nclex-readiness-assessment-9",
-    title: "NCLEX Readiness Assessment 9",
+    title: "NCLEX Readiness Assessment 6",
     description: "Focused practice on high-yield NCLEX topics and test-taking strategies",
     questionCount: 120,
     estimatedTime: "150 min",
@@ -150,7 +150,7 @@ const practiceTopics: PracticeTopic[] = [
   },
   {
     id: "nclex-readiness-assessment-10",
-    title: "NCLEX Readiness Assessment 10",
+    title: "NCLEX Readiness Assessment 7",
     description: "Simulation of actual NCLEX exam conditions with adaptive questions",
     questionCount: 119,
     estimatedTime: "149 min",
@@ -159,7 +159,7 @@ const practiceTopics: PracticeTopic[] = [
   },
   {
     id: "nclex-readiness-assessment-11",
-    title: "NCLEX Readiness Assessment 11",
+    title: "NCLEX Readiness Assessment 8",
     description: "Final preparation assessment with comprehensive content review",
     questionCount: 119,
     estimatedTime: "149 min",
@@ -168,7 +168,7 @@ const practiceTopics: PracticeTopic[] = [
   },
   {
     id: "nclex-readiness-assessment-12",
-    title: "NCLEX Readiness Assessment 12",
+    title: "NCLEX Readiness Assessment 9",
     description: "Capstone assessment covering all nursing domains and competencies",
     questionCount: 120,
     estimatedTime: "150 min",
