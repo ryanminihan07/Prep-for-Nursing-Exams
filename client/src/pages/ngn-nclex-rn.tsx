@@ -23,7 +23,6 @@ import {
   LineChart,
   Zap
 } from "lucide-react";
-const nclexHeroSvg = "/nclex-hero.svg";
 
 export default function NgnNclexRn() {
   const features = [
@@ -136,16 +135,7 @@ export default function NgnNclexRn() {
             </Link>
           </div>
 
-          {/* NCLEX Hero Image */}
-          <div className="mt-16 relative">
-            <div className="bg-white rounded-xl shadow-2xl p-4 border border-gray-200">
-              <img 
-                src={nclexHeroSvg} 
-                alt="NCLEX-RN exam preparation with nursing professional, medical equipment, and comprehensive test categories" 
-                className="w-full h-auto rounded-lg"
-              />
-            </div>
-          </div>
+
         </div>
       </section>
 

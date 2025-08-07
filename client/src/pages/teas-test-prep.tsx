@@ -17,7 +17,6 @@ import {
   Video
 } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
-const teasHeroSvg = "/teas-hero.svg";
 
 export default function TeasTestPrep() {
   const plans = [
@@ -112,16 +111,7 @@ export default function TeasTestPrep() {
             <p className="text-gray-600">Or scroll down to check our plans</p>
           </div>
 
-          {/* TEAS Hero Image */}
-          <div className="mt-16 relative">
-            <div className="bg-white rounded-xl shadow-2xl p-4 border border-gray-200">
-              <img 
-                src={teasHeroSvg} 
-                alt="TEAS 7 comprehensive study materials covering mathematics, science, reading, and English sections with success indicators" 
-                className="w-full h-auto rounded-lg"
-              />
-            </div>
-          </div>
+
         </div>
       </section>
 
