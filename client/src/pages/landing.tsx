@@ -63,9 +63,9 @@ export default function Landing() {
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-2">
               <img 
-                src={isMobile ? "/logo-compact.svg" : "/logo.svg"}
-                alt="Prep for Nursing Exams Logo" 
-                className={`${isMobile ? 'h-8 w-8' : 'h-10 w-auto'}`}
+                src="/logo-custom.png"
+                alt="Prep for Nursing Exams - Passing Assured" 
+                className={`${isMobile ? 'h-8 w-auto' : 'h-10 w-auto'}`}
               />
             </div>
             <div className="flex items-center gap-3">

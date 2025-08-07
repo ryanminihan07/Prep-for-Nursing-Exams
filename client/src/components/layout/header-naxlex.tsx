@@ -33,8 +33,8 @@ export default function HeaderNaxlex() {
               <Link href="/">
                 <div className="flex items-center cursor-pointer group">
                   <img 
-                    src="/logo.svg" 
-                    alt="Prep for Nursing Exams Logo" 
+                    src="/logo-custom.png" 
+                    alt="Prep for Nursing Exams - Passing Assured" 
                     className="h-10 w-auto group-hover:scale-105 transition-transform"
                   />
                 </div>

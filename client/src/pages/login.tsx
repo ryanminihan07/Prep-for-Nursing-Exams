@@ -58,8 +58,8 @@ export default function Login() {
             <Link href="/">
               <div className="flex items-center justify-center mb-6">
                 <img 
-                  src="/logo.svg" 
-                  alt="Prep for Nursing Exams Logo" 
+                  src="/logo-custom.png" 
+                  alt="Prep for Nursing Exams - Passing Assured" 
                   className="h-16 w-auto"
                 />
               </div>

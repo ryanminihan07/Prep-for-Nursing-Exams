@@ -72,9 +72,9 @@ export default function Footer() {
             <div className="lg:col-span-2">
               <div className="flex items-center mb-6">
                 <img 
-                  src="/logo.svg" 
-                  alt="Prep for Nursing Exams Logo" 
-                  className="h-12 w-auto filter brightness-0 invert mr-3"
+                  src="/logo-custom.png" 
+                  alt="Prep for Nursing Exams - Passing Assured" 
+                  className="h-12 w-auto mr-3"
                 />
                 <div>
                   <span className="text-2xl font-bold text-white">Prep for Nursing Exams</span>
