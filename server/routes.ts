@@ -285,12 +285,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(401).json({ message: "User not found" });
       }
 
-      // Check if user is admin - only allow specific admin user(s)
-      const isAdmin = user.email === 'admin@prepfornursingexams.com' || 
-                      user.email === 'support@prepfornursingexams.com' ||
-                      user.id === 'user_1753799696228_4r4is5r3f'; // Your current user ID
-
-      if (!isAdmin) {
+      // Check if user has admin role in database
+      if (user.role !== 'admin') {
         return res.status(403).json({ message: "Access denied - Admin privileges required" });
       }
 
@@ -311,6 +307,86 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error: any) {
       console.error("Admin auth endpoint error:", error);
       res.status(500).json({ message: "Failed to get admin user" });
+    }
+  });
+
+  // Secure admin login route
+  app.post("/api/admin/login", async (req, res) => {
+    try {
+      const { email, password } = req.body;
+
+      if (!email || !password) {
+        return res.status(400).json({ message: "Email and password are required" });
+      }
+
+      // Find user by email
+      const user = await storage.getUserByEmail(email);
+      if (!user) {
+        return res.status(401).json({ message: "Invalid credentials" });
+      }
+
+      // Check if user has admin role
+      if (user.role !== 'admin') {
+        return res.status(403).json({ message: "Access denied - Admin privileges required" });
+      }
+
+      // Verify password
+      if (!user.passwordHash) {
+        return res.status(401).json({ message: "Invalid credentials" });
+      }
+
+      const isPasswordValid = await bcrypt.compare(password, user.passwordHash);
+      if (!isPasswordValid) {
+        return res.status(401).json({ message: "Invalid credentials" });
+      }
+
+      // Set session
+      (req.session as any).userId = user.id;
+      
+      // Update last login
+      await storage.updateUser(user.id, { lastLoginAt: new Date() });
+
+      const { passwordHash, ...safeUser } = user;
+      res.json({ ...safeUser, role: 'admin' });
+    } catch (error: any) {
+      console.error("Admin login error:", error);
+      res.status(500).json({ message: "Login failed" });
+    }
+  });
+
+  // Setup initial admin user (one-time setup)
+  app.post("/api/admin/setup", async (req, res) => {
+    try {
+      const { email, password, setupKey } = req.body;
+
+      // Require a setup key for security
+      if (setupKey !== process.env.ADMIN_SETUP_KEY) {
+        return res.status(403).json({ message: "Invalid setup key" });
+      }
+
+      // Check if admin already exists
+      const existingAdmin = await db.select().from(users).where(eq(users.role, 'admin'));
+      if (existingAdmin.length > 0) {
+        return res.status(400).json({ message: "Admin user already exists" });
+      }
+
+      // Create admin user
+      const hashedPassword = await bcrypt.hash(password, 10);
+      const adminUser = await storage.createUser({
+        id: `admin_${Date.now()}`,
+        email,
+        firstName: 'Admin',
+        lastName: 'User',
+        role: 'admin',
+        passwordHash: hashedPassword,
+        paymentStatus: 'paid' // Admin has access to everything
+      });
+
+      const { passwordHash, ...safeUser } = adminUser;
+      res.json({ message: "Admin user created successfully", user: safeUser });
+    } catch (error: any) {
+      console.error("Admin setup error:", error);
+      res.status(500).json({ message: "Failed to create admin user" });
     }
   });
 

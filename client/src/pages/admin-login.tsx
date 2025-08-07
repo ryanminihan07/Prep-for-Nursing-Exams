@@ -1,121 +1,121 @@
 import { useState } from "react";
 import { useLocation } from "wouter";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Shield, LogIn, AlertCircle } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
-import { Shield, Lock, User } from "lucide-react";
+import { apiRequest } from "@/lib/queryClient";
 
 export default function AdminLogin() {
   const [, setLocation] = useLocation();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const [credentials, setCredentials] = useState({
-    username: "",
-    password: ""
-  });
+  const [error, setError] = useState("");
   const { toast } = useToast();
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
+    setError("");
 
     try {
-      // Simple bypass for admin access
-      if (credentials.username === "admin" && credentials.password === "admin123") {
-        // Set admin session
-        localStorage.setItem('adminSession', 'true');
-        localStorage.setItem('adminUser', JSON.stringify({
-          id: 'admin-1',
-          email: 'admin@prepfornursingexams.com',
-          firstName: 'Admin',
-          lastName: 'User',
-          role: 'admin'
-        }));
-        
-        toast({
-          title: "Admin Access Granted",
-          description: "Welcome to the admin panel"
-        });
-        
-        setLocation("/admin");
-      } else {
-        toast({
-          title: "Invalid Credentials",
-          description: "Please check your username and password",
-          variant: "destructive"
-        });
-      }
-    } catch (error) {
+      await apiRequest("POST", "/api/admin/login", { email, password });
+      
       toast({
-        title: "Login Failed",
-        description: "Something went wrong. Please try again.",
-        variant: "destructive"
+        title: "Login Successful",
+        description: "Welcome to the admin panel!",
       });
+      
+      setLocation("/admin");
+    } catch (error: any) {
+      console.error("Admin login error:", error);
+      setError(error.message || "Login failed. Please check your credentials.");
     } finally {
       setIsLoading(false);
     }
   };
 
   return (
-    <div className="min-h-screen bg-slate-900 flex items-center justify-center p-6">
-      <Card className="w-full max-w-md bg-slate-800 border-slate-700">
+    <div className="min-h-screen bg-gray-50 flex items-center justify-center p-6">
+      <Card className="w-full max-w-md bg-white border-gray-200">
         <CardHeader className="text-center">
-          <div className="mx-auto w-16 h-16 bg-teal-600 rounded-full flex items-center justify-center mb-4">
+          <div className="mx-auto w-16 h-16 bg-green-600 rounded-full flex items-center justify-center mb-4">
             <Shield className="h-8 w-8 text-white" />
           </div>
-          <CardTitle className="text-2xl text-white">Admin Login</CardTitle>
-          <p className="text-gray-400">Access the admin panel</p>
+          <CardTitle className="text-2xl text-gray-900">Admin Login</CardTitle>
+          <CardDescription className="text-gray-600">
+            Secure access to the admin panel
+          </CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleLogin} className="space-y-4">
-            <div>
-              <label className="block text-sm font-medium text-gray-300 mb-2">
-                Username
-              </label>
-              <div className="relative">
-                <User className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
-                <Input
-                  type="text"
-                  value={credentials.username}
-                  onChange={(e) => setCredentials({...credentials, username: e.target.value})}
-                  className="pl-10 bg-slate-700 border-slate-600 text-white"
-                  placeholder="Enter username"
-                  required
-                />
-              </div>
+            {error && (
+              <Alert className="border-red-200 bg-red-50">
+                <AlertCircle className="h-4 w-4 text-red-600" />
+                <AlertDescription className="text-red-700">
+                  {error}
+                </AlertDescription>
+              </Alert>
+            )}
+            
+            <div className="space-y-2">
+              <Label htmlFor="email" className="text-gray-700">Email</Label>
+              <Input
+                id="email"
+                type="email"
+                placeholder="Enter admin email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                className="border-gray-300 focus:border-green-500 focus:ring-green-500"
+              />
             </div>
             
-            <div>
-              <label className="block text-sm font-medium text-gray-300 mb-2">
-                Password
-              </label>
-              <div className="relative">
-                <Lock className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
-                <Input
-                  type="password"
-                  value={credentials.password}
-                  onChange={(e) => setCredentials({...credentials, password: e.target.value})}
-                  className="pl-10 bg-slate-700 border-slate-600 text-white"
-                  placeholder="Enter password"
-                  required
-                />
-              </div>
+            <div className="space-y-2">
+              <Label htmlFor="password" className="text-gray-700">Password</Label>
+              <Input
+                id="password"
+                type="password"
+                placeholder="Enter password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+                className="border-gray-300 focus:border-green-500 focus:ring-green-500"
+              />
             </div>
-
-            <div className="bg-slate-700 p-3 rounded-lg">
-              <p className="text-sm text-gray-300 mb-1">Demo Credentials:</p>
-              <p className="text-xs text-gray-400">Username: <span className="text-teal-400">admin</span></p>
-              <p className="text-xs text-gray-400">Password: <span className="text-teal-400">admin123</span></p>
-            </div>
-
-            <Button
+            
+            <Button 
               type="submit"
+              className="w-full bg-green-600 hover:bg-green-700 text-white"
               disabled={isLoading}
-              className="w-full bg-teal-600 hover:bg-teal-700"
             >
-              {isLoading ? "Signing in..." : "Sign In"}
+              {isLoading ? (
+                <div className="flex items-center gap-2">
+                  <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                  Logging in...
+                </div>
+              ) : (
+                <div className="flex items-center gap-2">
+                  <LogIn className="h-4 w-4" />
+                  Login
+                </div>
+              )}
             </Button>
           </form>
+          
+          <div className="mt-6 p-4 bg-gray-50 rounded-lg">
+            <h4 className="text-sm font-semibold text-gray-700 mb-2">Admin Features:</h4>
+            <ul className="text-xs text-gray-600 space-y-1">
+              <li>• Upload and manage practice questions</li>
+              <li>• View student analytics and performance</li>
+              <li>• Manage courses and user accounts</li>
+              <li>• Monitor site activity and enrollments</li>
+            </ul>
+          </div>
         </CardContent>
       </Card>
     </div>

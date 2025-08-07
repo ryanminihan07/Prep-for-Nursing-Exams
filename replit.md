@@ -37,7 +37,7 @@ The application uses a full-stack architecture with distinct frontend and backen
 - **Payment Flow**: Product-specific IntaSend payment processing with API reference tracking for each product subscription. Payment success webhook updates user's product-specific subscription status.
 - **Access Control Middleware**: Server-side middleware enforces product access (requireProductAccess, requireAnyProductAccess) preventing cross-product access and ensuring users only see purchased content.
 - **Practice Question System**: Questions filtered by product type with server-side validation to ensure users can only access questions for their purchased products.
-- **Admin Portal Security**: Admin access is restricted to authenticated, specific admin users via direct URL, with all admin API endpoints protected by middleware.
+- **Admin Portal Security**: Secure role-based admin authentication system with dedicated login page, password hashing, session management, and one-time admin setup process using secure setup key. All admin API endpoints protected by role-based middleware.
 - **Product-Specific Access Control**: HESI, TEAS, and NCLEX are completely separate products with independent subscription systems. Users only access content for products they've purchased, enforced by server-side middleware.
 - **Monetization Strategy**: Product-specific pricing with HESI ($56/$92), TEAS ($64/$98), NCLEX ($59/$96) for 1-month/3-month subscriptions. Each product requires separate purchase and has isolated access controls.
 - **Design Consistency**: The platform maintains a strict clean green (#16a34a) and white color scheme only, with no other colors or themes throughout the application.

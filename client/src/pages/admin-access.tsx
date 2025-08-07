@@ -16,8 +16,8 @@ export default function AdminAccess() {
   }, [isAdmin, setLocation]);
 
   const handleQuickAccess = () => {
-    // Navigate directly to admin panel for testing
-    setLocation("/admin");
+    // Navigate to secure admin login
+    setLocation("/admin-login");
   };
 
   return (

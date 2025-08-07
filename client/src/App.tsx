@@ -53,6 +53,9 @@ import AdminNav from "@/components/admin-nav";
 import AdminProtectedRoute from "@/components/AdminProtectedRoute";
 import { PaymentProtectedRoute } from "@/components/PaymentProtectedRoute";
 import AdminQuestions from "@/pages/admin-questions";
+import AdminAccess from "@/pages/admin-access";
+import AdminLogin from "@/pages/admin-login";
+import AdminSetup from "@/pages/admin-setup";
 import AdminCourseQuestions from "@/pages/admin-course-questions";
 import AdminUpload from "@/pages/admin-upload";
 
@@ -118,6 +121,15 @@ function Router() {
           </Route>
           <Route path="/login">
             {() => <SafeRoute><Login /></SafeRoute>}
+          </Route>
+          <Route path="/admin-login">
+            {() => <SafeRoute><AdminLogin /></SafeRoute>}
+          </Route>
+          <Route path="/admin-access">
+            {() => <SafeRoute><AdminAccess /></SafeRoute>}
+          </Route>
+          <Route path="/admin-setup">
+            {() => <SafeRoute><AdminSetup /></SafeRoute>}
           </Route>
           <Route path="/admin">
             {() => <SafeRoute><AdminProtectedRoute><Admin /></AdminProtectedRoute></SafeRoute>}
