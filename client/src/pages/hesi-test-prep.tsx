@@ -293,70 +293,7 @@ export default function HesiTestPrep() {
         </div>
       </section>
 
-      {/* Prep for Every Subject Section */}
-      <section className="py-20 bg-slate-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold text-white mb-12 text-center">
-            Prep for every Subject
-          </h2>
-          
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {subjects.map((subject, index) => (
-              <Link key={index} href="/register?exam=teas-hesi">
-                <Card className="bg-slate-700 border-slate-600 hover:bg-slate-600 transition-colors cursor-pointer">
-                  <CardContent className="p-6">
-                    <div className="flex items-start gap-4">
-                      <div className="w-12 h-12 bg-teal-600 rounded-lg flex items-center justify-center flex-shrink-0">
-                        <subject.icon className="h-6 w-6 text-white" />
-                      </div>
-                      <div className="flex-1">
-                        <h3 className="font-semibold text-white mb-2">{subject.title}</h3>
-                        <div className="flex items-center gap-4 text-sm text-gray-400">
-                          <span>{subject.files}</span>
-                          <span>({subject.questions})</span>
-                        </div>
-                      </div>
-                      <ChevronRight className="h-5 w-5 text-gray-400" />
-                    </div>
-                  </CardContent>
-                </Card>
-              </Link>
-            ))}
-          </div>
 
-          {/* After Taking This Course Section */}
-          <div className="mt-16 bg-slate-700 rounded-xl p-8">
-            <h3 className="text-2xl font-bold text-white mb-6">
-              After taking this course, you'll:
-            </h3>
-            <div className="grid md:grid-cols-2 gap-4">
-              <div className="flex items-start gap-3">
-                <CheckCircle className="h-5 w-5 text-teal-500 mt-0.5 flex-shrink-0" />
-                <span className="text-gray-300">Be familiar with the types of questions on the exam.</span>
-              </div>
-              <div className="flex items-start gap-3">
-                <CheckCircle className="h-5 w-5 text-teal-500 mt-0.5 flex-shrink-0" />
-                <span className="text-gray-300">Navigate the science section effortlessly.</span>
-              </div>
-              <div className="flex items-start gap-3">
-                <CheckCircle className="h-5 w-5 text-teal-500 mt-0.5 flex-shrink-0" />
-                <span className="text-gray-300">Utilize insider tips and strategies to elevate your HESI A2 score.</span>
-              </div>
-              <div className="flex items-start gap-3">
-                <CheckCircle className="h-5 w-5 text-teal-500 mt-0.5 flex-shrink-0" />
-                <span className="text-gray-300">Gain admission to your ideal nursing school.</span>
-              </div>
-            </div>
-            <div className="mt-8">
-              <Link href="/register?exam=teas-hesi">
-                <Button size="lg" className="bg-teal-600 hover:bg-teal-700 text-white">
-                  Start Studying Now
-                </Button>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* FAQ Section */}
       <section className="py-20 bg-slate-900">
