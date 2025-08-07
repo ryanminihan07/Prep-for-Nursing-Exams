@@ -252,41 +252,58 @@ export default function Home() {
             </p>
           </div>
           
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-
-            <div className="space-y-8">
-              {testimonials.map((testimonial, index) => (
-                <Card key={index} className="p-6 hover:shadow-lg transition-shadow" style={{ backgroundColor: '#F7EAEA' }}>
-                  <div className="flex items-start space-x-4">
-                    <div className="flex-shrink-0">
-                      <div className="w-12 h-12 bg-green-600 rounded-full flex items-center justify-center text-white font-bold shadow-md">
-                        {testimonial.name.charAt(0)}
-                      </div>
+          {/* Three column layout on desktop, single column on mobile */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
+            {testimonials.map((testimonial, index) => (
+              <Card key={index} className="p-6 lg:p-8 hover:shadow-xl transition-all duration-300 border-0 shadow-lg bg-white">
+                <div className="space-y-4">
+                  {/* Header with avatar and badges */}
+                  <div className="flex items-center space-x-3">
+                    <div className="w-12 h-12 lg:w-14 lg:h-14 bg-green-600 rounded-full flex items-center justify-center text-white font-bold shadow-md text-lg">
+                      {testimonial.name.charAt(0)}
                     </div>
                     <div className="flex-1">
-                      <div className="flex items-center space-x-2 mb-2">
-                        <Badge className="bg-green-600 text-white">{testimonial.exam}</Badge>
+                      <div className="flex flex-wrap gap-2 mb-1">
+                        <Badge className="bg-green-600 text-white text-xs">{testimonial.exam}</Badge>
                         {testimonial.verified && (
-                          <Badge className="bg-green-100 text-green-800">✓ Verified</Badge>
+                          <Badge className="bg-green-100 text-green-800 text-xs">✓ Verified</Badge>
                         )}
                       </div>
-                      <p className="text-gray-600 mb-3 italic">"{testimonial.content}"</p>
-                      <div className="flex items-center justify-between">
-                        <div>
-                          <p className="font-semibold text-gray-900">{testimonial.name}</p>
-                          <p className="text-sm text-gray-600">{testimonial.role} • {testimonial.location}</p>
-                        </div>
-                        <div className="flex items-center">
-                          {[...Array(testimonial.rating)].map((_, i) => (
-                            <Star key={i} className="h-4 w-4 text-green-600 fill-current" />
-                          ))}
-                        </div>
-                      </div>
+                      <p className="font-semibold text-gray-900 text-sm lg:text-base">{testimonial.name}</p>
+                      <p className="text-xs lg:text-sm text-gray-600">{testimonial.location}</p>
                     </div>
                   </div>
-                </Card>
-              ))}
-            </div>
+
+                  {/* Rating stars */}
+                  <div className="flex items-center space-x-1">
+                    {[...Array(testimonial.rating)].map((_, i) => (
+                      <Star key={i} className="h-4 w-4 lg:h-5 lg:w-5 text-green-600 fill-current" />
+                    ))}
+                  </div>
+
+                  {/* Testimonial content */}
+                  <blockquote className="text-gray-700 text-sm lg:text-base leading-relaxed italic">
+                    "{testimonial.content}"
+                  </blockquote>
+
+                  {/* Role */}
+                  <div className="pt-2 border-t border-gray-100">
+                    <p className="text-xs lg:text-sm text-gray-500 font-medium">{testimonial.role}</p>
+                  </div>
+                </div>
+              </Card>
+            ))}
+          </div>
+
+          {/* Call to action below testimonials */}
+          <div className="text-center mt-12 lg:mt-16">
+            <Link href="/packages">
+              <Button size="lg" className="bg-green-600 hover:bg-green-700 text-white font-semibold shadow-lg hover:shadow-xl transition-all text-lg px-8 py-4">
+                <Trophy className="mr-2 h-5 w-5" />
+                Start Your Success Story
+              </Button>
+            </Link>
+            <p className="text-sm text-gray-500 mt-3">Join 50,000+ students who achieved their nursing goals</p>
           </div>
         </div>
       </section>
