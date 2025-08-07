@@ -62,12 +62,11 @@ export default function Landing() {
         <div className="container mx-auto px-4 py-3 sm:py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-2">
-              <div className="w-8 h-8 sm:w-10 sm:h-10 bg-green-600 rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-sm sm:text-lg">+</span>
-              </div>
-              <span className={`font-bold text-gray-900 ${isMobile ? 'text-lg' : 'text-xl'}`}>
-                {isMobile ? 'PrepNursing' : 'Prep for Nursing Exams'}
-              </span>
+              <img 
+                src={isMobile ? "/logo-compact.svg" : "/logo.svg"}
+                alt="Prep for Nursing Exams Logo" 
+                className={`${isMobile ? 'h-8 w-8' : 'h-10 w-auto'}`}
+              />
             </div>
             <div className="flex items-center gap-3">
               <MobileButton 

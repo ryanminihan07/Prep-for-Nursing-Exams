@@ -71,9 +71,11 @@ export default function Footer() {
             {/* Brand */}
             <div className="lg:col-span-2">
               <div className="flex items-center mb-6">
-                <div className="mr-3">
-                  <MedicalBookLogo className="w-10 h-10" />
-                </div>
+                <img 
+                  src="/logo.svg" 
+                  alt="Prep for Nursing Exams Logo" 
+                  className="h-12 w-auto filter brightness-0 invert mr-3"
+                />
                 <div>
                   <span className="text-2xl font-bold text-white">Prep for Nursing Exams</span>
                   <div className="text-xs text-white opacity-75">Your Path to NCLEX Success</div>
