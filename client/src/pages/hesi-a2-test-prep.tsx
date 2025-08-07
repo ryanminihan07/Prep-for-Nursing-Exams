@@ -182,9 +182,17 @@ export default function HesiA2TestPrep() {
         </div>
       </section>
 
-      {/* Dashboard Analytics Section */}
+      {/* Dashboard Analytics Preview */}
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+              Dashboard Analytics Preview
+            </h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              Experience our comprehensive HESI A2 progress tracking system
+            </p>
+          </div>
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
               <h3 className="text-lg text-green-600 mb-2">Study Progress Dashboard</h3>
@@ -262,9 +270,17 @@ export default function HesiA2TestPrep() {
         </div>
       </section>
 
-      {/* Question Interface Section */}
-      <section className="py-20 bg-white">
+      {/* Question Interface Preview */}
+      <section className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+              Question Interface Preview
+            </h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              Practice with our realistic HESI A2 question format
+            </p>
+          </div>
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div className="rounded-xl p-8" style={{ backgroundColor: '#F7EAEA' }}>
               <div className="aspect-video bg-white rounded-lg p-6 shadow-inner">
@@ -432,9 +448,114 @@ export default function HesiA2TestPrep() {
         </div>
       </section>
 
+      {/* Performance Report Preview */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+              Performance Report Preview
+            </h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              Get comprehensive reports on your HESI A2 study progress
+            </p>
+          </div>
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div className="rounded-xl p-8" style={{ backgroundColor: '#F7EAEA' }}>
+              <div className="aspect-video bg-white rounded-lg p-6 shadow-inner">
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <h4 className="font-bold text-black">Weekly Performance Report</h4>
+                    <Badge className="bg-green-600 text-white">Week 3</Badge>
+                  </div>
+                  
+                  <div className="grid grid-cols-3 gap-2 mb-4">
+                    <div className="text-center">
+                      <div className="text-lg font-bold text-green-600">156</div>
+                      <div className="text-xs text-gray-600">Questions Done</div>
+                    </div>
+                    <div className="text-center">
+                      <div className="text-lg font-bold text-blue-600">85%</div>
+                      <div className="text-xs text-gray-600">Avg Score</div>
+                    </div>
+                    <div className="text-center">
+                      <div className="text-lg font-bold text-purple-600">78th</div>
+                      <div className="text-xs text-gray-600">Percentile</div>
+                    </div>
+                  </div>
+                  <div className="space-y-3">
+                    <div>
+                      <div className="flex justify-between text-xs mb-1">
+                        <span>Strongest: Math</span>
+                        <span className="text-green-600">94%</span>
+                      </div>
+                      <div className="w-full bg-gray-200 rounded-full h-1.5">
+                        <div className="bg-green-600 h-1.5 rounded-full" style={{width: '94%'}}></div>
+                      </div>
+                    </div>
+                    <div>
+                      <div className="flex justify-between text-xs mb-1">
+                        <span>Focus: English</span>
+                        <span className="text-red-600">65%</span>
+                      </div>
+                      <div className="w-full bg-gray-200 rounded-full h-1.5">
+                        <div className="bg-red-500 h-1.5 rounded-full" style={{width: '65%'}}></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h3 className="text-lg text-green-600 mb-2">Comprehensive Progress Reports</h3>
+              <h2 className="text-3xl font-bold text-gray-900 mb-6">
+                Weekly and monthly performance summaries
+              </h2>
+              
+              <div className="space-y-6">
+                <div>
+                  <h4 className="text-xl font-semibold text-gray-900 mb-2">Detailed Score Analysis</h4>
+                  <p className="text-gray-600">
+                    Get in-depth breakdowns of your performance across all HESI A2 subjects with trend analysis.
+                  </p>
+                </div>
+                <div>
+                  <h4 className="text-xl font-semibold text-gray-900 mb-2">Strength & Weakness Identification</h4>
+                  <p className="text-gray-600">
+                    Automatically identify your strongest subjects and areas that need more focused study time.
+                  </p>
+                </div>
+                <div>
+                  <h4 className="text-xl font-semibold text-gray-900 mb-2">Comparative Rankings</h4>
+                  <p className="text-gray-600">
+                    See how you rank against other HESI A2 test takers with percentile scoring and benchmarks.
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-8">
+                <Link href="/register?exam=hesi">
+                  <Button size="lg" className="bg-green-600 hover:bg-green-700 text-white">
+                    View Sample Report
+                  </Button>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Performance Dashboard Preview */}
       <section className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+              Performance Dashboard Preview
+            </h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              Real-time tracking of your HESI A2 study progress
+            </p>
+          </div>
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div className="rounded-xl p-8" style={{ backgroundColor: '#F7EAEA' }}>
               <div className="aspect-video bg-white rounded-lg p-6 shadow-inner">
@@ -526,6 +647,14 @@ export default function HesiA2TestPrep() {
       {/* Performance Analytics Dashboard */}
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+              Performance Analytics Dashboard
+            </h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              AI-powered insights for optimized HESI A2 preparation
+            </p>
+          </div>
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
               <h3 className="text-lg text-green-600 mb-2">Advanced Performance Analytics</h3>
