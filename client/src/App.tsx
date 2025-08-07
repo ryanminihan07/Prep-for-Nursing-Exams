@@ -28,7 +28,7 @@ import {
   MultiPayment, PaymentOptions, EmbeddedPayment, IntaSendInlinePayment, PaymentSuccess,
   Register, CheckoutSummary, FreeTrial, PracticeFreeTrial,
   Blog, BlogPost, PrivacyPolicy, TermsOfService, LearningProgress,
-  Courses, TestBanks, Packages
+  Courses, Packages
 } from '@/utils/lazyImports';
 
 // Additional lazy-loaded pages
@@ -46,6 +46,7 @@ const TestPaymentPage = lazy(() => import("@/pages/test-payment"));
 // Additional imports - keep as direct imports for critical functionality
 import Referrals from "@/pages/referrals";
 import Login from "@/pages/login";
+import TestBanks from "@/pages/test-banks";
 import { AuthProvider } from "@/components/AuthProvider";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import { AccessibilityProvider } from "@/components/AccessibilityProvider";
@@ -118,6 +119,9 @@ function Router() {
           </Route>
           <Route path="/gamification">
             {() => <SafeRoute><PaymentProtectedRoute><GamificationPage /></PaymentProtectedRoute></SafeRoute>}
+          </Route>
+          <Route path="/test-banks">
+            {() => <SafeRoute><PaymentProtectedRoute><TestBanks /></PaymentProtectedRoute></SafeRoute>}
           </Route>
           <Route path="/login">
             {() => <SafeRoute><Login /></SafeRoute>}
