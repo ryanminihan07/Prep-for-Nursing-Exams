@@ -2052,12 +2052,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
   function getTopicsByExamType(examType: string) {
     const topicMaps: { [key: string]: Array<{ id: string; name: string }> } = {
       'NCLEX-RN': [
-        { id: 'nclex-pharmacology', name: 'Pharmacology' },
-        { id: 'nclex-safety', name: 'Safety and Infection Control' },
-        { id: 'nclex-management', name: 'Management of Care' },
-        { id: 'nclex-health-promotion', name: 'Health Promotion' },
-        { id: 'nclex-psychosocial', name: 'Psychosocial Integrity' },
-        { id: 'nclex-physiological', name: 'Physiological Integrity' }
+        { id: 'nclex-readiness-assessment-1', name: 'Readiness Assessment 1' },
+        { id: 'nclex-readiness-assessment-2', name: 'Readiness Assessment 2' },
+        { id: 'nclex-readiness-assessment-3', name: 'Readiness Assessment 3' },
+        { id: 'nclex-readiness-assessment-4', name: 'Readiness Assessment 4' },
+        { id: 'nclex-readiness-assessment-5', name: 'Readiness Assessment 5' },
+        { id: 'nclex-readiness-assessment-9', name: 'Readiness Assessment 9' },
+        { id: 'nclex-readiness-assessment-10', name: 'Readiness Assessment 10' },
+        { id: 'nclex-readiness-assessment-11', name: 'Readiness Assessment 11' },
+        { id: 'nclex-readiness-assessment-12', name: 'Readiness Assessment 12' }
       ],
       'TEAS-7': [
         { id: 'ati-teas-7-mathematics', name: 'Mathematics' },

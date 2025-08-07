@@ -825,14 +825,14 @@ export class DatabaseStorage implements IStorage {
         `, [userId, code, true, 0]);
         
         if (result.rows && result.rows.length > 0) {
-          const row = result.rows[0];
+          const row = result.rows[0] as any;
           return {
-            id: row.id,
-            userId: row.user_id,
-            code: row.code,
-            isActive: row.is_active,
-            totalUses: row.total_uses,
-            createdAt: row.created_at,
+            id: row.id as number,
+            userId: row.user_id as string,
+            code: row.code as string,
+            isActive: row.is_active as boolean,
+            totalUses: row.total_uses as number,
+            createdAt: row.created_at as Date | null,
             maxUses: null,
             expiresAt: null
           };
@@ -856,14 +856,14 @@ export class DatabaseStorage implements IStorage {
       `, [userId]);
       
       if (result.rows && result.rows.length > 0) {
-        const row = result.rows[0];
+        const row = result.rows[0] as any;
         return {
-          id: row.id,
-          userId: row.user_id,
-          code: row.code,
-          isActive: row.is_active,
-          totalUses: row.total_uses,
-          createdAt: row.created_at,
+          id: row.id as number,
+          userId: row.user_id as string,
+          code: row.code as string,
+          isActive: row.is_active as boolean,
+          totalUses: row.total_uses as number,
+          createdAt: row.created_at as Date | null,
           maxUses: null,
           expiresAt: null
         };
@@ -885,14 +885,14 @@ export class DatabaseStorage implements IStorage {
         `, [userId]);
         
         if (result.rows && result.rows.length > 0) {
-          const row = result.rows[0];
+          const row = result.rows[0] as any;
           return {
-            id: row.id,
-            userId: row.user_id,
-            code: row.code,
-            isActive: row.is_active,
-            totalUses: row.total_uses,
-            createdAt: row.created_at,
+            id: row.id as number,
+            userId: row.user_id as string,
+            code: row.code as string,
+            isActive: row.is_active as boolean,
+            totalUses: row.total_uses as number,
+            createdAt: row.created_at as Date | null,
             maxUses: null,
             expiresAt: null
           };
