@@ -23,6 +23,7 @@ import {
   Phone
 } from "lucide-react";
 import { PRODUCT_PRICING, PRODUCT_NAMES } from "@shared/pricing";
+import { trackEvent } from "@/lib/analytics";
 // Using public directory paths for images
 const nursingHeroSvg = "/nursing-hero.svg";
 const dashboardMockupSvg = "/nursing-dashboard-mockup.svg";
@@ -412,7 +413,10 @@ export default function Home() {
                 </CardHeader>
                 <CardContent className="pt-4">
                   <Link href="/packages">
-                    <Button className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-3 text-lg rounded-md">
+                    <Button 
+                      className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-3 text-lg rounded-md"
+                      onClick={() => trackEvent('pricing_plan_click', 'hesi', '30-day-access', PRODUCT_PRICING.HESI['1-month'].price / 100)}
+                    >
                       Buy Now | ${PRODUCT_PRICING.HESI['1-month'].price / 100}.00
                     </Button>
                   </Link>

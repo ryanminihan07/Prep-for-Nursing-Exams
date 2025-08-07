@@ -16,6 +16,7 @@ import {
   FileText,
   Video
 } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 const teasHeroSvg = "/teas-hero.svg";
 
 export default function TeasTestPrep() {
@@ -193,7 +194,10 @@ export default function TeasTestPrep() {
                   </div>
                   
                   <Link href={plan.link}>
-                    <Button className="w-full bg-green-600 hover:bg-green-700 text-white text-lg py-6">
+                    <Button 
+                      className="w-full bg-green-600 hover:bg-green-700 text-white text-lg py-6"
+                      onClick={() => trackEvent('pricing_plan_click', 'teas', plan.name, parseFloat(plan.price.replace('$', '')))}
+                    >
                       {plan.buttonText}
                     </Button>
                   </Link>
@@ -263,7 +267,11 @@ export default function TeasTestPrep() {
           </p>
           
           <Link href="#pricing">
-            <Button size="lg" className="bg-white text-green-600 hover:bg-gray-100 text-lg px-8 py-6">
+            <Button 
+              size="lg" 
+              className="bg-white text-green-600 hover:bg-gray-100 text-lg px-8 py-6"
+              onClick={() => trackEvent('cta_click', 'teas', 'join_us_today')}
+            >
               Join Us Today
               <ChevronRight className="ml-2 h-5 w-5" />
             </Button>
