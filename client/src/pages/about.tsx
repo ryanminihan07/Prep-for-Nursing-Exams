@@ -1,7 +1,8 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { GraduationCap, Users, Award, Target, Heart, BookOpen } from "lucide-react";
-import medicalTeamSvg from "@/assets/medical-team.svg";
+// Using public directory path for SVG image
+const medicalTeamSvg = "/images/medical-team.svg";
 
 export default function AboutPage() {
   return (

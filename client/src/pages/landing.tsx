@@ -7,8 +7,9 @@ import { MobileOptimized, MobileButton } from "@/components/MobileOptimized";
 import { useMobileOptimization } from "@/hooks/useMobileOptimization";
 import LazySection from "@/components/LazySection";
 import { OptimizedImage } from "@/components/OptimizedImage";
-import nurseHeroSvg from "@/assets/nurse-hero.svg";
-import studyDashboardSvg from "@/assets/study-dashboard.svg";
+// Using public directory paths for SVG images
+const nurseHeroSvg = "/images/nurse-hero.svg";
+const studyDashboardSvg = "/images/study-dashboard.svg";
 
 // SEO Component for structured data
 const StructuredData = () => {

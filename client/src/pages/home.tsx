@@ -24,10 +24,10 @@ import {
 } from "lucide-react";
 import { PRODUCT_PRICING, PRODUCT_NAMES } from "@shared/pricing";
 import { trackEvent } from "@/lib/analytics";
-// Import SVG images
-import nurseHeroSvg from "@/assets/nurse-hero.svg";
-import studyDashboardSvg from "@/assets/study-dashboard.svg";
-import examPreparationSvg from "@/assets/exam-preparation.svg";
+// Using public directory paths for SVG images
+const nurseHeroSvg = "/images/nurse-hero.svg";
+const studyDashboardSvg = "/images/study-dashboard.svg";
+const examPreparationSvg = "/images/exam-preparation.svg";
 
 export default function Home() {
 
