@@ -58,14 +58,19 @@ export default function Landing() {
     <MobileOptimized className="min-h-screen bg-white">
       <StructuredData />
       {/* Mobile-Optimized Header */}
-      <header className="border-b bg-white mobile-sticky top-0 z-50 shadow-sm safe-area-top">
+      <header className="border-b bg-white/95 backdrop-blur-sm mobile-sticky top-0 z-50 shadow-sm safe-area-top">
         <div className="container mx-auto px-4 py-3 sm:py-4">
           <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-2">
-              <div className="w-8 h-8 bg-green-600 rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold">+</span>
+            <div className="flex items-center space-x-3">
+              <div className="w-10 h-10 bg-gradient-to-br from-green-500 to-green-700 rounded-xl flex items-center justify-center shadow-lg">
+                <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
               </div>
-              <span className="text-xl font-bold text-gray-900">PrepForNursingExams</span>
+              <div>
+                <h1 className="text-xl font-bold text-gray-900 leading-none">Prep for Nursing Exams</h1>
+                <p className="text-xs text-green-600 font-medium">Passing Assured</p>
+              </div>
             </div>
             <div className="flex items-center gap-3">
               <Button 
@@ -93,13 +98,13 @@ export default function Landing() {
       <section className="py-12 sm:py-16 lg:py-24 safe-area-left safe-area-right">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center">
-            <Badge className="mb-4 sm:mb-6 bg-green-100 text-green-800 border-green-200 text-xs sm:text-sm px-3 py-1">
+            <Badge className="mb-4 sm:mb-6 bg-gradient-to-r from-green-50 to-emerald-50 text-green-700 border border-green-200 text-xs sm:text-sm px-4 py-2 shadow-sm">
               {isMobile ? '✅ 95.8% Pass Rate • 50K+ Students' : '✅ 95.8% Pass Rate • 50,000+ Students • 15,000+ Questions'}
             </Badge>
             <h1 className={`font-bold text-gray-900 mb-4 sm:mb-6 leading-tight ${
               isMobile ? 'text-3xl' : 'text-4xl md:text-6xl'
             }`}>
-              Pass Your <span className="text-green-600">NCLEX</span> Exam<br />
+              Pass Your <span className="bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent">NCLEX</span> Exam<br />
               On The First Try
             </h1>
             <p className={`text-gray-700 mb-6 sm:mb-8 max-w-3xl mx-auto leading-relaxed ${
