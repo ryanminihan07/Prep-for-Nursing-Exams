@@ -14,9 +14,12 @@ import {
   Play,
   BookOpen,
   FileText,
-  Video
+  Video,
+  Clock,
+  LineChart,
+  Brain
 } from "lucide-react";
-const hesiHeroSvg = "/hesi-hero.svg";
+
 
 export default function HesiA2TestPrep() {
   const plans = [
@@ -145,16 +148,7 @@ export default function HesiA2TestPrep() {
             <p className="text-gray-600">Or scroll down to check our plans</p>
           </div>
 
-          {/* HESI Hero Image */}
-          <div className="mt-16 relative">
-            <div className="bg-white rounded-xl shadow-lg p-4 border border-gray-200">
-              <img 
-                src={hesiHeroSvg} 
-                alt="HESI A2 exam preparation covering all 8 subject areas with comprehensive study materials and success tracking" 
-                className="w-full h-auto rounded-lg"
-              />
-            </div>
-          </div>
+
         </div>
       </section>
 
@@ -218,6 +212,256 @@ export default function HesiA2TestPrep() {
                 </CardContent>
               </Card>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Dashboard Analytics Section */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <h3 className="text-lg text-green-600 mb-2">Study Progress Dashboard</h3>
+              <h2 className="text-3xl font-bold text-gray-900 mb-6">
+                Track your HESI A2 preparation with detailed analytics
+              </h2>
+              
+              <div className="space-y-6">
+                <div>
+                  <h4 className="text-xl font-semibold text-gray-900 mb-2">Subject Performance</h4>
+                  <p className="text-gray-600">
+                    Monitor your progress across all 8 HESI A2 subject areas with detailed performance metrics.
+                  </p>
+                </div>
+                <div>
+                  <h4 className="text-xl font-semibold text-gray-900 mb-2">Study Insights</h4>
+                  <p className="text-gray-600">
+                    Get personalized recommendations based on your strengths and areas for improvement.
+                  </p>
+                </div>
+                <div>
+                  <h4 className="text-xl font-semibold text-gray-900 mb-2">Pass Prediction</h4>
+                  <p className="text-gray-600">
+                    Estimate your likelihood of passing the HESI A2 based on your practice performance.
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-8">
+                <Link href="/register?exam=hesi">
+                  <Button size="lg" className="bg-green-600 hover:bg-green-700 text-white">
+                    Start Studying Now
+                  </Button>
+                </Link>
+              </div>
+            </div>
+
+            <div className="rounded-xl p-8" style={{ backgroundColor: '#F7EAEA' }}>
+              <div className="aspect-video bg-white rounded-lg p-6 shadow-inner">
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <h4 className="font-bold text-black">HESI A2 Progress</h4>
+                    <Badge className="bg-green-600 text-white">Excellent</Badge>
+                  </div>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="bg-green-50 p-3 rounded">
+                      <div className="text-2xl font-bold text-green-600">1,247</div>
+                      <div className="text-sm text-gray-600">Questions Completed</div>
+                    </div>
+                    <div className="bg-blue-50 p-3 rounded">
+                      <div className="text-2xl font-bold text-blue-600">85%</div>
+                      <div className="text-sm text-gray-600">Overall Score</div>
+                    </div>
+                  </div>
+                  <div className="space-y-2">
+                    <div className="flex justify-between text-sm">
+                      <span>Math</span>
+                      <span className="text-green-600">92%</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2">
+                      <div className="bg-green-600 h-2 rounded-full" style={{width: '92%'}}></div>
+                    </div>
+                    <div className="flex justify-between text-sm">
+                      <span>Anatomy & Physiology</span>
+                      <span className="text-yellow-600">74%</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2">
+                      <div className="bg-yellow-500 h-2 rounded-full" style={{width: '74%'}}></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Question Interface Section */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div className="rounded-xl p-8" style={{ backgroundColor: '#F7EAEA' }}>
+              <div className="aspect-video bg-white rounded-lg p-6 shadow-inner">
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm text-gray-600">Question 8 of 30</span>
+                    <div className="flex items-center gap-2">
+                      <Clock className="h-4 w-4 text-gray-600" />
+                      <span className="text-sm text-gray-600">03:42</span>
+                    </div>
+                  </div>
+                  <div className="bg-blue-50 p-4 rounded border-l-4 border-blue-500">
+                    <p className="text-black font-medium text-sm">
+                      What is the primary function of the mitochondria in a cell?
+                    </p>
+                  </div>
+                  <div className="space-y-2">
+                    <div className="flex items-center gap-3 p-2 rounded hover:bg-gray-50">
+                      <div className="w-6 h-6 border-2 border-gray-300 rounded-full flex items-center justify-center">
+                        <span className="text-xs">A</span>
+                      </div>
+                      <span className="text-sm text-black">Protein synthesis</span>
+                    </div>
+                    <div className="flex items-center gap-3 p-2 rounded bg-green-100 border border-green-300">
+                      <div className="w-6 h-6 bg-green-600 rounded-full flex items-center justify-center">
+                        <span className="text-xs text-white">B</span>
+                      </div>
+                      <span className="text-sm text-black">Energy production</span>
+                    </div>
+                    <div className="flex items-center gap-3 p-2 rounded hover:bg-gray-50">
+                      <div className="w-6 h-6 border-2 border-gray-300 rounded-full flex items-center justify-center">
+                        <span className="text-xs">C</span>
+                      </div>
+                      <span className="text-sm text-black">Cell division</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h3 className="text-lg text-green-600 mb-2">Practice with Real HESI A2 Questions</h3>
+              <h2 className="text-3xl font-bold text-gray-900 mb-6">
+                2,500+ authentic practice questions across all subjects
+              </h2>
+              
+              <div className="space-y-6">
+                <div>
+                  <h4 className="text-xl font-semibold text-gray-900 mb-2">Subject-Specific Questions</h4>
+                  <p className="text-gray-600">
+                    Practice questions tailored to each of the 8 HESI A2 subject areas with detailed explanations.
+                  </p>
+                </div>
+                <div>
+                  <h4 className="text-xl font-semibold text-gray-900 mb-2">Timed Practice</h4>
+                  <p className="text-gray-600">
+                    Simulate real exam conditions with timed practice sessions and instant feedback.
+                  </p>
+                </div>
+                <div>
+                  <h4 className="text-xl font-semibold text-gray-900 mb-2">Detailed Explanations</h4>
+                  <p className="text-gray-600">
+                    Understand the reasoning behind each answer with comprehensive explanations and study tips.
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-8">
+                <Link href="/register?exam=hesi">
+                  <Button size="lg" className="bg-green-600 hover:bg-green-700 text-white">
+                    Start Practicing
+                  </Button>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Performance Report Section */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <h3 className="text-lg text-green-600 mb-2">Comprehensive Performance Analysis</h3>
+              <h2 className="text-3xl font-bold text-gray-900 mb-6">
+                Get detailed insights into your HESI A2 readiness
+              </h2>
+              
+              <div className="space-y-6">
+                <div>
+                  <h4 className="text-xl font-semibold text-gray-900 mb-2">Subject Breakdown</h4>
+                  <p className="text-gray-600">
+                    See your performance across all 8 subject areas with targeted improvement recommendations.
+                  </p>
+                </div>
+                <div>
+                  <h4 className="text-xl font-semibold text-gray-900 mb-2">Peer Comparison</h4>
+                  <p className="text-gray-600">
+                    Compare your scores with thousands of other HESI A2 test takers nationwide.
+                  </p>
+                </div>
+                <div>
+                  <h4 className="text-xl font-semibold text-gray-900 mb-2">Study Recommendations</h4>
+                  <p className="text-gray-600">
+                    Get personalized study plans based on your strengths and areas for improvement.
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-8">
+                <Link href="/register?exam=hesi">
+                  <Button size="lg" className="bg-green-600 hover:bg-green-700 text-white">
+                    View Performance Report
+                  </Button>
+                </Link>
+              </div>
+            </div>
+
+            <div className="rounded-xl p-8" style={{ backgroundColor: '#F7EAEA' }}>
+              <div className="aspect-video bg-white rounded-lg p-6 shadow-inner">
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <h4 className="font-bold text-black">HESI A2 Report</h4>
+                    <Badge className="bg-green-600 text-white">Ready</Badge>
+                  </div>
+                  <div className="grid grid-cols-3 gap-3">
+                    <div className="text-center">
+                      <div className="text-lg font-bold text-green-600">85%</div>
+                      <div className="text-xs text-gray-600">Pass Likelihood</div>
+                    </div>
+                    <div className="text-center">
+                      <div className="text-lg font-bold text-blue-600">2,247</div>
+                      <div className="text-xs text-gray-600">Questions Done</div>
+                    </div>
+                    <div className="text-center">
+                      <div className="text-lg font-bold text-purple-600">78th</div>
+                      <div className="text-xs text-gray-600">Percentile</div>
+                    </div>
+                  </div>
+                  <div className="space-y-3">
+                    <div>
+                      <div className="flex justify-between text-xs mb-1">
+                        <span>Strongest: Math</span>
+                        <span className="text-green-600">94%</span>
+                      </div>
+                      <div className="w-full bg-gray-200 rounded-full h-1.5">
+                        <div className="bg-green-600 h-1.5 rounded-full" style={{width: '94%'}}></div>
+                      </div>
+                    </div>
+                    <div>
+                      <div className="flex justify-between text-xs mb-1">
+                        <span>Focus: English</span>
+                        <span className="text-red-600">65%</span>
+                      </div>
+                      <div className="w-full bg-gray-200 rounded-full h-1.5">
+                        <div className="bg-red-500 h-1.5 rounded-full" style={{width: '65%'}}></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
