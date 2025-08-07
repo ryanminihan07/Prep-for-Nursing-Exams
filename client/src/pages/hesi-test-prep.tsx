@@ -112,22 +112,9 @@ export default function HesiTestPrep() {
               </div>
             </div>
 
-            {/* Pricing Information */}
-            <div className="flex justify-center gap-8 mb-8">
-              <div className="text-center">
-                <p className="text-3xl font-bold text-green-600">$56</p>
-                <p className="text-sm text-gray-600">1 Month Access</p>
-              </div>
-              <div className="text-center">
-                <p className="text-3xl font-bold text-green-600">$92</p>
-                <p className="text-sm text-gray-600">3 Months Access</p>
-                <Badge className="mt-1 bg-green-100 text-green-800">Most Popular</Badge>
-              </div>
-            </div>
-
-            <Link href="/register?exam=teas-hesi">
+            <Link href="#pricing">
               <Button size="lg" className="bg-brand-coral hover:bg-brand-coral-alt text-white text-lg px-8 py-6">
-                Start Studying
+                View Pricing Plans
                 <ChevronRight className="ml-2 h-5 w-5" />
               </Button>
             </Link>
