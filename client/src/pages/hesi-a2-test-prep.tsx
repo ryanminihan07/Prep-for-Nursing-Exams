@@ -152,40 +152,6 @@ export default function HesiA2TestPrep() {
         </div>
       </section>
 
-      {/* Subject Areas Section */}
-      <section className="py-16 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              Complete HESI A2 Subject Coverage
-            </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Practice questions for all 8 HESI A2 subject areas with detailed explanations and performance tracking
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {subjects.map((subject) => (
-              <Card key={subject.name} className="border-2 border-gray-200 hover:shadow-lg transition-shadow">
-                <CardHeader className="pb-3">
-                  <div className={`w-12 h-12 ${subject.color} rounded-lg flex items-center justify-center mb-3`}>
-                    <BookOpen className="h-6 w-6 text-white" />
-                  </div>
-                  <CardTitle className="text-lg font-semibold text-gray-900">{subject.name}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-gray-600 mb-2">{subject.questions} Practice Questions</p>
-                  <div className="flex items-center text-sm text-green-600">
-                    <CheckCircle className="h-4 w-4 mr-1" />
-                    <span>Detailed Explanations</span>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Features Section */}
       <section className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
