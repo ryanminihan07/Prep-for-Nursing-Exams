@@ -8,6 +8,8 @@ import { freeTrialStorage } from "./freeTrialStorage";
 // Session configuration
 import { getSession } from "./replitAuth";
 import { registerProductRoutes } from "./routes/productRoutes";
+// Product access control middleware
+import { requireProductAccess, requireAnyProductAccess, requireTopicAccess, getProductFromTopicId, type ProductRequest } from "./middleware/productAccess";
 
 import { insertCourseSchema, insertQuizSchema, insertEnrollmentSchema, insertQuizAttemptSchema, insertQuestionSchema, insertChatConversationSchema, insertChatMessageSchema, questions, studyPlans, studyPlanTasks, users } from "@shared/schema";
 import { db } from "./db";
@@ -257,6 +259,72 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.clearCookie("connect.sid");
       res.json({ success: true });
     });
+  });
+
+  // Product access check endpoint
+  app.get("/api/auth/product-access", async (req: any, res) => {
+    try {
+      if (!(req.session as any).userId) {
+        return res.status(401).json({ message: "Not authenticated" });
+      }
+
+      const userId = (req.session as any).userId;
+      const [user] = await db.select().from(users).where(eq(users.id, userId));
+      
+      if (!user) {
+        return res.status(401).json({ message: "User not found" });
+      }
+
+      // Admin bypass
+      if (user.role === 'admin' && user.adminBypass) {
+        return res.json({
+          hesi: true,
+          teas: true,
+          nclex: true,
+          isAdmin: true,
+          subscriptions: {
+            hesi: { type: 'admin', endDate: null },
+            teas: { type: 'admin', endDate: null },
+            nclex: { type: 'admin', endDate: null }
+          }
+        });
+      }
+
+      const currentDate = new Date();
+      
+      const hasValidHesi = user.hesiSubscriptionEndDate && user.hesiSubscriptionEndDate > currentDate;
+      const hasValidTeas = user.teasSubscriptionEndDate && user.teasSubscriptionEndDate > currentDate;
+      const hasValidNclex = user.nclexSubscriptionEndDate && user.nclexSubscriptionEndDate > currentDate;
+      const hasValidTrial = user.trialEndDate && user.trialEndDate > currentDate;
+
+      res.json({
+        hesi: Boolean(hasValidHesi || hasValidTrial),
+        teas: Boolean(hasValidTeas || hasValidTrial),
+        nclex: Boolean(hasValidNclex || hasValidTrial),
+        isAdmin: user.role === 'admin',
+        subscriptions: {
+          hesi: hasValidHesi ? { 
+            type: user.hesiSubscriptionType, 
+            endDate: user.hesiSubscriptionEndDate 
+          } : null,
+          teas: hasValidTeas ? { 
+            type: user.teasSubscriptionType, 
+            endDate: user.teasSubscriptionEndDate 
+          } : null,
+          nclex: hasValidNclex ? { 
+            type: user.nclexSubscriptionType, 
+            endDate: user.nclexSubscriptionEndDate 
+          } : null,
+          trial: hasValidTrial ? {
+            type: 'trial',
+            endDate: user.trialEndDate
+          } : null
+        }
+      });
+    } catch (error: any) {
+      console.error("Product access check error:", error);
+      res.status(500).json({ message: "Failed to check product access" });
+    }
   });
 
   app.get("/api/auth/me", async (req, res) => {
@@ -1303,30 +1371,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Questions endpoints - PROTECTED: Requires enrollment verification
-  app.get("/api/questions/:topicId", requirePaymentVerification, async (req: any, res) => {
+  app.get("/api/questions/:topicId", requireTopicAccess(), async (req: ProductRequest, res) => {
     try {
       const topicId = req.params.topicId;
       
-      // Check authentication using session
-      if (!req.session?.userId) {
-        return res.status(401).json({ 
-          message: "Authentication required", 
-          action: "redirect_to_login" 
-        });
-      }
+      // Authentication and product access are handled by requireTopicAccess middleware
+      const userId = (req.session as any)?.userId;
       
-      const userId = req.session.userId;
-      
-      // Temporarily allow access to all questions for testing
-      // TODO: Re-enable enrollment verification when payment system is ready
-      // const hasAccess = await checkUserCourseAccess(userId, topicId);
-      // if (!hasAccess) {
-      //   return res.status(403).json({ 
-      //     message: "Payment required. Please enroll in a course to access practice questions.", 
-      //     action: "redirect_to_payment",
-      //     topicId: topicId
-      //   });
-      // }
+      // Product access has been verified by middleware
+      console.log(`User ${userId} accessing ${topicId} with product access:`, req.productAccess);
       
       // User has paid access - provide questions
       const questions = await storage.getQuestionsByTopic(topicId);

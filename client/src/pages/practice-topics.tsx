@@ -1,10 +1,11 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { BookOpen, Clock, Target } from "lucide-react";
+import { BookOpen, Clock, Target, Lock } from "lucide-react";
 import { Link } from "wouter";
 import { ThemeSelector } from "@/components/ThemeSelector";
 import { useTheme } from "@/contexts/ThemeContext";
+import { useProductAccess, hasAccessToTopic } from "@/hooks/useProductAccess";
 
 interface PracticeTopic {
   id: string;
@@ -668,6 +669,7 @@ const practiceTopics: PracticeTopic[] = [
 
 export default function PracticeTopics() {
   const { currentTheme } = useTheme();
+  const { productAccess, isLoading: accessLoading } = useProductAccess();
 
   const getDifficultyColor = (difficulty: string) => {
     switch (difficulty) {
@@ -677,6 +679,110 @@ export default function PracticeTopics() {
       default: return 'badge-difficulty-medium';
     }
   };
+
+  // Filter topics based on user's product access
+  const getFilteredTopics = (topicType: string) => {
+    const filteredTopics = practiceTopics.filter(topic => {
+      if (topicType === 'nclex' && topic.id.includes('nclex')) {
+        return hasAccessToTopic(topic.id, productAccess);
+      }
+      if (topicType === 'teas' && (topic.id.includes('teas') || topic.id.includes('ati-teas'))) {
+        return hasAccessToTopic(topic.id, productAccess);
+      }
+      if (topicType === 'hesi' && topic.id.includes('hesi')) {
+        return hasAccessToTopic(topic.id, productAccess);
+      }
+      if (topicType === 'math' && topic.id.includes('math')) {
+        return hasAccessToTopic(topic.id, productAccess);
+      }
+      if (topicType === 'reading' && topic.id.includes('reading')) {
+        return hasAccessToTopic(topic.id, productAccess);
+      }
+      if (topicType === 'english' && topic.id.includes('english')) {
+        return hasAccessToTopic(topic.id, productAccess);
+      }
+      if (topicType === 'science' && topic.id.includes('science')) {
+        return hasAccessToTopic(topic.id, productAccess);
+      }
+      return false;
+    });
+    
+    return filteredTopics;
+  };
+
+  const renderTopicCard = (topic: PracticeTopic) => {
+    const hasAccess = hasAccessToTopic(topic.id, productAccess);
+    
+    return (
+      <Card key={topic.id} className="practice-question-card hover:border-green-500 transition-colors">
+        <CardHeader>
+          <div className="flex items-center justify-between mb-2">
+            <Badge className={getDifficultyColor(topic.difficulty)}>
+              {topic.difficulty}
+            </Badge>
+            <Badge variant="outline" className="theme-text border-current">
+              {topic.questionCount} questions
+            </Badge>
+          </div>
+          <div className="flex items-center gap-3 mt-4">
+            <img 
+              src={topicIcons[topic.id] || "/images/nclex-icon.svg"} 
+              alt={topic.title} 
+              className="h-12 w-12"
+            />
+            <CardTitle className="text-xl theme-text">
+              {topic.title}
+            </CardTitle>
+            {!hasAccess && <Lock className="h-5 w-5 text-gray-400" />}
+          </div>
+        </CardHeader>
+        <CardContent>
+          <p className="theme-text-secondary mb-4 text-sm">
+            {topic.description}
+          </p>
+          
+          <div className="flex items-center gap-4 mb-4 text-sm theme-text-secondary">
+            <div className="flex items-center gap-1">
+              <Clock className="h-4 w-4" />
+              {topic.estimatedTime}
+            </div>
+            <div className="flex items-center gap-1">
+              <Target className="h-4 w-4" />
+              Practice Test
+            </div>
+          </div>
+
+          {hasAccess && topic.available ? (
+            <Link href={`/practice/${topic.id}`} className="block">
+              <Button className="w-full btn-primary">
+                <BookOpen className="mr-2 h-4 w-4" />
+                Start Practice
+              </Button>
+            </Link>
+          ) : !hasAccess ? (
+            <Link href="/pricing" className="block">
+              <Button variant="outline" className="w-full">
+                <Lock className="mr-2 h-4 w-4" />
+                Unlock with Subscription
+              </Button>
+            </Link>
+          ) : (
+            <Button disabled className="w-full">
+              Coming Soon
+            </Button>
+          )}
+        </CardContent>
+      </Card>
+    );
+  };
+
+  if (accessLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="animate-spin w-8 h-8 border-4 border-primary border-t-transparent rounded-full" />
+      </div>
+    );
+  }
 
   return (
     <div 
@@ -748,59 +854,7 @@ export default function PracticeTopics() {
             NCLEX Readiness Assessments
           </h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {practiceTopics.filter(topic => topic.id.includes('nclex-readiness')).map((topic) => (
-              <Card key={topic.id} className="practice-question-card hover:border-green-500 transition-colors">
-                <CardHeader>
-                  <div className="flex items-center justify-between mb-2">
-                    <Badge className={getDifficultyColor(topic.difficulty)}>
-                      {topic.difficulty}
-                    </Badge>
-                    <Badge variant="outline" className="theme-text border-current">
-                      {topic.questionCount} questions
-                    </Badge>
-                  </div>
-                  <div className="flex items-center gap-3 mt-4">
-                    <img 
-                      src={topicIcons[topic.id] || "/images/nclex-icon.svg"} 
-                      alt={topic.title} 
-                      className="h-12 w-12"
-                    />
-                    <CardTitle className="text-xl theme-text">
-                      {topic.title}
-                    </CardTitle>
-                  </div>
-                </CardHeader>
-                <CardContent>
-                  <p className="theme-text-secondary mb-4 text-sm">
-                    {topic.description}
-                  </p>
-                  
-                  <div className="flex items-center gap-4 mb-4 text-sm theme-text-secondary">
-                    <div className="flex items-center gap-1">
-                      <Clock className="h-4 w-4" />
-                      {topic.estimatedTime}
-                    </div>
-                    <div className="flex items-center gap-1">
-                      <Target className="h-4 w-4" />
-                      Practice Test
-                    </div>
-                  </div>
-
-                  {topic.available ? (
-                    <Link href={`/practice/${topic.id}`} className="block">
-                      <Button className="w-full btn-primary">
-                        <BookOpen className="mr-2 h-4 w-4" />
-                        Start Practice
-                      </Button>
-                    </Link>
-                  ) : (
-                    <Button disabled className="w-full">
-                      Coming Soon
-                    </Button>
-                  )}
-                </CardContent>
-              </Card>
-            ))}
+            {getFilteredTopics('nclex').map((topic) => renderTopicCard(topic))}
           </div>
         </div>
 
@@ -1063,59 +1117,7 @@ export default function PracticeTopics() {
             HESI A2 Biology Practice Tests
           </h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {practiceTopics.filter(topic => topic.id.includes('hesi-a2-biology')).map((topic) => (
-              <Card key={topic.id} className="practice-question-card hover:border-orange-500 transition-colors">
-                <CardHeader>
-                  <div className="flex items-center justify-between mb-2">
-                    <Badge className={getDifficultyColor(topic.difficulty)}>
-                      {topic.difficulty}
-                    </Badge>
-                    <Badge variant="outline" className="theme-text border-current">
-                      {topic.questionCount} questions
-                    </Badge>
-                  </div>
-                  <div className="flex items-center gap-3 mt-4">
-                    <img 
-                      src={topicIcons[topic.id] || "/images/biology-icon.svg"} 
-                      alt={topic.title} 
-                      className="h-12 w-12"
-                    />
-                    <CardTitle className="text-xl theme-text">
-                      {topic.title}
-                    </CardTitle>
-                  </div>
-                </CardHeader>
-                <CardContent>
-                  <p className="theme-text-secondary mb-4 text-sm">
-                    {topic.description}
-                  </p>
-                  
-                  <div className="flex items-center gap-4 mb-4 text-sm theme-text-secondary">
-                    <div className="flex items-center gap-1">
-                      <Clock className="h-4 w-4" />
-                      {topic.estimatedTime}
-                    </div>
-                    <div className="flex items-center gap-1">
-                      <Target className="h-4 w-4" />
-                      Practice Test
-                    </div>
-                  </div>
-
-                  {topic.available ? (
-                    <Link href={`/practice/${topic.id}`} className="block">
-                      <Button className="w-full btn-primary">
-                        <BookOpen className="mr-2 h-4 w-4" />
-                        Start Practice
-                      </Button>
-                    </Link>
-                  ) : (
-                    <Button disabled className="w-full">
-                      Coming Soon
-                    </Button>
-                  )}
-                </CardContent>
-              </Card>
-            ))}
+            {getFilteredTopics('hesi').filter(topic => topic.id.includes('hesi-a2-biology')).map((topic) => renderTopicCard(topic))}
           </div>
         </div>
 
@@ -1126,7 +1128,7 @@ export default function PracticeTopics() {
             HESI A2 Mathematics Practice Tests
           </h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {practiceTopics.filter(topic => topic.id.includes('hesi-a2-mathematics')).map((topic) => (
+            {getFilteredTopics('hesi').filter(topic => topic.id.includes('hesi-a2-mathematics')).map((topic) => renderTopicCard(topic))}
               <Card key={topic.id} className="practice-question-card hover:border-cyan-500 transition-colors">
                 <CardHeader>
                   <div className="flex items-center justify-between mb-2">
@@ -1189,7 +1191,7 @@ export default function PracticeTopics() {
             HESI A2 Grammar Practice Tests
           </h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {practiceTopics.filter(topic => topic.id.includes('hesi-a2-grammar')).map((topic) => (
+            {getFilteredTopics('hesi').filter(topic => topic.id.includes('hesi-a2-grammar')).map((topic) => renderTopicCard(topic))}
               <Card key={topic.id} className="practice-question-card hover:border-violet-500 transition-colors">
                 <CardHeader>
                   <div className="flex items-center justify-between mb-2">
@@ -1252,7 +1254,7 @@ export default function PracticeTopics() {
             HESI A2 Vocabulary Practice Tests
           </h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {practiceTopics.filter(topic => topic.id.includes('hesi-a2-vocabulary')).map((topic) => (
+            {getFilteredTopics('hesi').filter(topic => topic.id.includes('hesi-a2-vocabulary')).map((topic) => renderTopicCard(topic))}
               <Card key={topic.id} className="practice-question-card hover:border-emerald-500 transition-colors">
                 <CardHeader>
                   <div className="flex items-center justify-between mb-2">
@@ -1315,7 +1317,7 @@ export default function PracticeTopics() {
             HESI A2 Anatomy & Physiology Practice Tests
           </h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {practiceTopics.filter(topic => topic.id.includes('hesi-a2-anatomy-physiology')).map((topic) => (
+            {getFilteredTopics('hesi').filter(topic => topic.id.includes('hesi-a2-anatomy-physiology')).map((topic) => renderTopicCard(topic))}
               <Card key={topic.id} className="practice-question-card hover:border-pink-500 transition-colors">
                 <CardHeader>
                   <div className="flex items-center justify-between mb-2">

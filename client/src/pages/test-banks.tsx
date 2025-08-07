@@ -1,9 +1,20 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { BookOpen, Clock, Award, TrendingUp } from "lucide-react";
+import { BookOpen, Clock, Award, TrendingUp, Lock } from "lucide-react";
+import { useProductAccess } from "@/hooks/useProductAccess";
 
 export default function TestBanks() {
+  const { hasHesiAccess, hasTeasAccess, hasNclexAccess, isLoading } = useProductAccess();
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="animate-spin w-8 h-8 border-4 border-primary border-t-transparent rounded-full" />
+      </div>
+    );
+  }
+
   return (
     <div className="container mx-auto px-4 py-8">
       <div className="mb-8">
@@ -35,9 +46,18 @@ export default function TestBanks() {
               </div>
             </div>
             <div className="space-y-2">
-              <Link href="/practice-topics?exam=hesi">
-                <Button className="w-full">Start HESI Practice</Button>
-              </Link>
+              {hasHesiAccess ? (
+                <Link href="/practice-topics?exam=hesi">
+                  <Button className="w-full">Start HESI Practice</Button>
+                </Link>
+              ) : (
+                <Link href="/pricing">
+                  <Button variant="outline" className="w-full">
+                    <Lock className="mr-2 h-4 w-4" />
+                    Unlock HESI
+                  </Button>
+                </Link>
+              )}
               <Link href="/performance?exam=hesi">
                 <Button variant="outline" className="w-full">View Progress</Button>
               </Link>
@@ -68,9 +88,18 @@ export default function TestBanks() {
               </div>
             </div>
             <div className="space-y-2">
-              <Link href="/practice-topics?exam=teas">
-                <Button className="w-full">Start TEAS Practice</Button>
-              </Link>
+              {hasTeasAccess ? (
+                <Link href="/practice-topics?exam=teas">
+                  <Button className="w-full">Start TEAS Practice</Button>
+                </Link>
+              ) : (
+                <Link href="/pricing">
+                  <Button variant="outline" className="w-full">
+                    <Lock className="mr-2 h-4 w-4" />
+                    Unlock TEAS
+                  </Button>
+                </Link>
+              )}
               <Link href="/performance?exam=teas">
                 <Button variant="outline" className="w-full">View Progress</Button>
               </Link>
@@ -101,9 +130,18 @@ export default function TestBanks() {
               </div>
             </div>
             <div className="space-y-2">
-              <Link href="/practice-topics?exam=nclex">
-                <Button className="w-full">Start NCLEX Practice</Button>
-              </Link>
+              {hasNclexAccess ? (
+                <Link href="/practice-topics?exam=nclex">
+                  <Button className="w-full">Start NCLEX Practice</Button>
+                </Link>
+              ) : (
+                <Link href="/pricing">
+                  <Button variant="outline" className="w-full">
+                    <Lock className="mr-2 h-4 w-4" />
+                    Unlock NCLEX
+                  </Button>
+                </Link>
+              )}
               <Link href="/performance?exam=nclex">
                 <Button variant="outline" className="w-full">View Progress</Button>
               </Link>
