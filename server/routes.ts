@@ -1906,9 +1906,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Study Plan API Routes
-  app.get("/api/study-plans", // removed async (req, res) => {
+  app.get("/api/study-plans", requirePaymentVerification, async (req, res) => {
     try {
-      const userId = (req.user as any)?.id;
+      const userId = (req.session as any)?.userId;
       const plans = await storage.getStudyPlans(userId);
       res.json(plans);
     } catch (error) {
@@ -1917,9 +1917,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/study-plans/active", // removed async (req, res) => {
+  app.get("/api/study-plans/active", requirePaymentVerification, async (req, res) => {
     try {
-      const userId = (req.user as any)?.id;
+      const userId = (req.session as any)?.userId;
       const plan = await storage.getActiveStudyPlan(userId);
       if (!plan) {
         return res.json({ plan: null });
@@ -1932,9 +1932,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/study-plans", // removed async (req, res) => {
+  app.post("/api/study-plans", requirePaymentVerification, async (req, res) => {
     try {
-      const userId = (req.user as any)?.id;
+      const userId = (req.session as any)?.userId;
       const { title, examType, duration, startDate } = req.body;
       
       // Deactivate any existing active study plans
@@ -1969,7 +1969,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.put("/api/study-plans/:id/tasks/:taskId/complete", // removed async (req, res) => {
+  app.put("/api/study-plans/:id/tasks/:taskId/complete", requirePaymentVerification, async (req, res) => {
     try {
       const taskId = parseInt(req.params.taskId);
       const { completedQuestions } = req.body;
