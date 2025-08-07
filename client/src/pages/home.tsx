@@ -24,10 +24,7 @@ import {
 } from "lucide-react";
 import { PRODUCT_PRICING, PRODUCT_NAMES } from "@shared/pricing";
 import { trackEvent } from "@/lib/analytics";
-// Using public directory paths for SVG images
-const nurseHeroSvg = "/images/nurse-hero.svg";
-const studyDashboardSvg = "/images/study-dashboard.svg";
-const examPreparationSvg = "/images/exam-preparation.svg";
+// Direct public directory paths for SVG images
 
 export default function Home() {
 
@@ -138,11 +135,15 @@ export default function Home() {
             
             {/* Right Hero Image - Dashboard Mockup */}
             <div className="relative">
-              <img 
-                src={studyDashboardSvg} 
-                alt="Student performance dashboard showing progress tracking, weekly analytics, and subject performance metrics"
-                className="w-full max-w-lg mx-auto rounded-2xl shadow-xl"
-              />
+              <div className="w-full max-w-lg mx-auto bg-gray-50 rounded-2xl shadow-xl p-4">
+                <img 
+                  src="/images/study-dashboard.svg"
+                  alt="Student performance dashboard showing progress tracking, weekly analytics, and subject performance metrics"
+                  className="w-full h-auto"
+                  width="900"
+                  height="600"
+                />
+              </div>
               
               {/* Simple floating badges */}
               <div className="absolute -top-4 -right-4 bg-white rounded-full shadow-lg p-3">
@@ -195,7 +196,7 @@ export default function Home() {
             </div>
             <div className="lg:order-1">
               <img 
-                src={examPreparationSvg}
+                src="/images/exam-preparation.svg"
                 alt="Comprehensive Exam Preparation - Study environment with computer, exam materials, and focused learning atmosphere" 
                 className="w-full h-auto rounded-lg shadow-lg"
                 loading="eager"
@@ -220,7 +221,7 @@ export default function Home() {
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
               <img 
-                src={nurseHeroSvg}
+                src="/images/nurse-hero.svg"
                 alt="Successful Nursing Graduate - Professional nurse with achievement indicators" 
                 className="w-full h-auto rounded-lg shadow-lg"
                 loading="lazy"
