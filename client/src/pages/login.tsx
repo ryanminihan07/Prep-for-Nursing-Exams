@@ -61,7 +61,6 @@ export default function Login() {
                   src="/logo-custom.png" 
                   alt="Prep for Nursing Exams - Passing Assured" 
                   className="h-16 w-auto"
-                  style={{ aspectRatio: '5/2', objectFit: 'contain' }}
                 />
               </div>
             </Link>
