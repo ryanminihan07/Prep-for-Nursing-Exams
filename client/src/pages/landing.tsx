@@ -7,7 +7,6 @@ import { MobileOptimized, MobileButton } from "@/components/MobileOptimized";
 import { useMobileOptimization } from "@/hooks/useMobileOptimization";
 import LazySection from "@/components/LazySection";
 import { OptimizedImage } from "@/components/OptimizedImage";
-// Direct public directory paths for SVG images
 
 // SEO Component for structured data
 const StructuredData = () => {
@@ -153,15 +152,7 @@ export default function Landing() {
               💳 No Credit Card Required • Cancel Anytime • Join 50,000+ Students
             </p>
             
-            {/* Hero Image - Display on all devices */}
-            <div className="mt-12 relative">
-              <img
-                src="/images/nurse-hero.svg"
-                alt="Professional nurse illustration with medical equipment, study materials, and achievement indicators"
-                className="relative rounded-xl shadow-2xl w-full h-auto max-w-3xl mx-auto"
-                loading="eager"
-              />
-            </div>
+
           </div>
         </div>
       </section>

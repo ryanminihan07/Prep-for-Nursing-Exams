@@ -24,7 +24,6 @@ import {
 } from "lucide-react";
 import { PRODUCT_PRICING, PRODUCT_NAMES } from "@shared/pricing";
 import { trackEvent } from "@/lib/analytics";
-// Direct public directory paths for SVG images
 
 export default function Home() {
 
@@ -133,26 +132,7 @@ export default function Home() {
               </div>
             </div>
             
-            {/* Right Hero Image - Dashboard Mockup */}
-            <div className="relative">
-              <div className="w-full max-w-lg mx-auto bg-gray-50 rounded-2xl shadow-xl p-4">
-                <img 
-                  src="/images/study-dashboard.svg"
-                  alt="Student performance dashboard showing progress tracking, weekly analytics, and subject performance metrics"
-                  className="w-full h-auto"
-                  width="900"
-                  height="600"
-                />
-              </div>
-              
-              {/* Simple floating badges */}
-              <div className="absolute -top-4 -right-4 bg-white rounded-full shadow-lg p-3">
-                <BarChart3 className="h-8 w-8 text-green-600" />
-              </div>
-              <div className="absolute -bottom-4 -left-4 bg-white rounded-full shadow-lg p-3">
-                <Target className="h-8 w-8 text-green-600" />
-              </div>
-            </div>
+
           </div>
         </div>
       </section>
@@ -194,14 +174,7 @@ export default function Home() {
                 </div>
               </div>
             </div>
-            <div className="lg:order-1">
-              <img 
-                src="/images/exam-preparation.svg"
-                alt="Comprehensive Exam Preparation - Study environment with computer, exam materials, and focused learning atmosphere" 
-                className="w-full h-auto rounded-lg shadow-lg"
-                loading="eager"
-              />
-            </div>
+
           </div>
         </div>
       </section>
@@ -219,14 +192,7 @@ export default function Home() {
           </div>
           
           <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <img 
-                src="/images/nurse-hero.svg"
-                alt="Successful Nursing Graduate - Professional nurse with achievement indicators" 
-                className="w-full h-auto rounded-lg shadow-lg"
-                loading="lazy"
-              />
-            </div>
+
             <div className="space-y-8">
               {testimonials.map((testimonial, index) => (
                 <Card key={index} className="p-6 hover:shadow-lg transition-shadow" style={{ backgroundColor: '#F7EAEA' }}>

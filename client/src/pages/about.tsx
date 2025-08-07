@@ -1,7 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { GraduationCap, Users, Award, Target, Heart, BookOpen } from "lucide-react";
-// Direct public directory path for SVG image
 
 export default function AboutPage() {
   return (
@@ -46,13 +45,7 @@ export default function AboutPage() {
                 <span className="font-semibold text-gray-900">Proven Results</span>
               </div>
             </div>
-            <div className="relative">
-              <img 
-                src="/images/medical-team.svg"
-                alt="Healthcare education team - doctors, nurses, and medical students working together"
-                className="w-full rounded-2xl shadow-lg"
-              />
-            </div>
+
           </div>
         </div>
       </section>
