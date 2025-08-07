@@ -112,9 +112,6 @@ export default function Footer() {
                   </Link>
                 </li>
                 <li>
-                  <span className="text-white opacity-75 hover:text-white transition-colors cursor-pointer">Help Center</span>
-                </li>
-                <li>
                   <span className="text-white opacity-75 hover:text-white transition-colors cursor-pointer">Live Chat</span>
                 </li>
                 <li>
