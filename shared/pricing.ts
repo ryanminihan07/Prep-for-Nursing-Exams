@@ -60,8 +60,19 @@ export function getSubscriptionDuration(product: ProductType, subscriptionType: 
 
 // Helper function to check if user has access to a specific product
 export function hasProductAccess(user: any, product: ProductType): boolean {
+  // Admin bypass - allows admins to access all products for testing
+  if (user.role === 'admin' && user.adminBypass) {
+    return true;
+  }
+  
   const now = new Date();
   
+  // Check trial access first (gives access to all products)
+  if (user.trialEndDate && new Date(user.trialEndDate) > now) {
+    return true;
+  }
+  
+  // Check product-specific subscriptions
   switch (product) {
     case 'HESI':
       return user.hesiSubscriptionEndDate && new Date(user.hesiSubscriptionEndDate) > now;
@@ -83,4 +94,24 @@ export function getUserActiveProducts(user: any): ProductType[] {
   if (hasProductAccess(user, 'NCLEX')) activeProducts.push('NCLEX');
   
   return activeProducts;
+}
+
+// Helper function to check if user has any product access (including trial)
+export function hasAnyProductAccess(user: any): boolean {
+  // Admin bypass
+  if (user.role === 'admin' && user.adminBypass) {
+    return true;
+  }
+  
+  const now = new Date();
+  
+  // Check trial access
+  if (user.trialEndDate && new Date(user.trialEndDate) > now) {
+    return true;
+  }
+  
+  // Check any active subscription
+  return (user.hesiSubscriptionEndDate && new Date(user.hesiSubscriptionEndDate) > now) ||
+         (user.teasSubscriptionEndDate && new Date(user.teasSubscriptionEndDate) > now) ||
+         (user.nclexSubscriptionEndDate && new Date(user.nclexSubscriptionEndDate) > now);
 }
