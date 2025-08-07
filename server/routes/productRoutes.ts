@@ -160,7 +160,7 @@ export function registerProductRoutes(app: Express, intasend: IntaSend | null) {
   // Protected routes - require specific product access
   app.get("/api/questions/hesi", requireProductAccess('HESI'), async (req: Request, res: Response) => {
     try {
-      const questions = await storage.getQuestionsByTopic('hesi');
+      const questions = await storage.getQuestionsByProduct('HESI');
       res.json(questions);
     } catch (error) {
       console.error("HESI questions error:", error);
@@ -170,7 +170,7 @@ export function registerProductRoutes(app: Express, intasend: IntaSend | null) {
 
   app.get("/api/questions/teas", requireProductAccess('TEAS'), async (req: Request, res: Response) => {
     try {
-      const questions = await storage.getQuestionsByTopic('teas');
+      const questions = await storage.getQuestionsByProduct('TEAS');
       res.json(questions);
     } catch (error) {
       console.error("TEAS questions error:", error);
@@ -180,7 +180,7 @@ export function registerProductRoutes(app: Express, intasend: IntaSend | null) {
 
   app.get("/api/questions/nclex", requireProductAccess('NCLEX'), async (req: Request, res: Response) => {
     try {
-      const questions = await storage.getQuestionsByTopic('nclex');
+      const questions = await storage.getQuestionsByProduct('NCLEX');
       res.json(questions);
     } catch (error) {
       console.error("NCLEX questions error:", error);

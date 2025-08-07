@@ -32,15 +32,10 @@ export default function HeaderNaxlex() {
             <div className="flex items-center">
               <Link href="/">
                 <div className="flex items-center cursor-pointer group">
-                  <img 
-                    src="/logo-custom.png" 
-                    alt="Prep for Nursing Exams - Passing Assured" 
-                    className="h-10 w-auto group-hover:scale-105 transition-transform"
-                    loading="eager"
-                    decoding="async"
-                    width="120"
-                    height="40"
-                  />
+                  <div className="bg-green-600 p-2 rounded-full mr-3 group-hover:scale-105 transition-transform">
+                    <GraduationCap className="text-white h-5 w-5" />
+                  </div>
+                  <span className="text-lg font-bold text-gray-900">Prep for Nursing Exams</span>
                 </div>
               </Link>
             </div>

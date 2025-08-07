@@ -820,9 +820,9 @@ export class DatabaseStorage implements IStorage {
       try {
         const result = await db.execute(`
           INSERT INTO referral_codes (user_id, code, is_active, total_uses)
-          VALUES (${userId}, ${code}, ${true}, ${0})
+          VALUES ($1, $2, $3, $4)
           RETURNING *
-        `);
+        `, userId, code, true, 0);
         
         if (result.rows && result.rows.length > 0) {
           const row = result.rows[0] as any;
@@ -851,9 +851,9 @@ export class DatabaseStorage implements IStorage {
       const result = await db.execute(`
         SELECT id, user_id, code, is_active, total_uses, created_at
         FROM referral_codes 
-        WHERE user_id = ${userId}
+        WHERE user_id = $1 
         LIMIT 1
-      `);
+      `, userId);
       
       if (result.rows && result.rows.length > 0) {
         const row = result.rows[0] as any;
@@ -880,9 +880,9 @@ export class DatabaseStorage implements IStorage {
         const result = await db.execute(`
           SELECT id, user_id, code, is_active, total_uses, created_at
           FROM referral_codes 
-          WHERE user_id = ${userId} 
+          WHERE user_id = $1 
           LIMIT 1
-        `);
+        `, userId);
         
         if (result.rows && result.rows.length > 0) {
           const row = result.rows[0] as any;

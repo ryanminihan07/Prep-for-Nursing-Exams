@@ -1,14 +1,9 @@
 import { createRoot } from "react-dom/client";
 import App from "./App";
 import "./index.css";
-import { initPerformanceMonitoring, addResourceHints } from "./utils/performance";
 
 // FOUC Prevention: Wait for styles to load before showing content
 const root = document.getElementById("root")!;
-
-// Add performance optimizations
-addResourceHints();
-initPerformanceMonitoring();
 
 // Ensure Tailwind CSS is loaded before showing content
 const waitForStyles = () => {

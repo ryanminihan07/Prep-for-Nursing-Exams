@@ -1,6 +1,6 @@
 // Product-specific access control middleware and functions
 
-import { hasProductAccess, getUserActiveProducts, hasAnyProductAccess, type ProductType } from "@shared/pricing";
+import { hasProductAccess, getUserActiveProducts, type ProductType } from "@shared/pricing";
 import type { Request, Response, NextFunction } from "express";
 
 // Middleware to check if user has access to a specific product
@@ -53,7 +53,9 @@ export const requireAnyProductAccess = async (req: Request, res: Response, next:
       return res.status(401).json({ message: "Not authenticated" });
     }
 
-    if (!hasAnyProductAccess(user)) {
+    const activeProducts = getUserActiveProducts(user);
+    
+    if (activeProducts.length === 0) {
       return res.status(403).json({ 
         message: "Access denied. Please purchase a subscription to access dashboard content.",
         hasAccess: false,

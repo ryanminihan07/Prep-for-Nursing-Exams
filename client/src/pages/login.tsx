@@ -57,11 +57,10 @@ export default function Login() {
           <div className="text-center mb-8">
             <Link href="/">
               <div className="flex items-center justify-center mb-6">
-                <img 
-                  src="/logo-custom.png" 
-                  alt="Prep for Nursing Exams - Passing Assured" 
-                  className="h-16 w-auto"
-                />
+                <div className="bg-brand-blue p-3 rounded-lg mr-3">
+                  <GraduationCap className="text-white text-2xl" />
+                </div>
+                <span className="text-2xl font-bold text-brand-navy">NEC</span>
               </div>
             </Link>
             <h1 className="text-3xl font-bold text-brand-navy mb-2">Welcome Back</h1>

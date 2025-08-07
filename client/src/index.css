@@ -1,7 +1,7 @@
-/* Critical CSS optimization - minimal Tailwind imports */
-@import 'tailwindcss/base' layer(base);
-@import 'tailwindcss/components' layer(components);
-@import 'tailwindcss/utilities' layer(utilities);
+/* Critical CSS optimization - inline only essential styles */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 /* CRITICAL MOBILE FIXES */
 html {

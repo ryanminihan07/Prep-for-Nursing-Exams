@@ -736,7 +736,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/courses/:id", requireAnyProductAccess(), async (req: ProductRequest, res) => {
+  app.get("/api/courses/:id", async (req, res) => {
     try {
       const id = parseInt(req.params.id);
       const course = await storage.getCourse(id);
@@ -757,32 +757,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Quizzes
-  app.get("/api/courses/:courseId/quizzes", requireAnyProductAccess(), async (req: ProductRequest, res) => {
+  app.get("/api/courses/:courseId/quizzes", requirePaymentVerification, async (req, res) => {
     try {
       const courseId = parseInt(req.params.courseId);
-      
-      // Additional security: validate course access based on product
-      const course = await storage.getCourse(courseId);
-      if (!course) {
-        return res.status(404).json({ error: "Course not found" });
-      }
-      
-      // Check if user has access to this course's product
-      // Course ID 1: TEAS, Course ID 2: NCLEX, Course ID 3: HESI
-      const courseProductMap: { [key: number]: 'hesi' | 'teas' | 'nclex' } = {
-        1: 'teas',
-        2: 'nclex', 
-        3: 'hesi'
-      };
-      
-      const requiredProduct = courseProductMap[courseId];
-      if (requiredProduct && !req.productAccess![requiredProduct] && !req.productAccess!.isAdmin) {
-        return res.status(403).json({ 
-          error: `Access denied. You need a valid ${requiredProduct.toUpperCase()} subscription to access this course content.`,
-          requiredProduct
-        });
-      }
-      
       const quizzes = await storage.getQuizzesByCourse(courseId);
       res.json(quizzes);
     } catch (error: unknown) {
@@ -790,34 +767,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/quizzes/:id", requireAnyProductAccess(), async (req: ProductRequest, res) => {
+  app.get("/api/quizzes/:id", requirePaymentVerification, async (req, res) => {
     try {
       const id = parseInt(req.params.id);
       const quiz = await storage.getQuiz(id);
       if (!quiz) {
         return res.status(404).json({ error: "Quiz not found" });
       }
-      
-      // Additional security: validate quiz access based on course product
-      if (quiz.courseId) {
-        const course = await storage.getCourse(quiz.courseId);
-        if (course) {
-          const courseProductMap: { [key: number]: 'hesi' | 'teas' | 'nclex' } = {
-            1: 'teas',
-            2: 'nclex', 
-            3: 'hesi'
-          };
-          
-          const requiredProduct = courseProductMap[quiz.courseId];
-          if (requiredProduct && req.productAccess && !req.productAccess[requiredProduct] && !req.productAccess.isAdmin) {
-            return res.status(403).json({ 
-              error: `Access denied. You need a valid ${requiredProduct.toUpperCase()} subscription to access this quiz.`,
-              requiredProduct
-            });
-          }
-        }
-      }
-      
       res.json(quiz);
     } catch (error: unknown) {
       res.status(500).json({ error: "Failed to fetch quiz" });
@@ -1722,7 +1678,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         userId: userId,
         emailType: 'test',
         subject: 'Test Email from Nursing Exam Center',
-        status: 'sent'
+        status: 'sent',
+        sentAt: new Date().toISOString()
       });
       
       res.json({ success: true, message: "Test email sent successfully" });

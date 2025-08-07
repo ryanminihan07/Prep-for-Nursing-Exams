@@ -3,9 +3,9 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 // Only import icons that are actually used to reduce bundle size
 import { CheckCircle, Star, Users, BookOpen, Trophy, ArrowRight, Clock, Target, Shield } from "lucide-react";
-import { MobileOptimized } from "@/components/MobileOptimized";
+import { MobileOptimized, MobileButton } from "@/components/MobileOptimized";
 import { useMobileOptimization } from "@/hooks/useMobileOptimization";
-import { LazySection } from "@/components/LazySection";
+import LazySection from "@/components/LazySection";
 import { OptimizedImage } from "@/components/OptimizedImage";
 
 // SEO Component for structured data
@@ -58,37 +58,34 @@ export default function Landing() {
     <MobileOptimized className="min-h-screen bg-white">
       <StructuredData />
       {/* Mobile-Optimized Header */}
-      <header className="border-b bg-white/95 backdrop-blur-sm mobile-sticky top-0 z-50 shadow-sm safe-area-top">
+      <header className="border-b bg-white mobile-sticky top-0 z-50 shadow-sm safe-area-top">
         <div className="container mx-auto px-4 py-3 sm:py-4">
           <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 bg-gradient-to-br from-green-500 to-green-700 rounded-xl flex items-center justify-center shadow-lg">
-                <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-                </svg>
+            <div className="flex items-center space-x-2">
+              <div className="w-8 h-8 sm:w-10 sm:h-10 bg-green-600 rounded-lg flex items-center justify-center">
+                <span className="text-white font-bold text-sm sm:text-lg">+</span>
               </div>
-              <div>
-                <h1 className="text-xl font-bold text-gray-900 leading-none">Prep for Nursing Exams</h1>
-                <p className="text-xs text-green-600 font-medium">Passing Assured</p>
-              </div>
+              <span className={`font-bold text-gray-900 ${isMobile ? 'text-lg' : 'text-xl'}`}>
+                {isMobile ? 'PrepNursing' : 'Prep for Nursing Exams'}
+              </span>
             </div>
             <div className="flex items-center gap-3">
-              <Button 
+              <MobileButton 
                 variant="outline"
                 onClick={() => window.location.href = '/api/login'}
                 className="border-green-600 text-green-600 hover:bg-green-50 px-3 py-2 text-sm"
                 aria-label="Sign in to your account"
               >
                 Sign In
-              </Button>
-              <Button 
-                variant="default"
+              </MobileButton>
+              <MobileButton 
+                variant="primary"
                 onClick={() => window.location.href = '/register?package=3-month&exam=NCLEX'}
                 className="bg-green-600 hover:bg-green-700 text-white px-3 py-2 text-sm"
                 aria-label="Start free trial for NCLEX preparation"
               >
                 {isMobile ? 'Trial' : 'Start Free Trial'}
-              </Button>
+              </MobileButton>
             </div>
           </div>
         </div>
@@ -98,13 +95,13 @@ export default function Landing() {
       <section className="py-12 sm:py-16 lg:py-24 safe-area-left safe-area-right">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center">
-            <Badge className="mb-4 sm:mb-6 bg-gradient-to-r from-green-50 to-emerald-50 text-green-700 border border-green-200 text-xs sm:text-sm px-4 py-2 shadow-sm">
+            <Badge className="mb-4 sm:mb-6 bg-green-100 text-green-800 border-green-200 text-xs sm:text-sm px-3 py-1">
               {isMobile ? '✅ 95.8% Pass Rate • 50K+ Students' : '✅ 95.8% Pass Rate • 50,000+ Students • 15,000+ Questions'}
             </Badge>
             <h1 className={`font-bold text-gray-900 mb-4 sm:mb-6 leading-tight ${
               isMobile ? 'text-3xl' : 'text-4xl md:text-6xl'
             }`}>
-              Pass Your <span className="bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent">NCLEX</span> Exam<br />
+              Pass Your <span className="text-green-600">NCLEX</span> Exam<br />
               On The First Try
             </h1>
             <p className={`text-gray-700 mb-6 sm:mb-8 max-w-3xl mx-auto leading-relaxed ${
@@ -132,14 +129,14 @@ export default function Landing() {
             </div>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center mb-6 sm:mb-8 px-4 sm:px-0">
-              <Button 
-                variant="default"
+              <MobileButton 
+                variant="primary"
                 className="bg-green-600 hover:bg-green-700 text-white font-semibold shadow-lg hover:shadow-xl transition-all w-full sm:w-auto"
                 onClick={() => window.location.href = '/register?package=3-month&exam=NCLEX'}
                 aria-label="Start your free 7-day trial for NCLEX exam preparation"
               >
                 Start Free 7-Day Trial <ArrowRight className="ml-2 h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
-              </Button>
+              </MobileButton>
               <Button 
                 size="lg" 
                 variant="outline" 
