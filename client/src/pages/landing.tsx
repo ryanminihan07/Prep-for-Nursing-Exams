@@ -267,6 +267,284 @@ export default function Landing() {
         </section>
       </LazySection>
 
+      {/* Products Section with SEO-friendly content and pricing */}
+      <LazySection 
+        className="py-20 bg-gray-50"
+        rootMargin={isMobile ? "25px" : "150px"}
+        fallback={<div className="py-20 bg-gray-50"><div className="h-96 bg-white animate-pulse rounded-lg mx-4"></div></div>}
+      >
+        <section id="products">
+          <div className="container mx-auto px-4">
+            <div className="text-center mb-16">
+              <h2 className="text-4xl font-bold text-gray-900 mb-4">Choose Your Nursing Exam Prep Package</h2>
+              <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+                Comprehensive study materials tailored for NCLEX-RN, ATI TEAS 7, and HESI A2 exams. 
+                Join 50,000+ successful nursing students who passed on their first attempt.
+              </p>
+            </div>
+
+            {/* NCLEX-RN Product Section */}
+            <div className="mb-16">
+              <div className="bg-white rounded-2xl shadow-xl p-8 md:p-12">
+                <div className="grid lg:grid-cols-2 gap-8 items-center mb-8">
+                  <div>
+                    <Badge className="bg-blue-100 text-blue-800 mb-4">Most Popular</Badge>
+                    <h3 className="text-3xl font-bold text-gray-900 mb-4">NCLEX-RN Exam Preparation</h3>
+                    <p className="text-lg text-gray-600 mb-6">
+                      Master the National Council Licensure Examination with our comprehensive NCLEX-RN prep course. 
+                      Features 5,000+ practice questions, detailed rationales, and proven test-taking strategies that helped 
+                      95% of our students pass on their first attempt.
+                    </p>
+                    <ul className="space-y-3 mb-6">
+                      <li className="flex items-start">
+                        <CheckCircle className="h-5 w-5 text-green-600 mr-3 mt-0.5 flex-shrink-0" />
+                        <span className="text-gray-700">5,000+ NCLEX-style questions covering all 8 categories</span>
+                      </li>
+                      <li className="flex items-start">
+                        <CheckCircle className="h-5 w-5 text-green-600 mr-3 mt-0.5 flex-shrink-0" />
+                        <span className="text-gray-700">Next Generation NCLEX (NGN) question formats included</span>
+                      </li>
+                      <li className="flex items-start">
+                        <CheckCircle className="h-5 w-5 text-green-600 mr-3 mt-0.5 flex-shrink-0" />
+                        <span className="text-gray-700">Detailed rationales and test-taking strategies</span>
+                      </li>
+                      <li className="flex items-start">
+                        <CheckCircle className="h-5 w-5 text-green-600 mr-3 mt-0.5 flex-shrink-0" />
+                        <span className="text-gray-700">Computer Adaptive Testing (CAT) simulation</span>
+                      </li>
+                    </ul>
+                  </div>
+                  <div className="grid grid-cols-2 gap-4">
+                    <Card className="border-2 hover:border-blue-500 transition-colors cursor-pointer">
+                      <CardHeader className="pb-3">
+                        <CardTitle className="text-lg">1-Month Access</CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="text-3xl font-bold text-gray-900 mb-2">$59</div>
+                        <p className="text-sm text-gray-600 mb-4">Perfect for focused review</p>
+                        <Button 
+                          className="w-full bg-blue-600 hover:bg-blue-700"
+                          onClick={() => window.location.href = '/register?package=1-month&exam=NCLEX'}
+                        >
+                          Get Started
+                        </Button>
+                      </CardContent>
+                    </Card>
+                    <Card className="border-2 border-blue-500 relative">
+                      <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
+                        <Badge className="bg-blue-600 text-white">Best Value</Badge>
+                      </div>
+                      <CardHeader className="pb-3 pt-6">
+                        <CardTitle className="text-lg">3-Month Access</CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="text-3xl font-bold text-gray-900 mb-2">$96</div>
+                        <p className="text-sm text-gray-600 mb-4">Comprehensive preparation</p>
+                        <Button 
+                          className="w-full bg-blue-600 hover:bg-blue-700"
+                          onClick={() => window.location.href = '/register?package=3-month&exam=NCLEX'}
+                        >
+                          Get Started
+                        </Button>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* ATI TEAS 7 Product Section */}
+            <div className="mb-16">
+              <div className="bg-white rounded-2xl shadow-xl p-8 md:p-12">
+                <div className="grid lg:grid-cols-2 gap-8 items-center mb-8">
+                  <div className="lg:order-2">
+                    <Badge className="bg-purple-100 text-purple-800 mb-4">Nursing School Entry</Badge>
+                    <h3 className="text-3xl font-bold text-gray-900 mb-4">ATI TEAS 7 Test Preparation</h3>
+                    <p className="text-lg text-gray-600 mb-6">
+                      Ace the Test of Essential Academic Skills (TEAS) Version 7 with our targeted prep program. 
+                      Covers all four subject areas with 3,000+ practice questions designed to match the actual 
+                      TEAS 7 exam format and difficulty level.
+                    </p>
+                    <ul className="space-y-3 mb-6">
+                      <li className="flex items-start">
+                        <CheckCircle className="h-5 w-5 text-green-600 mr-3 mt-0.5 flex-shrink-0" />
+                        <span className="text-gray-700">Complete coverage: Reading, Math, Science, and English</span>
+                      </li>
+                      <li className="flex items-start">
+                        <CheckCircle className="h-5 w-5 text-green-600 mr-3 mt-0.5 flex-shrink-0" />
+                        <span className="text-gray-700">3,000+ ATI TEAS 7 practice questions with explanations</span>
+                      </li>
+                      <li className="flex items-start">
+                        <CheckCircle className="h-5 w-5 text-green-600 mr-3 mt-0.5 flex-shrink-0" />
+                        <span className="text-gray-700">Full-length practice exams with scoring</span>
+                      </li>
+                      <li className="flex items-start">
+                        <CheckCircle className="h-5 w-5 text-green-600 mr-3 mt-0.5 flex-shrink-0" />
+                        <span className="text-gray-700">Study guides and formula sheets included</span>
+                      </li>
+                    </ul>
+                  </div>
+                  <div className="grid grid-cols-2 gap-4 lg:order-1">
+                    <Card className="border-2 hover:border-purple-500 transition-colors cursor-pointer">
+                      <CardHeader className="pb-3">
+                        <CardTitle className="text-lg">1-Month Access</CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="text-3xl font-bold text-gray-900 mb-2">$64</div>
+                        <p className="text-sm text-gray-600 mb-4">Quick review package</p>
+                        <Button 
+                          className="w-full bg-purple-600 hover:bg-purple-700"
+                          onClick={() => window.location.href = '/register?package=1-month&exam=TEAS'}
+                        >
+                          Get Started
+                        </Button>
+                      </CardContent>
+                    </Card>
+                    <Card className="border-2 border-purple-500 relative">
+                      <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
+                        <Badge className="bg-purple-600 text-white">Save $30</Badge>
+                      </div>
+                      <CardHeader className="pb-3 pt-6">
+                        <CardTitle className="text-lg">3-Month Access</CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="text-3xl font-bold text-gray-900 mb-2">$98</div>
+                        <p className="text-sm text-gray-600 mb-4">Complete preparation</p>
+                        <Button 
+                          className="w-full bg-purple-600 hover:bg-purple-700"
+                          onClick={() => window.location.href = '/register?package=3-month&exam=TEAS'}
+                        >
+                          Get Started
+                        </Button>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* HESI A2 Product Section */}
+            <div className="mb-16">
+              <div className="bg-white rounded-2xl shadow-xl p-8 md:p-12">
+                <div className="grid lg:grid-cols-2 gap-8 items-center mb-8">
+                  <div>
+                    <Badge className="bg-teal-100 text-teal-800 mb-4">Admission Assessment</Badge>
+                    <h3 className="text-3xl font-bold text-gray-900 mb-4">HESI A2 Entrance Exam Prep</h3>
+                    <p className="text-lg text-gray-600 mb-6">
+                      Conquer the Health Education Systems Incorporated (HESI) Admission Assessment with our 
+                      specialized prep materials. Features 2,500+ practice questions across all HESI A2 subjects 
+                      with detailed explanations to ensure your success.
+                    </p>
+                    <ul className="space-y-3 mb-6">
+                      <li className="flex items-start">
+                        <CheckCircle className="h-5 w-5 text-green-600 mr-3 mt-0.5 flex-shrink-0" />
+                        <span className="text-gray-700">All 9 HESI A2 subjects covered comprehensively</span>
+                      </li>
+                      <li className="flex items-start">
+                        <CheckCircle className="h-5 w-5 text-green-600 mr-3 mt-0.5 flex-shrink-0" />
+                        <span className="text-gray-700">2,500+ practice questions with detailed rationales</span>
+                      </li>
+                      <li className="flex items-start">
+                        <CheckCircle className="h-5 w-5 text-green-600 mr-3 mt-0.5 flex-shrink-0" />
+                        <span className="text-gray-700">Anatomy & Physiology, Biology, Chemistry coverage</span>
+                      </li>
+                      <li className="flex items-start">
+                        <CheckCircle className="h-5 w-5 text-green-600 mr-3 mt-0.5 flex-shrink-0" />
+                        <span className="text-gray-700">Math, Grammar, Vocabulary, and Reading sections</span>
+                      </li>
+                    </ul>
+                  </div>
+                  <div className="grid grid-cols-2 gap-4">
+                    <Card className="border-2 hover:border-teal-500 transition-colors cursor-pointer">
+                      <CardHeader className="pb-3">
+                        <CardTitle className="text-lg">1-Month Access</CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="text-3xl font-bold text-gray-900 mb-2">$56</div>
+                        <p className="text-sm text-gray-600 mb-4">Targeted preparation</p>
+                        <Button 
+                          className="w-full bg-teal-600 hover:bg-teal-700"
+                          onClick={() => window.location.href = '/register?package=1-month&exam=HESI'}
+                        >
+                          Get Started
+                        </Button>
+                      </CardContent>
+                    </Card>
+                    <Card className="border-2 border-teal-500 relative">
+                      <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
+                        <Badge className="bg-teal-600 text-white">Most Savings</Badge>
+                      </div>
+                      <CardHeader className="pb-3 pt-6">
+                        <CardTitle className="text-lg">3-Month Access</CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="text-3xl font-bold text-gray-900 mb-2">$92</div>
+                        <p className="text-sm text-gray-600 mb-4">Full preparation course</p>
+                        <Button 
+                          className="w-full bg-teal-600 hover:bg-teal-700"
+                          onClick={() => window.location.href = '/register?package=3-month&exam=HESI'}
+                        >
+                          Get Started
+                        </Button>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Comparison Table */}
+            <div className="bg-white rounded-2xl shadow-lg p-8">
+              <h3 className="text-2xl font-bold text-gray-900 mb-6 text-center">Quick Comparison</h3>
+              <div className="overflow-x-auto">
+                <table className="w-full">
+                  <thead>
+                    <tr className="border-b">
+                      <th className="text-left py-3 px-4">Feature</th>
+                      <th className="text-center py-3 px-4">NCLEX-RN</th>
+                      <th className="text-center py-3 px-4">ATI TEAS 7</th>
+                      <th className="text-center py-3 px-4">HESI A2</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr className="border-b">
+                      <td className="py-3 px-4">Practice Questions</td>
+                      <td className="text-center py-3 px-4 font-semibold">5,000+</td>
+                      <td className="text-center py-3 px-4 font-semibold">3,000+</td>
+                      <td className="text-center py-3 px-4 font-semibold">2,500+</td>
+                    </tr>
+                    <tr className="border-b">
+                      <td className="py-3 px-4">1-Month Price</td>
+                      <td className="text-center py-3 px-4 font-semibold text-blue-600">$59</td>
+                      <td className="text-center py-3 px-4 font-semibold text-purple-600">$64</td>
+                      <td className="text-center py-3 px-4 font-semibold text-teal-600">$56</td>
+                    </tr>
+                    <tr className="border-b">
+                      <td className="py-3 px-4">3-Month Price</td>
+                      <td className="text-center py-3 px-4 font-semibold text-blue-600">$96</td>
+                      <td className="text-center py-3 px-4 font-semibold text-purple-600">$98</td>
+                      <td className="text-center py-3 px-4 font-semibold text-teal-600">$92</td>
+                    </tr>
+                    <tr>
+                      <td className="py-3 px-4">Pass Rate</td>
+                      <td className="text-center py-3 px-4">
+                        <Badge className="bg-green-100 text-green-800">95%</Badge>
+                      </td>
+                      <td className="text-center py-3 px-4">
+                        <Badge className="bg-green-100 text-green-800">93%</Badge>
+                      </td>
+                      <td className="text-center py-3 px-4">
+                        <Badge className="bg-green-100 text-green-800">94%</Badge>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      </LazySection>
+
       {/* Benefits Section - Lazy loaded for performance */}
       <LazySection 
         className="py-20 bg-white"
@@ -276,7 +554,7 @@ export default function Landing() {
         <section id="features">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">Everything You Need to Pass NCLEX</h2>
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">Everything You Need to Pass Your Nursing Exam</h2>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
               The only platform that guarantees your success with proven study methods
             </p>
@@ -340,40 +618,60 @@ export default function Landing() {
       </LazySection>
 
       {/* Urgency CTA Section */}
-      <section className="py-20 bg-green-600 text-white">
+      <section className="py-20 bg-gradient-to-br from-green-600 to-green-700 text-white">
         <div className="container mx-auto px-4 text-center">
-          <div className="max-w-3xl mx-auto">
-            <h2 className="text-4xl font-bold mb-6">Don't Risk Failing Your NCLEX Again</h2>
+          <div className="max-w-4xl mx-auto">
+            <h2 className="text-4xl font-bold mb-6">Ready to Pass Your Nursing Exam?</h2>
             <p className="text-xl mb-8 opacity-90">
-              Join the 50,000+ nursing students who chose the proven path to success. Start your 7-day free trial today and get instant access to everything you need to pass.
+              Join 50,000+ successful nursing students. Choose your exam and start preparing today with our proven study materials.
             </p>
             
-            <div className="bg-white/10 rounded-lg p-6 mb-8 inline-block">
-              <p className="text-lg font-semibold mb-2">⏰ Limited Time: 7-Day Free Trial</p>
-              <p className="text-sm opacity-90">No credit card required • Cancel anytime • Full access to all features</p>
-            </div>
-
-            <div className="flex flex-col sm:flex-row gap-4 justify-center mb-6">
-              <Button 
-                size="lg" 
-                className="bg-white text-green-600 hover:bg-gray-100 text-lg px-8 py-4 shadow-lg font-semibold"
-                onClick={() => window.location.href = '/register?package=3-month&exam=NCLEX'}
-              >
-                Start Free Trial Now <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
-              <Button 
-                size="lg" 
-                variant="outline"
-                className="border-white text-white hover:bg-white/10 text-lg px-8 py-4"
-                onClick={() => document.getElementById('testimonials')?.scrollIntoView({ behavior: 'smooth' })}
-              >
-                Read Success Stories
-              </Button>
+            <div className="grid md:grid-cols-3 gap-6 mb-8">
+              {/* NCLEX CTA */}
+              <div className="bg-white/10 backdrop-blur rounded-lg p-6 hover:bg-white/20 transition-colors cursor-pointer"
+                   onClick={() => window.location.href = '/register?package=3-month&exam=NCLEX'}>
+                <h3 className="text-xl font-bold mb-2">NCLEX-RN</h3>
+                <p className="text-3xl font-bold mb-2">$96</p>
+                <p className="text-sm opacity-90 mb-4">3-month access</p>
+                <Button className="w-full bg-white text-blue-600 hover:bg-gray-100">
+                  Start NCLEX Prep
+                </Button>
+              </div>
+              
+              {/* TEAS CTA */}
+              <div className="bg-white/10 backdrop-blur rounded-lg p-6 hover:bg-white/20 transition-colors cursor-pointer"
+                   onClick={() => window.location.href = '/register?package=3-month&exam=TEAS'}>
+                <h3 className="text-xl font-bold mb-2">ATI TEAS 7</h3>
+                <p className="text-3xl font-bold mb-2">$98</p>
+                <p className="text-sm opacity-90 mb-4">3-month access</p>
+                <Button className="w-full bg-white text-purple-600 hover:bg-gray-100">
+                  Start TEAS Prep
+                </Button>
+              </div>
+              
+              {/* HESI CTA */}
+              <div className="bg-white/10 backdrop-blur rounded-lg p-6 hover:bg-white/20 transition-colors cursor-pointer"
+                   onClick={() => window.location.href = '/register?package=3-month&exam=HESI'}>
+                <h3 className="text-xl font-bold mb-2">HESI A2</h3>
+                <p className="text-3xl font-bold mb-2">$92</p>
+                <p className="text-sm opacity-90 mb-4">3-month access</p>
+                <Button className="w-full bg-white text-teal-600 hover:bg-gray-100">
+                  Start HESI Prep
+                </Button>
+              </div>
             </div>
             
-            <p className="text-sm opacity-75">
-              🔒 Secure Checkout • 📱 Instant Access • 💯 Money-Back Guarantee
-            </p>
+            <div className="flex items-center justify-center space-x-8 text-sm opacity-90">
+              <span className="flex items-center">
+                <Shield className="h-4 w-4 mr-1" /> Secure Payment
+              </span>
+              <span className="flex items-center">
+                <Clock className="h-4 w-4 mr-1" /> Instant Access
+              </span>
+              <span className="flex items-center">
+                <CheckCircle className="h-4 w-4 mr-1" /> Pass Guarantee
+              </span>
+            </div>
           </div>
         </div>
       </section>
@@ -393,11 +691,11 @@ export default function Landing() {
               <Button 
                 size="lg" 
                 className="bg-green-600 hover:bg-green-700 text-lg px-8 py-4 mb-4"
-                onClick={() => window.location.href = '/register?package=3-month&exam=NCLEX'}
+                onClick={() => document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' })}
               >
-                Start Your Free Trial <ArrowRight className="ml-2 h-5 w-5" />
+                View All Exam Packages <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
-              <p className="text-sm text-gray-400">Join 50,000+ students who passed their NCLEX</p>
+              <p className="text-sm text-gray-400">Join 50,000+ students who passed their nursing exams</p>
             </div>
             
             <div className="border-t border-gray-700 pt-6">
