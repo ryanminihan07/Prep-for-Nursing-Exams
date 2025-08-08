@@ -65,6 +65,14 @@ export function registerProductRoutes(app: Express, intasend: IntaSend | null) {
       const collection = intasend.collection();
       
       // Build minimal payment data - let IntaSend handle payment method selection
+      const baseUrl = process.env.REPLIT_DOMAINS?.split(',')[0] || 
+        (req.get('host')?.includes('.replit.dev') ? req.get('host') : 'prepfornursingexams.com');
+      const fullBaseUrl = `https://${baseUrl}`;
+      
+      // Encode URL parameters to handle special characters
+      const encodedProduct = encodeURIComponent(product);
+      const encodedType = encodeURIComponent(subscriptionType);
+      
       const paymentData = {
         amount: amount / 100, // Convert cents to dollars for IntaSend
         currency: "USD",
@@ -72,8 +80,8 @@ export function registerProductRoutes(app: Express, intasend: IntaSend | null) {
         email: user.email!,
         name: `${user.firstName} ${user.lastName || "User"}`.trim(),
         narrative: `${product} ${subscriptionType} subscription`,
-        redirect_url: `${req.protocol}://${req.get('host')}/payment-success?product=${product}&type=${subscriptionType}`,
-        webhook_url: `${req.protocol}://${req.get('host')}/api/webhook/payment-success`
+        redirect_url: `${fullBaseUrl}/payment-success?product=${encodedProduct}&type=${encodedType}`,
+        webhook_url: `${fullBaseUrl}/api/webhook/payment-success`
       };
 
       console.log('Payment data being sent to IntaSend:', JSON.stringify(paymentData, null, 2));
