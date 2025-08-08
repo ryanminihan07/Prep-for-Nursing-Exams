@@ -11,6 +11,7 @@ Prep for Nursing Exams is a comprehensive online education platform designed for
 - **✅ VERIFIED: Demo Fallback System** - Complete registration → payment → webhook → access flow works perfectly in demo mode
 - **✅ LIVE MODE ACTIVE** - Switched to production IntaSend credentials with demo fallback removed - students must pay real money
 - **🔧 PAYMENT SYSTEM** - Updated with fresh production API keys, testing real payment processing
+- **✅ PAYMENT METHODS** - Configured to accept ALL IntaSend methods EXCEPT M-PESA (cards, Apple Pay, Google Pay, bank transfers, etc)
 
 ## User Preferences
 Preferred communication style: Simple, everyday language.

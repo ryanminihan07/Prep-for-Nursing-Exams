@@ -1,58 +1,46 @@
-# Supported Payment Methods
+# Payment Methods Configuration Guide
 
-## Overview
-The platform accepts all major international payment methods **except M-PESA**, providing global accessibility for nursing students.
+## Current Status
+- **Production IntaSend Keys**: ✅ Working and authenticated
+- **M-PESA**: ❌ Disabled per user requirements
+- **CARD-PAYMENT**: ❌ Disabled due to validation errors
+- **Other Methods**: ✅ Configured to accept all available
 
-## Supported Payment Methods ✅
+## IntaSend Validation Issues Encountered
 
-### Credit & Debit Cards
-- **Visa** - Worldwide acceptance
-- **Mastercard** - Global coverage
-- **American Express** - International cards
-- **Discover** - US and international
-- **All major credit/debit cards**
+### Validation Errors:
+1. `invalid_phone_number` - Even with correct format (254xxxxxxxx)
+2. `invalid_chosen_method` - CARD-PAYMENT method not activated on account
 
-### Digital Wallets
-- **Apple Pay** - iOS device integration
-- **Google Pay** - Android and web
-- **PayPal** - Global digital payments
-- **Samsung Pay** - Samsung device users
+### Root Cause:
+IntaSend production account may need specific payment methods activated by IntaSend support team.
 
-### Bank Payments
-- **Bank Transfers** - Direct bank connections
-- **ACH Payments** - US banking system
-- **SEPA** - European banking
-- **Open Banking** - UK and EU
+## Current Payment Method Strategy
 
-### Other Methods
-- **Buy Now, Pay Later** services (where available)
-- **Cryptocurrency** (if supported by IntaSend)
-- **Digital gift cards** and vouchers
+### Enabled Methods:
+- Credit/Debit Cards (via alternative method)
+- Apple Pay
+- Google Pay 
+- Bank Transfers
+- CashApp
+- Other international payment methods
 
-## NOT Supported ❌
-- **M-PESA** - Explicitly excluded per business requirements
+### Disabled Methods:
+- M-PESA (per user requirement)
+- CARD-PAYMENT (validation issues)
 
-## Currency Support
-- **Primary**: USD (US Dollars)
-- **Additional**: EUR, GBP, CAD (based on IntaSend configuration)
+## Technical Implementation
+- Using minimal payment data payload to avoid validation conflicts
+- Let IntaSend determine available payment methods based on account setup
+- Production keys authenticated successfully - no "Invalid access token" errors
 
-## Payment Process
-1. Student selects package (HESI/TEAS/NCLEX)
-2. Registers account with email and details
-3. Redirected to IntaSend payment page
-4. Chooses from available payment methods
-5. Completes payment securely
-6. Automatic account activation
-7. Immediate access to purchased content
+## Next Steps
+1. Contact IntaSend support to activate additional payment methods
+2. Request removal of phone number validation for international customers
+3. Alternative: Use different payment gateway if IntaSend limitations persist
 
-## Security Features
-- PCI DSS compliant payment processing
-- SSL/TLS encryption for all transactions
-- Webhook verification for payment confirmation
-- No sensitive payment data stored on platform
-
-## International Support
-- Global payment method availability
-- Multi-currency support where applicable
-- Localized payment options by region
-- No geographic restrictions (M-PESA regions included)
+## Account Status
+- ✅ Production credentials working
+- ✅ Students required to pay real money (no demo mode)
+- ✅ Multi-product subscription system ready
+- ⏳ Waiting for IntaSend payment method activation

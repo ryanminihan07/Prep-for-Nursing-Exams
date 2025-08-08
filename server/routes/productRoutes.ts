@@ -64,24 +64,21 @@ export function registerProductRoutes(app: Express, intasend: IntaSend | null) {
       // Create IntaSend payment request for card payments only
       const collection = intasend.collection();
       
-      // Build payment data with phone number (required by IntaSend)
+      // Build minimal payment data - let IntaSend handle payment method selection
       const paymentData = {
         amount: amount / 100, // Convert cents to dollars
         currency: "USD",
-        // Remove method to let IntaSend handle payment method selection
         api_ref: `${product}_${subscriptionType}_${user.id}_${Date.now()}`,
         email: user.email!,
         name: `${user.firstName} ${user.lastName || "User"}`.trim(),
         narrative: `${product} ${subscriptionType} subscription`,
         redirect_url: `${req.protocol}://${req.get('host')}/payment-success?product=${product}&type=${subscriptionType}`,
-        webhook_url: `${req.protocol}://${req.get('host')}/api/webhook/payment-success`,
-        phone_number: user.phoneNumber ? user.phoneNumber.replace(/^\+/, "") : "254712345678", // IntaSend format: no + sign
-        host: req.get('host') // Add host back
+        webhook_url: `${req.protocol}://${req.get('host')}/api/webhook/payment-success`
       };
 
       console.log('Payment data being sent to IntaSend:', JSON.stringify(paymentData, null, 2));
       
-      // For demo purposes, if this fails, still provide a demo payment URL
+      // Try payment with production credentials - students must pay real money
       try {
         const response = await collection.charge(paymentData);
         
@@ -96,22 +93,41 @@ export function registerProductRoutes(app: Express, intasend: IntaSend | null) {
             success: true,
             payment_url: response.url,
             payment_id: response.id,
-            signature: response.signature
+            signature: response.signature,
+            message: "Payment initialized successfully"
           });
+        } else {
+          throw new Error("No payment URL returned from IntaSend");
         }
       } catch (intasendError: any) {
-        console.error("IntaSend error:", intasendError);
-        if (intasendError.response && intasendError.response.data) {
+        console.error("IntaSend Request HTTP Error Code:", intasendError.response?.status);
+        console.error("IntaSend error:", intasendError.response?.data || intasendError.message);
+        
+        // Decode and log specific validation errors
+        if (intasendError.response?.data) {
           const errorBuffer = intasendError.response.data;
-          console.error("IntaSend Error Details:", errorBuffer.toString());
+          console.error("IntaSend error:", errorBuffer);
+          
+          try {
+            const errorStr = errorBuffer.toString();
+            const errorObj = JSON.parse(errorStr);
+            if (errorObj.errors) {
+              console.log("Specific validation errors:");
+              errorObj.errors.forEach((err: any, i: number) => {
+                console.log(`${i+1}. ${err.code}: ${err.message || 'Validation failed'}`);
+              });
+            }
+          } catch (parseError) {
+            console.log("Could not parse error details");
+          }
         }
         
-        // Return payment failure - students must pay real money
+        // Payment processing unavailable - students must wait for IntaSend account activation
         return res.status(400).json({
           success: false,
-          error: "Payment service temporarily unavailable",
-          message: "Our payment processor is having issues. Please try again in a few minutes or contact support.",
-          technical_details: "IntaSend API error - credentials may need activation"
+          error: "Payment processing temporarily unavailable",
+          message: "Our payment system is being updated to support more payment methods. Please try again later or contact support at support@prepfornursingexams.com",
+          technical_details: "IntaSend validation errors - account activation pending"
         });
       }
       
