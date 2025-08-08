@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test All Products Payment - HESI, TEAS, NCLEX</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 1000px; margin: 0 auto; padding: 20px; }
+        .product-test { margin: 20px 0; padding: 20px; border: 2px solid #ddd; border-radius: 8px; }
+        .hesi { border-color: #4CAF50; background: #f8fff8; }
+        .teas { border-color: #2196F3; background: #f8fbff; }
+        .nclex { border-color: #FF9800; background: #fffaf8; }
+        .success { background: #e8f5e8; border-color: #4caf50; }
+        .error { background: #ffe8e8; border-color: #f44336; }
+        button { padding: 12px 20px; margin: 8px; cursor: pointer; background: #007bff; color: white; border: none; border-radius: 5px; font-size: 14px; }
+        button:hover { background: #0056b3; }
+        .hesi button { background: #4CAF50; }
+        .teas button { background: #2196F3; }
+        .nclex button { background: #FF9800; }
+        pre { background: #f5f5f5; padding: 15px; overflow: auto; border-radius: 5px; font-size: 12px; }
+        .product-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .pricing-table { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+        .price-item { padding: 8px; background: rgba(0,0,0,0.05); border-radius: 3px; }
+    </style>
+</head>
+<body>
+    <h1>Complete Product Payment Testing</h1>
+    <p><strong>Test IntaSend payment collection for ALL products: HESI, TEAS, and NCLEX</strong></p>
+    
+    <!-- Authentication Setup -->
+    <div class="product-test">
+        <h2>🔐 Authentication Setup</h2>
+        <p>Create test account to enable payment testing:</p>
+        <button onclick="createTestAccount()">Create Fresh Test Account</button>
+        <div id="authResult"></div>
+    </div>
+
+    <!-- Product Payment Tests -->
+    <div class="product-grid">
+        <!-- HESI Testing -->
+        <div class="product-test hesi">
+            <h2>🩺 HESI A2 Exam Prep</h2>
+            <div class="pricing-table">
+                <div class="price-item"><strong>1-Month:</strong> $56</div>
+                <div class="price-item"><strong>3-Month:</strong> $92</div>
+            </div>
+            <button onclick="testProductPayment('HESI', '1-month', 56)">Test HESI 1-Month ($56)</button>
+            <button onclick="testProductPayment('HESI', '3-month', 92)">Test HESI 3-Month ($92)</button>
+            <button onclick="openCheckout('HESI', '1-month')">Open HESI Checkout</button>
+            <div id="hesiResult"></div>
+        </div>
+
+        <!-- TEAS Testing -->
+        <div class="product-test teas">
+            <h2>📚 TEAS Test Prep</h2>
+            <div class="pricing-table">
+                <div class="price-item"><strong>1-Month:</strong> $64</div>
+                <div class="price-item"><strong>3-Month:</strong> $98</div>
+            </div>
+            <button onclick="testProductPayment('TEAS', '1-month', 64)">Test TEAS 1-Month ($64)</button>
+            <button onclick="testProductPayment('TEAS', '3-month', 98)">Test TEAS 3-Month ($98)</button>
+            <button onclick="openCheckout('TEAS', '1-month')">Open TEAS Checkout</button>
+            <div id="teasResult"></div>
+        </div>
+    </div>
+
+    <!-- NCLEX Testing -->
+    <div class="product-test nclex">
+        <h2>🏥 NCLEX-RN Exam Prep</h2>
+        <div class="pricing-table">
+            <div class="price-item"><strong>1-Month:</strong> $59</div>
+            <div class="price-item"><strong>3-Month:</strong> $96</div>
+        </div>
+        <button onclick="testProductPayment('NCLEX', '1-month', 59)">Test NCLEX 1-Month ($59)</button>
+        <button onclick="testProductPayment('NCLEX', '3-month', 96)">Test NCLEX 3-Month ($96)</button>
+        <button onclick="openCheckout('NCLEX', '1-month')">Open NCLEX Checkout</button>
+        <div id="nclexResult"></div>
+    </div>
+
+    <!-- Payment Summary -->
+    <div class="product-test">
+        <h2>💳 Payment Integration Summary</h2>
+        <div id="summaryResult">
+            <p><strong>Fresh IntaSend Integration Features:</strong></p>
+            <ul>
+                <li>✅ All 3 products: HESI, TEAS, NCLEX</li>
+                <li>✅ Both subscription types: 1-month and 3-month</li>
+                <li>✅ Accurate pricing for each product</li>
+                <li>✅ Authentication-protected payments</li>
+                <li>✅ Live IntaSend credentials (real payments)</li>
+                <li>✅ All payment methods except M-PESA</li>
+                <li>✅ Professional checkout modals</li>
+                <li>✅ Payment success handling</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function updateResult(elementId, data, isSuccess = true) {
+            const element = document.getElementById(elementId);
+            element.innerHTML = `<pre>${JSON.stringify(data, null, 2)}</pre>`;
+            const parent = element.parentElement;
+            if (isSuccess) {
+                parent.classList.add('success');
+                parent.classList.remove('error');
+            } else {
+                parent.classList.add('error');
+                parent.classList.remove('success');
+            }
+        }
+
+        async function createTestAccount() {
+            try {
+                const randomEmail = `all-products-test-${Date.now()}@example.com`;
+                const response = await fetch('/api/auth/register', {
+                    method: 'POST',
+                    credentials: 'include',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        email: randomEmail,
+                        password: 'TestAllProducts123!',
+                        firstName: 'AllProducts',
+                        lastName: 'Test',
+                        phoneNumber: '+254700000000'
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok && data.user) {
+                    updateResult('authResult', {
+                        status: 'AUTHENTICATED',
+                        message: 'Test account created - ready to test all product payments',
+                        email: randomEmail,
+                        userId: data.user.id
+                    });
+                } else {
+                    updateResult('authResult', {
+                        status: 'ERROR',
+                        message: data.message || 'Authentication failed'
+                    }, false);
+                }
+            } catch (error) {
+                updateResult('authResult', {
+                    status: 'ERROR',
+                    message: error.message
+                }, false);
+            }
+        }
+
+        async function testProductPayment(product, subscriptionType, expectedAmount) {
+            const resultId = product.toLowerCase() + 'Result';
+            
+            try {
+                const response = await fetch('/api/payment/create-checkout', {
+                    method: 'POST',
+                    credentials: 'include',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        product: product,
+                        subscriptionType: subscriptionType,
+                        amount: expectedAmount
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok && data.success) {
+                    updateResult(resultId, {
+                        status: 'PAYMENT_READY',
+                        product: product,
+                        subscriptionType: subscriptionType,
+                        amount: `$${expectedAmount}`,
+                        checkoutId: data.checkoutId,
+                        checkoutUrl: data.checkoutUrl,
+                        integration: 'Fresh IntaSend API'
+                    });
+                } else {
+                    updateResult(resultId, {
+                        status: 'PAYMENT_FAILED',
+                        product: product,
+                        error: data.message || 'Payment creation failed'
+                    }, false);
+                }
+            } catch (error) {
+                updateResult(resultId, {
+                    status: 'ERROR',
+                    product: product,
+                    message: error.message
+                }, false);
+            }
+        }
+
+        function openCheckout(product, subscriptionType) {
+            const url = `/checkout?product=${product}&type=${subscriptionType}`;
+            window.open(url, '_blank');
+        }
+
+        // Auto-run summary
+        setTimeout(() => {
+            const summaryElement = document.getElementById('summaryResult');
+            summaryElement.innerHTML += `
+                <p><strong>Testing Instructions:</strong></p>
+                <ol>
+                    <li>Click "Create Fresh Test Account" first</li>
+                    <li>Test any product payment (HESI, TEAS, or NCLEX)</li>
+                    <li>Use "Open X Checkout" buttons for full experience</li>
+                    <li>All payments use your live IntaSend credentials</li>
+                </ol>
+                <p><em>The system handles all products seamlessly with the same IntaSend integration.</em></p>
+            `;
+        }, 1000);
+    </script>
+</body>
+</html>
