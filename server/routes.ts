@@ -1401,9 +1401,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Store completion data
       if (email) {
         await freeTrialStorage.updateFreeTrialAccess(email, {
-          questionsViewed: totalQuestions,
-          lastScore: score,
-          completedAt: completedAt || new Date().toISOString()
+          questionsViewed: totalQuestions
         });
       }
       
@@ -1739,8 +1737,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         userId: userId,
         emailType: 'test',
         subject: 'Test Email from Nursing Exam Center',
-        status: 'sent',
-        sentAt: new Date().toISOString()
+        status: 'sent'
       });
       
       res.json({ success: true, message: "Test email sent successfully" });

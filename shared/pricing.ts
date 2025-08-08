@@ -60,6 +60,11 @@ export function getSubscriptionDuration(product: ProductType, subscriptionType: 
 
 // Helper function to check if user has access to a specific product
 export function hasProductAccess(user: any, product: ProductType): boolean {
+  // Admin bypass check
+  if (user.role === 'admin' && user.adminBypass) {
+    return true;
+  }
+  
   const now = new Date();
   
   switch (product) {

@@ -818,11 +818,11 @@ export class DatabaseStorage implements IStorage {
       console.error('Error creating referral code:', error);
       // Try with raw SQL if Drizzle schema mismatch
       try {
-        const result = await db.execute(`
+        const result = await db.execute(sql`
           INSERT INTO referral_codes (user_id, code, is_active, total_uses)
-          VALUES ($1, $2, $3, $4)
+          VALUES (${userId}, ${code}, ${true}, ${0})
           RETURNING *
-        `, [userId, code, true, 0]);
+        `);
         
         if (result.rows && result.rows.length > 0) {
           const row = result.rows[0] as any;
@@ -848,12 +848,12 @@ export class DatabaseStorage implements IStorage {
   async getReferralCodeByUser(userId: string): Promise<ReferralCode | undefined> {
     try {
       // Use raw SQL to avoid Drizzle schema issues
-      const result = await db.execute(`
+      const result = await db.execute(sql`
         SELECT id, user_id, code, is_active, total_uses, created_at
         FROM referral_codes 
-        WHERE user_id = $1 
+        WHERE user_id = ${userId}
         LIMIT 1
-      `, [userId]);
+      `);
       
       if (result.rows && result.rows.length > 0) {
         const row = result.rows[0] as any;
@@ -877,12 +877,12 @@ export class DatabaseStorage implements IStorage {
       
       // Try again after creating tables
       try {
-        const result = await db.execute(`
+        const result = await db.execute(sql`
           SELECT id, user_id, code, is_active, total_uses, created_at
           FROM referral_codes 
-          WHERE user_id = $1 
+          WHERE user_id = ${userId}
           LIMIT 1
-        `, [userId]);
+        `);
         
         if (result.rows && result.rows.length > 0) {
           const row = result.rows[0] as any;
