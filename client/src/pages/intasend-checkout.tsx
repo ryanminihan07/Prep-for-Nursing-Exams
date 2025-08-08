@@ -37,48 +37,66 @@ export default function IntaSendCheckout() {
       return;
     }
 
-    const script = document.createElement('script');
-    // Use specific version known to work
-    script.src = 'https://unpkg.com/intasend-inlinejs-sdk@3.0.7/build/intasend-inline.js';
-    script.async = false; // Load synchronously to ensure it's ready
-    
-    script.onload = () => {
-      console.log('SDK script loaded, checking IntaSend availability...');
-      // Check immediately
-      if (window.IntaSend) {
-        setSdkLoaded(true);
-        console.log('IntaSend SDK loaded and ready');
-      } else {
-        // Give it a moment to initialize
-        setTimeout(() => {
-          if (window.IntaSend) {
-            setSdkLoaded(true);
-            console.log('IntaSend SDK ready after delay');
-          } else {
-            console.error('IntaSend not available after script load');
-            setError('Payment system initialization failed');
+    // Try multiple CDN sources
+    const loadIntaSend = async () => {
+      const sources = [
+        'https://cdn.jsdelivr.net/npm/intasend-inlinejs-sdk@3/build/intasend-inline.js',
+        'https://unpkg.com/intasend-inlinejs-sdk@3/build/intasend-inline.js',
+        'https://js.intasend.com/sdk.js'
+      ];
+
+      for (const src of sources) {
+        console.log('Trying to load IntaSend from:', src);
+        
+        const script = document.createElement('script');
+        script.src = src;
+        
+        const loadPromise = new Promise((resolve, reject) => {
+          script.onload = () => {
+            console.log('Script loaded from:', src);
+            // Wait a bit for initialization
+            setTimeout(() => {
+              if (window.IntaSend) {
+                console.log('IntaSend SDK ready!');
+                setSdkLoaded(true);
+                resolve(true);
+              } else {
+                console.warn('IntaSend not available from:', src);
+                reject();
+              }
+            }, 200);
+          };
+          
+          script.onerror = () => {
+            console.warn('Failed to load from:', src);
+            reject();
+          };
+        });
+
+        document.head.appendChild(script);
+        
+        try {
+          await loadPromise;
+          return; // Success, exit
+        } catch {
+          // Remove failed script and try next
+          if (document.head.contains(script)) {
+            document.head.removeChild(script);
           }
-        }, 500);
+        }
       }
-    };
-    
-    script.onerror = (error) => {
-      console.error('Failed to load IntaSend SDK:', error);
-      setError('Failed to load payment system');
+      
+      // All sources failed
+      console.error('Failed to load IntaSend from all sources');
+      setError('Payment system unavailable');
       toast({
         title: "Loading Error",
-        description: "Failed to load payment system. Please refresh the page.",
+        description: "Payment system is temporarily unavailable. Please try again later.",
         variant: "destructive",
       });
     };
-    
-    document.head.appendChild(script);
 
-    return () => {
-      if (document.head.contains(script)) {
-        document.head.removeChild(script);
-      }
-    };
+    loadIntaSend();
   }, [toast]);
 
   // Fetch user details
@@ -315,25 +333,61 @@ export default function IntaSendCheckout() {
         return;
       }
       
-      // Use the correct initialization pattern
-      const checkout = intasendInstance;
-      
-      // Run the payment modal
-      checkout.run({
-        amount: paymentData.amount,
-        currency: paymentData.currency,
-        email: paymentData.email,
-        first_name: paymentData.first_name,
-        last_name: paymentData.last_name,
-        phone_number: paymentData.phone_number,
-        api_ref: paymentData.api_ref,
-        redirect_url: `${window.location.origin}/payment-success?product=${product}&type=${subscriptionType}`,
-        comment: paymentData.comment,
-        card_tarrif: "BUSINESS-PAYS",
-        mobile_tarrif: "BUSINESS-PAYS"
-      });
-      
-      console.log('Payment modal should be open now');
+      // Try using the correct method pattern for IntaSend
+      try {
+        // First try the `run` method with the payment data
+        const result = await intasendInstance.run(intasendPaymentData);
+        console.log('Payment modal launched with result:', result);
+      } catch (runError) {
+        console.error('Run method failed:', runError);
+        
+        // If run fails, try the checkout method  
+        try {
+          intasendInstance.checkout(intasendPaymentData);
+          console.log('Payment modal opened with checkout method');
+        } catch (checkoutError) {
+          console.error('Checkout method also failed:', checkoutError);
+          
+          // Last resort - try opening as a new window
+          const params = new URLSearchParams({
+            public_key: publicKey,
+            amount: String(paymentData.amount),
+            currency: paymentData.currency,
+            email: paymentData.email,
+            first_name: paymentData.first_name,
+            last_name: paymentData.last_name,
+            phone_number: paymentData.phone_number,
+            api_ref: paymentData.api_ref,
+            redirect_url: `${window.location.origin}/payment-success?product=${product}&type=${subscriptionType}`,
+            comment: paymentData.comment
+          });
+          
+          // Open IntaSend in an iframe or popup
+          const paymentUrl = `https://pay.intasend.com/checkout?${params.toString()}`;
+          
+          // Create iframe modal
+          const modal = document.createElement('div');
+          modal.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:9999;display:flex;align-items:center;justify-content:center;';
+          
+          const iframe = document.createElement('iframe');
+          iframe.src = paymentUrl;
+          iframe.style.cssText = 'width:90%;max-width:600px;height:90%;max-height:700px;border:none;border-radius:8px;background:white;';
+          
+          const closeBtn = document.createElement('button');
+          closeBtn.textContent = '×';
+          closeBtn.style.cssText = 'position:absolute;top:20px;right:20px;background:white;border:none;font-size:30px;cursor:pointer;width:40px;height:40px;border-radius:50%;';
+          closeBtn.onclick = () => {
+            document.body.removeChild(modal);
+            setLoading(false);
+          };
+          
+          modal.appendChild(iframe);
+          modal.appendChild(closeBtn);
+          document.body.appendChild(modal);
+          
+          console.log('Payment iframe modal created');
+        }
+      }
 
     } catch (error: any) {
       console.error('Payment error:', error);
