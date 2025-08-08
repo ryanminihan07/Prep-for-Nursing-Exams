@@ -41,6 +41,39 @@ export default function PracticeFreeTrial() {
     queryKey: ["/api/free-trial/questions"],
   });
 
+  // Calculate derived values that don't depend on questions being loaded
+  const totalAnswered = Object.keys(answeredQuestions).length;
+  const correctAnswers = Object.values(answeredQuestions).filter(a => a.isCorrect).length;
+
+  // Submit free trial results when quiz is complete - moved here to be before early returns
+  useEffect(() => {
+    if (showResults && questions && questions.length > 0) {
+      const scorePercentage = Math.round((correctAnswers / questions.length) * 100);
+      const timeSpent = Math.floor((Date.now() - startTime) / 1000);
+      
+      const submitResults = async () => {
+        try {
+          await fetch("/api/free-trial/complete", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              email: sessionStorage.getItem("freeTrialEmail"),
+              score: scorePercentage,
+              correctAnswers,
+              totalQuestions: questions.length,
+              timeSpent,
+              completedAt: new Date().toISOString()
+            })
+          });
+          console.log(`Free trial completed: ${correctAnswers}/${questions.length} correct (${scorePercentage}%)`);
+        } catch (error) {
+          console.error("Failed to submit free trial results:", error);
+        }
+      };
+      submitResults();
+    }
+  }, [showResults, questions, correctAnswers, startTime]);
+
   if (isLoading || !questions) {
     return (
       <div className="min-h-screen bg-brand-gray flex items-center justify-center">
@@ -54,8 +87,6 @@ export default function PracticeFreeTrial() {
 
   const currentQuestion = questions[currentQuestionIndex];
   const progress = ((currentQuestionIndex + 1) / questions.length) * 100;
-  const totalAnswered = Object.keys(answeredQuestions).length;
-  const correctAnswers = Object.values(answeredQuestions).filter(a => a.isCorrect).length;
 
   const handleAnswerSelect = async (answer: string) => {
     if (selectedAnswer) return; // Already answered
@@ -83,6 +114,7 @@ export default function PracticeFreeTrial() {
   };
 
   const handleNext = () => {
+    if (!questions) return;
     if (currentQuestionIndex < questions.length - 1) {
       setCurrentQuestionIndex(prev => prev + 1);
       setSelectedAnswer(null);
@@ -93,6 +125,7 @@ export default function PracticeFreeTrial() {
   };
 
   const handlePrevious = () => {
+    if (!questions) return;
     if (currentQuestionIndex > 0) {
       setCurrentQuestionIndex(prev => prev - 1);
       const prevAnswer = answeredQuestions[questions[currentQuestionIndex - 1].id];
@@ -108,36 +141,10 @@ export default function PracticeFreeTrial() {
     return `${minutes}:${remainingSeconds.toString().padStart(2, '0')}`;
   };
 
-  // Submit free trial results when quiz is complete
-  useEffect(() => {
-    if (showResults && questions?.length > 0) {
-      const scorePercentage = Math.round((correctAnswers / questions.length) * 100);
-      const timeSpent = Math.floor((Date.now() - startTime) / 1000);
-      
-      const submitResults = async () => {
-        try {
-          await fetch("/api/free-trial/complete", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              email: sessionStorage.getItem("freeTrialEmail"),
-              score: scorePercentage,
-              correctAnswers,
-              totalQuestions: questions.length,
-              timeSpent,
-              completedAt: new Date().toISOString()
-            })
-          });
-          console.log(`Free trial completed: ${correctAnswers}/${questions.length} correct (${scorePercentage}%)`);
-        } catch (error) {
-          console.error("Failed to submit free trial results:", error);
-        }
-      };
-      submitResults();
-    }
-  }, [showResults, questions, correctAnswers, startTime]);
+
 
   if (showResults) {
+    if (!questions) return null;
     const scorePercentage = Math.round((correctAnswers / questions.length) * 100);
     const timeSpent = Math.floor((Date.now() - startTime) / 1000);
     
