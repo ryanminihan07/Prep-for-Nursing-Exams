@@ -242,7 +242,24 @@ export default function IntaSendCheckout() {
       const publicKey = import.meta.env.VITE_INTASEND_PUBLIC_KEY || 'ISPubKey_live_91a1f134-89e9-466e-bba5-c7a133f21334';
       console.log('Using IntaSend public key:', publicKey.substring(0, 20) + '...');
       
-      // Create IntaSend instance with correct configuration
+      // Create a temporary button element for IntaSend to bind to first
+      const tempButton = document.createElement('button');
+      tempButton.className = 'intaSendPayButton';
+      tempButton.setAttribute('data-amount', String(paymentData.amount));
+      tempButton.setAttribute('data-currency', paymentData.currency);
+      tempButton.setAttribute('data-email', paymentData.email);
+      tempButton.setAttribute('data-first_name', paymentData.first_name);
+      tempButton.setAttribute('data-last_name', paymentData.last_name);
+      tempButton.setAttribute('data-phone_number', paymentData.phone_number);
+      tempButton.setAttribute('data-api_ref', paymentData.api_ref);
+      tempButton.setAttribute('data-comment', paymentData.comment);
+      tempButton.style.display = 'none';
+      
+      // Add button to DOM first
+      document.body.appendChild(tempButton);
+      console.log('Temporary payment button added to DOM');
+
+      // Now create IntaSend instance with the button in place
       const intasendInstance = new window.IntaSend({
         publicAPIKey: publicKey,
         live: true, // Production mode
@@ -252,6 +269,7 @@ export default function IntaSendCheckout() {
       // Set up event handlers
       intasendInstance.on("COMPLETE", async (results: any) => {
         console.log("Payment successful:", results);
+        setLoading(false);
         
         // Save payment to backend
         try {
@@ -279,88 +297,46 @@ export default function IntaSendCheckout() {
         } catch (error) {
           console.error("Error confirming payment:", error);
         }
+        
+        // Clean up button
+        if (document.body.contains(tempButton)) {
+          document.body.removeChild(tempButton);
+        }
       });
 
       intasendInstance.on("FAILED", (results: any) => {
         console.log("Payment failed:", results);
+        setLoading(false);
         toast({
           title: "Payment Failed",
           description: "Your payment could not be processed. Please try again.",
           variant: "destructive",
         });
-        setLoading(false);
+        
+        // Clean up button
+        if (document.body.contains(tempButton)) {
+          document.body.removeChild(tempButton);
+        }
       });
 
       intasendInstance.on("CLOSED", () => {
         console.log("Payment modal closed");
         setLoading(false);
+        
+        // Clean up button
+        if (document.body.contains(tempButton)) {
+          document.body.removeChild(tempButton);
+        }
       });
 
-      // Prepare payment data with all required fields
-      const intasendPaymentData = {
-        amount: paymentData.amount,
-        currency: paymentData.currency,
-        email: paymentData.email,
-        phone_number: paymentData.phone_number,
-        api_ref: paymentData.api_ref,
-        comment: paymentData.comment,
-        first_name: paymentData.first_name,
-        last_name: paymentData.last_name,
-        card_tarrif: "BUSINESS-PAYS",
-        mobile_tarrif: "BUSINESS-PAYS",
-        redirect_url: `${window.location.origin}/payment-success?product=${product}&type=${subscriptionType}`,
-        host: window.location.origin
-      };
+      console.log('IntaSend instance created with event handlers');
       
-      console.log('Launching IntaSend with data:', intasendPaymentData);
-      
-      // Launch the payment modal
-      console.log('IntaSend instance created');
-      console.log('Payment data being sent:', intasendPaymentData);
-      
-      // Launch the embedded payment modal on our website
-      console.log('Opening embedded payment modal...');
-      
-      // Ensure IntaSend is loaded
-      if (!window.IntaSend) {
-        console.error('IntaSend not loaded!');
-        setLoading(false);
-        toast({
-          title: "Loading Error",
-          description: "Payment system not ready. Please refresh and try again.",
-          variant: "destructive"
-        });
-        return;
-      }
-      
-      // Create a temporary button element for IntaSend to bind to
-      const tempButton = document.createElement('button');
-      tempButton.className = 'intaSendPayButton';
-      tempButton.setAttribute('data-amount', String(paymentData.amount));
-      tempButton.setAttribute('data-currency', paymentData.currency);
-      tempButton.setAttribute('data-email', paymentData.email);
-      tempButton.setAttribute('data-first_name', paymentData.first_name);
-      tempButton.setAttribute('data-last_name', paymentData.last_name);
-      tempButton.setAttribute('data-phone_number', paymentData.phone_number);
-      tempButton.setAttribute('data-api_ref', paymentData.api_ref);
-      tempButton.setAttribute('data-comment', paymentData.comment);
-      tempButton.style.display = 'none';
-      
-      // Add button to DOM temporarily
-      document.body.appendChild(tempButton);
-      
-      // Trigger the click programmatically to open the modal
+      // Give IntaSend a moment to scan and bind to buttons, then trigger
       setTimeout(() => {
+        console.log('Triggering payment button click...');
         tempButton.click();
-        console.log('IntaSend payment button clicked programmatically');
-        
-        // Clean up the temporary button after a delay
-        setTimeout(() => {
-          if (document.body.contains(tempButton)) {
-            document.body.removeChild(tempButton);
-          }
-        }, 1000);
-      }, 100);
+        console.log('Payment button clicked - modal should open now');
+      }, 500);
 
     } catch (error: any) {
       console.error('Payment error:', error);
