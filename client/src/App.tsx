@@ -37,6 +37,7 @@ const PerformanceTracking = lazy(() => import("@/pages/performance-tracking"));
 const Bookmarks = lazy(() => import("@/pages/bookmarks"));
 const StudyPlans = lazy(() => import("@/pages/study-plans"));
 const EmailPreferences = lazy(() => import("@/pages/email-preferences"));
+const PaymentCheckout = lazy(() => import("@/pages/payment-checkout"));
 
 // Test components (development only) - separate from imported ones
 const TestImageComponent = lazy(() => import("@/components/TestImage"));
@@ -205,6 +206,9 @@ function Router() {
           </Route>
           <Route path="/payment-success">
             {() => <SafeRoute><PaymentSuccess /></SafeRoute>}
+          </Route>
+          <Route path="/payment-checkout">
+            {() => <SafeRoute><PaymentCheckout /></SafeRoute>}
           </Route>
           <Route path="/blog">
             {() => <SafeRoute><Blog /></SafeRoute>}
