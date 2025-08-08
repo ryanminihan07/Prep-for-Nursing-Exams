@@ -123,10 +123,43 @@ export default function Register() {
         description: `Welcome ${data.user.firstName}! Redirecting to payment...`,
       });
 
-      // Small delay then redirect to inline payment (stays on our website)
-      setTimeout(() => {
-        window.location.href = `/inline-payment`;
-      }, 1500);
+      // Immediately initiate payment with IntaSend
+      try {
+        const paymentResponse = await fetch("/api/payment/product-subscription", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            product: productData.product,
+            subscriptionType: productData.subscriptionType,
+            amount: productData.price * 100 // Convert to cents
+          }),
+        });
+
+        if (paymentResponse.ok) {
+          const paymentData = await paymentResponse.json();
+          
+          if (paymentData.success && paymentData.payment_url) {
+            // Redirect to IntaSend payment page
+            window.location.href = paymentData.payment_url;
+          } else {
+            throw new Error("Failed to create payment request");
+          }
+        } else {
+          throw new Error("Payment initiation failed");
+        }
+      } catch (paymentError) {
+        console.error("Payment error:", paymentError);
+        toast({
+          title: "Payment Setup Error",
+          description: "Account created successfully, but payment setup failed. Please try again.",
+          variant: "destructive",
+        });
+        
+        // Fallback: redirect to home with option to try payment again
+        setTimeout(() => {
+          window.location.href = `/home`;
+        }, 2000);
+      }
       
     } catch (error: any) {
       toast({
