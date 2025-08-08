@@ -68,14 +68,14 @@ export function registerProductRoutes(app: Express, intasend: IntaSend | null) {
       const paymentData = {
         amount: amount / 100, // Convert cents to dollars
         currency: "USD",
-        // method: "CARD", // Let IntaSend handle available payment methods
+        // Remove method to let IntaSend handle payment method selection
         api_ref: `${product}_${subscriptionType}_${user.id}_${Date.now()}`,
         email: user.email!,
         name: `${user.firstName} ${user.lastName || "User"}`.trim(),
         narrative: `${product} ${subscriptionType} subscription`,
         redirect_url: `${req.protocol}://${req.get('host')}/payment-success?product=${product}&type=${subscriptionType}`,
         webhook_url: `${req.protocol}://${req.get('host')}/api/webhook/payment-success`,
-        phone_number: user.phoneNumber || "+1555000000", // Use user's phone or default
+        phone_number: user.phoneNumber ? user.phoneNumber.replace(/^\+/, "") : "254712345678", // IntaSend format: no + sign
         host: req.get('host') // Add host back
       };
 
