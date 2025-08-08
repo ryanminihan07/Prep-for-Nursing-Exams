@@ -189,7 +189,7 @@ export default function Register() {
             {productData && (
               <div className="bg-green-50 border border-green-200 p-3 rounded-lg mt-2">
                 <p className="text-gray-900 font-medium">{productData.productName} - {productData.subscriptionType === '1-month' ? '1 Month' : '3 Months'}</p>
-                <p className="text-green-600 font-bold text-sm">Price: ${productData.price}</p>
+                <p className="text-green-600 font-bold text-sm">Price: ${(productData.price / 100).toFixed(0)}</p>
               </div>
             )}
           </CardHeader>

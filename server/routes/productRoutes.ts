@@ -66,7 +66,7 @@ export function registerProductRoutes(app: Express, intasend: IntaSend | null) {
       
       // Build minimal payment data - let IntaSend handle payment method selection
       const paymentData = {
-        amount: amount, // Amount is already in dollars from PRODUCT_PRICING
+        amount: amount / 100, // Convert cents to dollars for IntaSend
         currency: "USD",
         api_ref: `${product}_${subscriptionType}_${user.id}_${Date.now()}`,
         email: user.email!,
@@ -104,6 +104,18 @@ export function registerProductRoutes(app: Express, intasend: IntaSend | null) {
         console.error("IntaSend Raw Error:", intasendError);
         console.error("IntaSend Response Data:", intasendError.response?.data);
         console.error("IntaSend Error Message:", intasendError.message);
+        
+        // Decode buffer if present
+        if (intasendError && Buffer.isBuffer(intasendError)) {
+          const decodedError = intasendError.toString('utf-8');
+          console.error("Decoded IntaSend Error:", decodedError);
+          try {
+            const parsedError = JSON.parse(decodedError);
+            console.error("Parsed Buffer Error:", JSON.stringify(parsedError, null, 2));
+          } catch (e) {
+            console.error("Could not parse decoded buffer error");
+          }
+        }
         
         // Decode and log specific validation errors
         if (intasendError.response?.data) {
