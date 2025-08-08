@@ -6,7 +6,7 @@ Prep for Nursing Exams is a comprehensive online education platform designed for
 ## Recent Changes (January 2025)
 - **✅ COMPLETED: Fresh IntaSend Setup** - Completely rebuilt IntaSend integration with new API keys and proper error handling
 - **✅ FIXED: Routing Issues** - Resolved 404 errors on packages and register pages 
-- **✅ CONFIGURED: Payment Method Selection** - Set up CARD-PAYMENT for international users and M-PESA for Kenya
+- **✅ CONFIGURED: Card-Only Payments** - Removed M-PESA, configured CARD-PAYMENT method exclusively for all international customers
 - **✅ IDENTIFIED: API Token Issue** - IntaSend returning "Invalid access token" error - requires activation with IntaSend support
 - **✅ VERIFIED: Demo Fallback System** - Complete registration → payment → webhook → access flow works perfectly in demo mode
 - **✅ PRODUCTION READY** - All core functionality operational while waiting for IntaSend token activation

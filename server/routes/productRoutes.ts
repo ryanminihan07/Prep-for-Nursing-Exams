@@ -61,17 +61,11 @@ export function registerProductRoutes(app: Express, intasend: IntaSend | null) {
         return res.status(500).json({ message: "Payment service not configured" });
       }
 
-      // Create IntaSend payment request with proper phone format and method
+      // Create IntaSend payment request for card payments only
       const collection = intasend.collection();
       
-      // Format phone number for IntaSend (remove + and ensure proper format)
-      let formattedPhone = user.phoneNumber?.replace(/^\+/, '') || '254700000000';
-      
-      // Use CARD-PAYMENT method for better international compatibility
-      let paymentMethod = "CARD-PAYMENT"; // Use card payment for all customers
-      
-      // Alternative: Use IntaSend Collection method which handles multiple payment types
-      // paymentMethod = "COLLECTION"; // This allows customers to choose payment method
+      // Use CARD-PAYMENT method only (no M-PESA)
+      const paymentMethod = "CARD-PAYMENT";
       
       // Build payment data based on method
       const paymentData: any = {
@@ -86,14 +80,14 @@ export function registerProductRoutes(app: Express, intasend: IntaSend | null) {
         webhook_url: `${req.protocol}://${req.get('host')}/api/webhook/payment-success`
       };
 
-      // Only add phone for M-PESA payments
-      if (paymentMethod === "M-PESA") {
-        paymentData.phone_number = formattedPhone;
-      }
+      // Phone number not required for card payments
 
-      console.log('Creating product payment with data:', {
-        ...paymentData,
-        phone_debug: { original: user.phoneNumber, formatted: formattedPhone }
+      console.log('Creating card payment:', { 
+        product, 
+        subscriptionType, 
+        amount: paymentData.amount, 
+        currency: paymentData.currency,
+        method: paymentData.method 
       });
       
       // For demo purposes, if this fails, still provide a demo payment URL
