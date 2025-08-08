@@ -67,24 +67,29 @@ export function registerProductRoutes(app: Express, intasend: IntaSend | null) {
       // Format phone number for IntaSend (remove + and ensure proper format)
       let formattedPhone = user.phoneNumber?.replace(/^\+/, '') || '254700000000';
       
-      // Choose appropriate payment method based on phone number
-      let paymentMethod = "CARD-PAYMENT"; // Default to card for international
-      if (formattedPhone.startsWith('254')) {
-        paymentMethod = "M-PESA"; // Only use M-PESA for Kenyan numbers
-      }
+      // Use CARD-PAYMENT method for better international compatibility
+      let paymentMethod = "CARD-PAYMENT"; // Use card payment for all customers
       
-      const paymentData = {
+      // Alternative: Use IntaSend Collection method which handles multiple payment types
+      // paymentMethod = "COLLECTION"; // This allows customers to choose payment method
+      
+      // Build payment data based on method
+      const paymentData: any = {
         amount: amount / 100, // Convert cents to dollars
         currency: "USD",
         method: paymentMethod,
         api_ref: `${product}_${subscriptionType}_${user.id}_${Date.now()}`,
         email: user.email!,
-        phone_number: formattedPhone,
         name: `${user.firstName} ${user.lastName || "User"}`.trim(),
         narrative: `${product} ${subscriptionType} subscription`,
         redirect_url: `${req.protocol}://${req.get('host')}/payment-success?product=${product}&type=${subscriptionType}`,
         webhook_url: `${req.protocol}://${req.get('host')}/api/webhook/payment-success`
       };
+
+      // Only add phone for M-PESA payments
+      if (paymentMethod === "M-PESA") {
+        paymentData.phone_number = formattedPhone;
+      }
 
       console.log('Creating product payment with data:', {
         ...paymentData,
