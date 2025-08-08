@@ -64,14 +64,10 @@ export function registerProductRoutes(app: Express, intasend: IntaSend | null) {
       // Create IntaSend payment request for card payments only
       const collection = intasend.collection();
       
-      // Use CARD-PAYMENT method only (no M-PESA)
-      const paymentMethod = "CARD-PAYMENT";
-      
-      // Build payment data based on method
-      const paymentData: any = {
+      // Build payment data for IntaSend collection (let users choose payment method)
+      const paymentData = {
         amount: amount / 100, // Convert cents to dollars
         currency: "USD",
-        method: paymentMethod,
         api_ref: `${product}_${subscriptionType}_${user.id}_${Date.now()}`,
         email: user.email!,
         name: `${user.firstName} ${user.lastName || "User"}`.trim(),
@@ -80,15 +76,7 @@ export function registerProductRoutes(app: Express, intasend: IntaSend | null) {
         webhook_url: `${req.protocol}://${req.get('host')}/api/webhook/payment-success`
       };
 
-      // Phone number not required for card payments
-
-      console.log('Creating card payment:', { 
-        product, 
-        subscriptionType, 
-        amount: paymentData.amount, 
-        currency: paymentData.currency,
-        method: paymentData.method 
-      });
+      console.log('Payment data being sent to IntaSend:', JSON.stringify(paymentData, null, 2));
       
       // For demo purposes, if this fails, still provide a demo payment URL
       try {

@@ -18,18 +18,30 @@ import { generateChatResponse, generateConversationTitle } from "./openai";
 import { gamificationService } from "./gamification";
 
 
-// IntaSend configuration - Fresh setup
+// IntaSend configuration with test credentials
 let intasend: IntaSend | null = null;
-if (process.env.INTASEND_PUBLIC_KEY && process.env.INTASEND_SECRET_KEY) {
+if (process.env.INTASEND_TEST_PUBLIC_KEY && process.env.INTASEND_TEST_SECRET_KEY) {
+  try {
+    intasend = new IntaSend(
+      process.env.INTASEND_TEST_PUBLIC_KEY,
+      process.env.INTASEND_TEST_SECRET_KEY,
+      true // Use test mode with sandbox credentials
+    );
+    console.log('IntaSend initialized with test credentials');
+  } catch (error) {
+    console.error('IntaSend test initialization error:', error);
+  }
+} else if (process.env.INTASEND_PUBLIC_KEY && process.env.INTASEND_SECRET_KEY) {
+  // Fallback to production keys
   try {
     intasend = new IntaSend(
       process.env.INTASEND_PUBLIC_KEY,
       process.env.INTASEND_SECRET_KEY,
-      true // Use test mode for verification
+      false // Use live mode
     );
-    console.log('IntaSend initialized successfully with fresh credentials');
+    console.log('IntaSend initialized with production credentials');
   } catch (error) {
-    console.error('IntaSend initialization error:', error);
+    console.error('IntaSend production initialization error:', error);
   }
 } else {
   console.warn('IntaSend not initialized - missing API keys');
