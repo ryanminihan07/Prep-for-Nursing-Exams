@@ -36,7 +36,7 @@ export const eliminateRenderBlocking = () => {
     window.addEventListener('load', () => {
       const script = document.createElement('script');
       script.async = true;
-      script.src = 'https://www.googletagmanager.com/gtag/js?id=G-71YHWX0V1K';
+      script.src = `https://www.googletagmanager.com/gtag/js?id=${import.meta.env.VITE_GA_MEASUREMENT_ID}`;
       document.head.appendChild(script);
       
       // Initialize gtag only after script loads
@@ -46,7 +46,7 @@ export const eliminateRenderBlocking = () => {
           window.dataLayer.push(args);
         }
         gtag('js', new Date());
-        gtag('config', 'G-71YHWX0V1K');
+        gtag('config', import.meta.env.VITE_GA_MEASUREMENT_ID);
       };
     });
   };

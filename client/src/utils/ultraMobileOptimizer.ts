@@ -207,7 +207,7 @@ export class UltraMobileOptimizer {
       setTimeout(() => {
         const script = document.createElement('script');
         script.async = true;
-        script.src = 'https://www.googletagmanager.com/gtag/js?id=G-71YHWX0V1K';
+        script.src = `https://www.googletagmanager.com/gtag/js?id=${import.meta.env.VITE_GA_MEASUREMENT_ID}`;
         document.head.appendChild(script);
       }, 10000); // 10 second delay
     };
