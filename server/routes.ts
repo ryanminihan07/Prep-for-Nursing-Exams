@@ -612,6 +612,57 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Initialize IntaSend payment
+  app.post("/api/payment/intasend-init", async (req: any, res) => {
+    try {
+      if (!(req.session as any).userId) {
+        return res.status(401).json({ message: "Authentication required" });
+      }
+
+      const { product, subscriptionType } = req.body;
+      const userId = (req.session as any).userId;
+      
+      // Get user details
+      const [user] = await db.select().from(users).where(eq(users.id, userId));
+      if (!user) {
+        return res.status(404).json({ message: "User not found" });
+      }
+
+      // Get pricing
+      const pricing = {
+        'HESI': { '1-month': 56, '3-month': 92 },
+        'TEAS': { '1-month': 64, '3-month': 98 },
+        'NCLEX': { '1-month': 59, '3-month': 96 }
+      };
+
+      const amount = pricing[product]?.[subscriptionType];
+      if (!amount) {
+        return res.status(400).json({ message: "Invalid product or subscription type" });
+      }
+
+      // Create payment reference
+      const apiRef = `${product}_${subscriptionType}_${userId}_${Date.now()}`;
+      
+      // Return payment data for client
+      res.json({
+        success: true,
+        paymentData: {
+          amount,
+          currency: 'USD',
+          email: user.email,
+          phone_number: user.phoneNumber || '+1234567890',
+          first_name: user.firstName || 'Student',
+          last_name: user.lastName || 'User',
+          api_ref: apiRef,
+          comment: `${product} ${subscriptionType} subscription`
+        }
+      });
+    } catch (error) {
+      console.error("Error initializing payment:", error);
+      res.status(500).json({ message: "Failed to initialize payment" });
+    }
+  });
+
   // Payment verification endpoint
   app.get("/api/payment/verify", async (req: any, res) => {
     try {

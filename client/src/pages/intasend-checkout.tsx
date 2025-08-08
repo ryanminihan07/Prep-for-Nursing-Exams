@@ -177,9 +177,21 @@ export default function IntaSendCheckout() {
     setLoading(true);
     
     try {
-      const productInfo = PRODUCT_PRICING[product][subscriptionType];
-      console.log('Product info:', productInfo);
-      console.log('Payment amount:', productInfo.price / 100);
+      // First, get payment data from server
+      const initResponse = await fetch("/api/payment/intasend-init", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({ product, subscriptionType })
+      });
+
+      if (!initResponse.ok) {
+        const error = await initResponse.json();
+        throw new Error(error.message || "Failed to initialize payment");
+      }
+
+      const { paymentData } = await initResponse.json();
+      console.log('Payment data from server:', paymentData);
       
       // Initialize IntaSend with your public key
       const publicKey = import.meta.env.VITE_INTASEND_PUBLIC_KEY || 'ISPubKey_live_9bba196d-5bbf-44e5-9da8-1c4bc0e63c83';
@@ -201,7 +213,8 @@ export default function IntaSendCheckout() {
             product,
             subscriptionType,
             paymentId: results.tracking_id,
-            amount: productInfo.price
+            amount: paymentData.amount,
+            apiRef: paymentData.api_ref
           })
         });
         
@@ -228,22 +241,18 @@ export default function IntaSendCheckout() {
         setLoading(false);
       });
 
-      // Create payment with IntaSend
-      const paymentData = {
-        amount: productInfo.price / 100, // Convert cents to dollars
-        currency: 'USD',
-        email: userDetails.email,
-        phone_number: userDetails.phone || '+1234567890',
-        first_name: userDetails.firstName || 'Student',
-        last_name: userDetails.lastName || 'User',
-        api_ref: `${product}_${subscriptionType}_${userDetails.id}_${Date.now()}`,
-        comment: `${product} ${subscriptionType} subscription`,
+      // Add required fields for IntaSend
+      const intasendPaymentData = {
+        ...paymentData,
         card_tarrif: "BUSINESS-PAYS",
-        mobile_tarrif: "BUSINESS-PAYS"
+        mobile_tarrif: "BUSINESS-PAYS",
+        redirect_url: `${window.location.origin}/payment-success?product=${product}&type=${subscriptionType}`
       };
       
-      console.log('Launching IntaSend with data:', paymentData);
-      await intasendInstance.run(paymentData);
+      console.log('Launching IntaSend with data:', intasendPaymentData);
+      
+      // Launch the payment modal
+      intasendInstance.run(intasendPaymentData);
 
     } catch (error: any) {
       console.error('Payment error:', error);
