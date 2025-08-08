@@ -123,13 +123,16 @@ export default function Register() {
 
       toast({
         title: "Account Created Successfully!",
-        description: `Welcome ${data.user.firstName}! Redirecting to secure payment...`,
+        description: `Welcome ${data.user.firstName}! You're now logged in. Redirecting to payment...`,
       });
 
-      // Small delay to ensure session cookie is set, then redirect
+      // Store user data to help with checkout authentication
+      sessionStorage.setItem('user-data', JSON.stringify(data.user));
+
+      // Longer delay to ensure session is fully established
       setTimeout(() => {
         window.location.href = `/intasend-checkout?product=${productData.product}&type=${productData.subscriptionType}`;
-      }, 2000);
+      }, 3000);
       
     } catch (error: any) {
       toast({

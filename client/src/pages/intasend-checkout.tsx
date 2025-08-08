@@ -108,7 +108,10 @@ export default function IntaSendCheckout() {
 
   // Fetch user details
   useEffect(() => {
-    fetchUserDetails();
+    // Add a small delay to allow session cookie to be set properly
+    setTimeout(() => {
+      fetchUserDetails();
+    }, 500);
   }, []);
 
   useEffect(() => {
@@ -128,8 +131,9 @@ export default function IntaSendCheckout() {
       // Check if user just registered (coming from registration page)
       const userEmail = sessionStorage.getItem('user-email');
       const checkoutProduct = sessionStorage.getItem('checkout-product');
+      const userData = sessionStorage.getItem('user-data');
       
-      console.log('Checking for recent registration:', { userEmail, checkoutProduct });
+      console.log('Checking for recent registration:', { userEmail, checkoutProduct, userData });
       
       const response = await fetch("/api/auth/me", {
         credentials: "include",
@@ -148,36 +152,60 @@ export default function IntaSendCheckout() {
         // Clear registration data after successful auth
         if (userEmail) {
           sessionStorage.removeItem('user-email');
+          sessionStorage.removeItem('user-data');
         }
       } else if (response.status === 401) {
-        // If we have registration data, try to re-authenticate
+        // If we have registration data, try to re-authenticate with more retries
         if (userEmail && checkoutProduct) {
           console.log('User just registered, retrying authentication...');
-          // Wait a bit and retry
-          setTimeout(async () => {
-            const retryResponse = await fetch("/api/auth/me", {
-              credentials: "include"
-            });
-            if (retryResponse.ok) {
-              const userData = await retryResponse.json();
-              setUserDetails(userData);
-              sessionStorage.removeItem('user-email');
-            } else {
-              // Fall back to login
-              toast({
-                title: "Session Error",
-                description: "Please log in to continue with payment.",
-                variant: "destructive",
+          let retryCount = 0;
+          const maxRetries = 3;
+          
+          const retryAuth = async () => {
+            try {
+              const retryResponse = await fetch("/api/auth/me", {
+                credentials: "include"
               });
-              setTimeout(() => {
-                window.location.href = `/login?redirect=/intasend-checkout?product=${product}%26type=${subscriptionType}`;
-              }, 2000);
+              
+              if (retryResponse.ok) {
+                const userData = await retryResponse.json();
+                console.log('Authentication successful on retry:', retryCount + 1);
+                setUserDetails(userData);
+                sessionStorage.removeItem('user-email');
+                sessionStorage.removeItem('checkout-product');
+                return;
+              }
+              
+              retryCount++;
+              if (retryCount < maxRetries) {
+                console.log(`Authentication retry ${retryCount}/${maxRetries}...`);
+                setTimeout(retryAuth, 1500); // Increase delay between retries
+              } else {
+                // All retries failed, redirect to login
+                console.log('All authentication retries failed, redirecting to login');
+                toast({
+                  title: "Session Error",
+                  description: "Authentication failed. Please log in to continue.",
+                  variant: "destructive",
+                });
+                setTimeout(() => {
+                  window.location.href = `/login?redirect=/intasend-checkout?product=${product}%26type=${subscriptionType}`;
+                }, 2000);
+              }
+            } catch (error) {
+              console.error('Retry authentication error:', error);
+              retryCount++;
+              if (retryCount < maxRetries) {
+                setTimeout(retryAuth, 1500);
+              }
             }
-          }, 1000);
+          };
+          
+          setTimeout(retryAuth, 1000);
         } else {
           // No registration data, redirect to register
           toast({
-            title: "Authentication Required",
+            title: "Authentication Required", 
             description: "Please register to continue with payment.",
             variant: "destructive",
           });
@@ -498,21 +526,33 @@ export default function IntaSendCheckout() {
                   </div>
                 ) : (
                   <div className="text-center py-16">
-                    <p className="text-red-600 mb-4">{error || "Unable to load payment form"}</p>
-                    {error && error.includes("Missing product") ? (
-                      <Button 
-                        onClick={() => window.location.href = '/packages'}
-                        className="bg-green-600 hover:bg-green-700"
-                      >
-                        Select a Package
-                      </Button>
-                    ) : (
-                      <Button 
-                        onClick={() => window.location.reload()}
-                        className="bg-green-600 hover:bg-green-700"
-                      >
-                        Try Again
-                      </Button>
+                    <Loader2 className="h-12 w-12 animate-spin text-green-600 mx-auto mb-4" />
+                    <p className="text-gray-600 mb-4">Verifying your account...</p>
+                    <p className="text-sm text-gray-500 mb-6">
+                      {sessionStorage.getItem('user-email') ? 
+                        "Just registered? We're confirming your login..." : 
+                        "Please wait while we check your authentication..."
+                      }
+                    </p>
+                    {error && (
+                      <>
+                        <p className="text-red-600 mb-4">{error}</p>
+                        {error.includes("Missing product") ? (
+                          <Button 
+                            onClick={() => window.location.href = '/packages'}
+                            className="bg-green-600 hover:bg-green-700"
+                          >
+                            Select a Package
+                          </Button>
+                        ) : (
+                          <Button 
+                            onClick={() => window.location.reload()}
+                            className="bg-green-600 hover:bg-green-700"
+                          >
+                            Try Again
+                          </Button>
+                        )}
+                      </>
                     )}
                   </div>
                 )}
