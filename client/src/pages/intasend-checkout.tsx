@@ -13,6 +13,7 @@ declare global {
   }
 }
 
+// Force production rebuild - Updated for IntaSend v4.0.7 compatibility
 export default function IntaSendCheckout() {
   const [location] = useLocation();
   const { toast } = useToast();

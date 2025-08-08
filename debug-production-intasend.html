@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IntaSend Production Debug</title>
+    <script src="https://unpkg.com/intasend-inlinejs-sdk@4.0.7/build/intasend-inline.js"></script>
+</head>
+<body>
+    <h1>IntaSend Production Debug Test</h1>
+    
+    <button id="testButton" class="intaSendPayButton" 
+            data-amount="59" 
+            data-currency="USD"
+            data-email="test@example.com"
+            data-first_name="Test"
+            data-last_name="User"
+            data-phone_number="+254700000001"
+            data-api_ref="TEST_REF_123"
+            data-comment="Test payment for production debugging">
+        Test Payment Modal - Production
+    </button>
+
+    <div id="debug-log"></div>
+
+    <script>
+        const log = (message) => {
+            console.log(message);
+            document.getElementById('debug-log').innerHTML += '<p>' + message + '</p>';
+        };
+
+        log('Starting IntaSend debug test...');
+        
+        window.addEventListener('load', function() {
+            log('Page loaded, checking IntaSend...');
+            
+            setTimeout(() => {
+                if (window.IntaSend) {
+                    log('✅ IntaSend SDK is available!');
+                    log('IntaSend version: ' + (window.IntaSend.version || 'unknown'));
+                    
+                    try {
+                        const intasend = new window.IntaSend({
+                            publicAPIKey: "ISPubKey_live_91a1f134-89e9-466e-bba5-c7a133f21334",
+                            live: true
+                        })
+                        .on("COMPLETE", (results) => {
+                            log("✅ Payment completed: " + JSON.stringify(results));
+                        })
+                        .on("FAILED", (results) => {
+                            log("❌ Payment failed: " + JSON.stringify(results));
+                        })
+                        .on("IN-PROGRESS", () => {
+                            log("⏳ Payment in progress...");
+                        })
+                        .on("CLOSED", () => {
+                            log("🚪 Payment modal closed");
+                        });
+                        
+                        log('✅ IntaSend instance created successfully');
+                        log('Ready to test payment modal - click the button above');
+                        
+                    } catch (error) {
+                        log('❌ Error creating IntaSend instance: ' + error.message);
+                    }
+                } else {
+                    log('❌ IntaSend SDK not available');
+                }
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
