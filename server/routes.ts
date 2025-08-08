@@ -25,21 +25,21 @@ if (process.env.INTASEND_TEST_PUBLIC_KEY && process.env.INTASEND_TEST_SECRET_KEY
     intasend = new IntaSend(
       process.env.INTASEND_TEST_PUBLIC_KEY,
       process.env.INTASEND_TEST_SECRET_KEY,
-      true // Use test mode with sandbox credentials
+      false // Use live mode with production credentials
     );
     console.log('IntaSend initialized with test credentials');
   } catch (error) {
     console.error('IntaSend test initialization error:', error);
   }
 } else if (process.env.INTASEND_PUBLIC_KEY && process.env.INTASEND_SECRET_KEY) {
-  // Fallback to production keys
+  // Use production keys for live payments
   try {
     intasend = new IntaSend(
       process.env.INTASEND_PUBLIC_KEY,
       process.env.INTASEND_SECRET_KEY,
-      false // Use live mode
+      false // Use live mode for real payments
     );
-    console.log('IntaSend initialized with production credentials');
+    console.log('IntaSend initialized with production credentials (LIVE MODE)');
   } catch (error) {
     console.error('IntaSend production initialization error:', error);
   }
