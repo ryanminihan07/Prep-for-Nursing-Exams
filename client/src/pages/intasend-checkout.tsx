@@ -77,9 +77,27 @@ export default function IntaSendCheckout() {
         setPaymentUrl(data.payment_url);
         setLoading(false);
         
-        // Redirect to IntaSend payment page for better compatibility
-        // IntaSend payment pages work better in full page mode than iframes
-        window.location.href = data.payment_url;
+        // Create iframe after DOM is ready
+        setTimeout(() => {
+          const container = document.getElementById('payment-iframe-container');
+          if (container && data.payment_url) {
+            // Clear any existing content
+            container.innerHTML = '';
+            
+            // Create iframe for embedded payment
+            const iframe = document.createElement('iframe');
+            iframe.src = data.payment_url;
+            iframe.style.width = '100%';
+            iframe.style.height = '600px';
+            iframe.style.border = 'none';
+            iframe.style.borderRadius = '8px';
+            iframe.title = 'IntaSend Payment Form';
+            iframe.setAttribute('allowfullscreen', 'true');
+            iframe.setAttribute('allow', 'payment');
+            
+            container.appendChild(iframe);
+          }
+        }, 100);
       } else {
         throw new Error("No payment URL received");
       }
@@ -112,6 +130,28 @@ export default function IntaSendCheckout() {
       variant: "destructive",
     });
   };
+
+  // Listen for payment completion messages
+  useEffect(() => {
+    const handleMessage = (event: MessageEvent) => {
+      // Check if message is from IntaSend
+      if (event.origin && event.origin.includes('intasend.com')) {
+        console.log('Received message from IntaSend:', event.data);
+        
+        if (event.data && event.data.status === 'SUCCESS') {
+          handlePaymentSuccess();
+        } else if (event.data && event.data.status === 'FAILED') {
+          handlePaymentFailure();
+        }
+      }
+    };
+
+    window.addEventListener('message', handleMessage);
+    
+    return () => {
+      window.removeEventListener('message', handleMessage);
+    };
+  }, []);
 
   const productInfo = product && subscriptionType ? PRODUCT_PRICING[product][subscriptionType] : null;
 
@@ -203,18 +243,20 @@ export default function IntaSendCheckout() {
                     <p className="text-sm text-gray-500 mt-2">Please wait while we prepare your payment...</p>
                   </div>
                 ) : paymentUrl ? (
-                  <div id="payment-iframe-container" className="w-full">
-                    {/* Iframe will be inserted here */}
+                  <div className="w-full">
+                    <div id="payment-iframe-container" className="w-full min-h-[600px] bg-gray-50 rounded-lg">
+                      {/* Iframe will be inserted here dynamically */}
+                    </div>
                     <div className="p-4 text-center">
-                      <p className="text-sm text-gray-600 mb-4">
-                        If the payment form doesn't load, 
+                      <p className="text-xs text-gray-500">
+                        Secure payment powered by IntaSend. 
                         <a 
                           href={paymentUrl} 
                           target="_blank" 
                           rel="noopener noreferrer"
                           className="text-green-600 hover:underline ml-1"
                         >
-                          click here to open in a new window
+                          Having trouble? Open in new window
                         </a>
                       </p>
                     </div>
