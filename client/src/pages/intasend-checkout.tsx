@@ -3,14 +3,22 @@ import { useLocation } from "wouter";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
-import { Loader2, CreditCard, Shield, CheckCircle } from "lucide-react";
+import { Loader2, CreditCard, Shield, CheckCircle, Lock } from "lucide-react";
 import { PRODUCT_PRICING } from "@shared/pricing";
+
+// Declare IntaSend type
+declare global {
+  interface Window {
+    IntaSend: any;
+  }
+}
 
 export default function IntaSendCheckout() {
   const [location] = useLocation();
   const { toast } = useToast();
-  const [loading, setLoading] = useState(true);
-  const [paymentUrl, setPaymentUrl] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [sdkLoaded, setSdkLoaded] = useState(false);
+  const [userDetails, setUserDetails] = useState<any>(null);
   const [error, setError] = useState<string | null>(null);
 
   // Parse URL parameters from window.location for better reliability
@@ -20,11 +28,39 @@ export default function IntaSendCheckout() {
   
   console.log("Checkout params:", { product, subscriptionType, search: window.location.search });
 
+  // Load IntaSend SDK
   useEffect(() => {
-    if (product && subscriptionType) {
-      console.log("Initializing payment for:", product, subscriptionType);
-      initializePayment();
-    } else {
+    const script = document.createElement('script');
+    script.src = 'https://unpkg.com/intasend-inlinejs-sdk@4.0.5/build/intasend-inline.js';
+    script.async = true;
+    script.onload = () => {
+      setSdkLoaded(true);
+      console.log('IntaSend SDK loaded');
+    };
+    script.onerror = () => {
+      console.error('Failed to load IntaSend SDK');
+      toast({
+        title: "Loading Error",
+        description: "Failed to load payment system. Please refresh the page.",
+        variant: "destructive",
+      });
+    };
+    document.body.appendChild(script);
+
+    return () => {
+      if (document.body.contains(script)) {
+        document.body.removeChild(script);
+      }
+    };
+  }, [toast]);
+
+  // Fetch user details
+  useEffect(() => {
+    fetchUserDetails();
+  }, []);
+
+  useEffect(() => {
+    if (!product || !subscriptionType) {
       console.error("Missing params:", { product, subscriptionType });
       setError("Missing product or subscription information");
       toast({
@@ -32,126 +68,136 @@ export default function IntaSendCheckout() {
         description: "Missing product or subscription information. Please select a package first.",
         variant: "destructive",
       });
-      setLoading(false);
     }
-  }, []); // Run only once on mount
+  }, [product, subscriptionType]);
 
-  const initializePayment = async () => {
+  const fetchUserDetails = async () => {
     try {
-      const response = await fetch("/api/payment/product-subscription", {
-        method: "POST",
-        headers: { 
-          "Content-Type": "application/json",
-          "credentials": "include" 
-        },
-        credentials: "include",
-        body: JSON.stringify({
-          product,
-          subscriptionType,
-          amount: PRODUCT_PRICING[product][subscriptionType].price
-        }),
+      const response = await fetch("/api/auth/me", {
+        credentials: "include"
       });
-
-      if (response.status === 401) {
+      
+      if (response.ok) {
+        const userData = await response.json();
+        setUserDetails(userData);
+      } else if (response.status === 401) {
         toast({
           title: "Authentication Required",
           description: "Please log in or register to continue with payment.",
           variant: "destructive",
         });
-        setLoading(false);
-        // Redirect to register page with product info
         setTimeout(() => {
           window.location.href = `/register?product=${product}&type=${subscriptionType}`;
         }, 2000);
-        return;
       }
+    } catch (error) {
+      console.error("Error fetching user:", error);
+    }
+  };
 
-      if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.message || "Failed to initialize payment");
-      }
+  const handleInlinePayment = async () => {
+    if (!sdkLoaded || !window.IntaSend) {
+      toast({
+        title: "Payment System Not Ready",
+        description: "Please wait a moment and try again.",
+        variant: "destructive",
+      });
+      return;
+    }
 
-      const data = await response.json();
+    if (!userDetails) {
+      toast({
+        title: "Authentication Required",
+        description: "Please log in to continue.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    if (!product || !subscriptionType) {
+      toast({
+        title: "Invalid Request",
+        description: "Missing product information.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setLoading(true);
+    
+    try {
+      const productInfo = PRODUCT_PRICING[product][subscriptionType];
       
-      if (data.success && data.payment_url) {
-        setPaymentUrl(data.payment_url);
-        setLoading(false);
+      // Initialize IntaSend with your public key
+      const intasendInstance = new window.IntaSend({
+        publicAPIKey: 'ISPubKey_live_9bba196d-5bbf-44e5-9da8-1c4bc0e63c83', // Using the live public key
+        live: true // Production mode
+      })
+      .on("COMPLETE", async (results: any) => {
+        console.log("Payment successful:", results);
         
-        // Create iframe after DOM is ready
+        // Save payment to backend
+        await fetch("/api/payment/confirm-subscription", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "include",
+          body: JSON.stringify({
+            product,
+            subscriptionType,
+            paymentId: results.tracking_id,
+            amount: productInfo.price
+          })
+        });
+        
+        toast({
+          title: "Payment Successful!",
+          description: "Your subscription has been activated.",
+        });
+        
         setTimeout(() => {
-          const container = document.getElementById('payment-iframe-container');
-          if (container && data.payment_url) {
-            // Clear any existing content
-            container.innerHTML = '';
-            
-            // Create iframe for embedded payment
-            const iframe = document.createElement('iframe');
-            iframe.src = data.payment_url;
-            iframe.style.width = '100%';
-            iframe.style.height = '600px';
-            iframe.style.border = 'none';
-            iframe.style.borderRadius = '8px';
-            iframe.title = 'IntaSend Payment Form';
-            iframe.setAttribute('allowfullscreen', 'true');
-            iframe.setAttribute('allow', 'payment');
-            
-            container.appendChild(iframe);
-          }
-        }, 100);
-      } else {
-        throw new Error("No payment URL received");
-      }
+          window.location.href = "/payment-success";
+        }, 2000);
+      })
+      .on("FAILED", (results: any) => {
+        console.log("Payment failed:", results);
+        toast({
+          title: "Payment Failed",
+          description: "Your payment could not be processed. Please try again.",
+          variant: "destructive",
+        });
+        setLoading(false);
+      })
+      .on("CLOSED", () => {
+        console.log("Payment modal closed");
+        setLoading(false);
+      });
+
+      // Create payment with IntaSend
+      await intasendInstance.run({
+        amount: productInfo.price / 100, // Convert cents to dollars
+        currency: 'USD',
+        email: userDetails.email,
+        phone_number: userDetails.phone || '+1234567890',
+        first_name: userDetails.firstName || userDetails.name?.split(' ')[0] || 'Student',
+        last_name: userDetails.lastName || userDetails.name?.split(' ').slice(1).join(' ') || '',
+        api_ref: `${product}_${subscriptionType}_${userDetails.id}_${Date.now()}`,
+        comment: `${product} ${subscriptionType} subscription`,
+        card_tarrif: "BUSINESS-PAYS",
+        mobile_tarrif: "BUSINESS-PAYS"
+      });
+
     } catch (error: any) {
-      console.error("Payment initialization error:", error);
+      console.error('Payment error:', error);
       toast({
         title: "Payment Error",
-        description: error.message || "Failed to initialize payment. Please try again.",
+        description: error.message || "An error occurred during payment processing.",
         variant: "destructive",
       });
       setLoading(false);
     }
   };
 
-  const handlePaymentSuccess = () => {
-    toast({
-      title: "Payment Successful!",
-      description: "Your subscription has been activated.",
-    });
-    
-    setTimeout(() => {
-      window.location.href = "/payment-success";
-    }, 2000);
-  };
 
-  const handlePaymentFailure = () => {
-    toast({
-      title: "Payment Failed",
-      description: "Please try again or contact support.",
-      variant: "destructive",
-    });
-  };
-
-  // Listen for payment completion messages
-  useEffect(() => {
-    const handleMessage = (event: MessageEvent) => {
-      // Check if message is from IntaSend
-      if (event.origin && event.origin.includes('intasend.com')) {
-        console.log('Received message from IntaSend:', event.data);
-        
-        if (event.data && event.data.status === 'SUCCESS') {
-          handlePaymentSuccess();
-        } else if (event.data && event.data.status === 'FAILED') {
-          handlePaymentFailure();
-        }
-      }
-    };
-
-    window.addEventListener('message', handleMessage);
-    
-    return () => {
-      window.removeEventListener('message', handleMessage);
-    };
-  }, []);
 
   const productInfo = product && subscriptionType ? PRODUCT_PRICING[product][subscriptionType] : null;
 
@@ -236,29 +282,61 @@ export default function IntaSendCheckout() {
           <div className="md:col-span-2">
             <Card>
               <CardContent className="p-0">
-                {loading ? (
+                {!sdkLoaded ? (
                   <div className="text-center py-16">
                     <Loader2 className="h-12 w-12 animate-spin text-green-600 mx-auto mb-4" />
-                    <p className="text-gray-600">Loading secure payment form...</p>
-                    <p className="text-sm text-gray-500 mt-2">Please wait while we prepare your payment...</p>
+                    <p className="text-gray-600">Loading payment system...</p>
+                    <p className="text-sm text-gray-500 mt-2">Please wait while we prepare secure checkout...</p>
                   </div>
-                ) : paymentUrl ? (
-                  <div className="w-full">
-                    <div id="payment-iframe-container" className="w-full min-h-[600px] bg-gray-50 rounded-lg">
-                      {/* Iframe will be inserted here dynamically */}
-                    </div>
-                    <div className="p-4 text-center">
-                      <p className="text-xs text-gray-500">
-                        Secure payment powered by IntaSend. 
-                        <a 
-                          href={paymentUrl} 
-                          target="_blank" 
-                          rel="noopener noreferrer"
-                          className="text-green-600 hover:underline ml-1"
-                        >
-                          Having trouble? Open in new window
-                        </a>
+                ) : userDetails ? (
+                  <div className="space-y-6">
+                    {/* Payment Information */}
+                    <div className="bg-blue-50 border border-blue-200 rounded-lg p-6">
+                      <h3 className="text-lg font-semibold text-gray-900 mb-4">
+                        Ready to Complete Payment
+                      </h3>
+                      <div className="space-y-3 mb-6">
+                        <div className="flex justify-between text-sm">
+                          <span className="text-gray-600">Name:</span>
+                          <span className="font-medium">{userDetails.firstName} {userDetails.lastName}</span>
+                        </div>
+                        <div className="flex justify-between text-sm">
+                          <span className="text-gray-600">Email:</span>
+                          <span className="font-medium">{userDetails.email}</span>
+                        </div>
+                      </div>
+                      
+                      <Button 
+                        onClick={handleInlinePayment}
+                        disabled={loading || !sdkLoaded}
+                        className="w-full bg-green-600 hover:bg-green-700 text-white py-6 text-lg font-semibold"
+                      >
+                        {loading ? (
+                          <div className="flex items-center justify-center">
+                            <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+                            Processing Payment...
+                          </div>
+                        ) : (
+                          <div className="flex items-center justify-center">
+                            <Lock className="mr-2 h-5 w-5" />
+                            Pay ${productInfo ? (productInfo.price / 100).toFixed(0) : '0'} Now
+                          </div>
+                        )}
+                      </Button>
+                      
+                      <p className="text-xs text-gray-500 text-center mt-4">
+                        Payment will open in a secure modal on this page
                       </p>
+                    </div>
+                    
+                    <div className="border-t pt-6">
+                      <h4 className="font-semibold text-gray-900 mb-3">What happens next?</h4>
+                      <ol className="space-y-2 text-sm text-gray-600">
+                        <li>1. Click the payment button above</li>
+                        <li>2. Complete payment in the secure IntaSend modal</li>
+                        <li>3. Your subscription will be activated instantly</li>
+                        <li>4. Start studying immediately</li>
+                      </ol>
                     </div>
                   </div>
                 ) : (
