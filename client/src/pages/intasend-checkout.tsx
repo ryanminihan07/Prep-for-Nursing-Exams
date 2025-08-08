@@ -11,24 +11,30 @@ export default function IntaSendCheckout() {
   const { toast } = useToast();
   const [loading, setLoading] = useState(true);
   const [paymentUrl, setPaymentUrl] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
-  // Parse URL parameters
-  const params = new URLSearchParams(location.split('?')[1] || '');
+  // Parse URL parameters from window.location for better reliability
+  const params = new URLSearchParams(window.location.search);
   const product = params.get("product") as "HESI" | "TEAS" | "NCLEX";
   const subscriptionType = params.get("type") as "1-month" | "3-month";
+  
+  console.log("Checkout params:", { product, subscriptionType, search: window.location.search });
 
   useEffect(() => {
     if (product && subscriptionType) {
+      console.log("Initializing payment for:", product, subscriptionType);
       initializePayment();
     } else {
+      console.error("Missing params:", { product, subscriptionType });
+      setError("Missing product or subscription information");
       toast({
         title: "Invalid Request",
-        description: "Missing product or subscription information.",
+        description: "Missing product or subscription information. Please select a package first.",
         variant: "destructive",
       });
       setLoading(false);
     }
-  }, [product, subscriptionType]);
+  }, []); // Run only once on mount
 
   const initializePayment = async () => {
     try {
@@ -71,36 +77,9 @@ export default function IntaSendCheckout() {
         setPaymentUrl(data.payment_url);
         setLoading(false);
         
-        // Create iframe after a short delay to ensure DOM is ready
-        setTimeout(() => {
-          const container = document.getElementById('payment-iframe-container');
-          if (container && data.payment_url) {
-            // Clear existing content
-            container.innerHTML = '';
-            
-            // Create iframe
-            const iframe = document.createElement('iframe');
-            iframe.src = data.payment_url;
-            iframe.style.width = '100%';
-            iframe.style.height = '700px';
-            iframe.style.border = 'none';
-            iframe.style.borderRadius = '8px';
-            iframe.title = 'IntaSend Payment';
-            
-            // Add message listener for payment completion
-            window.addEventListener('message', (event) => {
-              if (event.origin.includes('intasend.com')) {
-                if (event.data.status === 'SUCCESS') {
-                  handlePaymentSuccess();
-                } else if (event.data.status === 'FAILED') {
-                  handlePaymentFailure();
-                }
-              }
-            });
-            
-            container.appendChild(iframe);
-          }
-        }, 100);
+        // Redirect to IntaSend payment page for better compatibility
+        // IntaSend payment pages work better in full page mode than iframes
+        window.location.href = data.payment_url;
       } else {
         throw new Error("No payment URL received");
       }
@@ -242,13 +221,22 @@ export default function IntaSendCheckout() {
                   </div>
                 ) : (
                   <div className="text-center py-16">
-                    <p className="text-red-600 mb-4">Unable to load payment form</p>
-                    <Button 
-                      onClick={() => window.location.reload()}
-                      className="bg-green-600 hover:bg-green-700"
-                    >
-                      Try Again
-                    </Button>
+                    <p className="text-red-600 mb-4">{error || "Unable to load payment form"}</p>
+                    {error && error.includes("Missing product") ? (
+                      <Button 
+                        onClick={() => window.location.href = '/packages'}
+                        className="bg-green-600 hover:bg-green-700"
+                      >
+                        Select a Package
+                      </Button>
+                    ) : (
+                      <Button 
+                        onClick={() => window.location.reload()}
+                        className="bg-green-600 hover:bg-green-700"
+                      >
+                        Try Again
+                      </Button>
+                    )}
                   </div>
                 )}
               </CardContent>
