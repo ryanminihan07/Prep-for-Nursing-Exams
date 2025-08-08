@@ -20,22 +20,37 @@ export function PaymentModal({ product, subscriptionType, price, onClose, onSucc
   const { toast } = useToast();
 
   const handlePayment = async () => {
+    console.log('🚀 Frontend: Starting payment process');
+    console.log('💳 Frontend: Payment details:', { product, subscriptionType, price });
+    
     setLoading(true);
     setError(null);
 
     try {
+      // Debug authentication status
+      console.log('🔍 Frontend: Checking authentication status');
+      console.log('🍪 Frontend: Document cookies:', document.cookie);
+      
+      // Debug request parameters
+      const requestBody = { product, subscriptionType };
+      console.log('📤 Frontend: Request body:', requestBody);
+      console.log('🌐 Frontend: Making request to /api/payment/intasend-init');
+
       // Initialize payment with proper credentials and authentication
       const result = await safePaymentFetch('/api/payment/intasend-init', {
         method: 'POST',
         credentials: 'include', // Ensure cookies are sent for session auth
-        body: {
-          product,
-          subscriptionType
-        }
+        body: requestBody
       });
+
+      console.log('📥 Frontend: Raw result from safePaymentFetch:', result);
+      console.log('📥 Frontend: Result success:', result.success);
+      console.log('📥 Frontend: Result data:', result.data);
+      console.log('📥 Frontend: Result error:', result.error);
 
       // Handle authentication errors gracefully
       if (!result.success && (result.needsLogin || result.isAuthError)) {
+        console.error('🔐 Frontend: Authentication error detected');
         toast({
           title: "Authentication Required",
           description: "Redirecting to login...",
@@ -50,10 +65,12 @@ export function PaymentModal({ product, subscriptionType, price, onClose, onSucc
 
       // Handle other errors
       if (!result.success) {
+        console.error('❌ Frontend: Payment initialization failed:', result.error);
         throw new Error(result.error || 'Payment initialization failed');
       }
 
       const data = result.data;
+      console.log('✅ Frontend: Payment initialization successful, data:', data);
 
       if (data?.success && data?.checkoutUrl) {
         // Open IntaSend checkout in new window/tab
@@ -118,7 +135,10 @@ export function PaymentModal({ product, subscriptionType, price, onClose, onSucc
       }
 
     } catch (err: any) {
-      console.error('Payment error:', err);
+      console.error('💥 Frontend: Payment error caught:', err);
+      console.error('💥 Frontend: Error message:', err.message);
+      console.error('💥 Frontend: Error stack:', err.stack);
+      
       setError(err.message || 'Payment failed');
       
       toast({

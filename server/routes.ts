@@ -704,14 +704,31 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // FRESH IntaSend Payment Initialization - Direct API Method with proper auth
   app.post("/api/payment/intasend-init", requireAuth, async (req: any, res) => {
     try {
-      // Content-Type already set by requireAuth middleware
+      console.log('🔐 Payment initialization started');
+      
+      // Debug authentication
+      console.log('🔍 Session check:', {
+        hasSession: !!req.session,
+        userId: (req.session as any)?.userId,
+        userEmail: (req.session as any)?.userEmail
+      });
+
+      // Debug environment variables
+      console.log('🔧 Environment variables check:');
+      console.log('INTASEND_PUBLIC_KEY exists:', !!process.env.INTASEND_PUBLIC_KEY);
+      console.log('INTASEND_SECRET_KEY exists:', !!process.env.INTASEND_SECRET_KEY);
+      console.log('INTASEND_PUBLIC_KEY prefix:', process.env.INTASEND_PUBLIC_KEY?.substring(0, 20) + '...');
+      console.log('INTASEND_SECRET_KEY prefix:', process.env.INTASEND_SECRET_KEY?.substring(0, 20) + '...');
 
       const { product, subscriptionType } = req.body;
       const userId = (req.session as any).userId;
+
+      console.log('📥 Request body:', { product, subscriptionType });
       
       // Get user details
       const [user] = await db.select().from(users).where(eq(users.id, userId));
       if (!user) {
+        console.error('❌ User not found for ID:', userId);
         return res.status(404).json({ 
           success: false,
           message: "User not found",
@@ -719,11 +736,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
         });
       }
 
+      console.log('👤 User found:', { id: user.id, email: user.email });
+
       // Validate pricing
       const pricingInfo = getPricing(product, subscriptionType);
       const amount = pricingInfo.price;
       
+      console.log('💰 Pricing info:', { product, subscriptionType, amount, pricingInfo });
+      
       if (!amount) {
+        console.error('❌ Invalid pricing for:', { product, subscriptionType });
         return res.status(400).json({ 
           success: false,
           message: "Invalid pricing",
@@ -738,54 +760,41 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const checkoutData = {
         amount: amount / 100, // Convert cents to dollars for IntaSend
         currency: 'USD',
-        email: user.email,
+        email: user.email || 'student@example.com', // Ensure email is never null
         first_name: user.firstName || 'Student',
         last_name: user.lastName || 'User',
         phone_number: user.phoneNumber || '+1234567890',
         api_ref: apiRef,
         redirect_url: `${req.protocol}://${req.get('host')}/payment-success`,
-        comment: `${product} ${subscriptionType} subscription`,
-        method: ['CARD-PAYMENT', 'BANK', 'APPLE-PAY', 'GOOGLE-PAY'] // All except M-PESA
+        comment: `${product} ${subscriptionType} subscription`
       };
 
-      console.log('Creating IntaSend checkout with credentials for:', user.email);
-      console.log('Checkout data:', checkoutData);
+      console.log('💳 Checkout data prepared:', checkoutData);
 
-      // Use exact IntaSend API format from documentation
-      const finalPayload = {
-        ...checkoutData,
-        public_key: process.env.INTASEND_PUBLIC_KEY
-      };
+      // Use the improved IntaSend module instead of direct API call
+      const { createPaymentCheckout } = await import('./intasend');
+      console.log('📦 Using IntaSend module for payment creation');
+      
+      const result = await createPaymentCheckout(checkoutData);
+      
+      console.log('📤 IntaSend module result:', result);
 
-      console.log('Final payload to IntaSend:', finalPayload);
-      console.log('Using secret key:', process.env.INTASEND_SECRET_KEY?.substring(0, 20) + '...');
-
-      const response = await fetch('https://payment.intasend.com/api/v1/checkout/', {
-        method: 'POST',
-        headers: {
-          'Authorization': `Bearer ${process.env.INTASEND_SECRET_KEY}`,
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(finalPayload)
-      });
-
-      const responseData = await response.json() as any;
-
-      if (!response.ok) {
-        console.error('IntaSend API error:', responseData);
-        return res.status(400).json({
+      if (result.success) {
+        console.log('✅ Payment checkout created successfully');
+        res.json({
+          success: true,
+          checkoutId: result.checkout_id,
+          checkoutUrl: result.checkout_url,
+          message: 'Payment checkout created successfully'
+        });
+      } else {
+        console.error('❌ Payment checkout failed:', result.error);
+        res.status(400).json({
           success: false,
-          message: responseData.error || responseData.message || 'Payment initialization failed'
+          message: result.error || 'Payment initialization failed',
+          error: result.message || 'Failed to create payment checkout'
         });
       }
-
-      console.log('IntaSend checkout created successfully:', responseData.id);
-
-      res.json({
-        success: true,
-        checkoutId: responseData.id,
-        checkoutUrl: responseData.url
-      });
 
     } catch (error: unknown) {
       const errorMessage = error instanceof Error ? error.message : "Payment initialization failed";
