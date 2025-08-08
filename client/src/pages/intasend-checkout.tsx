@@ -30,12 +30,20 @@ export default function IntaSendCheckout() {
 
   // Load IntaSend SDK
   useEffect(() => {
+    // Check if already loaded
+    if (window.IntaSend) {
+      setSdkLoaded(true);
+      console.log('IntaSend SDK already loaded');
+      return;
+    }
+
     const script = document.createElement('script');
-    script.src = 'https://unpkg.com/intasend-inlinejs-sdk@4.0.5/build/intasend-inline.js';
+    script.src = 'https://unpkg.com/intasend-inlinejs-sdk@3.0.7/build/intasend-inline.js';
     script.async = true;
     script.onload = () => {
       setSdkLoaded(true);
-      console.log('IntaSend SDK loaded');
+      console.log('IntaSend SDK loaded successfully');
+      console.log('IntaSend available:', !!window.IntaSend);
     };
     script.onerror = () => {
       console.error('Failed to load IntaSend SDK');
@@ -197,37 +205,45 @@ export default function IntaSendCheckout() {
       const publicKey = import.meta.env.VITE_INTASEND_PUBLIC_KEY || 'ISPubKey_live_9bba196d-5bbf-44e5-9da8-1c4bc0e63c83';
       console.log('Using IntaSend public key:', publicKey.substring(0, 20) + '...');
       
+      // Create IntaSend instance
       const intasendInstance = new window.IntaSend({
         publicAPIKey: publicKey,
         live: true // Production mode
-      })
-      .on("COMPLETE", async (results: any) => {
+      });
+
+      // Set up event handlers
+      intasendInstance.on("COMPLETE", async (results: any) => {
         console.log("Payment successful:", results);
         
         // Save payment to backend
-        await fetch("/api/payment/confirm-subscription", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          credentials: "include",
-          body: JSON.stringify({
-            product,
-            subscriptionType,
-            paymentId: results.tracking_id,
-            amount: paymentData.amount,
-            apiRef: paymentData.api_ref
-          })
-        });
-        
-        toast({
-          title: "Payment Successful!",
-          description: "Your subscription has been activated.",
-        });
-        
-        setTimeout(() => {
-          window.location.href = "/payment-success";
-        }, 2000);
-      })
-      .on("FAILED", (results: any) => {
+        try {
+          await fetch("/api/payment/confirm-subscription", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            credentials: "include",
+            body: JSON.stringify({
+              product,
+              subscriptionType,
+              paymentId: results.tracking_id,
+              amount: paymentData.amount,
+              apiRef: paymentData.api_ref
+            })
+          });
+          
+          toast({
+            title: "Payment Successful!",
+            description: "Your subscription has been activated.",
+          });
+          
+          setTimeout(() => {
+            window.location.href = "/payment-success";
+          }, 2000);
+        } catch (error) {
+          console.error("Error confirming payment:", error);
+        }
+      });
+
+      intasendInstance.on("FAILED", (results: any) => {
         console.log("Payment failed:", results);
         toast({
           title: "Payment Failed",
@@ -235,24 +251,48 @@ export default function IntaSendCheckout() {
           variant: "destructive",
         });
         setLoading(false);
-      })
-      .on("CLOSED", () => {
+      });
+
+      intasendInstance.on("CLOSED", () => {
         console.log("Payment modal closed");
         setLoading(false);
       });
 
-      // Add required fields for IntaSend
+      // Prepare payment data with all required fields
       const intasendPaymentData = {
-        ...paymentData,
+        amount: paymentData.amount,
+        currency: paymentData.currency,
+        email: paymentData.email,
+        phone_number: paymentData.phone_number,
+        api_ref: paymentData.api_ref,
+        comment: paymentData.comment,
+        first_name: paymentData.first_name,
+        last_name: paymentData.last_name,
         card_tarrif: "BUSINESS-PAYS",
         mobile_tarrif: "BUSINESS-PAYS",
-        redirect_url: `${window.location.origin}/payment-success?product=${product}&type=${subscriptionType}`
+        redirect_url: `${window.location.origin}/payment-success?product=${product}&type=${subscriptionType}`,
+        host: window.location.origin
       };
       
       console.log('Launching IntaSend with data:', intasendPaymentData);
       
       // Launch the payment modal
-      intasendInstance.run(intasendPaymentData);
+      console.log('IntaSend instance:', intasendInstance);
+      console.log('IntaSend methods available:', Object.keys(intasendInstance));
+      
+      try {
+        // Use the run method to launch payment modal
+        intasendInstance.run(intasendPaymentData);
+        console.log('IntaSend payment modal launched');
+      } catch (error) {
+        console.error("Critical error launching IntaSend:", error);
+        toast({
+          title: "Payment Error",
+          description: "Unable to open payment form. Please try again.",
+          variant: "destructive"
+        });
+        setLoading(false);
+      }
 
     } catch (error: any) {
       console.error('Payment error:', error);
