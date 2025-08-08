@@ -617,23 +617,30 @@ export async function registerRoutes(app: Express): Promise<Server> {
       (req.session as any).userId = newUser.id;
       (req.session as any).userEmail = newUser.email;
       
-      // Save session explicitly before sending response
-      req.session.save((err) => {
-        if (err) {
-          console.error('Session save error:', err);
-        } else {
-          console.log('Session saved successfully for user:', newUser.id);
-          console.log('Session ID:', req.sessionID);
-        }
-        
-        // Return user data (without password)
-        const { passwordHash: _, ...userWithoutPassword } = newUser;
-        res.json({ 
-          user: userWithoutPassword, 
-          message: referrerUserId 
-            ? "Account created successfully! You received a 15% discount for being referred."
-            : "Account created successfully" 
+      console.log('Setting session for new user:', newUser.id);
+      console.log('Session ID:', req.sessionID);
+      
+      // Save session synchronously to ensure it's available immediately
+      await new Promise<void>((resolve, reject) => {
+        req.session.save((err) => {
+          if (err) {
+            console.error('Session save error:', err);
+            reject(err);
+          } else {
+            console.log('Session saved successfully for user:', newUser.id);
+            console.log('Session ID:', req.sessionID);
+            resolve();
+          }
         });
+      });
+      
+      // Return user data (without password)
+      const { passwordHash: _, ...userWithoutPassword } = newUser;
+      res.json({ 
+        user: userWithoutPassword, 
+        message: referrerUserId 
+          ? "Account created successfully! You received a 15% discount for being referred."
+          : "Account created successfully" 
       });
     } catch (error: unknown) {
       const errorMessage = error instanceof Error ? error.message : "Failed to create account";

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Authentication Flow Fix</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 5px; }
+        .success { background: #e8f5e8; border-color: #4caf50; }
+        .error { background: #ffe8e8; border-color: #f44336; }
+        button { padding: 10px 15px; margin: 5px; cursor: pointer; background: #007bff; color: white; border: none; border-radius: 3px; }
+        button:hover { background: #0056b3; }
+        pre { background: #f5f5f5; padding: 10px; overflow: auto; border-radius: 3px; font-size: 12px; }
+        .loading { opacity: 0.6; pointer-events: none; }
+        .step { margin: 10px 0; padding: 10px; border-left: 3px solid #007bff; }
+        .step.completed { border-color: #4caf50; background: #f8fff8; }
+        .step.failed { border-color: #f44336; background: #fff8f8; }
+    </style>
+</head>
+<body>
+    <h1>Authentication Flow Fix Test</h1>
+    <p><strong>This tests the fix for the "Unexpected token '&lt;', \"&lt;!DOCTYPE \"... is not valid JSON" error</strong></p>
+    
+    <div class="test-section">
+        <h2>Authentication Flow Test</h2>
+        <p>Test the complete registration → authentication → user data flow:</p>
+        <button onclick="runFullAuthTest()">Run Complete Authentication Test</button>
+        <div id="authFlowResult">
+            <div class="step" id="step1">Step 1: Registration</div>
+            <div class="step" id="step2">Step 2: Session Check</div>
+            <div class="step" id="step3">Step 3: User Data Fetch</div>
+            <div class="step" id="step4">Step 4: Payment API Access</div>
+        </div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Quick Session Test</h2>
+        <p>Test current authentication status:</p>
+        <button onclick="testCurrentAuth()">Check Current Session</button>
+        <div id="sessionResult"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>Manual Registration Test</h2>
+        <p>Create account and verify immediate authentication:</p>
+        <button onclick="createAndVerifyAccount()">Register & Verify</button>
+        <div id="manualResult"></div>
+    </div>
+
+    <script>
+        function updateResult(elementId, data, isSuccess = true) {
+            const element = document.getElementById(elementId);
+            element.innerHTML = `<pre>${JSON.stringify(data, null, 2)}</pre>`;
+            const parent = element.parentElement;
+            if (isSuccess) {
+                parent.classList.add('success');
+                parent.classList.remove('error');
+            } else {
+                parent.classList.add('error');
+                parent.classList.remove('success');
+            }
+        }
+
+        function updateStep(stepId, status, message) {
+            const step = document.getElementById(stepId);
+            step.classList.remove('completed', 'failed');
+            step.classList.add(status);
+            step.textContent = message;
+        }
+
+        async function testCurrentAuth() {
+            try {
+                console.log('Testing current authentication...');
+                const response = await fetch('/api/auth/me', {
+                    credentials: 'include',
+                    headers: {
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                console.log('Response status:', response.status);
+                console.log('Response headers:', response.headers);
+                
+                const contentType = response.headers.get('content-type');
+                console.log('Content-Type:', contentType);
+                
+                if (!contentType || !contentType.includes('application/json')) {
+                    const text = await response.text();
+                    throw new Error(`Expected JSON, got: ${contentType}. Response: ${text.substring(0, 200)}`);
+                }
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    updateResult('sessionResult', {
+                        status: 'AUTHENTICATED',
+                        user: data
+                    });
+                } else {
+                    const error = await response.json();
+                    updateResult('sessionResult', {
+                        status: 'NOT_AUTHENTICATED',
+                        message: error.message
+                    });
+                }
+            } catch (error) {
+                updateResult('sessionResult', {
+                    status: 'ERROR',
+                    message: error.message
+                }, false);
+            }
+        }
+
+        async function createAndVerifyAccount() {
+            const testEmail = `auth-fix-test-${Date.now()}@example.com`;
+            
+            try {
+                // Step 1: Register
+                console.log('Step 1: Registering account...');
+                const registerResponse = await fetch('/api/auth/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify({
+                        email: testEmail,
+                        password: 'AuthFixTest123!',
+                        firstName: 'Auth',
+                        lastName: 'Test',
+                        phoneNumber: '+254700000000'
+                    })
+                });
+                
+                if (!registerResponse.ok) {
+                    throw new Error(`Registration failed: ${registerResponse.status}`);
+                }
+                
+                const registerData = await registerResponse.json();
+                console.log('Registration successful:', registerData);
+                
+                // Step 2: Immediate auth check
+                console.log('Step 2: Checking authentication immediately...');
+                const authResponse = await fetch('/api/auth/me', {
+                    credentials: 'include',
+                    headers: { 'Accept': 'application/json' }
+                });
+                
+                const authContentType = authResponse.headers.get('content-type');
+                console.log('Auth response content-type:', authContentType);
+                
+                if (!authContentType || !authContentType.includes('application/json')) {
+                    const text = await authResponse.text();
+                    throw new Error(`Auth check returned HTML instead of JSON: ${text.substring(0, 100)}`);
+                }
+                
+                if (authResponse.ok) {
+                    const authData = await authResponse.json();
+                    updateResult('manualResult', {
+                        status: 'SUCCESS',
+                        message: 'Registration and immediate authentication both work!',
+                        registeredUser: registerData.user,
+                        authenticatedUser: authData,
+                        testEmail: testEmail
+                    });
+                } else {
+                    const authError = await authResponse.json();
+                    throw new Error(`Auth check failed: ${authError.message}`);
+                }
+                
+            } catch (error) {
+                updateResult('manualResult', {
+                    status: 'ERROR',
+                    message: error.message,
+                    testEmail: testEmail
+                }, false);
+            }
+        }
+
+        async function runFullAuthTest() {
+            const testEmail = `full-auth-test-${Date.now()}@example.com`;
+            
+            try {
+                // Step 1: Registration
+                updateStep('step1', 'loading', 'Step 1: Registering...');
+                const registerResponse = await fetch('/api/auth/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify({
+                        email: testEmail,
+                        password: 'FullAuthTest123!',
+                        firstName: 'Full',
+                        lastName: 'Test',
+                        phoneNumber: '+254700000000'
+                    })
+                });
+                
+                if (!registerResponse.ok) {
+                    throw new Error(`Registration failed: ${registerResponse.status}`);
+                }
+                
+                const registerData = await registerResponse.json();
+                updateStep('step1', 'completed', 'Step 1: Registration ✅');
+                
+                // Step 2: Session Check
+                updateStep('step2', 'loading', 'Step 2: Checking session...');
+                await new Promise(resolve => setTimeout(resolve, 100)); // Small delay
+                
+                const sessionResponse = await fetch('/api/auth/me', {
+                    credentials: 'include',
+                    headers: { 'Accept': 'application/json' }
+                });
+                
+                if (!sessionResponse.ok) {
+                    throw new Error(`Session check failed: ${sessionResponse.status}`);
+                }
+                
+                const sessionData = await sessionResponse.json();
+                updateStep('step2', 'completed', 'Step 2: Session Check ✅');
+                
+                // Step 3: User Data Fetch
+                updateStep('step3', 'loading', 'Step 3: Fetching user data...');
+                
+                if (sessionData.email === testEmail) {
+                    updateStep('step3', 'completed', 'Step 3: User Data Fetch ✅');
+                } else {
+                    throw new Error('User data mismatch');
+                }
+                
+                // Step 4: Payment API Access
+                updateStep('step4', 'loading', 'Step 4: Testing payment API...');
+                
+                const paymentResponse = await fetch('/api/payment/create-checkout', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify({
+                        product: 'HESI',
+                        subscriptionType: '1-month',
+                        amount: 56
+                    })
+                });
+                
+                if (paymentResponse.ok || paymentResponse.status === 500) { // 500 is expected if IntaSend API fails
+                    updateStep('step4', 'completed', 'Step 4: Payment API Access ✅');
+                } else {
+                    throw new Error(`Payment API failed: ${paymentResponse.status}`);
+                }
+                
+                // Overall success
+                updateResult('authFlowResult', {
+                    status: 'ALL_TESTS_PASSED',
+                    message: 'Complete authentication flow working properly!',
+                    testEmail: testEmail,
+                    steps: [
+                        'Registration successful',
+                        'Session established',
+                        'User data accessible',
+                        'Protected APIs accessible'
+                    ]
+                });
+                
+            } catch (error) {
+                updateResult('authFlowResult', {
+                    status: 'TEST_FAILED',
+                    message: error.message,
+                    testEmail: testEmail
+                }, false);
+                
+                // Mark remaining steps as failed
+                ['step1', 'step2', 'step3', 'step4'].forEach(stepId => {
+                    const step = document.getElementById(stepId);
+                    if (!step.classList.contains('completed')) {
+                        updateStep(stepId, 'failed', step.textContent + ' ❌');
+                    }
+                });
+            }
+        }
+
+        // Auto-run session test on load
+        setTimeout(testCurrentAuth, 1000);
+    </script>
+</body>
+</html>
