@@ -701,6 +701,105 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // FRESH IntaSend Payment Initialization - Direct API Method
+  app.post("/api/payment/intasend-init", async (req: any, res) => {
+    try {
+      // CRITICAL: Always set JSON content type first
+      res.setHeader('Content-Type', 'application/json');
+      
+      if (!(req.session as any).userId) {
+        return res.status(401).json({ 
+          success: false,
+          message: "Authentication required",
+          error: "Please log in to continue"
+        });
+      }
+
+      const { product, subscriptionType } = req.body;
+      const userId = (req.session as any).userId;
+      
+      // Get user details
+      const [user] = await db.select().from(users).where(eq(users.id, userId));
+      if (!user) {
+        return res.status(404).json({ 
+          success: false,
+          message: "User not found",
+          error: "User account not found"
+        });
+      }
+
+      // Validate pricing
+      const pricingInfo = getPricing(product, subscriptionType);
+      const amount = pricingInfo.price;
+      
+      if (!amount) {
+        return res.status(400).json({ 
+          success: false,
+          message: "Invalid pricing",
+          error: "Product pricing not found"
+        });
+      }
+
+      // Create unique payment reference
+      const apiRef = `${product}_${subscriptionType}_${userId}_${Date.now()}`;
+      
+      // Use direct IntaSend API call (original working method)
+      const checkoutData = {
+        public_key: process.env.INTASEND_PUBLIC_KEY,
+        amount: amount,
+        currency: 'USD',
+        email: user.email || 'student@example.com',
+        phone_number: user.phoneNumber || '+254768011360',
+        first_name: user.firstName || 'Student',
+        last_name: user.lastName || 'User',
+        api_ref: apiRef,
+        redirect_url: `${req.protocol}://${req.get('host')}/payment-success`,
+        comment: `${product} ${subscriptionType} subscription`,
+        payment_methods: ['CARD-PAYMENT', 'BANK', 'APPLE-PAY', 'GOOGLE-PAY'] // All except M-PESA
+      };
+
+      console.log('Creating IntaSend checkout:', apiRef);
+
+      // Direct API call to IntaSend
+      const response = await fetch('https://payment.intasend.com/api/v1/checkout/', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify(checkoutData)
+      });
+
+      const responseData = await response.json() as any;
+
+      if (!response.ok) {
+        console.error('IntaSend API error:', responseData);
+        return res.status(400).json({
+          success: false,
+          message: responseData.error || responseData.message || 'Payment initialization failed'
+        });
+      }
+
+      console.log('IntaSend checkout created successfully:', responseData.id);
+
+      res.json({
+        success: true,
+        checkoutId: responseData.id,
+        checkoutUrl: responseData.url
+      });
+
+    } catch (error: unknown) {
+      const errorMessage = error instanceof Error ? error.message : "Payment initialization failed";
+      console.error("Payment initialization error:", errorMessage);
+      res.setHeader('Content-Type', 'application/json');
+      res.status(500).json({ 
+        success: false,
+        message: errorMessage,
+        error: "Payment service error"
+      });
+    }
+  });
+
   // Create IntaSend payment checkout
   app.post("/api/payment/create-checkout", async (req: any, res) => {
     try {

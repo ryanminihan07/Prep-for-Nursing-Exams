@@ -24,13 +24,12 @@ export function PaymentModal({ product, subscriptionType, price, onClose, onSucc
     setError(null);
 
     try {
-      // Initialize payment with safe fetch
-      const result = await safePaymentFetch('/api/payment/create-checkout', {
+      // Initialize payment with safe fetch - Use the fresh endpoint
+      const result = await safePaymentFetch('/api/payment/intasend-init', {
         method: 'POST',
         body: {
           product,
-          subscriptionType,
-          amount: price
+          subscriptionType
         }
       });
 
