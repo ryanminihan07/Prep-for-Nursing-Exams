@@ -13,6 +13,7 @@ import { requireProductAccess, requireAnyProductAccess, requireTopicAccess, getP
 
 import { insertCourseSchema, insertQuizSchema, insertEnrollmentSchema, insertQuizAttemptSchema, insertQuestionSchema, insertChatConversationSchema, insertChatMessageSchema, questions, studyPlans, studyPlanTasks, users } from "@shared/schema";
 import { getPricing, type ProductType, type SubscriptionType } from '@shared/utils/pricing';
+import { PRODUCT_PRICING, getProductPrice } from '@shared/pricing';
 import { db } from "./db";
 import { eq, and } from "drizzle-orm";
 import { generateChatResponse, generateConversationTitle } from "./openai";
@@ -738,20 +739,27 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       console.log('👤 User found:', { id: user.id, email: user.email });
 
-      // Validate pricing
-      const pricingInfo = getPricing(product, subscriptionType);
-      const amount = pricingInfo.price;
+      // Validate pricing using PRODUCT_PRICING (in cents)
+      const productKey = product.toUpperCase() as keyof typeof PRODUCT_PRICING;
+      const subscriptionKey = subscriptionType as keyof typeof PRODUCT_PRICING[typeof productKey];
       
-      console.log('💰 Pricing info:', { product, subscriptionType, amount, pricingInfo });
-      
-      if (!amount) {
-        console.error('❌ Invalid pricing for:', { product, subscriptionType });
+      if (!PRODUCT_PRICING[productKey] || !PRODUCT_PRICING[productKey][subscriptionKey]) {
+        console.error('❌ Invalid product/subscription combination:', { product, subscriptionType });
         return res.status(400).json({ 
           success: false,
           message: "Invalid pricing",
           error: "Product pricing not found"
         });
       }
+
+      const amount = PRODUCT_PRICING[productKey][subscriptionKey].price; // This is in cents
+      
+      console.log('💰 Pricing info:', { 
+        product: productKey, 
+        subscriptionType: subscriptionKey, 
+        amountInCents: amount,
+        amountInDollars: amount / 100
+      });
 
       // Create unique payment reference
       const apiRef = `${product}_${subscriptionType}_${userId}_${Date.now()}`;
