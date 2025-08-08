@@ -25,7 +25,7 @@ if (process.env.INTASEND_PUBLIC_KEY && process.env.INTASEND_SECRET_KEY) {
     intasend = new IntaSend(
       process.env.INTASEND_PUBLIC_KEY,
       process.env.INTASEND_SECRET_KEY,
-      true // Use test mode initially to verify setup
+      true // Use test mode for verification
     );
     console.log('IntaSend initialized successfully with fresh credentials');
   } catch (error) {
