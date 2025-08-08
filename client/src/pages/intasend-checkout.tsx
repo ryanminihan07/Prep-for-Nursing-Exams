@@ -87,7 +87,7 @@ export default function IntaSendCheckout() {
           variant: "destructive",
         });
         setTimeout(() => {
-          window.location.href = `/register?product=${product}&type=${subscriptionType}`;
+          window.location.href = `/register?product=${product}&package=${subscriptionType}`;
         }, 2000);
       }
     } catch (error) {

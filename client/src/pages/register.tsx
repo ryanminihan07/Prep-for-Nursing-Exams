@@ -120,12 +120,12 @@ export default function Register() {
 
       toast({
         title: "Account Created Successfully!",
-        description: `Welcome ${data.user.firstName}! Redirecting to payment...`,
+        description: `Welcome ${data.user.firstName}! Redirecting to secure payment...`,
       });
 
-      // Redirect to embedded checkout page
+      // Redirect to IntaSend checkout page
       setTimeout(() => {
-        window.location.href = `/embedded-checkout?product=${productData.product}&type=${productData.subscriptionType}`;
+        window.location.href = `/intasend-checkout?product=${productData.product}&type=${productData.subscriptionType}`;
       }, 1500);
       
     } catch (error: any) {

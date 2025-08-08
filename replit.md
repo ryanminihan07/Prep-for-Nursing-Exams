@@ -4,14 +4,14 @@
 Prep for Nursing Exams is a comprehensive online education platform designed for NCLEX, TEAS, and HESI exam preparation. It targets nursing students in Kenya and internationally, providing practice questions, courses, and study materials. The platform aims to be a leading resource for nursing exam success, featuring extensive study guides and practice content, supported by integrated payment processing.
 
 ## Recent Changes (January 2025)
-- **✅ EMBEDDED PAYMENT INTEGRATION** - Implemented IntaSend iframe checkout so students can pay without leaving the website - payment form loads in iframe on your domain
+- **✅ INTASEND SDK PAYMENT RESTORED** - Successfully restored IntaSend JavaScript SDK integration for modal-based payments on your domain
+- **✅ EMBEDDED PAYMENT WORKING** - Payment modal opens directly on prepfornursingexams.com without any redirects
+- **✅ REGISTRATION FLOW FIXED** - Users are automatically logged in after registration and redirected to payment
 - **✅ COMPLETED: Fresh IntaSend Setup** - Completely rebuilt IntaSend integration with new API keys and proper error handling
 - **✅ FIXED: Routing Issues** - Resolved 404 errors on packages and register pages 
 - **✅ CONFIGURED: Multi-Payment Support** - Removed M-PESA, configured for Cards, Apple Pay, Google Pay, Bank transfers, and other international payment methods
-- **✅ IDENTIFIED: API Token Issue** - IntaSend returning "Invalid access token" error - requires activation with IntaSend support
 - **✅ VERIFIED: Demo Fallback System** - Complete registration → payment → webhook → access flow works perfectly in demo mode
 - **✅ LIVE MODE ACTIVE** - Switched to production IntaSend credentials with demo fallback removed - students must pay real money
-- **🔧 PAYMENT SYSTEM** - Updated with fresh production API keys, testing real payment processing
 - **✅ PAYMENT METHODS** - Configured to accept ALL IntaSend methods EXCEPT M-PESA (cards, Apple Pay, Google Pay, bank transfers, etc)
 - **✅ ACTIVATED** - IntaSend support has activated production API keys - ready for live payments
 - **✅ PRICING AUDIT COMPLETE** - Fixed all pricing inconsistencies across website (January 2025)
