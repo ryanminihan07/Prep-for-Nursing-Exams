@@ -226,6 +226,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Session configuration for auth
   app.use(getSession());
 
+  // CRITICAL: Global JSON handler - ensures ALL responses are JSON, never HTML
+  app.use((req, res, next) => {
+    // Override json method to always set content-type
+    const originalJson = res.json;
+    res.json = function(body: any) {
+      res.setHeader('Content-Type', 'application/json');
+      return originalJson.call(this, body);
+    };
+    next();
+  });
+
   // Manual Authentication Routes
   app.post("/api/auth/login", async (req, res) => {
     try {
@@ -765,9 +776,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error: unknown) {
       const errorMessage = error instanceof Error ? error.message : "Payment checkout failed";
       console.error("Payment checkout error:", errorMessage);
+      res.setHeader('Content-Type', 'application/json');
       res.status(500).json({ 
         success: false,
-        message: errorMessage 
+        message: errorMessage,
+        error: "Payment service error"
       });
     }
   });
@@ -1280,8 +1293,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // IntaSend Payment Routes
   app.post("/api/intasend/payment-request", async (req, res) => {
     try {
+      // CRITICAL: Always set JSON content type first
+      res.setHeader('Content-Type', 'application/json');
+      
       if (!intasend) {
-        return res.status(500).json({ error: "IntaSend not configured. Please add INTASEND_TOKEN and INTASEND_PUBLIC_KEY environment variables." });
+        return res.status(500).json({ 
+          success: false,
+          error: "IntaSend not configured", 
+          message: "Payment service not available" 
+        });
       }
 
       const { amount, courseId, currency = "USD", phone_number, email, first_name, last_name } = req.body;
@@ -1322,7 +1342,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
       console.error("Error creating IntaSend payment:", error);
       console.error("Error details:", error.message);
       console.error("Error stack:", error.stack);
-      res.status(500).json({ error: "Failed to create payment request", details: error.message });
+      res.setHeader('Content-Type', 'application/json');
+      res.status(500).json({ 
+        success: false,
+        error: "Failed to create payment request", 
+        message: error.message || "Payment service error" 
+      });
     }
   });
 
@@ -2530,6 +2555,31 @@ Sitemap: https://prepfornursingexams.com/sitemap.xml`);
 
   // Register product-specific routes
   registerProductRoutes(app, intasend);
+
+  // Global error handler - CRITICAL: Catches all errors and returns JSON
+  app.use((err: any, req: any, res: any, next: any) => {
+    console.error('Global error handler:', err);
+    
+    // Always set JSON content type
+    res.setHeader('Content-Type', 'application/json');
+    
+    // Handle specific error types
+    if (err.name === 'UnauthorizedError') {
+      return res.status(401).json({
+        success: false,
+        message: 'Authentication required',
+        error: 'Please log in to continue',
+        needsLogin: true
+      });
+    }
+    
+    // Generic error response
+    res.status(500).json({
+      success: false,
+      message: 'Internal server error',
+      error: err.message || 'Something went wrong'
+    });
+  });
 
   const httpServer = createServer(app);
   return httpServer;
