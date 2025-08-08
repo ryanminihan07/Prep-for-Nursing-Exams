@@ -12,6 +12,7 @@ import { registerProductRoutes } from "./routes/productRoutes";
 import { requireProductAccess, requireAnyProductAccess, requireTopicAccess, getProductFromTopicId, type ProductRequest } from "./middleware/productAccess";
 
 import { insertCourseSchema, insertQuizSchema, insertEnrollmentSchema, insertQuizAttemptSchema, insertQuestionSchema, insertChatConversationSchema, insertChatMessageSchema, questions, studyPlans, studyPlanTasks, users } from "@shared/schema";
+import { getPricing, type ProductType, type SubscriptionType } from '@shared/utils/pricing';
 import { db } from "./db";
 import { eq, and } from "drizzle-orm";
 import { generateChatResponse, generateConversationTitle } from "./openai";
@@ -657,14 +658,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(404).json({ message: "User not found" });
       }
 
-      // Get pricing
-      const pricing = {
-        'HESI': { '1-month': 56, '3-month': 92 },
-        'TEAS': { '1-month': 64, '3-month': 98 },
-        'NCLEX': { '1-month': 59, '3-month': 96 }
-      };
-
-      const amount = pricing[product]?.[subscriptionType];
+      // Get pricing using shared utility
+      const pricingInfo = getPricing(product, subscriptionType);
+      const amount = pricingInfo.price;
       if (!amount) {
         return res.status(400).json({ message: "Invalid product or subscription type" });
       }
@@ -712,14 +708,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.redirect('/register');
       }
 
-      // Get pricing
-      const pricing = {
-        'HESI': { '1-month': 56, '3-month': 92 },
-        'TEAS': { '1-month': 64, '3-month': 98 },
-        'NCLEX': { '1-month': 59, '3-month': 96 }
-      };
-
-      const amount = pricing[product as string]?.[subscriptionType as string];
+      // Get pricing using shared utility
+      const pricingInfo = getPricing(product as string, subscriptionType as string);
+      const amount = pricingInfo.price;
       if (!amount) {
         return res.redirect('/packages');
       }

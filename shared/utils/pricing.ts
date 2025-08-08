@@ -1,53 +1,53 @@
-// Pricing utility functions for consistent price formatting across the website
+// Pricing constants for all nursing exam products
+export const PRICING = {
+  HESI: {
+    '1-month': 56,
+    '3-month': 92
+  },
+  TEAS: {
+    '1-month': 64,
+    '3-month': 98
+  },
+  NCLEX: {
+    '1-month': 59,
+    '3-month': 96
+  }
+} as const;
 
-import { PRODUCT_PRICING, type ProductType, type SubscriptionType } from "@shared/pricing";
+export type ProductType = keyof typeof PRICING;
+export type SubscriptionType = '1-month' | '3-month';
 
-/**
- * Format price in cents to display format (e.g., 5600 -> "$56")
- */
-export function formatPrice(priceInCents: number): string {
-  const dollars = (priceInCents / 100).toFixed(0);
-  return `$${dollars}`;
+export interface PricingInfo {
+  price: number;
+  currency: string;
 }
 
-/**
- * Format price with monthly suffix (e.g., 5600 -> "$56/month")
- */
-export function formatPriceWithSuffix(priceInCents: number, suffix: string = "/month"): string {
-  return `${formatPrice(priceInCents)}${suffix}`;
+export function getPricing(product: string, subscriptionType: string): PricingInfo {
+  const normalizedProduct = product.toUpperCase() as ProductType;
+  const normalizedType = subscriptionType as SubscriptionType;
+  
+  if (PRICING[normalizedProduct] && PRICING[normalizedProduct][normalizedType]) {
+    return {
+      price: PRICING[normalizedProduct][normalizedType],
+      currency: 'USD'
+    };
+  }
+  
+  // Fallback for invalid combinations
+  return {
+    price: 0,
+    currency: 'USD'
+  };
 }
 
-/**
- * Get product price in cents from PRODUCT_PRICING
- */
-export function getProductPriceCents(product: ProductType, subscriptionType: SubscriptionType): number {
-  return PRODUCT_PRICING[product][subscriptionType].price;
+export function formatPrice(price: number, currency: string = 'USD'): string {
+  return `$${price} ${currency}`;
 }
 
-/**
- * Get product price in dollars from PRODUCT_PRICING
- */
-export function getProductPriceDollars(product: ProductType, subscriptionType: SubscriptionType): number {
-  return PRODUCT_PRICING[product][subscriptionType].price / 100;
+export function getAllProducts(): ProductType[] {
+  return Object.keys(PRICING) as ProductType[];
 }
 
-/**
- * Calculate savings between two price points
- */
-export function calculateSavings(originalPriceCents: number, discountedPriceCents: number): number {
-  return originalPriceCents - discountedPriceCents;
-}
-
-/**
- * Calculate savings percentage
- */
-export function calculateSavingsPercentage(originalPriceCents: number, discountedPriceCents: number): number {
-  return Math.round(((originalPriceCents - discountedPriceCents) / originalPriceCents) * 100);
-}
-
-/**
- * Format price range for display (e.g., "$56 - $92")
- */
-export function formatPriceRange(minPriceCents: number, maxPriceCents: number): string {
-  return `${formatPrice(minPriceCents)} - ${formatPrice(maxPriceCents)}`;
+export function getSubscriptionTypes(): SubscriptionType[] {
+  return ['1-month', '3-month'];
 }

@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Loader2, Shield, CreditCard, Smartphone, Banknote } from "lucide-react";
-import { PRICING } from "@/shared/utils/pricing";
+import { PRICING, getPricing, type PricingInfo } from "@shared/utils/pricing";
 
 interface UserDetails {
   id: string;
@@ -35,12 +35,6 @@ export default function SimplifiedCheckout() {
   const subscriptionType = urlParams.get('type') || '';
 
   // Get pricing info
-  const getPricing = (product: string, type: string) => {
-    const productKey = product.toLowerCase() as keyof typeof PRICING;
-    const typeKey = type as '1-month' | '3-month';
-    return PRICING[productKey]?.[typeKey] || { price: 0, currency: 'USD' };
-  };
-
   const pricing = getPricing(product, subscriptionType);
 
   // Check authentication on load
