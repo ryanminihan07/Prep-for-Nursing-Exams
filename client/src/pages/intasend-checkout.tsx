@@ -38,22 +38,28 @@ export default function IntaSendCheckout() {
     }
 
     const script = document.createElement('script');
-    // Use the official IntaSend SDK URL - latest stable version
-    script.src = 'https://unpkg.com/intasend-inlinejs-sdk@latest/build/intasend-inline.js';
-    script.async = true;
+    // Use specific version known to work
+    script.src = 'https://unpkg.com/intasend-inlinejs-sdk@3.0.7/build/intasend-inline.js';
+    script.async = false; // Load synchronously to ensure it's ready
     
     script.onload = () => {
       console.log('SDK script loaded, checking IntaSend availability...');
-      // Give it a moment to initialize
-      setTimeout(() => {
-        if (window.IntaSend) {
-          setSdkLoaded(true);
-          console.log('IntaSend SDK ready');
-        } else {
-          console.error('IntaSend not available after script load');
-          setError('Payment system initialization failed');
-        }
-      }, 100);
+      // Check immediately
+      if (window.IntaSend) {
+        setSdkLoaded(true);
+        console.log('IntaSend SDK loaded and ready');
+      } else {
+        // Give it a moment to initialize
+        setTimeout(() => {
+          if (window.IntaSend) {
+            setSdkLoaded(true);
+            console.log('IntaSend SDK ready after delay');
+          } else {
+            console.error('IntaSend not available after script load');
+            setError('Payment system initialization failed');
+          }
+        }, 500);
+      }
     };
     
     script.onerror = (error) => {
@@ -294,13 +300,27 @@ export default function IntaSendCheckout() {
       console.log('IntaSend instance created');
       console.log('Payment data being sent:', intasendPaymentData);
       
-      // Direct redirect to IntaSend payment page for more reliable payment processing
-      console.log('Redirecting to IntaSend payment page...');
+      // Launch the embedded payment modal on our website
+      console.log('Opening embedded payment modal...');
       
-      // Create payment URL with all parameters
-      const paymentParams = new URLSearchParams({
-        public_key: publicKey,
-        amount: String(paymentData.amount),
+      // Ensure IntaSend is loaded
+      if (!window.IntaSend) {
+        console.error('IntaSend not loaded!');
+        setLoading(false);
+        toast({
+          title: "Loading Error",
+          description: "Payment system not ready. Please refresh and try again.",
+          variant: "destructive"
+        });
+        return;
+      }
+      
+      // Use the correct initialization pattern
+      const checkout = intasendInstance;
+      
+      // Run the payment modal
+      checkout.run({
+        amount: paymentData.amount,
         currency: paymentData.currency,
         email: paymentData.email,
         first_name: paymentData.first_name,
@@ -308,19 +328,12 @@ export default function IntaSendCheckout() {
         phone_number: paymentData.phone_number,
         api_ref: paymentData.api_ref,
         redirect_url: `${window.location.origin}/payment-success?product=${product}&type=${subscriptionType}`,
-        comment: paymentData.comment
+        comment: paymentData.comment,
+        card_tarrif: "BUSINESS-PAYS",
+        mobile_tarrif: "BUSINESS-PAYS"
       });
       
-      // Store payment details for after redirect
-      sessionStorage.setItem('pending-payment', JSON.stringify({
-        product,
-        subscriptionType,
-        apiRef: paymentData.api_ref,
-        amount: paymentData.amount
-      }));
-      
-      // Redirect to IntaSend payment page
-      window.location.href = `https://pay.intasend.com/checkout?${paymentParams.toString()}`;
+      console.log('Payment modal should be open now');
 
     } catch (error: any) {
       console.error('Payment error:', error);
