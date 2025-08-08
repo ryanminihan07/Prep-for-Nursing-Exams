@@ -18,20 +18,9 @@ import { generateChatResponse, generateConversationTitle } from "./openai";
 import { gamificationService } from "./gamification";
 
 
-// IntaSend configuration with test credentials
+// IntaSend configuration - prioritize production credentials for real payments
 let intasend: IntaSend | null = null;
-if (process.env.INTASEND_TEST_PUBLIC_KEY && process.env.INTASEND_TEST_SECRET_KEY) {
-  try {
-    intasend = new IntaSend(
-      process.env.INTASEND_TEST_PUBLIC_KEY,
-      process.env.INTASEND_TEST_SECRET_KEY,
-      false // Use live mode with production credentials
-    );
-    console.log('IntaSend initialized with test credentials');
-  } catch (error) {
-    console.error('IntaSend test initialization error:', error);
-  }
-} else if (process.env.INTASEND_PUBLIC_KEY && process.env.INTASEND_SECRET_KEY) {
+if (process.env.INTASEND_PUBLIC_KEY && process.env.INTASEND_SECRET_KEY) {
   // Use production keys for live payments
   try {
     intasend = new IntaSend(
@@ -40,8 +29,20 @@ if (process.env.INTASEND_TEST_PUBLIC_KEY && process.env.INTASEND_TEST_SECRET_KEY
       false // Use live mode for real payments
     );
     console.log('IntaSend initialized with production credentials (LIVE MODE)');
+    console.log('Public Key:', process.env.INTASEND_PUBLIC_KEY.substring(0, 15) + '...');
   } catch (error) {
     console.error('IntaSend production initialization error:', error);
+  }
+} else if (process.env.INTASEND_TEST_PUBLIC_KEY && process.env.INTASEND_TEST_SECRET_KEY) {
+  try {
+    intasend = new IntaSend(
+      process.env.INTASEND_TEST_PUBLIC_KEY,
+      process.env.INTASEND_TEST_SECRET_KEY,
+      true // Use test mode only as fallback
+    );
+    console.log('IntaSend initialized with test credentials (FALLBACK)');
+  } catch (error) {
+    console.error('IntaSend test initialization error:', error);
   }
 } else {
   console.warn('IntaSend not initialized - missing API keys');
