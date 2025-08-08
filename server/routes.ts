@@ -734,30 +734,30 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Create unique payment reference
       const apiRef = `${product}_${subscriptionType}_${userId}_${Date.now()}`;
       
-      // Use direct IntaSend API call with proper authentication
+      // Use IntaSend SDK format - correct authentication method
       const checkoutData = {
-        public_key: process.env.INTASEND_PUBLIC_KEY,
-        amount: amount,
+        amount: amount / 100, // Convert cents to dollars for IntaSend
         currency: 'USD',
-        email: user.email || 'student@example.com',
-        phone_number: user.phoneNumber || '+254768011360',
+        email: user.email,
         first_name: user.firstName || 'Student',
         last_name: user.lastName || 'User',
+        phone_number: user.phoneNumber || '+1234567890',
         api_ref: apiRef,
         redirect_url: `${req.protocol}://${req.get('host')}/payment-success`,
-        comment: `${product} ${subscriptionType} subscription`,
-        payment_methods: ['CARD-PAYMENT', 'BANK', 'APPLE-PAY', 'GOOGLE-PAY'] // All except M-PESA
+        comment: `${product} ${subscriptionType} subscription`
       };
 
       console.log('Creating IntaSend checkout with credentials for:', user.email);
+      console.log('Checkout data:', checkoutData);
 
-      // Direct API call to IntaSend with proper authorization
+      // Use correct IntaSend production endpoint and authentication
       const response = await fetch('https://payment.intasend.com/api/v1/checkout/', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           'Accept': 'application/json',
-          'Authorization': `Bearer ${process.env.INTASEND_SECRET_KEY}` // Use private key for server auth
+          'X-IntaSend-Public-Key-Live': process.env.INTASEND_PUBLIC_KEY,
+          'Authorization': `Bearer ${process.env.INTASEND_SECRET_KEY}`
         },
         body: JSON.stringify(checkoutData)
       });
