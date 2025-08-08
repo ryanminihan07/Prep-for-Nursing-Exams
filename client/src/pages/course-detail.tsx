@@ -73,9 +73,9 @@ export default function CourseDetail() {
                 </div>
               </div>
               <div className="flex items-center space-x-4">
-                <Link href="/practice-free-trial">
+                <Link href="/free-trial">
                   <Button size="lg" variant="secondary" className="bg-white text-green-600 hover:bg-gray-50">
-                    Start Free Trial
+                    Try 10 Questions Free
                   </Button>
                 </Link>
                 <Link href="/practice-topics">

@@ -78,11 +78,11 @@ export default function Landing() {
                 Sign In
               </Button>
               <Button 
-                onClick={() => window.location.href = '/register?package=3-month&exam=NCLEX'}
+                onClick={() => window.location.href = '/free-trial'}
                 className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 text-sm lg:px-6 lg:py-3 lg:text-base"
               >
-                <span className="hidden sm:inline">Start Free Trial</span>
-                <span className="sm:hidden">Trial</span>
+                <span className="hidden sm:inline">Try Free Questions</span>
+                <span className="sm:hidden">Try Free</span>
               </Button>
             </div>
           </div>
@@ -125,9 +125,9 @@ export default function Landing() {
               <Button 
                 size="lg"
                 className="bg-green-600 hover:bg-green-700 text-white font-semibold shadow-lg hover:shadow-xl transition-all w-full sm:w-auto text-lg px-8 py-4"
-                onClick={() => window.location.href = '/register?package=3-month&exam=NCLEX'}
+                onClick={() => window.location.href = '/free-trial'}
               >
-                Start Free 7-Day Trial <ArrowRight className="ml-2 h-5 w-5" />
+                Try 10 Questions Free <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
               <Button 
                 size="lg" 

@@ -126,7 +126,7 @@ export default function Home() {
                 <Link href="/free-trial">
                   <Button size="lg" className="bg-green-600 hover:bg-green-700 text-white font-semibold shadow-lg hover:shadow-xl transition-all text-lg px-8 py-4">
                     <Play className="mr-2 h-5 w-5" />
-                    Start Free Trial
+                    Try 10 Questions Free
                   </Button>
                 </Link>
               </div>
@@ -297,10 +297,10 @@ export default function Home() {
 
           {/* Call to action below testimonials */}
           <div className="text-center mt-12 lg:mt-16">
-            <Link href="/packages">
+            <Link href="/free-trial">
               <Button size="lg" className="bg-green-600 hover:bg-green-700 text-white font-semibold shadow-lg hover:shadow-xl transition-all text-lg px-8 py-4">
                 <Trophy className="mr-2 h-5 w-5" />
-                Start Your Success Story
+                Try 10 Questions Free
               </Button>
             </Link>
             <p className="text-sm text-gray-500 mt-3">Join 50,000+ students who achieved their nursing goals</p>
@@ -579,7 +579,7 @@ export default function Home() {
             <Link href="/free-trial">
               <Button size="lg" className="bg-green-600 hover:bg-green-700 text-white">
                 <Play className="mr-2 h-5 w-5" />
-                Start Free Trial
+                Try 10 Questions Free
               </Button>
             </Link>
             <Link href="/register?package=3-month&exam=all">
