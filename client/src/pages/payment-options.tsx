@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import { useLocation } from "wouter";
 import { CreditCard, Smartphone, Apple, ArrowRight, CheckCircle } from "lucide-react";
+import { safeFetch, safePaymentFetch } from "@/lib/safeFetch";
 
 export default function PaymentOptions() {
   const [, setLocation] = useLocation();
@@ -39,10 +40,9 @@ export default function PaymentOptions() {
       }
 
       // Create IntaSend payment request
-      const response = await fetch('/api/intasend/payment-request', {
+      const result = await safePaymentFetch('/api/intasend/payment-request', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+        body: {
           amount: courseDetails.price,
           currency: 'USD',
           courseId: courseDetails.id,
@@ -50,16 +50,18 @@ export default function PaymentOptions() {
           first_name: userDetails.firstName || userDetails.name.split(' ')[0] || userDetails.name,
           last_name: userDetails.lastName || userDetails.name.split(' ').slice(1).join(' ') || '',
           phone_number: userDetails.phoneNumber || userDetails.phone
-        })
+        }
       });
-
-      if (response.ok) {
-        const data = await response.json();
-        setPaymentData(data);
-        setShowEmbeddedCheckout(true);
+      
+      if (!result.success) {
+        throw new Error(result.error || 'Payment initialization failed');
+      }
+      
+      const data = result.data;
+      setPaymentData(data);
+      setShowEmbeddedCheckout(true);
       } else {
-        const errorData = await response.json();
-        throw new Error(errorData.error || 'Payment request failed');
+        throw new Error('Payment request failed');
       }
     } catch (error: any) {
       console.error('Payment error:', error);

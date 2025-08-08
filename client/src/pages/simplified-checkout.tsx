@@ -6,6 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Loader2, Shield, CreditCard, Smartphone, Banknote } from "lucide-react";
 import { PRICING, getPricing, type PricingInfo } from "@shared/utils/pricing";
+import { safeFetch, safePaymentFetch } from "@/lib/safeFetch";
 
 interface UserDetails {
   id: string;
@@ -65,14 +66,13 @@ export default function SimplifiedCheckout() {
       }
 
       // Check server session
-      const response = await fetch("/api/auth/me", {
+      const result = await safeFetch("/api/auth/me", {
         credentials: "include",
         headers: { "Content-Type": "application/json" }
       });
 
-      if (response.ok) {
-        const userData = await response.json();
-        setUserDetails(userData);
+      if (result.success) {
+        setUserDetails(result.data);
         setIsLoading(false);
       } else {
         // Not authenticated - show login form

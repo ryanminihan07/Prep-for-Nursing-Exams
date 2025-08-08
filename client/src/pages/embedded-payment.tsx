@@ -6,6 +6,7 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { useToast } from "@/hooks/use-toast";
 import { useLocation } from "wouter";
 import { Shield, CheckCircle, Lock, ArrowLeft } from "lucide-react";
+import { safeFetch, safePaymentFetch } from "@/lib/safeFetch";
 
 export default function EmbeddedPayment() {
   const [, setLocation] = useLocation();
@@ -66,14 +67,13 @@ export default function EmbeddedPayment() {
 
       console.log('Payment request data:', paymentRequest);
 
-      const response = await fetch('/api/intasend/payment-request', {
+      const result = await safePaymentFetch('/api/intasend/payment-request', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(paymentRequest)
+        body: paymentRequest
       });
 
-      if (response.ok) {
-        const data = await response.json();
+      if (result.success) {
+        const data = result.data;
         console.log('Payment response:', data);
         setPaymentData(data);
         setShowPaymentForm(true);

@@ -1,5 +1,6 @@
 import { useState, useEffect, createContext, useContext } from "react";
 import { useToast } from "./use-toast";
+import { safeFetch } from "@/lib/safeFetch";
 
 export interface User {
   id: string;
@@ -34,13 +35,12 @@ export function useAuth(): AuthContextType {
 
   const checkAuthStatus = async () => {
     try {
-      const response = await fetch("/api/auth/me", {
+      const result = await safeFetch("/api/auth/me", {
         credentials: "include",
       });
       
-      if (response.ok) {
-        const userData = await response.json();
-        setUser(userData);
+      if (result.success) {
+        setUser(result.data);
       }
     } catch (error) {
       console.error("Auth check failed:", error);
@@ -52,7 +52,7 @@ export function useAuth(): AuthContextType {
   const login = async (credentials: { email: string; password: string }): Promise<boolean> => {
     setIsLoading(true);
     try {
-      const response = await fetch("/api/auth/login", {
+      const result = await safeFetch("/api/auth/login", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -61,15 +61,13 @@ export function useAuth(): AuthContextType {
         credentials: "include",
       });
 
-      if (response.ok) {
-        const userData = await response.json();
-        setUser(userData.user);
+      if (result.success) {
+        setUser(result.data.user);
         return true;
       } else {
-        const error = await response.json();
         toast({
           title: "Login Failed",
-          description: error.message || "Invalid email or password",
+          description: result.error || "Invalid email or password",
           variant: "destructive",
         });
         return false;

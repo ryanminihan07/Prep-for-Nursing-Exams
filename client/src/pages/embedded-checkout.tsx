@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { Loader2, CreditCard, Shield, CheckCircle, AlertCircle, ExternalLink } from "lucide-react";
 import { PRODUCT_PRICING } from "@shared/pricing";
+import { safeFetch, safePaymentFetch } from "@/lib/safeFetch";
 
 export default function EmbeddedCheckout() {
   const { toast } = useToast();
@@ -28,22 +29,18 @@ export default function EmbeddedCheckout() {
 
   const initializePayment = async () => {
     try {
-      const response = await fetch("/api/payment/product-subscription", {
+      const result = await safePaymentFetch("/api/payment/product-subscription", {
         method: "POST",
-        headers: { 
-          "Content-Type": "application/json",
-        },
-        credentials: "include",
-        body: JSON.stringify({
+        body: {
           product,
           subscriptionType,
           amount: PRODUCT_PRICING[product][subscriptionType].price
-        }),
+        },
       });
 
-      if (response.status === 401) {
+      if (!result.success && result.needsLogin) {
         toast({
-          title: "Authentication Required",
+          title: "Authentication Required", 
           description: "Please log in or register to continue with payment.",
           variant: "destructive",
         });
@@ -54,12 +51,11 @@ export default function EmbeddedCheckout() {
         return;
       }
 
-      if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.message || "Failed to initialize payment");
+      if (!result.success) {
+        throw new Error(result.error || "Failed to initialize payment");
       }
 
-      const data = await response.json();
+      const data = result.data;
       
       if (data.success && data.payment_url) {
         setPaymentUrl(data.payment_url);

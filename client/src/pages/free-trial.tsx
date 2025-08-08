@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { ChevronRight, BookOpen, Trophy, Clock } from "lucide-react";
+import { safeFetch } from "@/lib/safeFetch";
 
 export default function FreeTrial() {
   const [, navigate] = useLocation();
@@ -23,18 +24,17 @@ export default function FreeTrial() {
     setLoading(true);
 
     try {
-      const res = await fetch("/api/free-trial", {
+      const result = await safeFetch("/api/free-trial", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData)
       });
 
-      if (!res.ok) {
-        const error = await res.json();
-        throw new Error(error.message || "Failed to start free trial");
+      if (!result.success) {
+        throw new Error(result.error || "Failed to start free trial");
       }
 
-      const data = await res.json();
+      const data = result.data;
       
       // Store email for later use
       sessionStorage.setItem("freeTrialEmail", formData.email);
