@@ -643,6 +643,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Create payment reference
       const apiRef = `${product}_${subscriptionType}_${userId}_${Date.now()}`;
       
+      // Log for debugging
+      console.log('Initializing payment for user:', user.email);
+      console.log('Product:', product, 'Type:', subscriptionType, 'Amount:', amount);
+      
       // Return payment data for client
       res.json({
         success: true,
@@ -650,7 +654,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           amount,
           currency: 'USD',
           email: user.email,
-          phone_number: user.phoneNumber || '+1234567890',
+          phone_number: user.phoneNumber || '+254768011322',
           first_name: user.firstName || 'Student',
           last_name: user.lastName || 'User',
           api_ref: apiRef,
@@ -660,6 +664,62 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error initializing payment:", error);
       res.status(500).json({ message: "Failed to initialize payment" });
+    }
+  });
+
+  // Fallback redirect payment method
+  app.get("/api/payment/intasend-redirect", async (req: any, res) => {
+    try {
+      if (!(req.session as any).userId) {
+        return res.redirect('/register');
+      }
+
+      const { product, type: subscriptionType } = req.query;
+      const userId = (req.session as any).userId;
+      
+      // Get user details
+      const [user] = await db.select().from(users).where(eq(users.id, userId));
+      if (!user) {
+        return res.redirect('/register');
+      }
+
+      // Get pricing
+      const pricing = {
+        'HESI': { '1-month': 56, '3-month': 92 },
+        'TEAS': { '1-month': 64, '3-month': 98 },
+        'NCLEX': { '1-month': 59, '3-month': 96 }
+      };
+
+      const amount = pricing[product as string]?.[subscriptionType as string];
+      if (!amount) {
+        return res.redirect('/packages');
+      }
+
+      // Create IntaSend checkout URL
+      const checkoutData = {
+        public_key: process.env.INTASEND_PUBLIC_KEY,
+        amount: amount,
+        currency: 'USD',
+        email: user.email,
+        phone_number: user.phoneNumber || '+254768011322',
+        first_name: user.firstName || 'Student',
+        last_name: user.lastName || 'User',
+        api_ref: `${product}_${subscriptionType}_${userId}_${Date.now()}`,
+        redirect_url: `${req.protocol}://${req.get('host')}/payment-success`,
+        comment: `${product} ${subscriptionType} subscription`
+      };
+
+      // Create form data for redirect
+      const formData = Object.entries(checkoutData)
+        .map(([key, value]) => `${key}=${encodeURIComponent(value as string)}`)
+        .join('&');
+
+      // Redirect to IntaSend checkout page
+      res.redirect(`https://pay.intasend.com/checkout?${formData}`);
+      
+    } catch (error) {
+      console.error("Error with redirect payment:", error);
+      res.redirect('/packages');
     }
   });
 

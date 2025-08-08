@@ -215,13 +215,14 @@ export default function IntaSendCheckout() {
       console.log('Payment data from server:', paymentData);
       
       // Initialize IntaSend with your public key
-      const publicKey = import.meta.env.VITE_INTASEND_PUBLIC_KEY || 'ISPubKey_live_9bba196d-5bbf-44e5-9da8-1c4bc0e63c83';
+      const publicKey = import.meta.env.VITE_INTASEND_PUBLIC_KEY || 'ISPubKey_live_91a1f134-89e9-466e-bba5-c7a133f21334';
       console.log('Using IntaSend public key:', publicKey.substring(0, 20) + '...');
       
-      // Create IntaSend instance
+      // Create IntaSend instance with correct configuration
       const intasendInstance = new window.IntaSend({
         publicAPIKey: publicKey,
-        live: true // Production mode
+        live: true, // Production mode
+        currency: 'USD'
       });
 
       // Set up event handlers
@@ -293,21 +294,33 @@ export default function IntaSendCheckout() {
       console.log('IntaSend instance created');
       console.log('Payment data being sent:', intasendPaymentData);
       
-      // Use setTimeout to ensure event handlers are registered
-      setTimeout(() => {
-        try {
-          intasendInstance.run(intasendPaymentData);
-          console.log('IntaSend payment modal launched');
-        } catch (error) {
-          console.error("Critical error launching IntaSend:", error);
-          toast({
-            title: "Payment Error",
-            description: "Unable to open payment form. Please try again.",
-            variant: "destructive"
-          });
-          setLoading(false);
-        }
-      }, 100);
+      // Direct redirect to IntaSend payment page for more reliable payment processing
+      console.log('Redirecting to IntaSend payment page...');
+      
+      // Create payment URL with all parameters
+      const paymentParams = new URLSearchParams({
+        public_key: publicKey,
+        amount: String(paymentData.amount),
+        currency: paymentData.currency,
+        email: paymentData.email,
+        first_name: paymentData.first_name,
+        last_name: paymentData.last_name,
+        phone_number: paymentData.phone_number,
+        api_ref: paymentData.api_ref,
+        redirect_url: `${window.location.origin}/payment-success?product=${product}&type=${subscriptionType}`,
+        comment: paymentData.comment
+      });
+      
+      // Store payment details for after redirect
+      sessionStorage.setItem('pending-payment', JSON.stringify({
+        product,
+        subscriptionType,
+        apiRef: paymentData.api_ref,
+        amount: paymentData.amount
+      }));
+      
+      // Redirect to IntaSend payment page
+      window.location.href = `https://pay.intasend.com/checkout?${paymentParams.toString()}`;
 
     } catch (error: any) {
       console.error('Payment error:', error);
