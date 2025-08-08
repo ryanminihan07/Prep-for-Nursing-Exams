@@ -20,6 +20,13 @@ export default function IntaSendCheckout() {
   useEffect(() => {
     if (product && subscriptionType) {
       initializePayment();
+    } else {
+      toast({
+        title: "Invalid Request",
+        description: "Missing product or subscription information.",
+        variant: "destructive",
+      });
+      setLoading(false);
     }
   }, [product, subscriptionType]);
 
@@ -27,7 +34,11 @@ export default function IntaSendCheckout() {
     try {
       const response = await fetch("/api/payment/product-subscription", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { 
+          "Content-Type": "application/json",
+          "credentials": "include" 
+        },
+        credentials: "include",
         body: JSON.stringify({
           product,
           subscriptionType,
@@ -35,8 +46,23 @@ export default function IntaSendCheckout() {
         }),
       });
 
+      if (response.status === 401) {
+        toast({
+          title: "Authentication Required",
+          description: "Please log in or register to continue with payment.",
+          variant: "destructive",
+        });
+        setLoading(false);
+        // Redirect to register page with product info
+        setTimeout(() => {
+          window.location.href = `/register?product=${product}&type=${subscriptionType}`;
+        }, 2000);
+        return;
+      }
+
       if (!response.ok) {
-        throw new Error("Failed to initialize payment");
+        const errorData = await response.json();
+        throw new Error(errorData.message || "Failed to initialize payment");
       }
 
       const data = await response.json();
@@ -78,11 +104,11 @@ export default function IntaSendCheckout() {
       } else {
         throw new Error("No payment URL received");
       }
-    } catch (error) {
+    } catch (error: any) {
       console.error("Payment initialization error:", error);
       toast({
         title: "Payment Error",
-        description: "Failed to initialize payment. Please try again.",
+        description: error.message || "Failed to initialize payment. Please try again.",
         variant: "destructive",
       });
       setLoading(false);
@@ -195,25 +221,34 @@ export default function IntaSendCheckout() {
                   <div className="text-center py-16">
                     <Loader2 className="h-12 w-12 animate-spin text-green-600 mx-auto mb-4" />
                     <p className="text-gray-600">Loading secure payment form...</p>
+                    <p className="text-sm text-gray-500 mt-2">Please wait while we prepare your payment...</p>
                   </div>
-                ) : (
+                ) : paymentUrl ? (
                   <div id="payment-iframe-container" className="w-full">
                     {/* Iframe will be inserted here */}
-                    {paymentUrl && (
-                      <div className="p-4 text-center">
-                        <p className="text-sm text-gray-600 mb-4">
-                          If the payment form doesn't load, 
-                          <a 
-                            href={paymentUrl} 
-                            target="_blank" 
-                            rel="noopener noreferrer"
-                            className="text-green-600 hover:underline ml-1"
-                          >
-                            click here to open in a new window
-                          </a>
-                        </p>
-                      </div>
-                    )}
+                    <div className="p-4 text-center">
+                      <p className="text-sm text-gray-600 mb-4">
+                        If the payment form doesn't load, 
+                        <a 
+                          href={paymentUrl} 
+                          target="_blank" 
+                          rel="noopener noreferrer"
+                          className="text-green-600 hover:underline ml-1"
+                        >
+                          click here to open in a new window
+                        </a>
+                      </p>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="text-center py-16">
+                    <p className="text-red-600 mb-4">Unable to load payment form</p>
+                    <Button 
+                      onClick={() => window.location.reload()}
+                      className="bg-green-600 hover:bg-green-700"
+                    >
+                      Try Again
+                    </Button>
                   </div>
                 )}
               </CardContent>
