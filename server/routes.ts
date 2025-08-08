@@ -642,14 +642,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Initialize IntaSend payment
-  app.post("/api/payment/intasend-init", async (req: any, res) => {
+  // Create IntaSend payment checkout
+  app.post("/api/payment/create-checkout", async (req: any, res) => {
     try {
       if (!(req.session as any).userId) {
         return res.status(401).json({ message: "Authentication required" });
       }
 
-      const { product, subscriptionType } = req.body;
+      const { product, subscriptionType, amount } = req.body;
       const userId = (req.session as any).userId;
       
       // Get user details
@@ -658,39 +658,95 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(404).json({ message: "User not found" });
       }
 
-      // Get pricing using shared utility
+      // Validate pricing
       const pricingInfo = getPricing(product, subscriptionType);
-      const amount = pricingInfo.price;
-      if (!amount) {
-        return res.status(400).json({ message: "Invalid product or subscription type" });
+      if (amount !== pricingInfo.price) {
+        return res.status(400).json({ message: "Invalid amount for selected package" });
       }
 
-      // Create payment reference
+      // Create unique payment reference
       const apiRef = `${product}_${subscriptionType}_${userId}_${Date.now()}`;
       
-      // Log for debugging
-      console.log('Initializing payment for user:', user.email);
-      console.log('Product:', product, 'Type:', subscriptionType, 'Amount:', amount);
-      
-      // Return payment data for client
-      res.json({
-        success: true,
-        paymentData: {
-          public_key: process.env.INTASEND_PUBLIC_KEY,
-          amount,
-          currency: 'USD',
-          email: user.email,
-          phone_number: user.phoneNumber || '+254768011322',
-          first_name: user.firstName || 'Student',
-          last_name: user.lastName || 'User',
-          api_ref: apiRef,
-          redirect_url: `${req.protocol}://${req.get('host')}/payment-success`,
-          comment: `${product} ${subscriptionType} subscription`
-        }
+      // Prepare payment data
+      const paymentData = {
+        amount,
+        currency: 'USD',
+        email: user.email || 'student@example.com', // Ensure email is never null
+        phone_number: user.phoneNumber || '+254000000000',
+        first_name: user.firstName || 'Student',
+        last_name: user.lastName || 'User',
+        api_ref: apiRef,
+        redirect_url: `${req.protocol}://${req.get('host')}/payment-success`,
+        comment: `${product} ${subscriptionType} subscription`
+      };
+
+      console.log('Creating payment checkout for:', user.email, 'Amount:', amount);
+
+      // Create checkout using IntaSend API
+      const { createPaymentCheckout } = await import('./intasend');
+      const checkout = await createPaymentCheckout(paymentData);
+
+      if (checkout.success) {
+        res.json({
+          success: true,
+          checkoutId: checkout.checkout_id,
+          checkoutUrl: checkout.checkout_url
+        });
+      } else {
+        res.status(400).json({
+          success: false,
+          message: checkout.error || 'Payment checkout creation failed'
+        });
+      }
+
+    } catch (error: unknown) {
+      const errorMessage = error instanceof Error ? error.message : "Payment checkout failed";
+      console.error("Payment checkout error:", errorMessage);
+      res.status(500).json({ 
+        success: false,
+        message: errorMessage 
       });
-    } catch (error) {
-      console.error("Error initializing payment:", error);
-      res.status(500).json({ message: "Failed to initialize payment" });
+    }
+  });
+
+  // Verify payment status
+  app.get("/api/payment/verify/:checkoutId", async (req: any, res) => {
+    try {
+      if (!(req.session as any).userId) {
+        return res.status(401).json({ message: "Authentication required" });
+      }
+
+      const { checkoutId } = req.params;
+      
+      // Verify payment using IntaSend API
+      const { verifyPayment } = await import('./intasend');
+      const verification = await verifyPayment(checkoutId);
+
+      if (verification.success) {
+        // If payment is completed, update user subscription
+        if (verification.status === 'COMPLETED') {
+          // TODO: Update user subscription in database
+          console.log('Payment completed for checkout:', checkoutId);
+        }
+
+        res.json({
+          success: true,
+          status: verification.status
+        });
+      } else {
+        res.status(400).json({
+          success: false,
+          error: verification.error || 'Payment verification failed'
+        });
+      }
+
+    } catch (error: unknown) {
+      const errorMessage = error instanceof Error ? error.message : "Payment verification failed";
+      console.error("Payment verification error:", errorMessage);
+      res.status(500).json({ 
+        success: false,
+        error: errorMessage 
+      });
     }
   });
 

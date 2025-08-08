@@ -1,163 +1,179 @@
-import { useStripe, Elements, PaymentElement, useElements } from '@stripe/react-stripe-js';
-import { loadStripe } from '@stripe/stripe-js';
-import { useEffect, useState } from 'react';
-import { apiRequest } from "@/lib/queryClient";
-import { useToast } from "@/hooks/use-toast";
+import { useState, useEffect } from "react";
+import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Loader2, ArrowLeft, CheckCircle } from "lucide-react";
+import { PaymentModal } from "@/components/PaymentModal";
+import { useToast } from "@/hooks/use-toast";
+import { getPricing } from "@shared/utils/pricing";
 
-// Make sure to call `loadStripe` outside of a component's render to avoid
-// recreating the `Stripe` object on every render.
-if (!import.meta.env.VITE_STRIPE_PUBLIC_KEY) {
-  throw new Error('Missing required Stripe key: VITE_STRIPE_PUBLIC_KEY');
-}
-const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLIC_KEY);
-
-const CheckoutForm = ({ courseData }: { courseData: any }) => {
-  const stripe = useStripe();
-  const elements = useElements();
+export default function CheckoutPage() {
+  const [location, navigate] = useLocation();
   const { toast } = useToast();
-  const [isLoading, setIsLoading] = useState(false);
+  
+  // Get product and subscription type from URL params
+  const urlParams = new URLSearchParams(window.location.search);
+  const product = urlParams.get('product') || 'HESI';
+  const subscriptionType = urlParams.get('type') || '1-month';
+  
+  const [user, setUser] = useState<any>(null);
+  const [loading, setLoading] = useState(true);
+  const [showPaymentModal, setShowPaymentModal] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const pricing = getPricing(product, subscriptionType);
 
-    if (!stripe || !elements) {
-      return;
-    }
+  // Check authentication status
+  useEffect(() => {
+    const checkAuth = async () => {
+      try {
+        const response = await fetch('/api/auth/me', {
+          credentials: 'include'
+        });
+        
+        if (response.ok) {
+          const userData = await response.json();
+          setUser(userData);
+        } else {
+          // Redirect to login if not authenticated
+          navigate(`/login?redirect=${encodeURIComponent(location)}`);
+        }
+      } catch (error) {
+        console.error('Auth check failed:', error);
+        navigate('/login');
+      } finally {
+        setLoading(false);
+      }
+    };
 
-    setIsLoading(true);
+    checkAuth();
+  }, [navigate, location]);
 
-    const { error } = await stripe.confirmPayment({
-      elements,
-      confirmParams: {
-        return_url: `${window.location.origin}/dashboard`,
-      },
+  const handlePaymentSuccess = () => {
+    setShowPaymentModal(false);
+    
+    toast({
+      title: "Welcome!",
+      description: "Your subscription is active. Redirecting to dashboard...",
     });
 
-    if (error) {
-      toast({
-        title: "Payment Failed",
-        description: error.message,
-        variant: "destructive",
-      });
-    } else {
-      toast({
-        title: "Payment Successful",
-        description: "Thank you for your purchase! Redirecting to your dashboard...",
-      });
-    }
+    // Redirect to dashboard after successful payment
+    setTimeout(() => {
+      navigate('/home');
+    }, 2000);
+  };
 
-    setIsLoading(false);
-  }
-
-  return (
-    <div className="max-w-2xl mx-auto space-y-6">
-      {/* Course Summary */}
-      <Card>
-        <CardHeader>
-          <CardTitle>Order Summary</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="flex justify-between items-center">
-            <div>
-              <h3 className="font-medium text-gray-900">{courseData?.title || 'Course'}</h3>
-              <p className="text-sm text-gray-500">Full access to all materials</p>
-            </div>
-            <div className="text-right">
-              <div className="text-lg font-bold text-gray-900">
-                ${courseData?.price || 0}
-              </div>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
-
-      {/* Payment Form */}
-      <Card>
-        <CardHeader>
-          <CardTitle>Payment Information</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <PaymentElement />
-            <Button 
-              type="submit" 
-              disabled={!stripe || isLoading}
-              className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
-            >
-              {isLoading ? "Processing..." : `Pay $${courseData?.price || 0}`}
-            </Button>
-          </form>
-        </CardContent>
-      </Card>
-    </div>
-  );
-};
-
-export default function Checkout() {
-  const [clientSecret, setClientSecret] = useState("");
-  const [courseData, setCourseData] = useState<any>(null);
-  const { toast } = useToast();
-
-  useEffect(() => {
-    // Get course data from sessionStorage
-    const storedCourseData = sessionStorage.getItem('checkout-course');
-    if (!storedCourseData) {
-      toast({
-        title: "No course selected",
-        description: "Please select a course to purchase.",
-        variant: "destructive",
-      });
-      window.location.href = '/courses';
-      return;
-    }
-
-    const course = JSON.parse(storedCourseData);
-    setCourseData(course);
-
-    // Create PaymentIntent with course data
-    apiRequest("POST", "/api/create-payment-intent", { 
-      amount: course.price,
-      courseId: course.id
-    })
-      .then((res) => res.json())
-      .then((data) => {
-        setClientSecret(data.clientSecret);
-      })
-      .catch((error) => {
-        console.error("Error creating payment intent:", error);
-        toast({
-          title: "Payment Error",
-          description: "Failed to initialize payment. Please try again.",
-          variant: "destructive",
-        });
-      });
-  }, [toast]);
-
-  if (!clientSecret) {
+  if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
+      <div className="min-h-screen bg-gradient-to-br from-green-50 to-green-100 flex items-center justify-center">
         <div className="text-center">
-          <div className="animate-spin w-8 h-8 border-4 border-blue-600 border-t-transparent rounded-full mx-auto mb-4" />
-          <p className="text-gray-600">Setting up secure payment...</p>
+          <Loader2 className="h-12 w-12 animate-spin text-green-600 mx-auto mb-4" />
+          <p className="text-gray-600">Loading checkout...</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 py-12">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">Secure Checkout</h1>
-          <p className="text-gray-600">Complete your purchase to access premium nursing courses</p>
+    <div className="min-h-screen bg-gradient-to-br from-green-50 to-green-100">
+      <div className="container mx-auto px-4 py-8">
+        {/* Header */}
+        <div className="flex items-center gap-4 mb-8">
+          <Button 
+            variant="ghost" 
+            onClick={() => navigate('/packages')}
+            className="text-green-600"
+          >
+            <ArrowLeft className="h-4 w-4 mr-2" />
+            Back to Packages
+          </Button>
+          <h1 className="text-3xl font-bold text-gray-900">Checkout</h1>
         </div>
-        
-        {/* Make SURE to wrap the form in <Elements> which provides the stripe context. */}
-        <Elements stripe={stripePromise} options={{ clientSecret }}>
-          <CheckoutForm courseData={courseData} />
-        </Elements>
+
+        <div className="max-w-2xl mx-auto">
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <CheckCircle className="h-5 w-5 text-green-600" />
+                Order Summary
+              </CardTitle>
+            </CardHeader>
+            
+            <CardContent className="space-y-6">
+              {/* Product Details */}
+              <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                <div className="space-y-1">
+                  <h3 className="font-semibold text-lg">{product} Exam Preparation</h3>
+                  <p className="text-gray-600">Complete study program with practice questions</p>
+                  <Badge variant="outline">{subscriptionType} access</Badge>
+                </div>
+                <div className="text-right">
+                  <div className="text-2xl font-bold text-green-600">${pricing.price}</div>
+                  <div className="text-sm text-gray-500">{subscriptionType}</div>
+                </div>
+              </div>
+
+              {/* Customer Info */}
+              {user && (
+                <div className="space-y-2">
+                  <h4 className="font-medium">Customer Information</h4>
+                  <div className="text-sm text-gray-600 space-y-1">
+                    <p><strong>Name:</strong> {user.firstName} {user.lastName}</p>
+                    <p><strong>Email:</strong> {user.email}</p>
+                  </div>
+                </div>
+              )}
+
+              {/* Features */}
+              <div className="space-y-2">
+                <h4 className="font-medium">What's Included:</h4>
+                <ul className="text-sm text-gray-600 space-y-1">
+                  <li>✓ Unlimited practice questions</li>
+                  <li>✓ Detailed explanations</li>
+                  <li>✓ Performance tracking</li>
+                  <li>✓ Study progress analytics</li>
+                  <li>✓ Mobile and desktop access</li>
+                </ul>
+              </div>
+
+              {/* Payment Summary */}
+              <div className="border-t pt-4">
+                <div className="flex justify-between items-center text-lg">
+                  <span className="font-semibold">Total Amount:</span>
+                  <span className="font-bold text-green-600">${pricing.price}</span>
+                </div>
+                <p className="text-sm text-gray-500 mt-1">
+                  Billed once for {subscriptionType} access
+                </p>
+              </div>
+
+              {/* Checkout Button */}
+              <Button 
+                onClick={() => setShowPaymentModal(true)}
+                size="lg"
+                className="w-full bg-green-600 hover:bg-green-700"
+              >
+                Complete Payment
+              </Button>
+
+              {/* Security Notice */}
+              <p className="text-xs text-gray-500 text-center">
+                🔒 Your payment is secured by IntaSend with 256-bit SSL encryption
+              </p>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Payment Modal */}
+        {showPaymentModal && (
+          <PaymentModal
+            product={product}
+            subscriptionType={subscriptionType}
+            price={pricing.price}
+            onClose={() => setShowPaymentModal(false)}
+            onSuccess={handlePaymentSuccess}
+          />
+        )}
       </div>
     </div>
   );

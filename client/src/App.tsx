@@ -41,6 +41,8 @@ const PaymentCheckout = lazy(() => import("@/pages/payment-checkout"));
 const IntaSendCheckout = lazy(() => import("@/pages/intasend-checkout"));
 const SimplifiedCheckout = lazy(() => import("@/pages/simplified-checkout"));
 const EmbeddedCheckout = lazy(() => import("@/pages/embedded-checkout"));
+const CheckoutPage = lazy(() => import("@/pages/checkout"));
+const PaymentSuccessPage = lazy(() => import("@/pages/payment-success"));
 
 // Test components (development only) - separate from imported ones
 const TestImageComponent = lazy(() => import("@/components/TestImage"));
@@ -218,6 +220,12 @@ function Router() {
           </Route>
           <Route path="/simplified-checkout">
             {() => <SafeRoute><SimplifiedCheckout /></SafeRoute>}
+          </Route>
+          <Route path="/checkout">
+            {() => <SafeRoute><Suspense fallback={<LoadingScreen />}><CheckoutPage /></Suspense></SafeRoute>}
+          </Route>
+          <Route path="/payment-success">
+            {() => <SafeRoute><Suspense fallback={<LoadingScreen />}><PaymentSuccessPage /></Suspense></SafeRoute>}
           </Route>
           <Route path="/embedded-checkout">
             {() => <SafeRoute><EmbeddedCheckout /></SafeRoute>}

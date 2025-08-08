@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Fresh IntaSend Payment Integration</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 5px; }
+        .success { background: #e8f5e8; border-color: #4caf50; }
+        .error { background: #ffe8e8; border-color: #f44336; }
+        button { padding: 10px 15px; margin: 5px; cursor: pointer; background: #007bff; color: white; border: none; border-radius: 3px; }
+        button:hover { background: #0056b3; }
+        pre { background: #f5f5f5; padding: 10px; overflow: auto; border-radius: 3px; }
+        .loading { opacity: 0.6; pointer-events: none; }
+    </style>
+</head>
+<body>
+    <h1>Fresh IntaSend Payment Integration Test</h1>
+    <p><strong>This tests the completely fresh IntaSend payment system we just built</strong></p>
+    
+    <div class="test-section">
+        <h2>Step 1: Create Test Account</h2>
+        <p>Create a fresh test account to ensure clean authentication:</p>
+        <button onclick="createTestAccount()">Create Test Account</button>
+        <div id="accountResult"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Step 2: Test New Checkout Page</h2>
+        <p>Access the new checkout page with authentication:</p>
+        <button onclick="testCheckoutAccess()">Access Checkout Page</button>
+        <div id="checkoutResult"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Step 3: Test Payment Creation</h2>
+        <p>Test the fresh IntaSend payment creation API:</p>
+        <button onclick="testPaymentCreation()">Create Payment Checkout</button>
+        <div id="paymentResult"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Step 4: Open Full Checkout Experience</h2>
+        <p>Test the complete customer checkout experience:</p>
+        <a href="/checkout?product=HESI&type=1-month" target="_blank">
+            <button>Open New Checkout Page</button>
+        </a>
+        <p><em>This should show the new checkout interface with payment modal</em></p>
+    </div>
+
+    <script>
+        let testSessionData = {};
+
+        function updateResult(elementId, data, isSuccess = true) {
+            const element = document.getElementById(elementId);
+            element.innerHTML = `<pre>${JSON.stringify(data, null, 2)}</pre>`;
+            element.parentElement.className = isSuccess ? 'test-section success' : 'test-section error';
+        }
+
+        function setLoading(elementId, isLoading) {
+            const element = document.getElementById(elementId).parentElement;
+            element.className = isLoading ? 'test-section loading' : 'test-section';
+        }
+
+        async function createTestAccount() {
+            setLoading('accountResult', true);
+            
+            try {
+                const randomEmail = `fresh-test-${Date.now()}@example.com`;
+                const response = await fetch('/api/auth/register', {
+                    method: 'POST',
+                    credentials: 'include',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        email: randomEmail,
+                        password: 'TestPassword123!',
+                        firstName: 'Fresh',
+                        lastName: 'Test',
+                        phoneNumber: '+254700000000'
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok && data.user) {
+                    testSessionData.user = data.user;
+                    updateResult('accountResult', {
+                        status: 'SUCCESS',
+                        message: 'Fresh test account created successfully!',
+                        user: data.user,
+                        email: randomEmail
+                    });
+                } else {
+                    updateResult('accountResult', {
+                        status: 'ERROR',
+                        message: data.message || 'Account creation failed'
+                    }, false);
+                }
+            } catch (error) {
+                updateResult('accountResult', {
+                    status: 'ERROR',
+                    message: error.message
+                }, false);
+            } finally {
+                setLoading('accountResult', false);
+            }
+        }
+
+        async function testCheckoutAccess() {
+            setLoading('checkoutResult', true);
+            
+            try {
+                // First verify we're authenticated
+                const authResponse = await fetch('/api/auth/me', {
+                    credentials: 'include'
+                });
+                
+                if (!authResponse.ok) {
+                    throw new Error('Not authenticated - create test account first');
+                }
+                
+                const authData = await authResponse.json();
+                
+                updateResult('checkoutResult', {
+                    status: 'SUCCESS',
+                    message: 'Checkout access verified - user is authenticated',
+                    user: authData,
+                    checkoutUrl: '/checkout?product=HESI&type=1-month'
+                });
+                
+            } catch (error) {
+                updateResult('checkoutResult', {
+                    status: 'ERROR',
+                    message: error.message
+                }, false);
+            } finally {
+                setLoading('checkoutResult', false);
+            }
+        }
+
+        async function testPaymentCreation() {
+            setLoading('paymentResult', true);
+            
+            try {
+                const response = await fetch('/api/payment/create-checkout', {
+                    method: 'POST',
+                    credentials: 'include',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        product: 'HESI',
+                        subscriptionType: '1-month',
+                        amount: 56
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok && data.success) {
+                    updateResult('paymentResult', {
+                        status: 'SUCCESS',
+                        message: 'Fresh IntaSend payment created successfully!',
+                        checkoutId: data.checkoutId,
+                        checkoutUrl: data.checkoutUrl,
+                        integration: 'Fresh IntaSend API Integration'
+                    });
+                } else {
+                    updateResult('paymentResult', {
+                        status: 'ERROR',
+                        message: data.message || 'Payment creation failed',
+                        error: data.error
+                    }, false);
+                }
+            } catch (error) {
+                updateResult('paymentResult', {
+                    status: 'ERROR',
+                    message: error.message
+                }, false);
+            } finally {
+                setLoading('paymentResult', false);
+            }
+        }
+    </script>
+</body>
+</html>
