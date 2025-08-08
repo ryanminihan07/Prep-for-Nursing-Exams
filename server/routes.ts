@@ -20,12 +20,11 @@ import { gamificationService } from "./gamification";
 
 // IntaSend configuration
 let intasend: IntaSend | null = null;
-if (process.env.INTASEND_SECRET_KEY) {
+if (process.env.INTASEND_SECRET_KEY && process.env.INTASEND_PUBLIC_KEY) {
   try {
     // IntaSend constructor: (publicKey, secretKey, testMode)
-    // For live mode: use empty public key and secret key
     intasend = new IntaSend(
-      "", // Public key not needed for server-side payments
+      process.env.INTASEND_PUBLIC_KEY,
       process.env.INTASEND_SECRET_KEY,
       false // Use live mode since you provided live keys
     );

@@ -109,8 +109,12 @@ export function registerProductRoutes(app: Express, intasend: IntaSend | null) {
             signature: response.signature
           });
         }
-      } catch (intasendError) {
+      } catch (intasendError: any) {
         console.error("IntaSend error:", intasendError);
+        if (intasendError.response && intasendError.response.data) {
+          const errorBuffer = intasendError.response.data;
+          console.error("IntaSend Error Details:", errorBuffer.toString());
+        }
         // Continue to fallback demo mode
       }
       
