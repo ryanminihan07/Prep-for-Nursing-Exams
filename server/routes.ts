@@ -18,21 +18,8 @@ import { generateChatResponse, generateConversationTitle } from "./openai";
 import { gamificationService } from "./gamification";
 
 
-// IntaSend configuration
+// IntaSend configuration - Fresh setup
 let intasend: IntaSend | null = null;
-if (process.env.INTASEND_SECRET_KEY && process.env.INTASEND_PUBLIC_KEY) {
-  try {
-    // IntaSend constructor: (publicKey, secretKey, testMode)
-    intasend = new IntaSend(
-      process.env.INTASEND_PUBLIC_KEY,
-      process.env.INTASEND_SECRET_KEY,
-      false // Use live mode since you provided live keys
-    );
-    console.log('IntaSend initialized successfully');
-  } catch (error) {
-    console.error('IntaSend initialization error:', error);
-  }
-}
 
 // Payment verification middleware
 async function requirePaymentVerification(req: any, res: any, next: any) {
