@@ -66,7 +66,7 @@ export function registerProductRoutes(app: Express, intasend: IntaSend | null) {
       
       // Build minimal payment data - let IntaSend handle payment method selection
       const paymentData = {
-        amount: amount / 100, // Convert cents to dollars
+        amount: amount, // Amount is already in dollars from PRODUCT_PRICING
         currency: "USD",
         api_ref: `${product}_${subscriptionType}_${user.id}_${Date.now()}`,
         email: user.email!,
@@ -101,24 +101,37 @@ export function registerProductRoutes(app: Express, intasend: IntaSend | null) {
         }
       } catch (intasendError: any) {
         console.error("IntaSend Request HTTP Error Code:", intasendError.response?.status);
-        console.error("IntaSend error:", intasendError.response?.data || intasendError.message);
+        console.error("IntaSend Raw Error:", intasendError);
+        console.error("IntaSend Response Data:", intasendError.response?.data);
+        console.error("IntaSend Error Message:", intasendError.message);
         
         // Decode and log specific validation errors
         if (intasendError.response?.data) {
-          const errorBuffer = intasendError.response.data;
-          console.error("IntaSend error:", errorBuffer);
+          const errorData = intasendError.response.data;
+          console.error("Raw IntaSend error data:", errorData);
           
           try {
-            const errorStr = errorBuffer.toString();
-            const errorObj = JSON.parse(errorStr);
-            if (errorObj.errors) {
+            // Try to parse as JSON string
+            let parsedError;
+            if (typeof errorData === 'string') {
+              parsedError = JSON.parse(errorData);
+            } else if (errorData.toString) {
+              parsedError = JSON.parse(errorData.toString());
+            } else {
+              parsedError = errorData;
+            }
+            
+            console.error("Parsed IntaSend error:", JSON.stringify(parsedError, null, 2));
+            
+            if (parsedError.errors && Array.isArray(parsedError.errors)) {
               console.log("Specific validation errors:");
-              errorObj.errors.forEach((err: any, i: number) => {
-                console.log(`${i+1}. ${err.code}: ${err.message || 'Validation failed'}`);
+              parsedError.errors.forEach((err: any, i: number) => {
+                console.log(`${i+1}. Field: ${err.field || 'unknown'}, Code: ${err.code}, Message: ${err.message || 'Validation failed'}`);
               });
             }
           } catch (parseError) {
-            console.log("Could not parse error details");
+            console.log("Could not parse error details:", parseError);
+            console.log("Raw error data type:", typeof errorData);
           }
         }
         
