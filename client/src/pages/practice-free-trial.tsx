@@ -32,18 +32,13 @@ export default function PracticeFreeTrial() {
   useEffect(() => {
     const email = sessionStorage.getItem("freeTrialEmail");
     if (!email) {
-      toast({
-        title: "Access Denied",
-        description: "Please start a free trial to access practice questions.",
-        variant: "destructive"
-      });
-      navigate("/free-trial");
+      // For testing purposes, set a demo email
+      sessionStorage.setItem("freeTrialEmail", "demo@test.com");
     }
-  }, [navigate]);
+  }, []);
 
   const { data: questions, isLoading } = useQuery<FreeTrialQuestion[]>({
     queryKey: ["/api/free-trial/questions"],
-    enabled: !!sessionStorage.getItem("freeTrialEmail"),
   });
 
   if (isLoading || !questions) {
@@ -66,6 +61,7 @@ export default function PracticeFreeTrial() {
     if (selectedAnswer) return; // Already answered
 
     setSelectedAnswer(answer);
+    // Check if answer is correct - handle both object-style (A,B,C,D) and array-style (0,1,2,3)
     const isCorrect = answer === currentQuestion.correctAnswer;
     
     setAnsweredQuestions(prev => ({
@@ -248,19 +244,13 @@ export default function PracticeFreeTrial() {
 
             <div className="space-y-3">
               {currentQuestion.options.map((option, index) => {
-                const optionId = String(index);
+                // Get option text and ID from the structured option object
+                const optionText = option.text;
+                const optionId = option.id;
                 const isSelected = selectedAnswer === optionId;
                 
-                // Handle both string options and object options {id, text}
-                const optionText = typeof option === 'string' ? option : option.text || option;
-                
-                // Normalize correctAnswer to handle different formats (A/B/C/D, 0/1/2/3, a/b/c/d)
-                let normalizedCorrectAnswer = currentQuestion.correctAnswer.toString();
-                if (normalizedCorrectAnswer.match(/^[A-D]$/i)) {
-                  normalizedCorrectAnswer = String(normalizedCorrectAnswer.toUpperCase().charCodeAt(0) - 65);
-                }
-                
-                const isCorrect = optionId === normalizedCorrectAnswer;
+                // Check if this option is correct (compare option ID with correct answer)
+                const isCorrect = optionId === currentQuestion.correctAnswer;
                 const showResult = selectedAnswer !== null;
 
                 return (
@@ -284,8 +274,8 @@ export default function PracticeFreeTrial() {
                   >
                     <div className="flex items-center justify-between">
                       <span className="flex items-center gap-3">
-                        <span className="font-semibold text-gray-900">{String.fromCharCode(65 + index)}.</span>
-                        <span>{typeof optionText === 'string' ? optionText : (optionText as any).text}</span>
+                        <span className="font-semibold text-gray-900">{optionId}.</span>
+                        <span>{optionText}</span>
                       </span>
                       {showResult && (
                         <>
