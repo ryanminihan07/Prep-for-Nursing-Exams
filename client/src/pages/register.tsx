@@ -129,10 +129,10 @@ export default function Register() {
       // Store user data to help with checkout authentication
       sessionStorage.setItem('user-data', JSON.stringify(data.user));
 
-      // Immediate redirect to simplified checkout for better customer experience
+      // Small delay to ensure session is fully saved before redirect
       setTimeout(() => {
         window.location.href = `/simplified-checkout?product=${productData.product}&type=${productData.subscriptionType}`;
-      }, 1500);
+      }, 2000); // Increased delay to ensure session persistence
       
     } catch (error: any) {
       toast({

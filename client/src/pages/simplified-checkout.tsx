@@ -139,65 +139,83 @@ export default function SimplifiedCheckout() {
     setError(null);
 
     try {
-      const response = await fetch("/api/payment/intasend-init", {
+      // Use safePaymentFetch for proper authentication handling
+      const result = await safePaymentFetch("/api/payment/intasend-init", {
         method: "POST",
-        credentials: "include",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+        body: {
           product,
-          subscriptionType,
-          amount: pricing.price
-        })
+          subscriptionType
+        }
       });
 
-      if (response.ok) {
-        const data = await response.json();
-        
-        if (data.success && data.paymentData) {
-          // Initialize IntaSend payment with proper public key
-          const intasend = new window.IntaSend({
-            publicAPIKey: process.env.INTASEND_PUBLIC_KEY || data.paymentData.public_key,
-            live: true
-          });
+      // Handle authentication errors gracefully
+      if (!result.success && (result.needsLogin || result.isAuthError)) {
+        toast({
+          title: "Authentication Required",
+          description: "Please log in to complete payment",
+          variant: "destructive",
+        });
+        setShowLogin(true);
+        return;
+      }
 
-          intasend.on("COMPLETE", (results: any) => {
-            console.log("Payment completed:", results);
-            
-            toast({
-              title: "Payment Successful!",
-              description: "Your subscription is now active. Redirecting to dashboard...",
-            });
+      if (!result.success) {
+        throw new Error(result.error || 'Payment initialization failed');
+      }
 
-            setTimeout(() => {
-              window.location.href = '/home';
-            }, 2000);
-          });
+      const data = result.data;
+      
+      if (data && data.success && data.checkoutUrl) {
+        // Open IntaSend checkout in popup window - simpler and more reliable
+        const paymentWindow = window.open(
+          data.checkoutUrl,
+          'intasend-payment',
+          'width=600,height=700,scrollbars=yes,resizable=yes'
+        );
 
-          intasend.on("FAILED", (results: any) => {
-            console.log("Payment failed:", results);
-            
-            toast({
-              title: "Payment Failed",
-              description: "Your payment could not be processed. Please try again.",
-              variant: "destructive",
-            });
-            
-            setPaymentLoading(false);
-          });
-
-          intasend.on("IN-PROGRESS", (results: any) => {
-            console.log("Payment in progress:", results);
-          });
-
-          // Launch payment modal
-          intasend.collect(data.paymentData);
-          
-        } else {
-          throw new Error(data.message || "Failed to initialize payment");
+        if (!paymentWindow) {
+          throw new Error('Please allow popups to complete payment');
         }
+
+        toast({
+          title: "Payment Window Opened",
+          description: "Please complete your payment in the popup window.",
+        });
+
+        // Listen for payment completion
+        const checkPaymentStatus = setInterval(async () => {
+          try {
+            const statusResult = await safePaymentFetch(`/api/payment/verify/${data.checkoutId}`);
+            
+            if (statusResult.success && statusResult.data?.status === 'COMPLETED') {
+              clearInterval(checkPaymentStatus);
+              paymentWindow.close();
+              
+              toast({
+                title: "Payment Successful!",
+                description: "Your subscription is now active. Redirecting to dashboard...",
+              });
+
+              setTimeout(() => {
+                window.location.href = '/home';
+              }, 2000);
+            }
+          } catch (error) {
+            console.error('Payment status check error:', error);
+          }
+        }, 3000);
+
+        // Clean up interval if window is closed manually
+        const checkClosed = setInterval(() => {
+          if (paymentWindow.closed) {
+            clearInterval(checkPaymentStatus);
+            clearInterval(checkClosed);
+            setPaymentLoading(false);
+          }
+        }, 1000);
+        
       } else {
-        const errorData = await response.json();
-        throw new Error(errorData.message || "Payment initialization failed");
+        throw new Error(data?.message || "Failed to initialize payment");
       }
     } catch (error: any) {
       console.error("Payment initialization error:", error);
