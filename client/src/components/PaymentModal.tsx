@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -17,10 +17,50 @@ interface PaymentModalProps {
 export function PaymentModal({ product, subscriptionType, price, onClose, onSuccess }: PaymentModalProps) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [paymentData, setPaymentData] = useState<any>(null);
+  const [sdkLoaded, setSdkLoaded] = useState(false);
+  const [showPaymentForm, setShowPaymentForm] = useState(false);
+  const paymentContainerRef = useRef<HTMLDivElement>(null);
   const { toast } = useToast();
 
+  // Load IntaSend SDK
+  useEffect(() => {
+    const existingScript = document.querySelector('script[src*="intasend-inlinejs-sdk"]');
+    if (existingScript) {
+      setSdkLoaded(true);
+      return;
+    }
+
+    console.log('🔧 Loading IntaSend SDK...');
+    const script = document.createElement('script');
+    script.src = 'https://unpkg.com/intasend-inlinejs-sdk@3.0.7/build/intasend-inline.js';
+    script.async = true;
+    script.charset = 'UTF-8';
+    script.onload = () => {
+      console.log('✅ IntaSend SDK loaded successfully');
+      setSdkLoaded(true);
+    };
+    script.onerror = () => {
+      console.error('❌ Failed to load IntaSend SDK');
+      setError('Failed to load payment system');
+    };
+    
+    document.head.appendChild(script);
+    
+    return () => {
+      if (document.head.contains(script)) {
+        document.head.removeChild(script);
+      }
+    };
+  }, []);
+
   const handlePayment = async () => {
-    console.log('🚀 Frontend: Starting payment process');
+    if (!sdkLoaded) {
+      setError('Payment system not ready. Please try again.');
+      return;
+    }
+
+    console.log('🚀 Frontend: Starting embedded payment process');
     console.log('💳 Frontend: Payment details:', { product, subscriptionType, price });
     
     setLoading(true);
@@ -72,63 +112,12 @@ export function PaymentModal({ product, subscriptionType, price, onClose, onSucc
       const data = result.data;
       console.log('✅ Frontend: Payment initialization successful, data:', data);
 
-      if (data?.success && data?.checkoutUrl) {
-        // Open IntaSend checkout in new window/tab
-        const paymentWindow = window.open(
-          data.checkoutUrl,
-          'intasend-payment',
-          'width=600,height=700,scrollbars=yes,resizable=yes'
-        );
-
-        if (!paymentWindow) {
-          throw new Error('Please allow popups to complete payment');
-        }
-
-        // Listen for payment completion with safe fetch
-        const checkPaymentStatus = setInterval(async () => {
-          try {
-            const statusResult = await safePaymentFetch(`/api/payment/verify/${data.checkoutId}`);
-            
-            // Handle authentication issues
-            if (!statusResult.success && statusResult.needsLogin) {
-              clearInterval(checkPaymentStatus);
-              toast({
-                title: "Session Expired",
-                description: "Please log in again to check payment status.",
-                variant: "destructive",
-              });
-              return;
-            }
-
-            if (statusResult.success && statusResult.data?.success) {
-              const statusData = statusResult.data;
-              
-              if (statusData.status === 'COMPLETED') {
-                clearInterval(checkPaymentStatus);
-                paymentWindow.close();
-                
-                toast({
-                  title: "Payment Successful!",
-                  description: "Your subscription has been activated.",
-                });
-                
-                onSuccess();
-              } else if (statusData.status === 'FAILED') {
-                clearInterval(checkPaymentStatus);
-                paymentWindow.close();
-                throw new Error('Payment was not successful');
-              }
-            }
-          } catch (err) {
-            // Continue polling - payment might still be processing
-            console.log('Checking payment status...');
-          }
-        }, 3000); // Check every 3 seconds
-
-        // Stop checking after 10 minutes
-        setTimeout(() => {
-          clearInterval(checkPaymentStatus);
-        }, 600000);
+      if (data?.success && data?.checkoutId) {
+        setPaymentData(data);
+        setShowPaymentForm(true);
+        
+        // Initialize embedded IntaSend checkout
+        setTimeout(() => initializeEmbeddedCheckout(data), 100);
 
       } else {
         throw new Error(data?.error || 'Failed to initialize payment');
@@ -151,11 +140,115 @@ export function PaymentModal({ product, subscriptionType, price, onClose, onSucc
     }
   };
 
+  const initializeEmbeddedCheckout = async (data: any) => {
+    try {
+      if (!paymentContainerRef.current) {
+        console.error('❌ Payment container not found');
+        return;
+      }
+
+      console.log('🎨 Initializing embedded IntaSend checkout');
+      console.log('🔗 Checkout ID:', data.checkoutId);
+      console.log('🔗 Checkout URL:', data.checkoutUrl);
+
+      // Clear container
+      paymentContainerRef.current.innerHTML = '';
+
+      // Check if IntaSend global object is available
+      if (typeof window !== 'undefined' && (window as any).IntaSend) {
+        const IntaSendObj = (window as any).IntaSend;
+        
+        console.log('✅ IntaSend global object found');
+        
+        // Create embedded checkout
+        const checkout = new IntaSendObj({
+          publicAPIKey: import.meta.env.VITE_INTASEND_PUBLIC_KEY || data.publicKey,
+          live: true, // Use live mode for production
+        });
+
+        console.log('🚀 Creating embedded checkout...');
+        
+        // Initialize the checkout with our data
+        checkout.on('COMPLETE', (results: any) => {
+          console.log('✅ Payment completed:', results);
+          toast({
+            title: "Payment Successful!",
+            description: "Your subscription has been activated.",
+          });
+          onSuccess();
+        });
+
+        checkout.on('FAILED', (results: any) => {
+          console.error('❌ Payment failed:', results);
+          toast({
+            title: "Payment Failed",
+            description: "Please try again or contact support.",
+            variant: "destructive",
+          });
+          setError('Payment failed. Please try again.');
+        });
+
+        checkout.on('IN-PROGRESS', (results: any) => {
+          console.log('⏳ Payment in progress:', results);
+        });
+
+        // Create the checkout iframe
+        const iframe = document.createElement('iframe');
+        iframe.src = data.checkoutUrl;
+        iframe.style.width = '100%';
+        iframe.style.height = '600px';
+        iframe.style.border = 'none';
+        iframe.style.borderRadius = '8px';
+        
+        paymentContainerRef.current.appendChild(iframe);
+
+        // Listen for payment completion from iframe
+        const handleMessage = (event: MessageEvent) => {
+          if (event.origin !== 'https://payment.intasend.com') return;
+          
+          console.log('📨 Message from IntaSend:', event.data);
+          
+          if (event.data.type === 'COMPLETE' || event.data.status === 'COMPLETE') {
+            toast({
+              title: "Payment Successful!",
+              description: "Your subscription has been activated.",
+            });
+            onSuccess();
+          } else if (event.data.type === 'FAILED' || event.data.status === 'FAILED') {
+            toast({
+              title: "Payment Failed",
+              description: "Please try again or contact support.",
+              variant: "destructive",
+            });
+            setError('Payment failed. Please try again.');
+          }
+        };
+
+        window.addEventListener('message', handleMessage);
+        
+        // Cleanup on unmount
+        return () => {
+          window.removeEventListener('message', handleMessage);
+        };
+
+      } else {
+        console.error('❌ IntaSend SDK not loaded');
+        setError('Payment system not ready. Please refresh the page.');
+      }
+
+    } catch (err: any) {
+      console.error('💥 Error initializing embedded checkout:', err);
+      setError('Failed to load payment form. Please try again.');
+    }
+  };
+
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-      <Card className="w-full max-w-md mx-4">
+      <Card className={`w-full mx-4 ${showPaymentForm ? 'max-w-4xl' : 'max-w-md'}`}>
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-4">
-          <CardTitle className="text-lg font-semibold">Complete Payment</CardTitle>
+          <CardTitle className="text-lg font-semibold">
+            {showPaymentForm ? 'Complete Your Payment' : 'Complete Payment'}
+          </CardTitle>
           <Button
             variant="ghost"
             size="sm"
@@ -167,58 +260,110 @@ export function PaymentModal({ product, subscriptionType, price, onClose, onSucc
         </CardHeader>
         
         <CardContent className="space-y-4">
-          {/* Order Summary */}
-          <div className="space-y-2">
-            <div className="flex justify-between items-center">
-              <span className="font-medium">{product} Exam Prep</span>
-              <Badge variant="outline">{subscriptionType}</Badge>
-            </div>
-            <div className="flex justify-between items-center text-2xl font-bold">
-              <span>Total:</span>
-              <span>${price}</span>
-            </div>
-          </div>
+          {!showPaymentForm ? (
+            <>
+              {/* Order Summary */}
+              <div className="space-y-2">
+                <div className="flex justify-between items-center">
+                  <span className="font-medium">{product} Exam Prep</span>
+                  <Badge variant="outline">{subscriptionType}</Badge>
+                </div>
+                <div className="flex justify-between items-center text-2xl font-bold">
+                  <span>Total:</span>
+                  <span>${price}</span>
+                </div>
+              </div>
 
-          {/* Payment Methods */}
-          <div className="space-y-2">
-            <p className="text-sm text-gray-600">Accepted payment methods:</p>
-            <div className="flex flex-wrap gap-2 text-xs text-gray-500">
-              <span>💳 Credit/Debit Cards</span>
-              <span>🍎 Apple Pay</span>
-              <span>📱 Google Pay</span>
-              <span>🏦 Bank Transfer</span>
-            </div>
-          </div>
+              {/* Payment Methods */}
+              <div className="space-y-2">
+                <p className="text-sm text-gray-600">Accepted payment methods:</p>
+                <div className="flex flex-wrap gap-2 text-xs text-gray-500">
+                  <span>💳 Credit/Debit Cards</span>
+                  <span>🍎 Apple Pay</span>
+                  <span>📱 Google Pay</span>
+                  <span>🏦 Bank Transfer</span>
+                </div>
+              </div>
 
-          {error && (
-            <div className="p-3 bg-red-50 border border-red-200 rounded-md">
-              <p className="text-sm text-red-600">{error}</p>
-            </div>
+              {error && (
+                <div className="p-3 bg-red-50 border border-red-200 rounded-md">
+                  <p className="text-sm text-red-600">{error}</p>
+                </div>
+              )}
+
+              {/* Payment Button */}
+              <Button 
+                onClick={handlePayment}
+                disabled={loading || !sdkLoaded}
+                className="w-full"
+                size="lg"
+              >
+                {loading ? (
+                  <>
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    Processing...
+                  </>
+                ) : !sdkLoaded ? (
+                  <>
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    Loading Payment System...
+                  </>
+                ) : (
+                  <>
+                    <CreditCard className="mr-2 h-4 w-4" />
+                    Pay ${price} Now
+                  </>
+                )}
+              </Button>
+
+              <p className="text-xs text-gray-500 text-center">
+                Your payment is secured by IntaSend. Complete your payment safely below.
+              </p>
+            </>
+          ) : (
+            <>
+              {/* Order Summary - Compact version for payment form */}
+              <div className="bg-gray-50 p-3 rounded-lg mb-4">
+                <div className="flex justify-between items-center">
+                  <span className="font-medium">{product} Exam Prep ({subscriptionType})</span>
+                  <span className="text-lg font-bold">${price}</span>
+                </div>
+              </div>
+
+              {error && (
+                <div className="p-3 bg-red-50 border border-red-200 rounded-md mb-4">
+                  <p className="text-sm text-red-600">{error}</p>
+                </div>
+              )}
+
+              {/* Embedded Payment Container */}
+              <div className="space-y-4">
+                <div className="text-center text-sm text-gray-600">
+                  Complete your payment using the secure form below
+                </div>
+                
+                <div 
+                  ref={paymentContainerRef} 
+                  className="w-full min-h-[500px] border rounded-lg bg-white"
+                  style={{ minHeight: '500px' }}
+                >
+                  {loading && (
+                    <div className="flex items-center justify-center h-64">
+                      <div className="text-center">
+                        <Loader2 className="mx-auto h-8 w-8 animate-spin mb-2" />
+                        <p className="text-sm text-gray-600">Loading payment form...</p>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              <div className="text-xs text-gray-500 text-center">
+                <p className="mb-1">🔒 Your payment is secured by IntaSend</p>
+                <p>All payment information is encrypted and protected</p>
+              </div>
+            </>
           )}
-
-          {/* Payment Button */}
-          <Button 
-            onClick={handlePayment}
-            disabled={loading}
-            className="w-full"
-            size="lg"
-          >
-            {loading ? (
-              <>
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                Processing...
-              </>
-            ) : (
-              <>
-                <CreditCard className="mr-2 h-4 w-4" />
-                Pay ${price} Now
-              </>
-            )}
-          </Button>
-
-          <p className="text-xs text-gray-500 text-center">
-            Your payment is secured by IntaSend. You'll be redirected to complete the payment safely.
-          </p>
         </CardContent>
       </Card>
     </div>
