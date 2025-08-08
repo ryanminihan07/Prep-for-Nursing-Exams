@@ -163,11 +163,21 @@ export async function safePaymentFetch<T = any>(
   url: string,
   options: SafeFetchOptions = {}
 ): Promise<SafeFetchResponse<T>> {
-  const result = await safeFetch<T>(url, options);
+  // Ensure credentials are always included for payment requests
+  const paymentOptions = {
+    ...options,
+    credentials: 'include' as RequestCredentials,
+    headers: {
+      'Content-Type': 'application/json',
+      ...(options.headers || {})
+    }
+  };
+  
+  const result = await safeFetch<T>(url, paymentOptions);
   
   // Enhanced error handling for payment requests
   if (!result.success && result.isAuthError) {
-    console.warn('Payment request failed due to authentication');
+    console.warn('Payment request failed due to authentication - credentials may be missing or expired');
   }
   
   return result;

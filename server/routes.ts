@@ -701,19 +701,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // FRESH IntaSend Payment Initialization - Direct API Method
-  app.post("/api/payment/intasend-init", async (req: any, res) => {
+  // FRESH IntaSend Payment Initialization - Direct API Method with proper auth
+  app.post("/api/payment/intasend-init", requireAuth, async (req: any, res) => {
     try {
-      // CRITICAL: Always set JSON content type first
-      res.setHeader('Content-Type', 'application/json');
-      
-      if (!(req.session as any).userId) {
-        return res.status(401).json({ 
-          success: false,
-          message: "Authentication required",
-          error: "Please log in to continue"
-        });
-      }
+      // Content-Type already set by requireAuth middleware
 
       const { product, subscriptionType } = req.body;
       const userId = (req.session as any).userId;
@@ -743,7 +734,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Create unique payment reference
       const apiRef = `${product}_${subscriptionType}_${userId}_${Date.now()}`;
       
-      // Use direct IntaSend API call (original working method)
+      // Use direct IntaSend API call with proper authentication
       const checkoutData = {
         public_key: process.env.INTASEND_PUBLIC_KEY,
         amount: amount,
@@ -758,14 +749,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
         payment_methods: ['CARD-PAYMENT', 'BANK', 'APPLE-PAY', 'GOOGLE-PAY'] // All except M-PESA
       };
 
-      console.log('Creating IntaSend checkout:', apiRef);
+      console.log('Creating IntaSend checkout with credentials for:', user.email);
 
-      // Direct API call to IntaSend
+      // Direct API call to IntaSend with proper authorization
       const response = await fetch('https://payment.intasend.com/api/v1/checkout/', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Accept': 'application/json'
+          'Accept': 'application/json',
+          'Authorization': `Bearer ${process.env.INTASEND_SECRET_KEY}` // Use private key for server auth
         },
         body: JSON.stringify(checkoutData)
       });
@@ -801,18 +793,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Create IntaSend payment checkout
-  app.post("/api/payment/create-checkout", async (req: any, res) => {
+  app.post("/api/payment/create-checkout", requireAuth, async (req: any, res) => {
     try {
-      // Ensure JSON response header is set
-      res.setHeader('Content-Type', 'application/json');
-      
-      if (!(req.session as any).userId) {
-        return res.status(401).json({ 
-          success: false,
-          message: "Authentication required",
-          error: "Please log in to continue"
-        });
-      }
+      // Content-Type already set by requireAuth middleware
 
       const { product, subscriptionType, amount } = req.body;
       const userId = (req.session as any).userId;
@@ -885,18 +868,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Verify payment status
-  app.get("/api/payment/verify/:checkoutId", async (req: any, res) => {
+  app.get("/api/payment/verify/:checkoutId", requireAuth, async (req: any, res) => {
     try {
-      // Ensure JSON response header is set
-      res.setHeader('Content-Type', 'application/json');
-      
-      if (!(req.session as any).userId) {
-        return res.status(401).json({ 
-          success: false,
-          message: "Authentication required",
-          error: "Please log in to continue"
-        });
-      }
+      // Content-Type already set by requireAuth middleware
 
       const { checkoutId } = req.params;
       

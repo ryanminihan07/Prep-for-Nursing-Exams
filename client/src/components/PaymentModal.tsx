@@ -24,23 +24,27 @@ export function PaymentModal({ product, subscriptionType, price, onClose, onSucc
     setError(null);
 
     try {
-      // Initialize payment with safe fetch - Use the fresh endpoint
+      // Initialize payment with proper credentials and authentication
       const result = await safePaymentFetch('/api/payment/intasend-init', {
         method: 'POST',
+        credentials: 'include', // Ensure cookies are sent for session auth
         body: {
           product,
           subscriptionType
         }
       });
 
-      // Handle authentication errors
-      if (!result.success && result.needsLogin) {
+      // Handle authentication errors gracefully
+      if (!result.success && (result.needsLogin || result.isAuthError)) {
         toast({
           title: "Authentication Required",
-          description: "Please log in to complete your payment.",
+          description: "Redirecting to login...",
           variant: "destructive",
         });
-        window.location.href = '/login';
+        // Smooth redirect to login with return URL
+        setTimeout(() => {
+          window.location.href = '/login?returnTo=' + encodeURIComponent(window.location.pathname);
+        }, 1000);
         return;
       }
 
