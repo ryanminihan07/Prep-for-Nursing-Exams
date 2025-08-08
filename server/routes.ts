@@ -229,6 +229,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const { email, password } = req.body;
       
+      console.log('Login attempt for email:', email);
+      
       if (!email || !password) {
         return res.status(400).json({ message: "Email and password are required" });
       }
@@ -236,18 +238,27 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Find user by email
       const user = await storage.getUserByEmail(email);
       if (!user) {
+        console.log('Login failed: User not found for email:', email);
         return res.status(401).json({ message: "Invalid email or password" });
       }
 
+      console.log('User found:', user.email, 'Has password hash:', !!user.passwordHash);
+
       // Check password
       if (!user.passwordHash) {
+        console.log('Login failed: No password hash for user:', user.email);
         return res.status(401).json({ message: "Please use the registration form to set up your account" });
       }
 
       const isValidPassword = await bcrypt.compare(password, user.passwordHash);
+      console.log('Password validation result:', isValidPassword);
+      
       if (!isValidPassword) {
+        console.log('Login failed: Invalid password for user:', user.email);
         return res.status(401).json({ message: "Invalid email or password" });
       }
+
+      console.log('Login successful for user:', user.email);
 
       // Update last login
       await storage.updateUser(user.id, { lastLoginAt: new Date() } as any);
@@ -256,9 +267,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
       (req.session as any).userId = user.id;
       (req.session as any).userEmail = user.email;
 
-      // Return user data (without password)
-      const { passwordHash, ...userWithoutPassword } = user;
-      res.json({ user: userWithoutPassword });
+      // Save session explicitly
+      req.session.save((err) => {
+        if (err) {
+          console.error('Login session save error:', err);
+          return res.status(500).json({ message: "Session save failed" });
+        }
+        
+        console.log('Login session saved successfully for user:', user.email);
+        const { passwordHash, ...userWithoutPassword } = user;
+        res.json({ user: userWithoutPassword, message: "Login successful" });
+      });
     } catch (error: any) {
       console.error("Login error:", error);
       res.status(500).json({ message: "Failed to login" });
