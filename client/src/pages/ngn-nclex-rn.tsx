@@ -23,6 +23,7 @@ import {
   LineChart,
   Zap
 } from "lucide-react";
+import { PRODUCT_PRICING } from "@shared/pricing";
 
 export default function NgnNclexRn() {
   const features = [
@@ -65,7 +66,7 @@ export default function NgnNclexRn() {
     {
       name: "1 Month Access",
       description: "Perfect for focused NCLEX-RN exam preparation",
-      price: "$59",
+      price: `$${PRODUCT_PRICING.NCLEX['1-month'].price / 100}`,
       originalPrice: "$89",
       duration: "30 days",
       recommended: false
@@ -73,7 +74,7 @@ export default function NgnNclexRn() {
     {
       name: "3 Months Access",
       description: "Most popular choice for comprehensive prep",
-      price: "$96",
+      price: `$${PRODUCT_PRICING.NCLEX['3-month'].price / 100}`,
       originalPrice: "$149",
       duration: "90 days",
       recommended: true

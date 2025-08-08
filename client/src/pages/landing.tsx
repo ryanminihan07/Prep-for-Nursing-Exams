@@ -36,7 +36,7 @@ const StructuredData = () => {
     },
     "offers": {
       "@type": "Offer",
-      "price": "39",
+      "price": "56",
       "priceCurrency": "USD",
       "availability": "https://schema.org/InStock"
     }

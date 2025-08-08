@@ -67,7 +67,7 @@ export default function InlinePayment() {
         body: JSON.stringify({
           product: productData.product,
           subscriptionType: productData.subscriptionType,
-          amount: productData.price * 100, // Convert to cents
+          amount: productData.price, // Price is already in cents from PRODUCT_PRICING
         }),
       });
 

@@ -17,12 +17,13 @@ import {
   Video
 } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
+import { PRODUCT_PRICING } from "@shared/pricing";
 
 export default function TeasTestPrep() {
   const plans = [
     {
       name: "1 Month Access",
-      price: "$64",
+      price: `$${PRODUCT_PRICING.TEAS['1-month'].price / 100}`,
       originalPrice: "$89",
       duration: "30 Days",
       features: [
@@ -38,7 +39,7 @@ export default function TeasTestPrep() {
     },
     {
       name: "3 Months Access",
-      price: "$98",
+      price: `$${PRODUCT_PRICING.TEAS['3-month'].price / 100}`,
       originalPrice: "$149",
       duration: "90 Days",
       features: [

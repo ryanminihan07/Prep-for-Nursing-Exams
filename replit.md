@@ -13,6 +13,7 @@ Prep for Nursing Exams is a comprehensive online education platform designed for
 - **🔧 PAYMENT SYSTEM** - Updated with fresh production API keys, testing real payment processing
 - **✅ PAYMENT METHODS** - Configured to accept ALL IntaSend methods EXCEPT M-PESA (cards, Apple Pay, Google Pay, bank transfers, etc)
 - **✅ ACTIVATED** - IntaSend support has activated production API keys - ready for live payments
+- **✅ PRICING AUDIT COMPLETE** - Fixed all pricing inconsistencies across website (January 2025)
 
 ## User Preferences
 Preferred communication style: Simple, everyday language.

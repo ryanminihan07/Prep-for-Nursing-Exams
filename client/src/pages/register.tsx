@@ -55,7 +55,7 @@ export default function Register() {
       product,
       subscriptionType: packageType,
       productName: PRODUCT_NAMES[product],
-      price: pricing.price / 100, // Convert cents to dollars
+      price: pricing.price, // Keep price in cents for internal use
       duration: pricing.duration
     });
 
@@ -131,7 +131,7 @@ export default function Register() {
           body: JSON.stringify({
             product: productData.product,
             subscriptionType: productData.subscriptionType,
-            amount: productData.price * 100 // Convert to cents
+            amount: productData.price // Price is already in cents from PRODUCT_PRICING
           }),
         });
 

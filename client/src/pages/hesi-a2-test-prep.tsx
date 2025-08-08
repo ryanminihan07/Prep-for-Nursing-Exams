@@ -19,13 +19,14 @@ import {
   LineChart,
   Brain
 } from "lucide-react";
+import { PRODUCT_PRICING } from "@shared/pricing";
 
 
 export default function HesiA2TestPrep() {
   const plans = [
     {
       name: "1 Month Access",
-      price: "$56",
+      price: `$${PRODUCT_PRICING.HESI['1-month'].price / 100}`,
       originalPrice: "$79",
       popular: false,
       features: [
@@ -39,7 +40,7 @@ export default function HesiA2TestPrep() {
     },
     {
       name: "3 Month Access",
-      price: "$92",
+      price: `$${PRODUCT_PRICING.HESI['3-month'].price / 100}`,
       originalPrice: "$149",
       popular: true,
       features: [
