@@ -58,10 +58,11 @@ export default function PaymentOptions() {
       }
       
       const data = result.data;
-      setPaymentData(data);
-      setShowEmbeddedCheckout(true);
+      if (data && data.payment_url) {
+        setPaymentData(data);
+        setShowEmbeddedCheckout(true);
       } else {
-        throw new Error('Payment request failed');
+        throw new Error('Payment request failed - no payment URL received');
       }
     } catch (error: any) {
       console.error('Payment error:', error);
