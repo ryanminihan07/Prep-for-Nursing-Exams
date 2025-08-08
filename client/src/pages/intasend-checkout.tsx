@@ -96,6 +96,12 @@ export default function IntaSendCheckout() {
   };
 
   const handleInlinePayment = async () => {
+    console.log('Payment button clicked');
+    console.log('SDK loaded:', sdkLoaded);
+    console.log('IntaSend available:', !!window.IntaSend);
+    console.log('User details:', userDetails);
+    console.log('Product:', product, 'Type:', subscriptionType);
+    
     if (!sdkLoaded || !window.IntaSend) {
       toast({
         title: "Payment System Not Ready",
@@ -127,10 +133,15 @@ export default function IntaSendCheckout() {
     
     try {
       const productInfo = PRODUCT_PRICING[product][subscriptionType];
+      console.log('Product info:', productInfo);
+      console.log('Payment amount:', productInfo.price / 100);
       
       // Initialize IntaSend with your public key
+      const publicKey = import.meta.env.VITE_INTASEND_PUBLIC_KEY || 'ISPubKey_live_9bba196d-5bbf-44e5-9da8-1c4bc0e63c83';
+      console.log('Using IntaSend public key:', publicKey.substring(0, 20) + '...');
+      
       const intasendInstance = new window.IntaSend({
-        publicAPIKey: 'ISPubKey_live_9bba196d-5bbf-44e5-9da8-1c4bc0e63c83', // Using the live public key
+        publicAPIKey: publicKey,
         live: true // Production mode
       })
       .on("COMPLETE", async (results: any) => {
@@ -173,18 +184,21 @@ export default function IntaSendCheckout() {
       });
 
       // Create payment with IntaSend
-      await intasendInstance.run({
+      const paymentData = {
         amount: productInfo.price / 100, // Convert cents to dollars
         currency: 'USD',
         email: userDetails.email,
         phone_number: userDetails.phone || '+1234567890',
-        first_name: userDetails.firstName || userDetails.name?.split(' ')[0] || 'Student',
-        last_name: userDetails.lastName || userDetails.name?.split(' ').slice(1).join(' ') || '',
+        first_name: userDetails.firstName || 'Student',
+        last_name: userDetails.lastName || 'User',
         api_ref: `${product}_${subscriptionType}_${userDetails.id}_${Date.now()}`,
         comment: `${product} ${subscriptionType} subscription`,
         card_tarrif: "BUSINESS-PAYS",
         mobile_tarrif: "BUSINESS-PAYS"
-      });
+      };
+      
+      console.log('Launching IntaSend with data:', paymentData);
+      await intasendInstance.run(paymentData);
 
     } catch (error: any) {
       console.error('Payment error:', error);
@@ -289,7 +303,7 @@ export default function IntaSendCheckout() {
                     <p className="text-sm text-gray-500 mt-2">Please wait while we prepare secure checkout...</p>
                   </div>
                 ) : userDetails ? (
-                  <div className="space-y-6">
+                  <div className="p-6 space-y-6">
                     {/* Payment Information */}
                     <div className="bg-blue-50 border border-blue-200 rounded-lg p-6">
                       <h3 className="text-lg font-semibold text-gray-900 mb-4">
@@ -298,7 +312,7 @@ export default function IntaSendCheckout() {
                       <div className="space-y-3 mb-6">
                         <div className="flex justify-between text-sm">
                           <span className="text-gray-600">Name:</span>
-                          <span className="font-medium">{userDetails.firstName} {userDetails.lastName}</span>
+                          <span className="font-medium">{userDetails.firstName || 'Student'} {userDetails.lastName || ''}</span>
                         </div>
                         <div className="flex justify-between text-sm">
                           <span className="text-gray-600">Email:</span>
