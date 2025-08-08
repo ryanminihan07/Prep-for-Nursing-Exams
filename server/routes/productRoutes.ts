@@ -104,16 +104,21 @@ export function registerProductRoutes(app: Express, intasend: IntaSend | null) {
           const errorBuffer = intasendError.response.data;
           console.error("IntaSend Error Details:", errorBuffer.toString());
         }
-        // Continue to fallback demo mode
+        
+        // Return payment failure - students must pay real money
+        return res.status(400).json({
+          success: false,
+          error: "Payment service temporarily unavailable",
+          message: "Our payment processor is having issues. Please try again in a few minutes or contact support.",
+          technical_details: "IntaSend API error - credentials may need activation"
+        });
       }
       
-      // Demo fallback for development
-      const demoPaymentId = `demo_${product}_${subscriptionType}_${Date.now()}`;
-      res.json({
-        success: true,
-        payment_url: `${req.protocol}://${req.get('host')}/payment-success?product=${product}&type=${subscriptionType}&demo=true`,
-        payment_id: demoPaymentId,
-        demo: true
+      // If we reach here, IntaSend didn't return a valid response
+      return res.status(500).json({
+        success: false,
+        error: "Payment processing failed",
+        message: "Unable to create payment request. Please try again."
       });
 
     } catch (error: any) {
