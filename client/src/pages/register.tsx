@@ -129,10 +129,10 @@ export default function Register() {
       // Store user data to help with checkout authentication
       sessionStorage.setItem('user-data', JSON.stringify(data.user));
 
-      // Longer delay to ensure session is fully established
+      // Immediate redirect since we're storing user data in sessionStorage
       setTimeout(() => {
         window.location.href = `/intasend-checkout?product=${productData.product}&type=${productData.subscriptionType}`;
-      }, 3000);
+      }, 1500);
       
     } catch (error: any) {
       toast({

@@ -344,16 +344,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get("/api/auth/me", async (req, res) => {
     try {
+      console.log('Auth check - Session ID:', req.sessionID);
+      console.log('Auth check - Session user ID:', (req.session as any).userId);
+      console.log('Auth check - Session:', JSON.stringify(req.session, null, 2));
+      
       if (!(req.session as any).userId) {
+        console.log('Auth check failed: No userId in session');
         return res.status(401).json({ message: "Not authenticated" });
       }
 
       const user = await storage.getUser((req.session as any).userId);
       if (!user) {
+        console.log('Auth check failed: User not found in database');
         req.session.destroy(() => {});
         return res.status(401).json({ message: "User not found" });
       }
 
+      console.log('Auth check successful for user:', user.email);
       const { passwordHash, ...userWithoutPassword } = user;
       res.json(userWithoutPassword);
     } catch (error: any) {
@@ -594,6 +601,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
       req.session.save((err) => {
         if (err) {
           console.error('Session save error:', err);
+        } else {
+          console.log('Session saved successfully for user:', newUser.id);
+          console.log('Session ID:', req.sessionID);
         }
         
         // Return user data (without password)

@@ -108,7 +108,24 @@ export default function IntaSendCheckout() {
 
   // Fetch user details
   useEffect(() => {
-    // Add a small delay to allow session cookie to be set properly
+    // Check if we have stored user data first (from recent registration)
+    const storedUserData = sessionStorage.getItem('user-data');
+    if (storedUserData) {
+      try {
+        const userData = JSON.parse(storedUserData);
+        console.log('Using stored user data immediately:', userData);
+        setUserDetails(userData);
+        // Still try to fetch from server to verify session
+        setTimeout(() => {
+          fetchUserDetails();
+        }, 1000);
+        return;
+      } catch (e) {
+        console.error('Failed to parse stored user data:', e);
+      }
+    }
+    
+    // Add a delay to allow session cookie to be set properly
     setTimeout(() => {
       fetchUserDetails();
     }, 500);
@@ -136,9 +153,11 @@ export default function IntaSendCheckout() {
       console.log('Checking for recent registration:', { userEmail, checkoutProduct, userData });
       
       const response = await fetch("/api/auth/me", {
+        method: "GET",
         credentials: "include",
         headers: {
-          "Content-Type": "application/json"
+          "Content-Type": "application/json",
+          "Accept": "application/json"
         }
       });
       
@@ -163,9 +182,17 @@ export default function IntaSendCheckout() {
           
           const retryAuth = async () => {
             try {
+              console.log(`Retry attempt ${retryCount + 1}/${maxRetries}...`);
               const retryResponse = await fetch("/api/auth/me", {
-                credentials: "include"
+                method: "GET",
+                credentials: "include",
+                headers: {
+                  "Content-Type": "application/json",
+                  "Accept": "application/json"
+                }
               });
+              
+              console.log(`Retry response status:`, retryResponse.status);
               
               if (retryResponse.ok) {
                 const userData = await retryResponse.json();
@@ -181,7 +208,23 @@ export default function IntaSendCheckout() {
                 console.log(`Authentication retry ${retryCount}/${maxRetries}...`);
                 setTimeout(retryAuth, 1500); // Increase delay between retries
               } else {
-                // All retries failed, redirect to login
+                // All retries failed, check if we have session storage data
+                const storedUserData = sessionStorage.getItem('user-data');
+                if (storedUserData) {
+                  try {
+                    const userData = JSON.parse(storedUserData);
+                    console.log('Using stored user data as fallback:', userData);
+                    setUserDetails(userData);
+                    sessionStorage.removeItem('user-data');
+                    sessionStorage.removeItem('user-email');
+                    sessionStorage.removeItem('checkout-product');
+                    return;
+                  } catch (e) {
+                    console.error('Failed to parse stored user data:', e);
+                  }
+                }
+                
+                // Redirect to login only if no fallback works
                 console.log('All authentication retries failed, redirecting to login');
                 toast({
                   title: "Session Error",
@@ -203,6 +246,20 @@ export default function IntaSendCheckout() {
           
           setTimeout(retryAuth, 1000);
         } else {
+          // Check if we have stored user data as a last resort
+          const storedUserData = sessionStorage.getItem('user-data');
+          if (storedUserData) {
+            try {
+              const userData = JSON.parse(storedUserData);
+              console.log('Using stored user data for authentication:', userData);
+              setUserDetails(userData);
+              sessionStorage.removeItem('user-data');
+              return;
+            } catch (e) {
+              console.error('Failed to parse stored user data:', e);
+            }
+          }
+          
           // No registration data, redirect to register
           toast({
             title: "Authentication Required", 
@@ -529,12 +586,12 @@ export default function IntaSendCheckout() {
                     <Loader2 className="h-12 w-12 animate-spin text-green-600 mx-auto mb-4" />
                     <p className="text-gray-600 mb-4">Verifying your account...</p>
                     <p className="text-sm text-gray-500 mb-6">
-                      {sessionStorage.getItem('user-email') ? 
+                      {sessionStorage.getItem('user-email') || sessionStorage.getItem('user-data') ? 
                         "Just registered? We're confirming your login..." : 
                         "Please wait while we check your authentication..."
                       }
                     </p>
-                    {error && (
+                    {error && !sessionStorage.getItem('user-data') && (
                       <>
                         <p className="text-red-600 mb-4">{error}</p>
                         {error.includes("Missing product") ? (
@@ -546,10 +603,10 @@ export default function IntaSendCheckout() {
                           </Button>
                         ) : (
                           <Button 
-                            onClick={() => window.location.reload()}
+                            onClick={() => window.location.href = `/register?product=${product}&package=${subscriptionType}`}
                             className="bg-green-600 hover:bg-green-700"
                           >
-                            Try Again
+                            Register to Continue
                           </Button>
                         )}
                       </>

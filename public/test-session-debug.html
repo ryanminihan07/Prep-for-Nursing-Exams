@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Session Debug Test</title>
+</head>
+<body>
+    <h1>Session Authentication Debug</h1>
+    <button onclick="testAuth()">Test Authentication</button>
+    <button onclick="testRegister()">Test Registration</button>
+    <div id="output"></div>
+
+    <script>
+        const log = (message) => {
+            console.log(message);
+            document.getElementById('output').innerHTML += '<p>' + JSON.stringify(message) + '</p>';
+        };
+
+        async function testAuth() {
+            try {
+                const response = await fetch("/api/auth/me", {
+                    method: "GET",
+                    credentials: "include",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Accept": "application/json"
+                    }
+                });
+                
+                log({
+                    status: response.status,
+                    headers: Object.fromEntries(response.headers.entries())
+                });
+                
+                const data = await response.json();
+                log({ responseData: data });
+                
+            } catch (error) {
+                log({ error: error.message });
+            }
+        }
+
+        async function testRegister() {
+            try {
+                const testData = {
+                    firstName: "Test",
+                    lastName: "User", 
+                    email: `test${Date.now()}@example.com`,
+                    phoneNumber: "+1234567890",
+                    password: "testpass123",
+                    product: "NCLEX",
+                    subscriptionType: "1-month",
+                    captcha: "5"
+                };
+                
+                const response = await fetch("/api/auth/register", {
+                    method: "POST",
+                    credentials: "include",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(testData)
+                });
+                
+                log({
+                    registerStatus: response.status,
+                    headers: Object.fromEntries(response.headers.entries())
+                });
+                
+                const data = await response.json();
+                log({ registerData: data });
+                
+                // Test auth right after registration
+                setTimeout(async () => {
+                    await testAuth();
+                }, 1000);
+                
+            } catch (error) {
+                log({ registerError: error.message });
+            }
+        }
+    </script>
+</body>
+</html>
