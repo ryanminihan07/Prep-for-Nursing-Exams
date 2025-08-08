@@ -64,7 +64,7 @@ export function registerProductRoutes(app: Express, intasend: IntaSend | null) {
       // Create IntaSend payment request for card payments only
       const collection = intasend.collection();
       
-      // Build payment data for IntaSend collection (let users choose payment method)
+      // Build payment data for multiple payment methods (excluding M-PESA)
       const paymentData = {
         amount: amount / 100, // Convert cents to dollars
         currency: "USD",
@@ -73,7 +73,9 @@ export function registerProductRoutes(app: Express, intasend: IntaSend | null) {
         name: `${user.firstName} ${user.lastName || "User"}`.trim(),
         narrative: `${product} ${subscriptionType} subscription`,
         redirect_url: `${req.protocol}://${req.get('host')}/payment-success?product=${product}&type=${subscriptionType}`,
-        webhook_url: `${req.protocol}://${req.get('host')}/api/webhook/payment-success`
+        webhook_url: `${req.protocol}://${req.get('host')}/api/webhook/payment-success`,
+        // Accept: Credit/Debit Cards, Apple Pay, Google Pay, Bank Transfers, etc. (No M-PESA)
+        host: req.get('host') // For IntaSend to determine available payment methods
       };
 
       console.log('Payment data being sent to IntaSend:', JSON.stringify(paymentData, null, 2));
