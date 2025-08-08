@@ -8,9 +8,9 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import HeaderNaxlex from "@/components/layout/header-naxlex";
 import Footer from "@/components/layout/footer";
-import { initializeOptimizations } from "@/utils/bundleOptimizer";
-import { initializeCSSOptimizations } from "@/utils/cssOptimizer";
-import { initializeBundleAnalysis } from "@/utils/bundleAnalyzer";
+import { bundleOptimizer } from "@/utils/bundleOptimizer";
+import { criticalCSSManager } from "@/utils/criticalCSS";
+import { performanceOptimizer } from "@/utils/performanceOptimizer";
 import { useAuth } from "@/hooks/useAuth";
 import PerformanceOptimized from "@/components/PerformanceOptimized";
 import { LoadingScreen } from "@/components/LoadingScreen";
@@ -265,10 +265,11 @@ function App() {
       initGA();
     }
     
-    // Initialize performance optimizations
-    initializeOptimizations();
-    initializeCSSOptimizations();
-    initializeBundleAnalysis();
+    // Initialize comprehensive performance optimizations
+    // The performanceOptimizer automatically starts all optimizations
+    // Critical CSS is injected immediately
+    // Bundle optimization monitoring starts automatically
+    console.log('Performance optimizations initialized');
   }, []);
 
   return (

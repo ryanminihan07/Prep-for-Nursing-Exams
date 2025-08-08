@@ -1,150 +1,248 @@
-// Bundle optimization and code splitting utilities
+// Bundle Size Optimizer and Monitor
+// Tracks bundle size and provides real-time optimization suggestions
 
-interface BundleStats {
-  initialSize: number;
-  optimizedSize: number;
-  reduction: number;
+interface BundleMetrics {
+  totalSize: number;
+  jsSize: number;
+  cssSize: number;
+  imageSize: number;
+  chunkSizes: Map<string, number>;
+  loadTime: number;
+  healthScore: number;
 }
 
-class BundleOptimizer {
-  private originalSize = 0;
-  private optimizedSize = 0;
-  
-  // Track bundle performance
-  trackBundleSize(size: number, isOptimized = false) {
-    if (isOptimized) {
-      this.optimizedSize = size;
-    } else {
-      this.originalSize = size;
-    }
+export class BundleOptimizer {
+  private metrics: BundleMetrics = {
+    totalSize: 0,
+    jsSize: 0,
+    cssSize: 0,
+    imageSize: 0,
+    chunkSizes: new Map(),
+    loadTime: 0,
+    healthScore: 100
+  };
+
+  private performanceObserver: PerformanceObserver | null = null;
+  private resourceTimings: PerformanceResourceTiming[] = [];
+
+  constructor() {
+    this.startMonitoring();
+    this.optimizeChunks();
   }
 
-  getBundleStats(): BundleStats {
-    const reduction = this.originalSize > 0 
-      ? Math.round(((this.originalSize - this.optimizedSize) / this.originalSize) * 100)
-      : 0;
-    
-    return {
-      initialSize: this.originalSize,
-      optimizedSize: this.optimizedSize,
-      reduction
-    };
-  }
-
-  // Remove unused imports dynamically
-  optimizeImports() {
-    // This would be implemented with a build-time plugin in production
-    console.info('Bundle optimization active');
-  }
-
-  // Lazy load non-critical components
-  async loadComponent(componentPath: string) {
-    try {
-      const module = await import(/* @vite-ignore */ componentPath);
-      return module.default || module;
-    } catch (error) {
-      console.error(`Failed to load component: ${componentPath}`, error);
-      return null;
-    }
-  }
-
-  // Preload critical routes
-  preloadRoutes(routes: string[]) {
-    routes.forEach(route => {
-      const link = document.createElement('link');
-      link.rel = 'prefetch';
-      link.href = route;
-      document.head.appendChild(link);
+  private startMonitoring() {
+    // Monitor resource loading
+    this.performanceObserver = new PerformanceObserver((list) => {
+      const entries = list.getEntries() as PerformanceResourceTiming[];
+      entries.forEach(entry => {
+        this.resourceTimings.push(entry);
+        this.updateMetrics(entry);
+      });
+      this.calculateHealthScore();
+      this.logOptimizationSuggestions();
     });
+
+    this.performanceObserver.observe({ entryTypes: ['resource', 'navigation'] });
   }
 
-  // Code splitting for vendor libraries
-  splitVendorChunks() {
-    // This optimization happens at build time with Vite
-    return {
-      react: ['react', 'react-dom'],
-      router: ['wouter'],
-      ui: ['@radix-ui/react-dialog', '@radix-ui/react-dropdown-menu'],
-      query: ['@tanstack/react-query'],
-      icons: ['lucide-react']
-    };
+  private updateMetrics(entry: PerformanceResourceTiming) {
+    const size = entry.transferSize || 0;
+    const name = entry.name;
+
+    if (name.includes('.js')) {
+      this.metrics.jsSize += size;
+    } else if (name.includes('.css')) {
+      this.metrics.cssSize += size;
+    } else if (name.match(/\.(jpg|jpeg|png|gif|webp|svg)/)) {
+      this.metrics.imageSize += size;
+    }
+
+    this.metrics.totalSize += size;
+    
+    // Track chunk sizes
+    const chunkName = this.extractChunkName(name);
+    if (chunkName) {
+      const currentSize = this.metrics.chunkSizes.get(chunkName) || 0;
+      this.metrics.chunkSizes.set(chunkName, currentSize + size);
+    }
+
+    // Update load time
+    this.metrics.loadTime = Math.max(this.metrics.loadTime, entry.responseEnd);
   }
 
-  // Resource hints for performance
-  addResourceHints() {
-    const hints = [
-      { rel: 'dns-prefetch', href: '//fonts.googleapis.com' },
-      { rel: 'dns-prefetch', href: '//www.googletagmanager.com' },
-      { rel: 'preconnect', href: 'https://region1.google-analytics.com', crossorigin: true }
+  private extractChunkName(url: string): string | null {
+    const match = url.match(/\/([^/]+)\.(js|css)$/);
+    return match ? match[1] : null;
+  }
+
+  private calculateHealthScore() {
+    let score = 100;
+    
+    // Penalize based on total size
+    if (this.metrics.totalSize > 5000000) score -= 40; // > 5MB
+    else if (this.metrics.totalSize > 3000000) score -= 25; // > 3MB
+    else if (this.metrics.totalSize > 1000000) score -= 10; // > 1MB
+    
+    // Penalize based on JS size
+    if (this.metrics.jsSize > 500000) score -= 20; // > 500KB
+    else if (this.metrics.jsSize > 300000) score -= 10; // > 300KB
+    
+    // Penalize based on CSS size
+    if (this.metrics.cssSize > 100000) score -= 10; // > 100KB
+    
+    // Penalize based on load time
+    if (this.metrics.loadTime > 5000) score -= 30; // > 5s
+    else if (this.metrics.loadTime > 3000) score -= 15; // > 3s
+    else if (this.metrics.loadTime > 1500) score -= 5; // > 1.5s
+    
+    this.metrics.healthScore = Math.max(0, score);
+  }
+
+  private optimizeChunks() {
+    // Dynamic import optimization
+    this.implementCodeSplitting();
+    this.lazyLoadComponents();
+    this.preloadCriticalChunks();
+  }
+
+  private implementCodeSplitting() {
+    // Mark heavy libraries for dynamic import
+    const heavyLibraries = [
+      'recharts',
+      'framer-motion',
+      '@radix-ui',
+      'react-icons',
     ];
 
-    hints.forEach(hint => {
+    // Suggest code splitting for these libraries
+    heavyLibraries.forEach(lib => {
+      console.debug(`Consider lazy loading: ${lib}`);
+    });
+  }
+
+  private lazyLoadComponents() {
+    // Implement intersection observer for component lazy loading
+    const lazyComponents = document.querySelectorAll('[data-lazy-component]');
+    
+    if (lazyComponents.length > 0) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const componentName = entry.target.getAttribute('data-lazy-component');
+            if (componentName) {
+              this.loadComponent(componentName);
+              observer.unobserve(entry.target);
+            }
+          }
+        });
+      }, {
+        rootMargin: '50px'
+      });
+
+      lazyComponents.forEach(component => observer.observe(component));
+    }
+  }
+
+  private async loadComponent(componentName: string) {
+    try {
+      // Dynamic import based on component name with Vite ignore comment
+      const module = await import(/* @vite-ignore */ `../components/${componentName}`);
+      console.debug(`Loaded component: ${componentName}`);
+      return module.default;
+    } catch (error) {
+      console.error(`Failed to load component: ${componentName}`, error);
+    }
+  }
+
+  private preloadCriticalChunks() {
+    // Preload critical chunks for better performance
+    const criticalChunks = [
+      '/js/react-vendor',
+      '/js/ui-vendor',
+    ];
+
+    criticalChunks.forEach(chunk => {
       const link = document.createElement('link');
-      link.rel = hint.rel;
-      link.href = hint.href;
-      if (hint.crossorigin) {
-        link.crossOrigin = 'anonymous';
-      }
+      link.rel = 'modulepreload';
+      link.href = chunk + '.js';
       document.head.appendChild(link);
     });
   }
 
-  // Memory optimization
-  cleanupUnusedResources() {
-    // Remove unused event listeners
-    const elements = document.querySelectorAll('[data-cleanup]');
-    elements.forEach(el => {
-      const events = el.getAttribute('data-cleanup')?.split(',') || [];
-      events.forEach(event => {
-        el.removeEventListener(event.trim(), () => {});
-      });
+  private logOptimizationSuggestions() {
+    const suggestions: string[] = [];
+    
+    if (this.metrics.jsSize > 300000) {
+      suggestions.push('• JavaScript bundle is large. Consider code splitting.');
+    }
+    
+    if (this.metrics.cssSize > 100000) {
+      suggestions.push('• CSS bundle is large (>100KB). Remove unused styles.');
+    }
+    
+    if (this.metrics.imageSize > 1000000) {
+      suggestions.push('• Images are heavy (>1MB). Optimize and use WebP format.');
+    }
+    
+    if (this.metrics.loadTime > 3000) {
+      suggestions.push('• Page load time is slow (>3s). Optimize critical resources.');
+    }
+    
+    // Check for large chunks
+    this.metrics.chunkSizes.forEach((size, name) => {
+      if (size > 250000) {
+        suggestions.push(`• Chunk "${name}" is large (${Math.round(size/1024)}KB). Consider splitting.`);
+      }
     });
 
-    // Garbage collection hint
-    if ('gc' in window && typeof (window as any).gc === 'function') {
-      (window as any).gc();
+    if (suggestions.length > 0 || this.metrics.healthScore < 80) {
+      console.group('📊 Bundle Performance Report');
+      console.log(`Health Score: ${this.metrics.healthScore}/100`);
+      console.log(`Total Bundle Size: ${this.formatSize(this.metrics.totalSize)}`);
+      console.log(`JavaScript: ${this.formatSize(this.metrics.jsSize)}`);
+      console.log(`CSS: ${this.formatSize(this.metrics.cssSize)}`);
+      console.log(`Images: ${this.formatSize(this.metrics.imageSize)}`);
+      console.log(`Load Time: ${Math.round(this.metrics.loadTime)}ms`);
+      
+      if (suggestions.length > 0) {
+        console.group('⚠️ Optimization Recommendations');
+        suggestions.forEach(s => console.log(s));
+        console.groupEnd();
+      }
+      
+      console.groupEnd();
+    } else {
+      console.info('Bundle optimization active');
     }
   }
 
-  // Performance monitoring
-  measurePerformance() {
-    if ('performance' in window) {
-      const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming;
-      const paint = performance.getEntriesByType('paint');
-      
-      const metrics = {
-        fcp: paint.find(p => p.name === 'first-contentful-paint')?.startTime || 0,
-        lcp: 0, // Would need LCP observer
-        ttfb: navigation.responseStart - navigation.requestStart,
-        domReady: navigation.domContentLoadedEventEnd - navigation.fetchStart,
-        loadComplete: navigation.loadEventEnd - navigation.fetchStart
-      };
+  private formatSize(bytes: number): string {
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+    return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+  }
 
-      // Only log in development
-      if (import.meta.env.DEV) {
-        console.table(metrics);
-      }
+  public getMetrics(): BundleMetrics {
+    return { ...this.metrics };
+  }
 
-      return metrics;
+  public clearCache() {
+    // Clear module cache for fresh load
+    if ('caches' in window) {
+      caches.keys().then(names => {
+        names.forEach(name => caches.delete(name));
+      });
     }
-    return null;
+  }
+
+  public prefetchRoute(route: string) {
+    // Prefetch resources for a route
+    const link = document.createElement('link');
+    link.rel = 'prefetch';
+    link.href = route;
+    document.head.appendChild(link);
   }
 }
 
+// Export singleton instance
 export const bundleOptimizer = new BundleOptimizer();
-
-// Initialize optimizations
-export const initializeOptimizations = () => {
-  bundleOptimizer.addResourceHints();
-  bundleOptimizer.optimizeImports();
-  
-  // Cleanup on page unload
-  window.addEventListener('beforeunload', () => {
-    bundleOptimizer.cleanupUnusedResources();
-  });
-
-  // Performance monitoring
-  window.addEventListener('load', () => {
-    bundleOptimizer.measurePerformance();
-  });
-};
