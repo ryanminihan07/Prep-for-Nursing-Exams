@@ -258,10 +258,15 @@ function App() {
   
   // Initialize Google Analytics when app loads
   useEffect(() => {
+    // Debug: Check environment variable
+    console.log('GA Measurement ID:', import.meta.env.VITE_GA_MEASUREMENT_ID ? 'Found' : 'Missing');
+    console.log('GA ID Value:', import.meta.env.VITE_GA_MEASUREMENT_ID);
+    
     // Verify required environment variable is present
     if (!import.meta.env.VITE_GA_MEASUREMENT_ID) {
       console.warn('Missing required Google Analytics key: VITE_GA_MEASUREMENT_ID');
     } else {
+      console.log('Initializing Google Analytics...');
       initGA();
     }
     
