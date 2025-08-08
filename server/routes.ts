@@ -780,11 +780,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Enrollments (mock user ID for demo)
+  // Enrollments
   app.get("/api/enrollments", requirePaymentVerification, async (req, res) => {
     try {
-      const userId = "1"; // Mock user ID
-      const enrollments = await storage.getUserEnrollments(userId);
+      const user = (req as any).user;
+      if (!user?.id) {
+        return res.status(401).json({ error: "User not authenticated" });
+      }
+      const enrollments = await storage.getUserEnrollments(user.id);
       res.json(enrollments);
     } catch (error: unknown) {
       res.status(500).json({ error: "Failed to fetch enrollments" });
@@ -793,9 +796,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post("/api/enrollments", requirePaymentVerification, async (req, res) => {
     try {
+      const user = (req as any).user;
+      if (!user?.id) {
+        return res.status(401).json({ error: "User not authenticated" });
+      }
+      
       const enrollmentData = insertEnrollmentSchema.parse({
         ...req.body,
-        userId: "1" // Mock user ID
+        userId: user.id
       });
       const enrollment = await storage.createEnrollment(enrollmentData);
       res.status(201).json(enrollment);
@@ -807,8 +815,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Quiz attempts
   app.get("/api/quiz-attempts", requirePaymentVerification, async (req, res) => {
     try {
-      const userId = "1"; // Mock user ID
-      const attempts = await storage.getUserQuizAttempts(userId);
+      const user = (req as any).user;
+      if (!user?.id) {
+        return res.status(401).json({ error: "User not authenticated" });
+      }
+      const attempts = await storage.getUserQuizAttempts(user.id);
       res.json(attempts);
     } catch (error) {
       res.status(500).json({ error: "Failed to fetch quiz attempts" });
@@ -817,13 +828,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post("/api/quiz-attempts", requirePaymentVerification, async (req, res) => {
     try {
+      const user = (req as any).user;
+      if (!user?.id) {
+        return res.status(401).json({ error: "User not authenticated" });
+      }
+      
       const attemptData = insertQuizAttemptSchema.parse({
         ...req.body,
-        userId: "1" // Mock user ID
+        userId: user.id
       });
       const attempt = await storage.createQuizAttempt(attemptData);
       res.status(201).json(attempt);
     } catch (error) {
+      console.error("Error creating quiz attempt:", error);
       res.status(400).json({ error: "Invalid quiz attempt data" });
     }
   });
@@ -831,9 +848,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Dashboard stats
   app.get("/api/dashboard/stats", requirePaymentVerification, async (req, res) => {
     try {
-      const userId = "1"; // Mock user ID
-      const enrollments = await storage.getUserEnrollments(userId);
-      const quizAttempts = await storage.getUserQuizAttempts(userId);
+      const user = (req as any).user;
+      if (!user?.id) {
+        return res.status(401).json({ error: "User not authenticated" });
+      }
+      
+      const enrollments = await storage.getUserEnrollments(user.id);
+      const quizAttempts = await storage.getUserQuizAttempts(user.id);
       
       const stats = {
         coursesEnrolled: enrollments.length,
@@ -846,6 +867,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       res.json(stats);
     } catch (error) {
+      console.error("Error fetching dashboard stats:", error);
       res.status(500).json({ error: "Failed to fetch dashboard stats" });
     }
   });
@@ -1367,6 +1389,45 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error tracking progress:", error);
       res.status(500).json({ message: "Failed to track progress" });
+    }
+  });
+
+  app.post('/api/free-trial/complete', async (req, res) => {
+    try {
+      const { email, score, correctAnswers, totalQuestions, timeSpent, completedAt } = req.body;
+      
+      console.log(`Free trial completed: ${email || 'Anonymous'} - Score: ${score}% (${correctAnswers}/${totalQuestions}), Time: ${timeSpent}s`);
+      
+      // Store completion data
+      if (email) {
+        await freeTrialStorage.updateFreeTrialAccess(email, {
+          questionsViewed: totalQuestions,
+          lastScore: score,
+          completedAt: completedAt || new Date().toISOString()
+        });
+      }
+      
+      const completionData = {
+        email,
+        score,
+        correctAnswers,
+        totalQuestions,
+        timeSpent,
+        completedAt,
+        passed: score >= 70,
+        message: score >= 70 ? 
+          "Great job! You're ready to excel with our full platform." : 
+          "Keep practicing! Our platform will help you improve your scores."
+      };
+      
+      res.json({ 
+        success: true,
+        message: "Free trial completed successfully",
+        data: completionData
+      });
+    } catch (error) {
+      console.error("Error completing free trial:", error);
+      res.status(500).json({ message: "Failed to complete free trial" });
     }
   });
 

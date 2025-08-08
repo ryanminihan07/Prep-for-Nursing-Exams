@@ -112,8 +112,38 @@ export default function PracticeFreeTrial() {
     return `${minutes}:${remainingSeconds.toString().padStart(2, '0')}`;
   };
 
+  // Submit free trial results when quiz is complete
+  useEffect(() => {
+    if (showResults && questions?.length > 0) {
+      const scorePercentage = Math.round((correctAnswers / questions.length) * 100);
+      const timeSpent = Math.floor((Date.now() - startTime) / 1000);
+      
+      const submitResults = async () => {
+        try {
+          await fetch("/api/free-trial/complete", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              email: sessionStorage.getItem("freeTrialEmail"),
+              score: scorePercentage,
+              correctAnswers,
+              totalQuestions: questions.length,
+              timeSpent,
+              completedAt: new Date().toISOString()
+            })
+          });
+          console.log(`Free trial completed: ${correctAnswers}/${questions.length} correct (${scorePercentage}%)`);
+        } catch (error) {
+          console.error("Failed to submit free trial results:", error);
+        }
+      };
+      submitResults();
+    }
+  }, [showResults, questions, correctAnswers, startTime]);
+
   if (showResults) {
     const scorePercentage = Math.round((correctAnswers / questions.length) * 100);
+    const timeSpent = Math.floor((Date.now() - startTime) / 1000);
     
     return (
       <div className="min-h-screen py-12">
@@ -125,7 +155,7 @@ export default function PracticeFreeTrial() {
             <CardContent className="space-y-6">
               <div className="text-center">
                 <div className="text-5xl font-bold text-green-600 mb-2">{scorePercentage}%</div>
-                <p className="text-gray-600">
+                <p className="text-gray-600 text-lg font-medium">
                   You got {correctAnswers} out of {questions.length} questions correct
                 </p>
               </div>

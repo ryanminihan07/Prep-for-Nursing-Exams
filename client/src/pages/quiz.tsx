@@ -25,11 +25,19 @@ export default function QuizPage() {
   });
 
   const submitQuizMutation = useMutation({
-    mutationFn: async (data: { quizId: number; answers: Record<number, string>; score: number }) => {
+    mutationFn: async (data: { 
+      quizId: number; 
+      answers: Record<number, string>; 
+      score: number;
+      correctAnswers?: number;
+      totalQuestions?: number;
+      completedAt?: string;
+    }) => {
       return await apiRequest("POST", "/api/quiz-attempts", data);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/quiz-attempts"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/dashboard/stats"] });
       setIsCompleted(true);
     },
   });
@@ -92,10 +100,14 @@ export default function QuizPage() {
 
     const score = Math.round((correctCount / questions.length) * 100);
 
+    // Submit the quiz attempt with full details
     submitQuizMutation.mutate({
       quizId: quiz.id,
       answers,
       score,
+      correctAnswers: correctCount,
+      totalQuestions: questions.length,
+      completedAt: new Date().toISOString()
     });
   };
 
