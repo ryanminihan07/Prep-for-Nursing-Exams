@@ -142,13 +142,18 @@ export function registerProductRoutes(app: Express, intasend: IntaSend | null) {
       }
 
       // Parse api_ref to get product and user info
+      // Format: PRODUCT_SUBSCRIPTIONTYPE_USERID_TIMESTAMP
       const refParts = api_ref.split('_');
-      if (refParts.length < 3) {
+      if (refParts.length < 4) {
         console.error('Invalid api_ref format:', api_ref);
         return res.status(400).json({ message: 'Invalid reference format' });
       }
 
-      const [product, subscriptionType, userId] = refParts;
+      const [product, subscriptionType, ...userIdParts] = refParts;
+      // userId could contain underscores, so rejoin all parts except the last (timestamp)
+      const userId = userIdParts.slice(0, -1).join('_');
+      
+
       
       // Validate product type
       if (!['HESI', 'TEAS', 'NCLEX'].includes(product)) {
