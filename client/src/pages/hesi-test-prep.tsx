@@ -168,7 +168,7 @@ export default function HesiTestPrep() {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8 max-w-7xl mx-auto">
+          <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
             {/* 1 Month Plan */}
             <Card className="bg-white border-gray-200">
               <CardHeader className="text-center">
@@ -254,41 +254,7 @@ export default function HesiTestPrep() {
               </CardContent>
             </Card>
 
-            {/* 6 Month Plan */}
-            <Card className="bg-white border-gray-200">
-              <CardHeader className="text-center">
-                <CardTitle className="text-2xl text-brand-navy">6 Months Access</CardTitle>
-                <Badge variant="outline" className="text-brand-teal border-brand-teal mt-2">
-                  180 Days
-                </Badge>
-              </CardHeader>
-              <CardContent className="text-center">
-                <div className="mb-6">
-                  <span className="text-4xl font-bold text-brand-navy">$159</span>
-                  <span className="text-gray-500 line-through ml-2">$249</span>
-                </div>
-                <p className="text-gray-600 mb-6">Best value for nursing program students</p>
-                <Link href="/register?exam=hesi&package=6-month" className="block">
-                  <Button className="w-full bg-brand-coral hover:bg-brand-coral-alt text-white">
-                    Get 6 Months HESI Access
-                  </Button>
-                </Link>
-                <div className="mt-6 space-y-3 text-left">
-                  <div className="flex items-start gap-3">
-                    <CheckCircle2 className="h-5 w-5 text-brand-teal mt-0.5 flex-shrink-0" />
-                    <span className="text-sm text-gray-600">Everything in 3-month plan</span>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <CheckCircle2 className="h-5 w-5 text-brand-teal mt-0.5 flex-shrink-0" />
-                    <span className="text-sm text-gray-600">Extended access for full program support</span>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <CheckCircle2 className="h-5 w-5 text-brand-teal mt-0.5 flex-shrink-0" />
-                    <span className="text-sm text-gray-600">Unlimited practice attempts</span>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+
           </div>
         </div>
       </section>

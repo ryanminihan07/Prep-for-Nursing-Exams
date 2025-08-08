@@ -53,24 +53,6 @@ export default function HesiA2TestPrep() {
         "24/7 Customer Support",
         "Practice Exams & Simulations"
       ]
-    },
-    {
-      name: "6 Month Access",
-      price: "$129",
-      originalPrice: "$249",
-      popular: false,
-      features: [
-        "2,500+ HESI A2 Practice Questions",
-        "All 8 Subject Areas Covered",
-        "Detailed Answer Explanations",
-        "Performance Analytics",
-        "Study Plans & Schedules",
-        "Mobile-Friendly Platform",
-        "24/7 Customer Support",
-        "Practice Exams & Simulations",
-        "Priority Support",
-        "Bonus Study Materials"
-      ]
     }
   ];
 

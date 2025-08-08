@@ -78,14 +78,6 @@ export default function NgnNclexRn() {
       originalPrice: "$149",
       duration: "90 days",
       recommended: true
-    },
-    {
-      name: "6 Months Access",
-      description: "Best value for nursing program students",
-      price: "$149",
-      originalPrice: "$249",
-      duration: "180 days",
-      recommended: false
     }
   ];
 
@@ -170,9 +162,9 @@ export default function NgnNclexRn() {
                     <div className="text-gray-600 mt-2">{plan.duration}</div>
                   </div>
                   
-                  <Link href={`/register?exam=nclex&package=${plan.duration.includes('30') ? '1-month' : plan.duration.includes('90') ? '3-month' : '6-month'}`}>
+                  <Link href={`/register?exam=nclex&package=${plan.duration.includes('30') ? '1-month' : '3-month'}`}>
                     <Button className={`w-full ${plan.recommended ? 'bg-brand-blue hover:bg-blue-700' : 'bg-brand-coral hover:bg-brand-coral-alt'} text-white text-lg py-6 mb-6`}>
-                      Get {plan.duration.includes('30') ? '1 Month' : plan.duration.includes('90') ? '3 Months' : '6 Months'} of Access
+                      Get {plan.duration.includes('30') ? '1 Month' : '3 Months'} of Access
                     </Button>
                   </Link>
 

@@ -55,22 +55,6 @@ export default function TeasTestPrep() {
       buttonText: "Get 3 Months of Access",
       link: "/register?exam=teas-hesi&package=3-month",
       popular: true
-    },
-    {
-      name: "6 Months Access",
-      price: "$129",
-      originalPrice: "$249",
-      duration: "180 Days",
-      features: [
-        "Full access to TEAS, NCLEX & HESI content",
-        "Everything in 3-month plan",
-        "Extended access for nursing program students",
-        "Priority support",
-        "Unlimited practice tests",
-        "Comprehensive progress tracking"
-      ],
-      buttonText: "Get 6 Months of Access",
-      link: "/register?exam=teas-hesi&package=6-month"
     }
   ];
 

@@ -418,7 +418,7 @@ export default function Packages() {
               </CardHeader>
               <CardContent>
                 <p className="text-gray-400">
-                  All plans include email support. Our 3-month and 6-month plans offer priority support, and the 6-month plan includes a 1-on-1 study planning session.
+                  All plans include email support. Our 3-month plans offer priority support and enhanced features.
                 </p>
               </CardContent>
             </Card>
