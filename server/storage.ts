@@ -822,7 +822,7 @@ export class DatabaseStorage implements IStorage {
           INSERT INTO referral_codes (user_id, code, is_active, total_uses)
           VALUES ($1, $2, $3, $4)
           RETURNING *
-        `, userId, code, true, 0);
+        `, [userId, code, true, 0]);
         
         if (result.rows && result.rows.length > 0) {
           const row = result.rows[0] as any;
@@ -853,7 +853,7 @@ export class DatabaseStorage implements IStorage {
         FROM referral_codes 
         WHERE user_id = $1 
         LIMIT 1
-      `, userId);
+      `, [userId]);
       
       if (result.rows && result.rows.length > 0) {
         const row = result.rows[0] as any;
@@ -882,7 +882,7 @@ export class DatabaseStorage implements IStorage {
           FROM referral_codes 
           WHERE user_id = $1 
           LIMIT 1
-        `, userId);
+        `, [userId]);
         
         if (result.rows && result.rows.length > 0) {
           const row = result.rows[0] as any;
