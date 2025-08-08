@@ -38,26 +38,39 @@ export default function IntaSendCheckout() {
     }
 
     const script = document.createElement('script');
-    script.src = 'https://unpkg.com/intasend-inlinejs-sdk@3.0.7/build/intasend-inline.js';
+    // Use the official IntaSend SDK URL - latest stable version
+    script.src = 'https://unpkg.com/intasend-inlinejs-sdk@latest/build/intasend-inline.js';
     script.async = true;
+    
     script.onload = () => {
-      setSdkLoaded(true);
-      console.log('IntaSend SDK loaded successfully');
-      console.log('IntaSend available:', !!window.IntaSend);
+      console.log('SDK script loaded, checking IntaSend availability...');
+      // Give it a moment to initialize
+      setTimeout(() => {
+        if (window.IntaSend) {
+          setSdkLoaded(true);
+          console.log('IntaSend SDK ready');
+        } else {
+          console.error('IntaSend not available after script load');
+          setError('Payment system initialization failed');
+        }
+      }, 100);
     };
-    script.onerror = () => {
-      console.error('Failed to load IntaSend SDK');
+    
+    script.onerror = (error) => {
+      console.error('Failed to load IntaSend SDK:', error);
+      setError('Failed to load payment system');
       toast({
         title: "Loading Error",
         description: "Failed to load payment system. Please refresh the page.",
         variant: "destructive",
       });
     };
-    document.body.appendChild(script);
+    
+    document.head.appendChild(script);
 
     return () => {
-      if (document.body.contains(script)) {
-        document.body.removeChild(script);
+      if (document.head.contains(script)) {
+        document.head.removeChild(script);
       }
     };
   }, [toast]);
@@ -277,22 +290,24 @@ export default function IntaSendCheckout() {
       console.log('Launching IntaSend with data:', intasendPaymentData);
       
       // Launch the payment modal
-      console.log('IntaSend instance:', intasendInstance);
-      console.log('IntaSend methods available:', Object.keys(intasendInstance));
+      console.log('IntaSend instance created');
+      console.log('Payment data being sent:', intasendPaymentData);
       
-      try {
-        // Use the run method to launch payment modal
-        intasendInstance.run(intasendPaymentData);
-        console.log('IntaSend payment modal launched');
-      } catch (error) {
-        console.error("Critical error launching IntaSend:", error);
-        toast({
-          title: "Payment Error",
-          description: "Unable to open payment form. Please try again.",
-          variant: "destructive"
-        });
-        setLoading(false);
-      }
+      // Use setTimeout to ensure event handlers are registered
+      setTimeout(() => {
+        try {
+          intasendInstance.run(intasendPaymentData);
+          console.log('IntaSend payment modal launched');
+        } catch (error) {
+          console.error("Critical error launching IntaSend:", error);
+          toast({
+            title: "Payment Error",
+            description: "Unable to open payment form. Please try again.",
+            variant: "destructive"
+          });
+          setLoading(false);
+        }
+      }, 100);
 
     } catch (error: any) {
       console.error('Payment error:', error);
