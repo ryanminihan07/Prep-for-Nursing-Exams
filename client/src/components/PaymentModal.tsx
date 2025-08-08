@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Loader2, CreditCard, X } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { safePaymentFetch } from "@/lib/safeFetch";
 
 interface PaymentModalProps {
   product: string;
@@ -23,22 +24,18 @@ export function PaymentModal({ product, subscriptionType, price, onClose, onSucc
     setError(null);
 
     try {
-      // Initialize payment with server
-      const response = await fetch('/api/payment/create-checkout', {
+      // Initialize payment with safe fetch
+      const result = await safePaymentFetch('/api/payment/create-checkout', {
         method: 'POST',
-        credentials: 'include',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+        body: {
           product,
           subscriptionType,
           amount: price
-        })
+        }
       });
 
-      // Check if response is HTML (authentication redirect)
-      const contentType = response.headers.get('content-type');
-      if (contentType && contentType.includes('text/html')) {
-        // User is not authenticated - redirect to login
+      // Handle authentication errors
+      if (!result.success && result.needsLogin) {
         toast({
           title: "Authentication Required",
           description: "Please log in to complete your payment.",
@@ -48,29 +45,14 @@ export function PaymentModal({ product, subscriptionType, price, onClose, onSucc
         return;
       }
 
-      if (!response.ok) {
-        // Handle authentication errors
-        if (response.status === 401) {
-          toast({
-            title: "Authentication Required", 
-            description: "Please log in to complete your payment.",
-            variant: "destructive",
-          });
-          window.location.href = '/login';
-          return;
-        }
-        
-        const errorText = await response.text();
-        throw new Error(errorText || 'Payment initialization failed');
+      // Handle other errors
+      if (!result.success) {
+        throw new Error(result.error || 'Payment initialization failed');
       }
 
-      const data = await response.json();
+      const data = result.data;
 
-      if (!data.success) {
-        throw new Error(data.message || data.error || 'Payment initialization failed');
-      }
-
-      if (data.success && data.checkoutUrl) {
+      if (data?.success && data?.checkoutUrl) {
         // Open IntaSend checkout in new window/tab
         const paymentWindow = window.open(
           data.checkoutUrl,
@@ -82,15 +64,13 @@ export function PaymentModal({ product, subscriptionType, price, onClose, onSucc
           throw new Error('Please allow popups to complete payment');
         }
 
-        // Listen for payment completion
+        // Listen for payment completion with safe fetch
         const checkPaymentStatus = setInterval(async () => {
           try {
-            const statusResponse = await fetch(`/api/payment/verify/${data.checkoutId}`, {
-              credentials: 'include'
-            });
+            const statusResult = await safePaymentFetch(`/api/payment/verify/${data.checkoutId}`);
             
-            // Check for authentication issues
-            if (statusResponse.status === 401) {
+            // Handle authentication issues
+            if (!statusResult.success && statusResult.needsLogin) {
               clearInterval(checkPaymentStatus);
               toast({
                 title: "Session Expired",
@@ -100,22 +80,24 @@ export function PaymentModal({ product, subscriptionType, price, onClose, onSucc
               return;
             }
 
-            const statusData = await statusResponse.json();
-
-            if (statusData.success && statusData.status === 'COMPLETED') {
-              clearInterval(checkPaymentStatus);
-              paymentWindow.close();
+            if (statusResult.success && statusResult.data?.success) {
+              const statusData = statusResult.data;
               
-              toast({
-                title: "Payment Successful!",
-                description: "Your subscription has been activated.",
-              });
-              
-              onSuccess();
-            } else if (statusData.status === 'FAILED') {
-              clearInterval(checkPaymentStatus);
-              paymentWindow.close();
-              throw new Error('Payment was not successful');
+              if (statusData.status === 'COMPLETED') {
+                clearInterval(checkPaymentStatus);
+                paymentWindow.close();
+                
+                toast({
+                  title: "Payment Successful!",
+                  description: "Your subscription has been activated.",
+                });
+                
+                onSuccess();
+              } else if (statusData.status === 'FAILED') {
+                clearInterval(checkPaymentStatus);
+                paymentWindow.close();
+                throw new Error('Payment was not successful');
+              }
             }
           } catch (err) {
             // Continue polling - payment might still be processing
@@ -129,23 +111,11 @@ export function PaymentModal({ product, subscriptionType, price, onClose, onSucc
         }, 600000);
 
       } else {
-        throw new Error(data.error || 'Failed to initialize payment');
+        throw new Error(data?.error || 'Failed to initialize payment');
       }
 
     } catch (err: any) {
       console.error('Payment error:', err);
-      
-      // Check for JSON parsing errors (authentication issues)
-      if (err.message && err.message.includes('Unexpected token')) {
-        toast({
-          title: "Authentication Required",
-          description: "Please log in to complete your payment.",
-          variant: "destructive",
-        });
-        window.location.href = '/login';
-        return;
-      }
-      
       setError(err.message || 'Payment failed');
       
       toast({

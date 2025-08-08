@@ -49,6 +49,7 @@ const TestImageComponent = lazy(() => import("@/components/TestImage"));
 const ImageTestPage = lazy(() => import("@/pages/image-test"));
 const TestInlinePaymentPage = lazy(() => import("@/pages/test-inline-payment"));
 const TestPaymentPage = lazy(() => import("@/pages/test-payment"));
+const TestPaymentFix = lazy(() => import("@/pages/TestPaymentFix"));
 // Additional imports - keep as direct imports for critical functionality
 import Referrals from "@/pages/referrals";
 import Login from "@/pages/login";
@@ -208,6 +209,9 @@ function Router() {
           </Route>
           <Route path="/test-payment">
             {() => <SafeRoute><TestPaymentPage /></SafeRoute>}
+          </Route>
+          <Route path="/test-payment-fix">
+            {() => <SafeRoute><TestPaymentFix /></SafeRoute>}
           </Route>
           <Route path="/payment-success">
             {() => <SafeRoute><PaymentSuccess /></SafeRoute>}

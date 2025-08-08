@@ -17,6 +17,7 @@ import { db } from "./db";
 import { eq, and } from "drizzle-orm";
 import { generateChatResponse, generateConversationTitle } from "./openai";
 import { gamificationService } from "./gamification";
+import { requireAuth, optionalAuth, requireAdmin } from "./middleware/auth";
 
 
 // IntaSend configuration - prioritize production credentials for real payments
@@ -228,6 +229,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Manual Authentication Routes
   app.post("/api/auth/login", async (req, res) => {
     try {
+      // Ensure JSON response header is set
+      res.setHeader('Content-Type', 'application/json');
+      
       const { email, password } = req.body;
       
       console.log('Login attempt for email:', email);
@@ -294,6 +298,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   app.post("/api/auth/logout", (req, res) => {
+    // Ensure JSON response header is set
+    res.setHeader('Content-Type', 'application/json');
+    
     req.session.destroy((err) => {
       if (err) {
         console.error("Logout error:", err);
@@ -307,15 +314,26 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Product access check endpoint
   app.get("/api/auth/product-access", async (req: any, res) => {
     try {
+      // Ensure JSON response header is set
+      res.setHeader('Content-Type', 'application/json');
+      
       if (!(req.session as any).userId) {
-        return res.status(401).json({ message: "Not authenticated" });
+        return res.status(401).json({ 
+          message: "Not authenticated",
+          error: "Please log in to continue",
+          needsLogin: true
+        });
       }
 
       const userId = (req.session as any).userId;
       const [user] = await db.select().from(users).where(eq(users.id, userId));
       
       if (!user) {
-        return res.status(401).json({ message: "User not found" });
+        return res.status(401).json({ 
+          message: "User not found",
+          error: "User account not found",
+          needsLogin: true
+        });
       }
 
       // Admin bypass
@@ -372,20 +390,31 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get("/api/auth/me", async (req, res) => {
     try {
+      // Ensure JSON response header is set
+      res.setHeader('Content-Type', 'application/json');
+      
       console.log('Auth check - Session ID:', req.sessionID);
       console.log('Auth check - Session user ID:', (req.session as any).userId);
       console.log('Auth check - Session:', JSON.stringify(req.session, null, 2));
       
       if (!(req.session as any).userId) {
         console.log('Auth check failed: No userId in session');
-        return res.status(401).json({ message: "Not authenticated" });
+        return res.status(401).json({ 
+          message: "Not authenticated",
+          error: "Please log in to continue",
+          needsLogin: true
+        });
       }
 
       const user = await storage.getUser((req.session as any).userId);
       if (!user) {
         console.log('Auth check failed: User not found in database');
         req.session.destroy(() => {});
-        return res.status(401).json({ message: "User not found" });
+        return res.status(401).json({ 
+          message: "User not found",
+          error: "User account no longer exists",
+          needsLogin: true
+        });
       }
 
       console.log('Auth check successful for user:', user.email);
@@ -393,7 +422,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(userWithoutPassword);
     } catch (error: any) {
       console.error("Auth check error:", error);
-      res.status(500).json({ message: "Failed to check authentication" });
+      res.setHeader('Content-Type', 'application/json');
+      res.status(500).json({ 
+        message: "Failed to check authentication",
+        error: "Internal server error"
+      });
     }
   });
 
@@ -660,8 +693,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Create IntaSend payment checkout
   app.post("/api/payment/create-checkout", async (req: any, res) => {
     try {
+      // Ensure JSON response header is set
+      res.setHeader('Content-Type', 'application/json');
+      
       if (!(req.session as any).userId) {
-        return res.status(401).json({ message: "Authentication required" });
+        return res.status(401).json({ 
+          success: false,
+          message: "Authentication required",
+          error: "Please log in to continue"
+        });
       }
 
       const { product, subscriptionType, amount } = req.body;
@@ -670,13 +710,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Get user details
       const [user] = await db.select().from(users).where(eq(users.id, userId));
       if (!user) {
-        return res.status(404).json({ message: "User not found" });
+        return res.status(404).json({ 
+          success: false,
+          message: "User not found",
+          error: "User account not found"
+        });
       }
 
       // Validate pricing
       const pricingInfo = getPricing(product, subscriptionType);
       if (amount !== pricingInfo.price) {
-        return res.status(400).json({ message: "Invalid amount for selected package" });
+        return res.status(400).json({ 
+          success: false,
+          message: "Invalid amount for selected package",
+          error: `Expected amount: ${pricingInfo.price}, received: ${amount}`
+        });
       }
 
       // Create unique payment reference
@@ -727,8 +775,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Verify payment status
   app.get("/api/payment/verify/:checkoutId", async (req: any, res) => {
     try {
+      // Ensure JSON response header is set
+      res.setHeader('Content-Type', 'application/json');
+      
       if (!(req.session as any).userId) {
-        return res.status(401).json({ message: "Authentication required" });
+        return res.status(401).json({ 
+          success: false,
+          message: "Authentication required",
+          error: "Please log in to continue"
+        });
       }
 
       const { checkoutId } = req.params;
