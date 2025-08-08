@@ -7,6 +7,7 @@ Prep for Nursing Exams is a comprehensive online education platform designed for
 - **✅ INTASEND SDK PAYMENT RESTORED** - Successfully restored IntaSend JavaScript SDK integration for modal-based payments on your domain
 - **✅ EMBEDDED PAYMENT WORKING** - Payment modal opens directly on prepfornursingexams.com without any redirects
 - **✅ REGISTRATION FLOW FIXED** - Users are automatically logged in after registration and redirected to payment
+- **✅ CROSS-DEVICE AUTHENTICATION** - Implemented proper handling for users accessing checkout from different devices than registration device, with clear login/register options
 - **✅ COMPLETED: Fresh IntaSend Setup** - Completely rebuilt IntaSend integration with new API keys and proper error handling
 - **✅ FIXED: Routing Issues** - Resolved 404 errors on packages and register pages 
 - **✅ CONFIGURED: Multi-Payment Support** - Removed M-PESA, configured for Cards, Apple Pay, Google Pay, Bank transfers, and other international payment methods

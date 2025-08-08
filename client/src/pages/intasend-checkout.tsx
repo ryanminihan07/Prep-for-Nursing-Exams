@@ -260,14 +260,15 @@ export default function IntaSendCheckout() {
             }
           }
           
-          // No registration data, redirect to register
+          // No registration data, show login option for returning users
           toast({
             title: "Authentication Required", 
-            description: "Please register to continue with payment.",
+            description: "Please log in or register to continue with payment.",
             variant: "destructive",
           });
           setTimeout(() => {
-            window.location.href = `/register?product=${product}&package=${subscriptionType}`;
+            // Redirect to login with fallback to register
+            window.location.href = `/login?redirect=/intasend-checkout?product=${product}%26type=${subscriptionType}`;
           }, 2000);
         }
       }
@@ -594,6 +595,9 @@ export default function IntaSendCheckout() {
                     {error && !sessionStorage.getItem('user-data') && (
                       <>
                         <p className="text-red-600 mb-4">{error}</p>
+                        <p className="text-sm text-gray-500 mb-6">
+                          Already have an account? Please log in. New user? Register below.
+                        </p>
                         {error.includes("Missing product") ? (
                           <Button 
                             onClick={() => window.location.href = '/packages'}
@@ -602,12 +606,21 @@ export default function IntaSendCheckout() {
                             Select a Package
                           </Button>
                         ) : (
-                          <Button 
-                            onClick={() => window.location.href = `/register?product=${product}&package=${subscriptionType}`}
-                            className="bg-green-600 hover:bg-green-700"
-                          >
-                            Register to Continue
-                          </Button>
+                          <div className="space-y-3">
+                            <Button 
+                              onClick={() => window.location.href = `/login?redirect=/intasend-checkout?product=${product}%26type=${subscriptionType}`}
+                              className="bg-green-600 hover:bg-green-700 w-full"
+                            >
+                              Log In to Existing Account
+                            </Button>
+                            <Button 
+                              onClick={() => window.location.href = `/register?product=${product}&package=${subscriptionType}`}
+                              variant="outline"
+                              className="w-full"
+                            >
+                              Create New Account
+                            </Button>
+                          </div>
                         )}
                       </>
                     )}
