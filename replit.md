@@ -4,7 +4,7 @@
 Prep for Nursing Exams is a comprehensive online education platform designed for NCLEX, TEAS, and HESI exam preparation. It targets nursing students in Kenya and internationally, providing practice questions, courses, and study materials. The platform aims to be a leading resource for nursing exam success, featuring extensive study guides and practice content, supported by integrated payment processing.
 
 ## Recent Changes (January 2025)
-- **✅ AUTHENTICATION ISSUE RESOLVED** - Fixed "Unexpected token '<', "<!DOCTYPE "... is not valid JSON" error by implementing synchronous session saving after registration (January 2025)
+- **✅ AUTHENTICATION ISSUE RESOLVED** - Fixed "Unexpected token '<', "<!DOCTYPE "... is not valid JSON" error by implementing synchronous session saving after registration and login (January 2025)
 - **✅ FRESH INTASEND PAYMENT SYSTEM** - Built completely new IntaSend payment integration from scratch using existing API keys, supporting all products (HESI, TEAS, NCLEX) with embedded checkout modals
 - **✅ UNIVERSAL PRODUCT PAYMENTS** - Payment system handles all products: HESI ($56/$92), TEAS ($64/$98), NCLEX ($59/$96) for 1-month/3-month subscriptions
 - **✅ EMBEDDED PAYMENT WORKING** - Payment modal opens directly on prepfornursingexams.com without any redirects
