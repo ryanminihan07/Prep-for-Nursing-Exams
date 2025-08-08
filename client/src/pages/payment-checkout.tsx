@@ -26,14 +26,18 @@ export default function PaymentCheckout() {
     script.charset = "UTF-8";
     script.onload = () => {
       setLoading(false);
-      initializePayment();
+      if (product && subscriptionType) {
+        initializePayment();
+      }
     };
     document.body.appendChild(script);
 
     return () => {
-      document.body.removeChild(script);
+      if (document.body.contains(script)) {
+        document.body.removeChild(script);
+      }
     };
-  }, []);
+  }, [product, subscriptionType]);
 
   const initializePayment = async () => {
     try {
@@ -55,27 +59,27 @@ export default function PaymentCheckout() {
       const data = await response.json();
       setPaymentData(data);
 
-      if (data.success && (window as any).IntaSend) {
-        // Initialize IntaSend inline payment
-        new (window as any).IntaSend({
-          publicAPIKey: import.meta.env.VITE_INTASEND_PUBLIC_KEY || "ISPubKey_live_9df4e5a0-3f36-4c89-84de-2f111a10e472",
-          live: true,
-          chargeToken: data.signature,
-        })
-        .on("COMPLETE", (response: any) => {
-          console.log("Payment completed:", response);
-          handlePaymentSuccess(response);
-        })
-        .on("FAILED", (response: any) => {
-          console.log("Payment failed:", response);
-          handlePaymentFailure(response);
-        })
-        .on("IN-PROGRESS", () => {
-          console.log("Payment in progress...");
-        })
-        .run();
-        
+      if (data.success) {
+        // Store payment URL for iframe embedding
         setPaymentReady(true);
+        
+        // Option 1: Redirect to IntaSend payment page (current approach)
+        // This is more reliable for production
+        window.location.href = data.payment_url;
+        
+        // Option 2: Embed in iframe (can be blocked by some browsers)
+        // Uncomment below to use iframe approach instead
+        /*
+        const iframe = document.createElement('iframe');
+        iframe.src = data.payment_url;
+        iframe.style.width = '100%';
+        iframe.style.height = '600px';
+        iframe.style.border = 'none';
+        const container = document.getElementById('intasend-payment-container');
+        if (container) {
+          container.appendChild(iframe);
+        }
+        */
       }
     } catch (error) {
       console.error("Payment initialization error:", error);
@@ -170,7 +174,12 @@ export default function PaymentCheckout() {
                     <li>✓ CashApp</li>
                   </ul>
                 </div>
-                <div id="intasend-payment-form"></div>
+                <div id="intasend-payment-container" className="min-h-[400px]">
+                  <div className="text-center py-8">
+                    <Loader2 className="h-8 w-8 animate-spin text-green-600 mx-auto mb-4" />
+                    <p className="text-gray-600">Redirecting to secure payment...</p>
+                  </div>
+                </div>
               </div>
             ) : (
               <div className="text-center py-8">
