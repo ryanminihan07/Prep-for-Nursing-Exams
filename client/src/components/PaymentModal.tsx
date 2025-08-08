@@ -35,10 +35,39 @@ export function PaymentModal({ product, subscriptionType, price, onClose, onSucc
         })
       });
 
-      const data = await response.json();
+      // Check if response is HTML (authentication redirect)
+      const contentType = response.headers.get('content-type');
+      if (contentType && contentType.includes('text/html')) {
+        // User is not authenticated - redirect to login
+        toast({
+          title: "Authentication Required",
+          description: "Please log in to complete your payment.",
+          variant: "destructive",
+        });
+        window.location.href = '/login';
+        return;
+      }
 
       if (!response.ok) {
-        throw new Error(data.message || 'Payment initialization failed');
+        // Handle authentication errors
+        if (response.status === 401) {
+          toast({
+            title: "Authentication Required", 
+            description: "Please log in to complete your payment.",
+            variant: "destructive",
+          });
+          window.location.href = '/login';
+          return;
+        }
+        
+        const errorText = await response.text();
+        throw new Error(errorText || 'Payment initialization failed');
+      }
+
+      const data = await response.json();
+
+      if (!data.success) {
+        throw new Error(data.message || data.error || 'Payment initialization failed');
       }
 
       if (data.success && data.checkoutUrl) {
@@ -59,6 +88,18 @@ export function PaymentModal({ product, subscriptionType, price, onClose, onSucc
             const statusResponse = await fetch(`/api/payment/verify/${data.checkoutId}`, {
               credentials: 'include'
             });
+            
+            // Check for authentication issues
+            if (statusResponse.status === 401) {
+              clearInterval(checkPaymentStatus);
+              toast({
+                title: "Session Expired",
+                description: "Please log in again to check payment status.",
+                variant: "destructive",
+              });
+              return;
+            }
+
             const statusData = await statusResponse.json();
 
             if (statusData.success && statusData.status === 'COMPLETED') {
@@ -93,6 +134,18 @@ export function PaymentModal({ product, subscriptionType, price, onClose, onSucc
 
     } catch (err: any) {
       console.error('Payment error:', err);
+      
+      // Check for JSON parsing errors (authentication issues)
+      if (err.message && err.message.includes('Unexpected token')) {
+        toast({
+          title: "Authentication Required",
+          description: "Please log in to complete your payment.",
+          variant: "destructive",
+        });
+        window.location.href = '/login';
+        return;
+      }
+      
       setError(err.message || 'Payment failed');
       
       toast({
