@@ -61,22 +61,35 @@ export function registerProductRoutes(app: Express, intasend: IntaSend | null) {
         return res.status(500).json({ message: "Payment service not configured" });
       }
 
-      // Create IntaSend payment request (using working format from /api/intasend/payment-request)
+      // Create IntaSend payment request with proper phone format and method
       const collection = intasend.collection();
+      
+      // Format phone number for IntaSend (remove + and ensure proper format)
+      let formattedPhone = user.phoneNumber?.replace(/^\+/, '') || '254700000000';
+      
+      // Choose appropriate payment method based on phone number
+      let paymentMethod = "CARD-PAYMENT"; // Default to card for international
+      if (formattedPhone.startsWith('254')) {
+        paymentMethod = "M-PESA"; // Only use M-PESA for Kenyan numbers
+      }
+      
       const paymentData = {
         amount: amount / 100, // Convert cents to dollars
         currency: "USD",
-        method: "M-PESA", // Use same method as working route
+        method: paymentMethod,
         api_ref: `${product}_${subscriptionType}_${user.id}_${Date.now()}`,
         email: user.email!,
-        phone_number: user.phoneNumber,
-        name: `${user.firstName} ${user.lastName || "User"}`,
+        phone_number: formattedPhone,
+        name: `${user.firstName} ${user.lastName || "User"}`.trim(),
         narrative: `${product} ${subscriptionType} subscription`,
         redirect_url: `${req.protocol}://${req.get('host')}/payment-success?product=${product}&type=${subscriptionType}`,
         webhook_url: `${req.protocol}://${req.get('host')}/api/webhook/payment-success`
       };
 
-      console.log('Creating product payment with data:', paymentData);
+      console.log('Creating product payment with data:', {
+        ...paymentData,
+        phone_debug: { original: user.phoneNumber, formatted: formattedPhone }
+      });
       
       // For demo purposes, if this fails, still provide a demo payment URL
       try {

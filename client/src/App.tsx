@@ -228,7 +228,7 @@ function Router() {
             {() => <SafeRoute><PaymentProtectedRoute><TestBanks /></PaymentProtectedRoute></SafeRoute>}
           </Route>
           <Route path="/packages">
-            {() => <SafeRoute><PaymentProtectedRoute><Packages /></PaymentProtectedRoute></SafeRoute>}
+            {() => <SafeRoute><Packages /></SafeRoute>}
           </Route>
           <Route path="/test-images">
             {() => <SafeRoute><TestImageComponent /></SafeRoute>}
