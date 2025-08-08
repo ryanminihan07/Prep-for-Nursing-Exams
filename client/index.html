@@ -3,6 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover" />
+    <!-- Force cache refresh for deployment -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
     <!-- Critical mobile performance optimizations -->
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -349,6 +353,30 @@
       // Hide page immediately to prevent FOUC
       document.documentElement.style.visibility = 'hidden';
       document.documentElement.style.opacity = '0';
+      
+      // Force cache clearing for deployed version
+      if (window.location.hostname !== 'localhost') {
+        // Clear all local storage, session storage, and cache
+        try {
+          localStorage.clear();
+          sessionStorage.clear();
+          if ('caches' in window) {
+            caches.keys().then(names => {
+              names.forEach(name => caches.delete(name));
+            });
+          }
+        } catch(e) {
+          console.log('Cache clearing error:', e);
+        }
+      }
+      
+      // Preload IntaSend SDK to prevent loading issues
+      const intaSendScript = document.createElement('link');
+      intaSendScript.rel = 'preload';
+      intaSendScript.href = 'https://unpkg.com/intasend-inlinejs-sdk@4.0.7/build/intasend-inline.js';
+      intaSendScript.as = 'script';
+      intaSendScript.crossOrigin = 'anonymous';
+      document.head.appendChild(intaSendScript);
       
       // Fallback: Show content after max wait time to prevent permanent blank page
       setTimeout(function() {

@@ -37,12 +37,14 @@ export default function IntaSendCheckout() {
       return;
     }
 
-    // Try multiple CDN sources
+    // Try multiple CDN sources with cache busting
     const loadIntaSend = async () => {
+      const timestamp = Date.now();
       const sources = [
+        `https://unpkg.com/intasend-inlinejs-sdk@4.0.7/build/intasend-inline.js?v=${timestamp}`,
+        `https://cdn.jsdelivr.net/npm/intasend-inlinejs-sdk@4.0.7/build/intasend-inline.js?v=${timestamp}`,
         'https://unpkg.com/intasend-inlinejs-sdk@4.0.7/build/intasend-inline.js',
-        'https://cdn.jsdelivr.net/npm/intasend-inlinejs-sdk@4.0.7/build/intasend-inline.js',
-        'https://unpkg.com/intasend-inlinejs-sdk@3/build/intasend-inline.js'
+        'https://cdn.jsdelivr.net/npm/intasend-inlinejs-sdk@4.0.7/build/intasend-inline.js'
       ];
 
       for (const src of sources) {
@@ -50,13 +52,17 @@ export default function IntaSendCheckout() {
         
         const script = document.createElement('script');
         script.src = src;
+        script.type = 'text/javascript';
+        script.crossOrigin = 'anonymous';
+        // Force no cache for this critical script
+        script.setAttribute('cache', 'no-cache');
         
         const loadPromise = new Promise((resolve, reject) => {
           script.onload = () => {
             console.log('Script loaded from:', src);
-            // Wait a bit for initialization
+            // Wait a bit longer for initialization across different browsers
             setTimeout(() => {
-              if (window.IntaSend) {
+              if (window.IntaSend && typeof window.IntaSend === 'function') {
                 console.log('IntaSend SDK ready!');
                 setSdkLoaded(true);
                 resolve(true);
@@ -64,11 +70,11 @@ export default function IntaSendCheckout() {
                 console.warn('IntaSend not available from:', src);
                 reject();
               }
-            }, 200);
+            }, 500); // Increased timeout for slower connections
           };
           
-          script.onerror = () => {
-            console.warn('Failed to load from:', src);
+          script.onerror = (error) => {
+            console.warn('Failed to load from:', src, error);
             reject();
           };
         });
