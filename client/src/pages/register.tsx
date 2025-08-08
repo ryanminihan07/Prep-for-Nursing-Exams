@@ -123,9 +123,9 @@ export default function Register() {
         description: `Welcome ${data.user.firstName}! Redirecting to payment...`,
       });
 
-      // Redirect to embedded IntaSend checkout page
+      // Redirect to embedded checkout page
       setTimeout(() => {
-        window.location.href = `/intasend-checkout?product=${productData.product}&type=${productData.subscriptionType}`;
+        window.location.href = `/embedded-checkout?product=${productData.product}&type=${productData.subscriptionType}`;
       }, 1500);
       
     } catch (error: any) {
