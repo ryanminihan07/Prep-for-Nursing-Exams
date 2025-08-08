@@ -333,61 +333,34 @@ export default function IntaSendCheckout() {
         return;
       }
       
-      // Try using the correct method pattern for IntaSend
-      try {
-        // First try the `run` method with the payment data
-        const result = await intasendInstance.run(intasendPaymentData);
-        console.log('Payment modal launched with result:', result);
-      } catch (runError) {
-        console.error('Run method failed:', runError);
+      // Create a temporary button element for IntaSend to bind to
+      const tempButton = document.createElement('button');
+      tempButton.className = 'intaSendPayButton';
+      tempButton.setAttribute('data-amount', String(paymentData.amount));
+      tempButton.setAttribute('data-currency', paymentData.currency);
+      tempButton.setAttribute('data-email', paymentData.email);
+      tempButton.setAttribute('data-first_name', paymentData.first_name);
+      tempButton.setAttribute('data-last_name', paymentData.last_name);
+      tempButton.setAttribute('data-phone_number', paymentData.phone_number);
+      tempButton.setAttribute('data-api_ref', paymentData.api_ref);
+      tempButton.setAttribute('data-comment', paymentData.comment);
+      tempButton.style.display = 'none';
+      
+      // Add button to DOM temporarily
+      document.body.appendChild(tempButton);
+      
+      // Trigger the click programmatically to open the modal
+      setTimeout(() => {
+        tempButton.click();
+        console.log('IntaSend payment button clicked programmatically');
         
-        // If run fails, try the checkout method  
-        try {
-          intasendInstance.checkout(intasendPaymentData);
-          console.log('Payment modal opened with checkout method');
-        } catch (checkoutError) {
-          console.error('Checkout method also failed:', checkoutError);
-          
-          // Last resort - try opening as a new window
-          const params = new URLSearchParams({
-            public_key: publicKey,
-            amount: String(paymentData.amount),
-            currency: paymentData.currency,
-            email: paymentData.email,
-            first_name: paymentData.first_name,
-            last_name: paymentData.last_name,
-            phone_number: paymentData.phone_number,
-            api_ref: paymentData.api_ref,
-            redirect_url: `${window.location.origin}/payment-success?product=${product}&type=${subscriptionType}`,
-            comment: paymentData.comment
-          });
-          
-          // Open IntaSend in an iframe or popup
-          const paymentUrl = `https://pay.intasend.com/checkout?${params.toString()}`;
-          
-          // Create iframe modal
-          const modal = document.createElement('div');
-          modal.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:9999;display:flex;align-items:center;justify-content:center;';
-          
-          const iframe = document.createElement('iframe');
-          iframe.src = paymentUrl;
-          iframe.style.cssText = 'width:90%;max-width:600px;height:90%;max-height:700px;border:none;border-radius:8px;background:white;';
-          
-          const closeBtn = document.createElement('button');
-          closeBtn.textContent = '×';
-          closeBtn.style.cssText = 'position:absolute;top:20px;right:20px;background:white;border:none;font-size:30px;cursor:pointer;width:40px;height:40px;border-radius:50%;';
-          closeBtn.onclick = () => {
-            document.body.removeChild(modal);
-            setLoading(false);
-          };
-          
-          modal.appendChild(iframe);
-          modal.appendChild(closeBtn);
-          document.body.appendChild(modal);
-          
-          console.log('Payment iframe modal created');
-        }
-      }
+        // Clean up the temporary button after a delay
+        setTimeout(() => {
+          if (document.body.contains(tempButton)) {
+            document.body.removeChild(tempButton);
+          }
+        }, 1000);
+      }, 100);
 
     } catch (error: any) {
       console.error('Payment error:', error);
