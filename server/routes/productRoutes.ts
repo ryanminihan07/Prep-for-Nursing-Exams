@@ -61,22 +61,26 @@ export function registerProductRoutes(app: Express, intasend: IntaSend | null) {
         return res.status(500).json({ message: "Payment service not configured" });
       }
 
-      // Create IntaSend payment request
+      // Create IntaSend payment request (using working format from /api/intasend/payment-request)
       const collection = intasend.collection();
       const paymentData = {
         amount: amount / 100, // Convert cents to dollars
         currency: "USD",
-        email: user.email!,
-        first_name: user.firstName!,
-        last_name: user.lastName || "",
-        host: req.get('host'),
-        redirect_url: `${req.protocol}://${req.get('host')}/payment-success?product=${product}&type=${subscriptionType}`,
+        method: "CARD-PAYMENT", // Add payment method like the working route
         api_ref: `${product}_${subscriptionType}_${user.id}_${Date.now()}`,
+        email: user.email!,
+        name: `${user.firstName} ${user.lastName || "User"}`,
+        narrative: `${product} ${subscriptionType} subscription`,
+        redirect_url: `${req.protocol}://${req.get('host')}/payment-success?product=${product}&type=${subscriptionType}`,
+        webhook_url: `${req.protocol}://${req.get('host')}/api/webhook/payment-success`
       };
 
+      console.log('Creating product payment with data:', paymentData);
+      console.log('User details:', { firstName: user.firstName, lastName: user.lastName, email: user.email });
       const response = await collection.charge(paymentData);
       
-      if (response && response.checkout_url) {
+      console.log('IntaSend product payment response:', response);
+      if (response && (response.checkout_url || response.url)) {
         // Store payment intent in user record for verification
         const updateData: any = {};
         updateData[`${product.toLowerCase()}PaymentReference`] = response.api_ref;
@@ -85,7 +89,8 @@ export function registerProductRoutes(app: Express, intasend: IntaSend | null) {
         
         res.json({
           success: true,
-          checkout_url: response.checkout_url,
+          checkout_url: response.checkout_url || response.url,
+          payment_id: response.id,
           api_ref: response.api_ref
         });
       } else {
@@ -93,7 +98,22 @@ export function registerProductRoutes(app: Express, intasend: IntaSend | null) {
       }
     } catch (error: any) {
       console.error("Payment creation error:", error);
-      res.status(500).json({ message: "Failed to create payment request" });
+      if (error.response && error.response.data) {
+        const errorData = error.response.data.toString();
+        console.error("IntaSend API Response:", errorData);
+        console.error("IntaSend API Status:", error.response.status);
+        
+        try {
+          const parsedError = JSON.parse(errorData);
+          console.error("Parsed Error:", parsedError);
+        } catch (e) {
+          console.error("Could not parse error response");
+        }
+      }
+      res.status(500).json({ 
+        message: "Failed to create payment request",
+        error: error.message 
+      });
     }
   });
 
