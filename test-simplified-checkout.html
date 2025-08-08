@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Simplified Checkout</title>
+</head>
+<body>
+    <h1>Test Simplified Checkout Flow</h1>
+    
+    <h2>Step 1: Register Test User</h2>
+    <button onclick="registerUser()">Register Test User</button>
+    <div id="registerResult"></div>
+    
+    <h2>Step 2: Check Authentication</h2>
+    <button onclick="checkAuth()">Check Authentication</button>
+    <div id="authResult"></div>
+    
+    <h2>Step 3: Test Payment Init</h2>
+    <button onclick="testPayment()">Initialize Payment</button>
+    <div id="paymentResult"></div>
+    
+    <script>
+        async function registerUser() {
+            try {
+                const response = await fetch('/api/auth/register', {
+                    method: 'POST',
+                    credentials: 'include',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        email: 'test@example.com',
+                        password: 'Test123!',
+                        firstName: 'Test',
+                        lastName: 'User',
+                        phoneNumber: '+254768011322'
+                    })
+                });
+                
+                const data = await response.json();
+                document.getElementById('registerResult').innerHTML = 
+                    `<pre>${JSON.stringify(data, null, 2)}</pre>`;
+                
+                // Store user data for checkout test
+                if (data.user) {
+                    sessionStorage.setItem('user-data', JSON.stringify(data.user));
+                }
+            } catch (error) {
+                document.getElementById('registerResult').innerHTML = 
+                    `<p style="color: red;">Error: ${error.message}</p>`;
+            }
+        }
+        
+        async function checkAuth() {
+            try {
+                const response = await fetch('/api/auth/me', {
+                    credentials: 'include',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+                
+                const data = await response.json();
+                document.getElementById('authResult').innerHTML = 
+                    `<pre>${JSON.stringify(data, null, 2)}</pre>`;
+            } catch (error) {
+                document.getElementById('authResult').innerHTML = 
+                    `<p style="color: red;">Error: ${error.message}</p>`;
+            }
+        }
+        
+        async function testPayment() {
+            try {
+                const response = await fetch('/api/payment/intasend-init', {
+                    method: 'POST',
+                    credentials: 'include',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        product: 'HESI',
+                        subscriptionType: '1-month'
+                    })
+                });
+                
+                const data = await response.json();
+                document.getElementById('paymentResult').innerHTML = 
+                    `<pre>${JSON.stringify(data, null, 2)}</pre>`;
+            } catch (error) {
+                document.getElementById('paymentResult').innerHTML = 
+                    `<p style="color: red;">Error: ${error.message}</p>`;
+            }
+        }
+    </script>
+</body>
+</html>

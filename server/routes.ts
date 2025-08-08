@@ -676,6 +676,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json({
         success: true,
         paymentData: {
+          public_key: process.env.INTASEND_PUBLIC_KEY,
           amount,
           currency: 'USD',
           email: user.email,
@@ -683,6 +684,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           first_name: user.firstName || 'Student',
           last_name: user.lastName || 'User',
           api_ref: apiRef,
+          redirect_url: `${req.protocol}://${req.get('host')}/payment-success`,
           comment: `${product} ${subscriptionType} subscription`
         }
       });

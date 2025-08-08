@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Customer Flow Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .step { margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 5px; }
+        .success { background: #e8f5e8; }
+        .error { background: #ffe8e8; }
+        button { padding: 10px 15px; margin: 5px; cursor: pointer; }
+        pre { background: #f5f5f5; padding: 10px; overflow: auto; }
+    </style>
+</head>
+<body>
+    <h1>Complete Customer Flow Test</h1>
+    <p><strong>This tests the entire customer journey from registration to payment</strong></p>
+    
+    <div class="step">
+        <h2>Step 1: Register New Customer</h2>
+        <p>This simulates a new customer registering for the first time:</p>
+        <button onclick="testRegistration()">Register Test Customer</button>
+        <div id="registrationResult"></div>
+    </div>
+    
+    <div class="step">
+        <h2>Step 2: Verify Authentication</h2>
+        <p>Check if the customer is properly authenticated after registration:</p>
+        <button onclick="checkAuthentication()">Check Authentication Status</button>
+        <div id="authResult"></div>
+    </div>
+    
+    <div class="step">
+        <h2>Step 3: Initialize Payment</h2>
+        <p>Test payment initialization (this is what happens when customer clicks "Pay Now"):</p>
+        <button onclick="initializePayment()">Initialize HESI 1-Month Payment</button>
+        <div id="paymentResult"></div>
+    </div>
+    
+    <div class="step">
+        <h2>Step 4: Test Login Flow</h2>
+        <p>Test login for returning customers:</p>
+        <input type="email" id="loginEmail" placeholder="Email" value="test@example.com" />
+        <input type="password" id="loginPassword" placeholder="Password" value="Test123!" />
+        <button onclick="testLogin()">Test Login</button>
+        <div id="loginResult"></div>
+    </div>
+    
+    <div class="step">
+        <h2>Step 5: Access Simplified Checkout</h2>
+        <p>After authentication, access the simplified checkout page:</p>
+        <a href="/simplified-checkout?product=HESI&type=1-month" target="_blank">
+            <button>Open Simplified Checkout</button>
+        </a>
+        <p><em>This should open without "authentication required" error</em></p>
+    </div>
+
+    <script>
+        function updateResult(elementId, data, isSuccess = true) {
+            const element = document.getElementById(elementId);
+            element.innerHTML = `<pre>${JSON.stringify(data, null, 2)}</pre>`;
+            element.parentElement.className = isSuccess ? 'step success' : 'step error';
+        }
+
+        async function testRegistration() {
+            try {
+                const randomEmail = `test${Date.now()}@example.com`;
+                const response = await fetch('/api/auth/register', {
+                    method: 'POST',
+                    credentials: 'include',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        email: randomEmail,
+                        password: 'Test123!',
+                        firstName: 'Test',
+                        lastName: 'Customer',
+                        phoneNumber: '+254768011322'
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok && data.user) {
+                    // Store user data for testing purposes
+                    sessionStorage.setItem('test-user-data', JSON.stringify(data.user));
+                    updateResult('registrationResult', {
+                        status: 'SUCCESS',
+                        message: 'Customer registered successfully!',
+                        user: data.user
+                    });
+                } else {
+                    updateResult('registrationResult', {
+                        status: 'ERROR',
+                        message: data.message || 'Registration failed'
+                    }, false);
+                }
+            } catch (error) {
+                updateResult('registrationResult', {
+                    status: 'ERROR',
+                    message: error.message
+                }, false);
+            }
+        }
+
+        async function checkAuthentication() {
+            try {
+                const response = await fetch('/api/auth/me', {
+                    credentials: 'include',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok && data.id) {
+                    updateResult('authResult', {
+                        status: 'AUTHENTICATED',
+                        user: data
+                    });
+                } else {
+                    updateResult('authResult', {
+                        status: 'NOT_AUTHENTICATED',
+                        message: data.message || 'No authentication found'
+                    }, false);
+                }
+            } catch (error) {
+                updateResult('authResult', {
+                    status: 'ERROR',
+                    message: error.message
+                }, false);
+            }
+        }
+
+        async function initializePayment() {
+            try {
+                const response = await fetch('/api/payment/intasend-init', {
+                    method: 'POST',
+                    credentials: 'include',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        product: 'HESI',
+                        subscriptionType: '1-month'
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok && data.success) {
+                    updateResult('paymentResult', {
+                        status: 'PAYMENT_READY',
+                        message: 'Payment initialization successful!',
+                        paymentData: data.paymentData
+                    });
+                } else {
+                    updateResult('paymentResult', {
+                        status: 'PAYMENT_FAILED',
+                        message: data.message || 'Payment initialization failed'
+                    }, false);
+                }
+            } catch (error) {
+                updateResult('paymentResult', {
+                    status: 'ERROR',
+                    message: error.message
+                }, false);
+            }
+        }
+
+        async function testLogin() {
+            try {
+                const email = document.getElementById('loginEmail').value;
+                const password = document.getElementById('loginPassword').value;
+                
+                const response = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    credentials: 'include',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok && data.user) {
+                    updateResult('loginResult', {
+                        status: 'LOGIN_SUCCESS',
+                        message: 'Customer logged in successfully!',
+                        user: data.user
+                    });
+                } else {
+                    updateResult('loginResult', {
+                        status: 'LOGIN_FAILED',
+                        message: data.message || 'Login failed'
+                    }, false);
+                }
+            } catch (error) {
+                updateResult('loginResult', {
+                    status: 'ERROR',
+                    message: error.message
+                }, false);
+            }
+        }
+    </script>
+</body>
+</html>

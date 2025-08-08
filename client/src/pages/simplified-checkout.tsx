@@ -154,9 +154,9 @@ export default function SimplifiedCheckout() {
         const data = await response.json();
         
         if (data.success && data.paymentData) {
-          // Initialize IntaSend payment
+          // Initialize IntaSend payment with proper public key
           const intasend = new window.IntaSend({
-            publicAPIKey: data.paymentData.public_key,
+            publicAPIKey: process.env.INTASEND_PUBLIC_KEY || data.paymentData.public_key,
             live: true
           });
 
