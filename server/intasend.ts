@@ -42,17 +42,25 @@ export async function createPaymentCheckout(paymentData: IntaSendPaymentRequest)
       api_ref: paymentData.api_ref
     });
 
+    // IntaSend checkout API uses publishable key only (not secret key)
     const response = await fetch(`${INTASEND_BASE_URL}/checkout/`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${INTASEND_SECRET_KEY}`,
         'Accept': 'application/json'
       },
       body: JSON.stringify({
-        ...paymentData,
-        live: true, // Use live mode
-        payment_methods: ['CARD', 'APPLE-PAY', 'GOOGLE-PAY', 'BANK-TRANSFER'] // All except M-PESA
+        public_key: INTASEND_PUBLIC_KEY, // Only publishable key needed for checkout
+        amount: paymentData.amount,
+        currency: paymentData.currency,
+        email: paymentData.email,
+        phone_number: paymentData.phone_number,
+        first_name: paymentData.first_name,
+        last_name: paymentData.last_name,
+        api_ref: paymentData.api_ref,
+        comment: paymentData.comment,
+        redirect_url: paymentData.redirect_url,
+        payment_methods: ['CARD-PAYMENT', 'BANK', 'APPLE-PAY', 'GOOGLE-PAY'] // All except M-PESA
       })
     });
 
@@ -71,7 +79,7 @@ export async function createPaymentCheckout(paymentData: IntaSendPaymentRequest)
     return {
       success: true,
       checkout_id: responseData.id,
-      checkout_url: responseData.checkout_url
+      checkout_url: responseData.url // IntaSend returns 'url' not 'checkout_url'
     };
 
   } catch (error: any) {
@@ -83,7 +91,7 @@ export async function createPaymentCheckout(paymentData: IntaSendPaymentRequest)
   }
 }
 
-// Verify payment status
+// Verify payment status (this requires secret key)
 export async function verifyPayment(checkoutId: string): Promise<{ success: boolean; status?: string; error?: string }> {
   try {
     const response = await fetch(`${INTASEND_BASE_URL}/checkout/${checkoutId}/`, {
@@ -97,6 +105,7 @@ export async function verifyPayment(checkoutId: string): Promise<{ success: bool
     const data = await response.json() as any;
 
     if (!response.ok) {
+      console.error('Payment verification error:', data);
       return {
         success: false,
         error: data.error || 'Failed to verify payment'
