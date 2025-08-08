@@ -101,6 +101,7 @@ export default function Register() {
       const response = await fetch("/api/auth/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        credentials: "include", // Ensure cookies are included
         body: JSON.stringify(registrationData),
       });
 
@@ -114,19 +115,21 @@ export default function Register() {
       // Store product data for checkout
       sessionStorage.setItem('checkout-product', JSON.stringify(productData));
       sessionStorage.setItem('user-registration', JSON.stringify(registrationData));
+      sessionStorage.setItem('user-email', formData.email); // Store email for verification
       
       console.log('Stored registration data:', registrationData);
       console.log('Stored product data:', productData);
+      console.log('User registered:', data.user);
 
       toast({
         title: "Account Created Successfully!",
         description: `Welcome ${data.user.firstName}! Redirecting to secure payment...`,
       });
 
-      // Redirect to IntaSend checkout page
+      // Small delay to ensure session cookie is set, then redirect
       setTimeout(() => {
         window.location.href = `/intasend-checkout?product=${productData.product}&type=${productData.subscriptionType}`;
-      }, 1500);
+      }, 2000);
       
     } catch (error: any) {
       toast({

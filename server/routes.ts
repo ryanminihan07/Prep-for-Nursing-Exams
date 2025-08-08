@@ -589,14 +589,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Set session
       (req.session as any).userId = newUser.id;
       (req.session as any).userEmail = newUser.email;
-
-      // Return user data (without password)
-      const { passwordHash: _, ...userWithoutPassword } = newUser;
-      res.json({ 
-        user: userWithoutPassword, 
-        message: referrerUserId 
-          ? "Account created successfully! You received a 15% discount for being referred."
-          : "Account created successfully" 
+      
+      // Save session explicitly before sending response
+      req.session.save((err) => {
+        if (err) {
+          console.error('Session save error:', err);
+        }
+        
+        // Return user data (without password)
+        const { passwordHash: _, ...userWithoutPassword } = newUser;
+        res.json({ 
+          user: userWithoutPassword, 
+          message: referrerUserId 
+            ? "Account created successfully! You received a 15% discount for being referred."
+            : "Account created successfully" 
+        });
       });
     } catch (error: unknown) {
       const errorMessage = error instanceof Error ? error.message : "Failed to create account";

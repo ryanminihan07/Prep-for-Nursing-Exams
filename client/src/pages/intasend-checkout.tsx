@@ -73,25 +73,70 @@ export default function IntaSendCheckout() {
 
   const fetchUserDetails = async () => {
     try {
+      // Check if user just registered (coming from registration page)
+      const userEmail = sessionStorage.getItem('user-email');
+      const checkoutProduct = sessionStorage.getItem('checkout-product');
+      
+      console.log('Checking for recent registration:', { userEmail, checkoutProduct });
+      
       const response = await fetch("/api/auth/me", {
-        credentials: "include"
+        credentials: "include",
+        headers: {
+          "Content-Type": "application/json"
+        }
       });
+      
+      console.log('Auth check response:', response.status);
       
       if (response.ok) {
         const userData = await response.json();
+        console.log('User authenticated:', userData);
         setUserDetails(userData);
+        
+        // Clear registration data after successful auth
+        if (userEmail) {
+          sessionStorage.removeItem('user-email');
+        }
       } else if (response.status === 401) {
-        toast({
-          title: "Authentication Required",
-          description: "Please log in or register to continue with payment.",
-          variant: "destructive",
-        });
-        setTimeout(() => {
-          window.location.href = `/register?product=${product}&package=${subscriptionType}`;
-        }, 2000);
+        // If we have registration data, try to re-authenticate
+        if (userEmail && checkoutProduct) {
+          console.log('User just registered, retrying authentication...');
+          // Wait a bit and retry
+          setTimeout(async () => {
+            const retryResponse = await fetch("/api/auth/me", {
+              credentials: "include"
+            });
+            if (retryResponse.ok) {
+              const userData = await retryResponse.json();
+              setUserDetails(userData);
+              sessionStorage.removeItem('user-email');
+            } else {
+              // Fall back to login
+              toast({
+                title: "Session Error",
+                description: "Please log in to continue with payment.",
+                variant: "destructive",
+              });
+              setTimeout(() => {
+                window.location.href = `/login?redirect=/intasend-checkout?product=${product}%26type=${subscriptionType}`;
+              }, 2000);
+            }
+          }, 1000);
+        } else {
+          // No registration data, redirect to register
+          toast({
+            title: "Authentication Required",
+            description: "Please register to continue with payment.",
+            variant: "destructive",
+          });
+          setTimeout(() => {
+            window.location.href = `/register?product=${product}&package=${subscriptionType}`;
+          }, 2000);
+        }
       }
     } catch (error) {
       console.error("Error fetching user:", error);
+      setError("Failed to verify authentication");
     }
   };
 
