@@ -734,7 +734,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Create unique payment reference
       const apiRef = `${product}_${subscriptionType}_${userId}_${Date.now()}`;
       
-      // Use IntaSend SDK format - correct authentication method
+      // Convert cents to dollars for IntaSend (9800 cents = $98)
       const checkoutData = {
         amount: amount / 100, // Convert cents to dollars for IntaSend
         currency: 'USD',
@@ -744,22 +744,29 @@ export async function registerRoutes(app: Express): Promise<Server> {
         phone_number: user.phoneNumber || '+1234567890',
         api_ref: apiRef,
         redirect_url: `${req.protocol}://${req.get('host')}/payment-success`,
-        comment: `${product} ${subscriptionType} subscription`
+        comment: `${product} ${subscriptionType} subscription`,
+        method: ['CARD-PAYMENT', 'BANK', 'APPLE-PAY', 'GOOGLE-PAY'] // All except M-PESA
       };
 
       console.log('Creating IntaSend checkout with credentials for:', user.email);
       console.log('Checkout data:', checkoutData);
 
-      // Use correct IntaSend production endpoint and authentication
+      // Use exact IntaSend API format from documentation
+      const finalPayload = {
+        ...checkoutData,
+        public_key: process.env.INTASEND_PUBLIC_KEY
+      };
+
+      console.log('Final payload to IntaSend:', finalPayload);
+      console.log('Using secret key:', process.env.INTASEND_SECRET_KEY?.substring(0, 20) + '...');
+
       const response = await fetch('https://payment.intasend.com/api/v1/checkout/', {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json',
-          'X-IntaSend-Public-Key-Live': process.env.INTASEND_PUBLIC_KEY,
-          'Authorization': `Bearer ${process.env.INTASEND_SECRET_KEY}`
+          'Authorization': `Bearer ${process.env.INTASEND_SECRET_KEY}`,
+          'Content-Type': 'application/json'
         },
-        body: JSON.stringify(checkoutData)
+        body: JSON.stringify(finalPayload)
       });
 
       const responseData = await response.json() as any;
