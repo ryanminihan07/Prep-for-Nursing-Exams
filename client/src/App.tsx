@@ -39,6 +39,7 @@ const StudyPlans = lazy(() => import("@/pages/study-plans"));
 const EmailPreferences = lazy(() => import("@/pages/email-preferences"));
 const PaymentCheckout = lazy(() => import("@/pages/payment-checkout"));
 const IntaSendCheckout = lazy(() => import("@/pages/intasend-checkout"));
+const SimplifiedCheckout = lazy(() => import("@/pages/simplified-checkout"));
 const EmbeddedCheckout = lazy(() => import("@/pages/embedded-checkout"));
 
 // Test components (development only) - separate from imported ones
@@ -214,6 +215,9 @@ function Router() {
           </Route>
           <Route path="/intasend-checkout">
             {() => <SafeRoute><IntaSendCheckout /></SafeRoute>}
+          </Route>
+          <Route path="/simplified-checkout">
+            {() => <SafeRoute><SimplifiedCheckout /></SafeRoute>}
           </Route>
           <Route path="/embedded-checkout">
             {() => <SafeRoute><EmbeddedCheckout /></SafeRoute>}
