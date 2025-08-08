@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IntaSend Payment Test</title>
+    <script src="https://unpkg.com/intasend-inlinejs-sdk@4.0.7/build/intasend-inline.js"></script>
+</head>
+<body>
+    <h1>IntaSend Payment Modal Test</h1>
+    
+    <button id="testButton" class="intaSendPayButton" 
+            data-amount="59" 
+            data-currency="USD"
+            data-email="test@example.com"
+            data-first_name="Test"
+            data-last_name="User"
+            data-phone_number="+254700000001"
+            data-api_ref="TEST_REF_123"
+            data-comment="Test payment">
+        Test Payment Modal
+    </button>
+
+    <script>
+        // Wait for SDK to load
+        window.addEventListener('load', function() {
+            console.log('Page loaded, initializing IntaSend...');
+            
+            setTimeout(() => {
+                if (window.IntaSend) {
+                    console.log('IntaSend available, setting up...');
+                    
+                    new window.IntaSend({
+                        publicAPIKey: "ISPubKey_live_91a1f134-89e9-466e-bba5-c7a133f21334",
+                        live: true
+                    })
+                    .on("COMPLETE", (results) => {
+                        console.log("Payment completed:", results);
+                        alert("Payment completed successfully!");
+                    })
+                    .on("FAILED", (results) => {
+                        console.log("Payment failed:", results);
+                        alert("Payment failed: " + JSON.stringify(results));
+                    })
+                    .on("IN-PROGRESS", () => {
+                        console.log("Payment in progress...");
+                    })
+                    .on("CLOSED", () => {
+                        console.log("Payment modal closed");
+                    });
+                    
+                    console.log('IntaSend setup complete');
+                } else {
+                    console.error('IntaSend not available');
+                    alert('IntaSend SDK not loaded');
+                }
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

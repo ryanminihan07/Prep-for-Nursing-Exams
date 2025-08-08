@@ -40,9 +40,9 @@ export default function IntaSendCheckout() {
     // Try multiple CDN sources
     const loadIntaSend = async () => {
       const sources = [
-        'https://cdn.jsdelivr.net/npm/intasend-inlinejs-sdk@3/build/intasend-inline.js',
-        'https://unpkg.com/intasend-inlinejs-sdk@3/build/intasend-inline.js',
-        'https://js.intasend.com/sdk.js'
+        'https://unpkg.com/intasend-inlinejs-sdk@4.0.7/build/intasend-inline.js',
+        'https://cdn.jsdelivr.net/npm/intasend-inlinejs-sdk@4.0.7/build/intasend-inline.js',
+        'https://unpkg.com/intasend-inlinejs-sdk@3/build/intasend-inline.js'
       ];
 
       for (const src of sources) {
@@ -259,15 +259,12 @@ export default function IntaSendCheckout() {
       document.body.appendChild(tempButton);
       console.log('Temporary payment button added to DOM');
 
-      // Now create IntaSend instance with the button in place
+      // Initialize IntaSend with proper setup according to v4 documentation
       const intasendInstance = new window.IntaSend({
         publicAPIKey: publicKey,
-        live: true, // Production mode
-        currency: 'USD'
-      });
-
-      // Set up event handlers
-      intasendInstance.on("COMPLETE", async (results: any) => {
+        live: true // Production mode
+      })
+      .on("COMPLETE", async (results: any) => {
         console.log("Payment successful:", results);
         setLoading(false);
         
@@ -302,9 +299,8 @@ export default function IntaSendCheckout() {
         if (document.body.contains(tempButton)) {
           document.body.removeChild(tempButton);
         }
-      });
-
-      intasendInstance.on("FAILED", (results: any) => {
+      })
+      .on("FAILED", (results: any) => {
         console.log("Payment failed:", results);
         setLoading(false);
         toast({
@@ -317,9 +313,8 @@ export default function IntaSendCheckout() {
         if (document.body.contains(tempButton)) {
           document.body.removeChild(tempButton);
         }
-      });
-
-      intasendInstance.on("CLOSED", () => {
+      })
+      .on("CLOSED", () => {
         console.log("Payment modal closed");
         setLoading(false);
         
@@ -327,9 +322,12 @@ export default function IntaSendCheckout() {
         if (document.body.contains(tempButton)) {
           document.body.removeChild(tempButton);
         }
+      })
+      .on("IN-PROGRESS", () => {
+        console.log("Payment in progress...");
       });
 
-      console.log('IntaSend instance created with event handlers');
+      console.log('IntaSend instance created with all event handlers');
       
       // Give IntaSend a moment to scan and bind to buttons, then trigger
       setTimeout(() => {
