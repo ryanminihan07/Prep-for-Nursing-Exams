@@ -25,7 +25,7 @@ import { Home, NotFound } from '@/utils/lazyImports';
 import {
   Dashboard, Quiz, CourseDetail, Admin, AdminCourses, AdminQuizzes, PracticeQuestions,
   About, Contact, TeasTestPrep, NgnNclexRn, HesiA2TestPrep, HesiTestPrep,
-  MultiPayment, PaymentOptions, EmbeddedPayment, IntaSendInlinePayment, PaymentSuccess,
+  PaymentSuccess,
   Register, CheckoutSummary, FreeTrial, PracticeFreeTrial,
   Blog, BlogPost, PrivacyPolicy, TermsOfService, CookiePolicy, LearningProgress,
   Courses, Packages
@@ -37,19 +37,17 @@ const PerformanceTracking = lazy(() => import("@/pages/performance-tracking"));
 const Bookmarks = lazy(() => import("@/pages/bookmarks"));
 const StudyPlans = lazy(() => import("@/pages/study-plans"));
 const EmailPreferences = lazy(() => import("@/pages/email-preferences"));
-const PaymentCheckout = lazy(() => import("@/pages/payment-checkout"));
-const IntaSendCheckout = lazy(() => import("@/pages/intasend-checkout"));
-const SimplifiedCheckout = lazy(() => import("@/pages/simplified-checkout"));
-const EmbeddedCheckout = lazy(() => import("@/pages/embedded-checkout"));
+
+
+
+
 const CheckoutPage = lazy(() => import("@/pages/checkout"));
 const PaymentSuccessPage = lazy(() => import("@/pages/payment-success"));
 
 // Test components (development only) - separate from imported ones
 const TestImageComponent = lazy(() => import("@/components/TestImage"));
 const ImageTestPage = lazy(() => import("@/pages/image-test"));
-const TestInlinePaymentPage = lazy(() => import("@/pages/test-inline-payment"));
-const TestPaymentPage = lazy(() => import("@/pages/test-payment"));
-const TestPaymentFix = lazy(() => import("@/pages/TestPaymentFix"));
+
 // Additional imports - keep as direct imports for critical functionality
 import Referrals from "@/pages/referrals";
 import Login from "@/pages/login";
@@ -189,51 +187,19 @@ function Router() {
             {() => <SafeRoute><HesiA2TestPrep /></SafeRoute>}
           </Route>
 
-          {/* Removed Stripe-based routes - using IntaSend instead */}
-          {/* <Route path="/checkout" component={Checkout} />
-          <Route path="/subscribe" component={Subscribe} /> */}
-          <Route path="/payment">
-            {() => <SafeRoute><MultiPayment /></SafeRoute>}
-          </Route>
-          <Route path="/payment-options">
-            {() => <SafeRoute><PaymentOptions /></SafeRoute>}
-          </Route>
-          <Route path="/embedded-payment">
-            {() => <SafeRoute><EmbeddedPayment /></SafeRoute>}
-          </Route>
-          <Route path="/inline-payment">
-            {() => <SafeRoute><IntaSendInlinePayment /></SafeRoute>}
-          </Route>
-          <Route path="/test-inline-payment">
-            {() => <SafeRoute><TestInlinePaymentPage /></SafeRoute>}
-          </Route>
-          <Route path="/test-payment">
-            {() => <SafeRoute><TestPaymentPage /></SafeRoute>}
-          </Route>
-          <Route path="/test-payment-fix">
-            {() => <SafeRoute><TestPaymentFix /></SafeRoute>}
-          </Route>
+          {/* Payment routes now use Stripe */}
+
           <Route path="/payment-success">
             {() => <SafeRoute><PaymentSuccess /></SafeRoute>}
           </Route>
-          <Route path="/payment-checkout">
-            {() => <SafeRoute><PaymentCheckout /></SafeRoute>}
-          </Route>
-          <Route path="/intasend-checkout">
-            {() => <SafeRoute><IntaSendCheckout /></SafeRoute>}
-          </Route>
-          <Route path="/simplified-checkout">
-            {() => <SafeRoute><SimplifiedCheckout /></SafeRoute>}
-          </Route>
+
           <Route path="/checkout">
             {() => <SafeRoute><Suspense fallback={<LoadingScreen />}><CheckoutPage /></Suspense></SafeRoute>}
           </Route>
           <Route path="/payment-success">
             {() => <SafeRoute><Suspense fallback={<LoadingScreen />}><PaymentSuccessPage /></Suspense></SafeRoute>}
           </Route>
-          <Route path="/embedded-checkout">
-            {() => <SafeRoute><EmbeddedCheckout /></SafeRoute>}
-          </Route>
+
           <Route path="/blog">
             {() => <SafeRoute><Blog /></SafeRoute>}
           </Route>

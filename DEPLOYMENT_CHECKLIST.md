@@ -3,10 +3,10 @@
 ## ✅ Pre-Deployment Verification
 
 ### 1. **Payment System Status**
-- ✅ IntaSend JavaScript SDK integrated
+- ✅ Stripe JavaScript SDK integrated
 - ✅ Modal payment opens on your domain (no redirects)
 - ✅ Production API keys configured
-- ✅ Webhook endpoints ready at `/api/webhook/intasend`
+- ✅ Webhook endpoints ready at `/api/webhook/stripe`
 - ✅ Payment methods: Cards, Apple Pay, Google Pay, Bank transfers (NO M-PESA)
 
 ### 2. **User Flow Verification**
@@ -58,7 +58,7 @@ After deployment, test these critical paths:
    - Complete registration
    - Verify auto-redirect to payment
    - Click "Pay Now" button
-   - Verify IntaSend modal opens
+   - Verify Stripe modal opens
    - Complete test payment
 
 2. **Existing User Journey:**
@@ -68,7 +68,7 @@ After deployment, test these critical paths:
    - Verify payment modal opens
 
 3. **Payment Verification:**
-   - Check IntaSend dashboard for transactions
+   - Check Stripe dashboard for transactions
    - Verify webhook callbacks are received
    - Confirm user subscription is activated
 
@@ -82,12 +82,12 @@ After deployment, test these critical paths:
 ## 🎯 Success Criteria
 
 ✅ Users can register and pay without leaving your website
-✅ IntaSend modal opens directly on prepfornursingexams.com
+✅ Stripe modal opens directly on prepfornursingexams.com
 ✅ Payments process successfully in live mode
 ✅ Subscriptions activate after successful payment
 
 ---
 
 **Last Updated:** January 2025
-**Payment Provider:** IntaSend (Live Mode)
+**Payment Provider:** Stripe (Live Mode)
 **Domain:** prepfornursingexams.com

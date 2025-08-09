@@ -23,22 +23,20 @@ export const HesiA2TestPrep = lazy(() => import('@/pages/hesi-a2-test-prep'));
 export const HesiTestPrep = lazy(() => import('@/pages/hesi-test-prep'));
 
 // Payment pages (defer until needed)
-export const MultiPayment = lazy(() => import('@/pages/multi-payment'));
-export const PaymentOptions = lazy(() => import('@/pages/payment-options'));
-export const EmbeddedPayment = lazy(() => import('@/pages/embedded-payment'));
-export const IntaSendInlinePayment = lazy(() => import('@/pages/intasend-inline-payment'));
+// Note: Old IntaSend payment pages have been removed - using Stripe only
+
 export const PaymentSuccess = lazy(() => import('@/pages/payment-success'));
 export const Register = lazy(() => import('@/pages/register'));
-export const CheckoutSummary = lazy(() => import('@/pages/checkout-summary'));
+
 export const FreeTrial = lazy(() => import('@/pages/free-trial'));
 export const PracticeFreeTrial = lazy(() => import('@/pages/practice-free-trial'));
 
 // Content pages (lowest priority)
 export const Blog = lazy(() => import('@/pages/blog'));
 export const BlogPost = lazy(() => import('@/pages/blog-post'));
-export const PrivacyPolicy = lazy(() => import('@/pages/PrivacyPolicy'));
-export const TermsOfService = lazy(() => import('@/pages/TermsOfService'));
-export const CookiePolicy = lazy(() => import('@/pages/CookiePolicy'));
+export const PrivacyPolicy = lazy(() => import('@/pages/privacy-policy'));
+export const TermsOfService = lazy(() => import('@/pages/terms-of-service'));
+export const CookiePolicy = lazy(() => import('@/pages/cookie-policy'));
 export const LearningProgress = lazy(() => import('@/pages/learning-progress'));
 
 // Only load courses if user needs them

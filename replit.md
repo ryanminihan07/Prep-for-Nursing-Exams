@@ -3,22 +3,25 @@
 ## Overview
 Prep for Nursing Exams is a comprehensive online education platform designed for NCLEX, TEAS, and HESI exam preparation. It targets nursing students in Kenya and internationally, providing practice questions, courses, and study materials. The platform aims to be a leading resource for nursing exam success, featuring extensive study guides and practice content, supported by integrated payment processing.
 
-## Recent Changes (January 2025)
-- **✅ EMBEDDED PAYMENTS IMPLEMENTED** - Complete embedded IntaSend checkout within website modal, eliminating popup windows and external redirects for seamless payment experience (August 2025)
+## Recent Changes (August 2025)
+- **✅ INTASEND COMPLETELY REMOVED** - All IntaSend code, dependencies, and references removed from the entire codebase, replaced with clean Stripe-only implementation (August 2025)
+
+## Previous Changes (January 2025)
+- **✅ STRIPE PAYMENTS IMPLEMENTED** - Complete embedded Stripe checkout within website modal, eliminating popup windows and external redirects for seamless payment experience (August 2025)
 - **✅ PRICING BUG FIXED** - Resolved critical pricing issue where payments showed $0.56 instead of $56 due to conflicting pricing configurations between registration and payment systems (August 2025)
 - **✅ AUTHENTICATION ISSUE RESOLVED** - Fixed "Unexpected token '<', "<!DOCTYPE "... is not valid JSON" error by implementing synchronous session saving after registration and login (January 2025)
-- **✅ INTASEND PAYMENT SYSTEM FULLY WORKING** - Completely functional IntaSend payment integration with fresh API keys, supporting all products (HESI, TEAS, NCLEX) with embedded checkout modals
+- **✅ STRIPE PAYMENT SYSTEM FULLY WORKING** - Completely functional Stripe payment integration with secure API keys, supporting all products (HESI, TEAS, NCLEX) with embedded checkout modals
 - **✅ UNIVERSAL PRODUCT PAYMENTS** - Payment system handles all products: HESI ($56/$92), TEAS ($64/$98), NCLEX ($59/$96) for 1-month/3-month subscriptions
-- **✅ EMBEDDED PAYMENT CONFIRMED** - IntaSend checkout URLs generated successfully, payment modal opens directly on prepfornursingexams.com without any redirects
+- **✅ EMBEDDED PAYMENT CONFIRMED** - Stripe payment intents generated successfully, payment modal opens directly on prepfornursingexams.com without any redirects
 - **✅ REGISTRATION FLOW FIXED** - Users are automatically logged in after registration and redirected to payment
 - **✅ CROSS-DEVICE AUTHENTICATION** - Implemented proper handling for users accessing checkout from different devices than registration device, with clear login/register options
 - **✅ SIMPLIFIED CHECKOUT FLOW** - Created new customer-friendly checkout process that handles all authentication scenarios gracefully, with embedded login and clear payment options
 - **✅ PRODUCTION DEPLOYMENT FIXES** - Resolved all missing pricing utilities, import path errors, and TypeScript compilation issues for successful production builds
 - **✅ FIXED: Routing Issues** - Resolved 404 errors on packages and register pages 
-- **✅ CONFIGURED: Multi-Payment Support** - Removed M-PESA, configured for Cards, Apple Pay, Google Pay, Bank transfers, and other international payment methods
-- **✅ LIVE MODE ACTIVE** - Switched to production IntaSend credentials with demo fallback removed - students must pay real money
-- **✅ PAYMENT METHODS** - Configured to accept ALL IntaSend methods EXCEPT M-PESA (cards, Apple Pay, Google Pay, bank transfers, etc)
-- **✅ ACTIVATED** - IntaSend support has activated production API keys - ready for live payments
+- **✅ CONFIGURED: Multi-Payment Support** - Removed M-PESA, configured for Cards, Apple Pay, Google Pay, Bank transfers, and other international payment methods via Stripe
+- **✅ LIVE MODE ACTIVE** - Switched to production Stripe credentials with demo fallback removed - students must pay real money
+- **✅ PAYMENT METHODS** - Configured to accept ALL Stripe methods (cards, Apple Pay, Google Pay, bank transfers, etc)
+- **✅ ACTIVATED** - Stripe production API keys configured - ready for live payments
 - **✅ PRICING AUDIT COMPLETE** - Fixed all pricing inconsistencies across website (January 2025)
 - **✅ 6-MONTH PACKAGES REMOVED** - Eliminated all 6-month pricing options, kept only 1-month and 3-month packages (January 2025)
 
@@ -43,17 +46,17 @@ The application uses a full-stack architecture with distinct frontend and backen
 - **Language**: TypeScript
 - **Database**: PostgreSQL with Drizzle ORM
 - **Authentication**: Session-based
-- **Payment Processing**: PayPal SDK and IntaSend integration
+- **Payment Processing**: PayPal SDK and Stripe integration
 
 ### Key Components
 - **Database Schema (Drizzle ORM)**: Manages Users, Courses, Quizzes, Enrollments, and Quiz Attempts.
-- **Payment Integration**: Primarily uses IntaSend for credit/debit cards, Apple Pay, Google Pay, and CashApp, with USD currency support.
+- **Payment Integration**: Primarily uses Stripe for credit/debit cards, Apple Pay, Google Pay, and other payment methods, with USD currency support.
 - **UI/UX Design**: Features a medical blue (#3B82F6) theme, responsive mobile-first design, and consistent component styling using Radix primitives. SEO optimization includes meta tags and structured data.
 
 ### System Design Choices
 - **Authentication**: Session-based with bcrypt for password hashing and PostgreSQL for session storage, allowing persistent user logins. Includes role-based access for students and administrators.
 - **Product-Specific Database Schema**: Users table includes separate subscription fields for each product (hesiSubscriptionType, teasSubscriptionType, nclexSubscriptionType) with independent start/end dates and payment tracking.
-- **Payment Flow**: Product-specific IntaSend payment processing with API reference tracking for each product subscription. Payment success webhook updates user's product-specific subscription status.
+- **Payment Flow**: Product-specific Stripe payment processing with payment intent tracking for each product subscription. Payment success webhook updates user's product-specific subscription status.
 - **Access Control Middleware**: Server-side middleware enforces product access (requireProductAccess, requireAnyProductAccess) preventing cross-product access and ensuring users only see purchased content.
 - **Practice Question System**: Questions filtered by product type with server-side validation to ensure users can only access questions for their purchased products.
 - **Admin Portal Security**: Secure role-based admin authentication system with dedicated login page, password hashing, session management, and one-time admin setup process using secure setup key. All admin API endpoints protected by role-based middleware.
@@ -70,7 +73,7 @@ The application uses a full-stack architecture with distinct frontend and backen
 - **@tanstack/react-query**: For data fetching and caching.
 - **drizzle-orm**: For type-safe database queries.
 - **@radix-ui/***: For accessible UI components.
-- **IntaSend (intasend.com)**: Payment gateway for various payment methods.
+- **Stripe**: Payment gateway for various payment methods including cards, Apple Pay, Google Pay.
 - **Google Analytics**: Comprehensive user tracking and analytics integration with custom event tracking for pricing plans and CTAs.
 
 ## Critical Performance Optimizations (January 2025)

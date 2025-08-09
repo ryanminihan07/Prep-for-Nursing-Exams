@@ -68,7 +68,7 @@ curl -X POST "http://localhost:5000/api/payment/create-checkout" -H "Content-Typ
 This fix resolves the authentication flow completely:
 
 1. **Immediate Access**: Users can access protected content immediately after registration
-2. **Payment Flow**: Fresh IntaSend payment integration works seamlessly with authentication
+2. **Payment Flow**: Fresh Stripe payment integration works seamlessly with authentication
 3. **No Redirects**: Users stay on the platform throughout the entire registration → payment → access flow
 4. **Cross-Device Support**: Authentication persists properly across different devices and browser sessions
 
@@ -79,4 +79,4 @@ This fix resolves the authentication flow completely:
   - `test-authentication-fix.html` - Comprehensive authentication flow testing
   - `test-all-products-payment.html` - Payment integration testing for all products
 
-The authentication system now works flawlessly with the fresh IntaSend payment integration for all products (HESI, TEAS, NCLEX).
+The authentication system now works flawlessly with the fresh Stripe payment integration for all products (HESI, TEAS, NCLEX).

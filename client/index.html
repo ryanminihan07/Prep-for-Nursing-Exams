@@ -370,13 +370,7 @@
         }
       }
       
-      // Preload IntaSend SDK to prevent loading issues
-      const intaSendScript = document.createElement('link');
-      intaSendScript.rel = 'preload';
-      intaSendScript.href = 'https://unpkg.com/intasend-inlinejs-sdk@4.0.7/build/intasend-inline.js';
-      intaSendScript.as = 'script';
-      intaSendScript.crossOrigin = 'anonymous';
-      document.head.appendChild(intaSendScript);
+      // Stripe is loaded on demand by components when needed
       
       // Fallback: Show content after max wait time to prevent permanent blank page
       setTimeout(function() {

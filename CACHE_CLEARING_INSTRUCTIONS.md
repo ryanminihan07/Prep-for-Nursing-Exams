@@ -35,13 +35,13 @@ I've added automatic cache clearing for the deployed version:
 
 ✓ **Cache-Control headers** - Forces browsers not to cache HTML
 ✓ **Local storage clearing** - Clears cached user data on production
-✓ **IntaSend SDK preloading** - Ensures payment script loads correctly
+✓ **Stripe SDK preloading** - Ensures payment script loads correctly
 ✓ **Service worker cache clearing** - Removes cached JavaScript files
 
 ## For Admin/Testing
 When testing the payment flow on new devices:
 1. Always use **incognito/private browsing** for accurate testing
 2. Or clear browser cache before testing
-3. Check console logs for "IntaSend SDK ready!" message
+3. Check console logs for "Stripe SDK ready!" message
 
 The payment modal should now work consistently across all devices after cache clearing.
