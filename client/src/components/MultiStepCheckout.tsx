@@ -90,6 +90,107 @@ export default function MultiStepCheckout() {
     generateCaptcha();
   }, []);
 
+  // Initialize IntaSend for direct payment
+  useEffect(() => {
+    const initializeIntaSend = async () => {
+      try {
+        // Wait for IntaSend script to load
+        let attempts = 0;
+        while (!window.IntaSend && attempts < 50) {
+          await new Promise(resolve => setTimeout(resolve, 100));
+          attempts++;
+        }
+        
+        if (!window.IntaSend) {
+          console.error("IntaSend SDK failed to load");
+          return;
+        }
+
+        // Get public key
+        const response = await fetch("/api/payment/intasend-public-key", {
+          credentials: "include",
+        });
+        
+        if (!response.ok) {
+          throw new Error("Failed to get public key");
+        }
+        
+        const { publicKey } = await response.json();
+
+        // Initialize IntaSend with payment success handler
+        new window.IntaSend({
+          publicAPIKey: publicKey,
+          live: !publicKey.includes('test'),
+        })
+        .on("COMPLETE", async (results: any) => {
+          console.log("Payment completed:", results);
+          
+          // Call backend to process payment success
+          try {
+            const successResponse = await fetch("/api/payment/intasend-success", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              credentials: "include",
+              body: JSON.stringify({ results })
+            });
+            
+            if (successResponse.ok) {
+              toast({
+                title: "Payment Successful!",
+                description: "Your subscription has been activated.",
+              });
+              
+              // Redirect to dashboard after successful payment
+              setTimeout(() => {
+                navigate('/dashboard');
+              }, 2000);
+            } else {
+              const errorData = await successResponse.json();
+              throw new Error(errorData.error || "Failed to activate subscription");
+            }
+          } catch (err: any) {
+            console.error("Payment processing error:", err);
+            toast({
+              title: "Payment Processing Error",
+              description: err.message || "Please contact support",
+              variant: "destructive",
+            });
+          }
+        })
+        .on("FAILED", (results: any) => {
+          console.log("Payment failed:", results);
+          toast({
+            title: "Payment Failed",
+            description: "Please try again or contact support.",
+            variant: "destructive",
+          });
+        })
+        .on("IN-PROGRESS", (results: any) => {
+          console.log("Payment in progress:", results);
+          toast({
+            title: "Processing Payment",
+            description: "Please complete the payment process.",
+          });
+        });
+        
+        console.log("✅ IntaSend initialized for direct payment");
+        
+      } catch (error) {
+        console.error("IntaSend initialization error:", error);
+        toast({
+          title: "Payment System Error",
+          description: "Please refresh the page and try again.",
+          variant: "destructive",
+        });
+      }
+    };
+    
+    // Only initialize if we're on step 2 (payment step)
+    if (currentStep === 2) {
+      initializeIntaSend();
+    }
+  }, [currentStep]);
+
   const generateCaptcha = () => {
     const num1 = Math.floor(Math.random() * 20) + 1;
     const num2 = Math.floor(Math.random() * 20) + 1;
@@ -453,12 +554,19 @@ export default function MultiStepCheckout() {
                 Choose either of the following payment option to make payment.
               </p>
               
-              <Button 
-                onClick={() => setShowPaymentModal(true)}
-                className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 text-lg"
+              <button 
+                className="intaSendPayButton bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 text-lg rounded font-semibold"
+                data-amount={formData.pricing.price}
+                data-currency="USD"
+                data-api-ref={`${formData.product}_${formData.subscriptionType}_${Date.now()}`}
+                data-comment={`${formData.product} ${formData.subscriptionType} subscription`}
+                data-method="CARD-PAYMENT"
+                data-email=""
+                data-phone=""
+                data-country="US"
               >
                 Click Here to Make Payment
-              </Button>
+              </button>
             </div>
             
             <div className="text-center">
