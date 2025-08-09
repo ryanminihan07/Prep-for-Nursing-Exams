@@ -101,7 +101,7 @@ const CheckoutForm = ({ product, subscriptionType, price, onSuccess }: {
         ) : (
           <>
             <CreditCard className="mr-2 h-4 w-4" />
-            Pay ${price}
+            Pay ${(price / 100).toFixed(2)}
           </>
         )}
       </Button>
@@ -129,7 +129,7 @@ export function StripePaymentModal({ product, subscriptionType, price, onClose, 
           body: { 
             product, 
             subscriptionType,
-            amount: price * 100 // Convert to cents
+            amount: price // Already in cents from formData.pricing.price
           }
         });
 
@@ -233,7 +233,7 @@ export function StripePaymentModal({ product, subscriptionType, price, onClose, 
             </div>
             <div className="flex justify-between items-center text-lg font-bold mt-1">
               <span>Total:</span>
-              <span>${price}</span>
+              <span>${(price / 100).toFixed(2)}</span>
             </div>
           </div>
 
