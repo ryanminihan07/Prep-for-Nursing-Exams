@@ -4,7 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Loader2, CreditCard, X } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
-import { safePaymentFetch } from "@/lib/safeFetch";
+import { safeFetch } from "@/lib/safeFetch";
 import { loadStripe } from '@stripe/stripe-js';
 import { Elements, PaymentElement, useStripe, useElements } from '@stripe/react-stripe-js';
 
@@ -124,7 +124,7 @@ export function StripePaymentModal({ product, subscriptionType, price, onClose, 
     const initializePayment = async () => {
       try {
         console.log('🔄 Creating Stripe payment intent...');
-        const result = await safePaymentFetch('/api/payment/stripe-init', {
+        const result = await safeFetch('/api/payment/stripe-init', {
           method: 'POST',
           body: { 
             product, 
