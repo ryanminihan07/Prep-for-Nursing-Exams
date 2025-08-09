@@ -461,9 +461,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Generate unique API reference
       const apiRef = `${product}_${subscriptionType}_${userId}_${Date.now()}`;
       
+      // Use appropriate keys based on environment
+      const isTestMode = process.env.NODE_ENV !== 'production';
+      const publicKey = isTestMode ? process.env.INTASEND_TEST_PUBLIC_KEY : process.env.INTASEND_PUBLIC_KEY;
+      const secretKey = isTestMode ? process.env.INTASEND_TEST_SECRET_KEY : process.env.INTASEND_SECRET_KEY;
+      
       // Create IntaSend checkout session using direct API call
       const checkoutData = {
-        public_key: process.env.INTASEND_PUBLISHABLE_KEY,
+        public_key: publicKey,
         amount: amount / 100, // IntaSend expects amount in dollars, not cents
         currency: 'USD',
         email: user.email,
@@ -475,25 +480,30 @@ export async function registerRoutes(app: Express): Promise<Server> {
       };
       
       // Use IntaSend's direct checkout API
-      const isTestMode = process.env.NODE_ENV !== 'production';
       const checkoutUrl = isTestMode 
         ? 'https://sandbox.intasend.com/api/v1/checkout/'
         : 'https://payment.intasend.com/api/v1/checkout/';
+      
+      console.log('Making IntaSend API request to:', checkoutUrl);
+      console.log('Using secret key:', secretKey?.substring(0, 20) + '...');
+      console.log('Checkout data:', JSON.stringify(checkoutData, null, 2));
       
       const response = await fetch(checkoutUrl, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${process.env.INTASEND_SECRET_KEY}`
+          'Authorization': `Bearer ${secretKey}`
         },
         body: JSON.stringify(checkoutData)
       });
       
       if (!response.ok) {
-        throw new Error(`IntaSend API error: ${response.status} ${response.statusText}`);
+        const errorText = await response.text();
+        console.error('IntaSend API error response:', errorText);
+        throw new Error(`IntaSend API error: ${response.status} ${response.statusText} - ${errorText}`);
       }
       
-      const checkout = await response.json();
+      const checkout = await response.json() as any;
 
       console.log('✅ IntaSend checkout created:', checkout);
 
@@ -593,6 +603,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       // Check payment status using direct API call
       const isTestMode = process.env.NODE_ENV !== 'production';
+      const secretKey = isTestMode ? process.env.INTASEND_TEST_SECRET_KEY : process.env.INTASEND_SECRET_KEY;
       const statusUrl = isTestMode 
         ? `https://sandbox.intasend.com/api/v1/checkout/status/${checkout_id}/`
         : `https://payment.intasend.com/api/v1/checkout/status/${checkout_id}/`;
@@ -600,15 +611,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const statusResponse = await fetch(statusUrl, {
         method: 'GET',
         headers: {
-          'Authorization': `Bearer ${process.env.INTASEND_SECRET_KEY}`
+          'Authorization': `Bearer ${secretKey}`
         }
       });
       
       if (!statusResponse.ok) {
-        throw new Error(`Status check failed: ${statusResponse.status} ${statusResponse.statusText}`);
+        const errorText = await statusResponse.text();
+        console.error('Status check error response:', errorText);
+        throw new Error(`Status check failed: ${statusResponse.status} ${statusResponse.statusText} - ${errorText}`);
       }
       
-      const status = await statusResponse.json();
+      const status = await statusResponse.json() as any;
       
       res.json({ 
         status: status.state,
