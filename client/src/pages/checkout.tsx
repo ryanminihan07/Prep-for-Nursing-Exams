@@ -23,7 +23,7 @@ export default function CheckoutPage() {
 
   const pricing = getPricing(product, subscriptionType);
 
-  // Check authentication status
+  // Check authentication status with session storage fallback for new users
   useEffect(() => {
     const checkAuth = async () => {
       try {
@@ -35,11 +35,35 @@ export default function CheckoutPage() {
           const userData = await response.json();
           setUser(userData);
         } else {
-          // Redirect to login if not authenticated
+          // Check if this is a newly registered user from session storage
+          const registeredUser = sessionStorage.getItem('user-data');
+          const registrationData = sessionStorage.getItem('user-registration');
+          
+          if (registeredUser && registrationData) {
+            // User just registered, give session time to establish
+            console.log('New user detected, waiting for session...');
+            setTimeout(() => {
+              window.location.reload();
+            }, 1000);
+            return;
+          }
+          
+          // Only redirect to login if not a newly registered user
           navigate(`/login?redirect=${encodeURIComponent(location)}`);
         }
       } catch (error) {
         console.error('Auth check failed:', error);
+        
+        // Check for newly registered user before redirecting to login
+        const registeredUser = sessionStorage.getItem('user-data');
+        if (registeredUser) {
+          console.log('Session issue for new user, retrying...');
+          setTimeout(() => {
+            window.location.reload();
+          }, 1000);
+          return;
+        }
+        
         navigate('/login');
       } finally {
         setLoading(false);
