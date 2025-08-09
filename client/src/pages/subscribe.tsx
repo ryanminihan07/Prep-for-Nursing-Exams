@@ -1,6 +1,5 @@
 // IntaSend payment integration - no client-side SDK needed
-import { useEffect, useState } from 'react';
-import { apiRequest } from "@/lib/queryClient";
+import { useState } from 'react';
 import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -18,14 +17,15 @@ const SubscribeForm = () => {
 
     // Redirect to multi-step checkout for IntaSend payment
     window.location.href = '/register?product=HESI&type=1-month';
-  }
+    setIsLoading(false);
+  };
 
   return (
     <Card className="max-w-md mx-auto">
       <CardHeader>
-        <CardTitle className="text-center">Subscribe to KeyStudy Premium</CardTitle>
+        <CardTitle className="text-center">Subscribe to Nursing Exam Prep</CardTitle>
         <div className="text-center">
-          <div className="text-3xl font-bold text-blue-600">$29.99</div>
+          <div className="text-3xl font-bold text-green-600">$56.00</div>
           <div className="text-sm text-gray-600">per month</div>
         </div>
       </CardHeader>
@@ -33,30 +33,36 @@ const SubscribeForm = () => {
         <div className="space-y-4 mb-6">
           <div className="flex items-center space-x-3">
             <Check className="w-5 h-5 text-green-500" />
-            <span className="text-sm">Unlimited access to all courses</span>
+            <span className="text-sm">Unlimited access to all exam content</span>
           </div>
           <div className="flex items-center space-x-3">
             <Check className="w-5 h-5 text-green-500" />
-            <span className="text-sm">Premium NCLEX question bank</span>
+            <span className="text-sm">HESI, TEAS, and NCLEX question banks</span>
           </div>
           <div className="flex items-center space-x-3">
             <Check className="w-5 h-5 text-green-500" />
-            <span className="text-sm">Personalized study plans</span>
+            <span className="text-sm">Detailed explanations and analytics</span>
           </div>
           <div className="flex items-center space-x-3">
             <Check className="w-5 h-5 text-green-500" />
-            <span className="text-sm">Priority support</span>
+            <span className="text-sm">Progress tracking and study plans</span>
           </div>
         </div>
         
-        <form onSubmit={handleSubmit} className="space-y-6">
-          <PaymentElement />
+        <form onSubmit={handleSubmit}>
           <Button 
             type="submit" 
-            disabled={!stripe || isLoading}
-            className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
+            className="w-full bg-green-600 hover:bg-green-700" 
+            disabled={isLoading}
           >
-            {isLoading ? "Processing..." : "Start Subscription"}
+            {isLoading ? (
+              <>
+                <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin mr-2" />
+                Processing...
+              </>
+            ) : (
+              'Start Subscription'
+            )}
           </Button>
         </form>
       </CardContent>
@@ -65,33 +71,8 @@ const SubscribeForm = () => {
 };
 
 export default function Subscribe() {
-  const [clientSecret, setClientSecret] = useState("");
-
-  useEffect(() => {
-    // Create subscription as soon as the page loads
-    apiRequest("POST", "/api/get-or-create-subscription")
-      .then((res) => res.json())
-      .then((data) => {
-        setClientSecret(data.clientSecret);
-      })
-      .catch((error) => {
-        console.error("Error creating subscription:", error);
-      });
-  }, []);
-
-  if (!clientSecret) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="text-center">
-          <div className="animate-spin w-8 h-8 border-4 border-blue-600 border-t-transparent rounded-full mx-auto mb-4" />
-          <p className="text-gray-600">Setting up your subscription...</p>
-        </div>
-      </div>
-    );
-  }
-
   return (
-    <div className="min-h-screen bg-gray-50 py-12">
+    <div className="min-h-screen bg-gradient-to-br from-green-50 to-green-100 py-12">
       <div className="container mx-auto px-4">
         <div className="text-center mb-8">
           <div className="flex items-center justify-center mb-4">
@@ -99,14 +80,11 @@ export default function Subscribe() {
             <h1 className="text-3xl font-bold text-gray-900">Premium Subscription</h1>
           </div>
           <p className="text-gray-600 max-w-2xl mx-auto">
-            Get unlimited access to all our nursing courses, premium question banks, and personalized study plans
+            Get unlimited access to all nursing exam preparation content including HESI, TEAS, and NCLEX practice questions
           </p>
         </div>
         
-        {/* Make SURE to wrap the form in <Elements> which provides the stripe context. */}
-        <Elements stripe={stripePromise} options={{ clientSecret }}>
-          <SubscribeForm />
-        </Elements>
+        <SubscribeForm />
       </div>
     </div>
   );
