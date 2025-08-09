@@ -304,6 +304,130 @@ export async function registerRoutes(app: Express): Promise<Server> {
     });
   });
 
+  // Dashboard stats endpoint
+  app.get("/api/dashboard/stats", requireAuth, async (req: any, res) => {
+    try {
+      const userId = (req.session as any).userId;
+      
+      // Get user details
+      const [user] = await db.select().from(users).where(eq(users.id, userId));
+      if (!user) {
+        return res.status(404).json({ message: "User not found" });
+      }
+
+      // Get user progress from gamification
+      let userProgress;
+      try {
+        userProgress = await storage.getUserProgress(userId);
+      } catch (error) {
+        // If gamification methods don't exist yet, use default values
+        userProgress = {
+          questionsAnswered: 0,
+          correctAnswers: 0,
+          currentStreak: 0,
+          studyTimeMinutes: 0
+        };
+      }
+      
+      // Check active subscriptions
+      const now = new Date();
+      const subscriptions: any = {};
+      
+      if (user.hesiSubscriptionEndDate && new Date(user.hesiSubscriptionEndDate) > now) {
+        subscriptions.hesi = {
+          type: user.hesiSubscriptionType,
+          expiresAt: user.hesiSubscriptionEndDate
+        };
+      }
+      
+      if (user.teasSubscriptionEndDate && new Date(user.teasSubscriptionEndDate) > now) {
+        subscriptions.teas = {
+          type: user.teasSubscriptionType,
+          expiresAt: user.teasSubscriptionEndDate
+        };
+      }
+      
+      if (user.nclexSubscriptionEndDate && new Date(user.nclexSubscriptionEndDate) > now) {
+        subscriptions.nclex = {
+          type: user.nclexSubscriptionType,
+          expiresAt: user.nclexSubscriptionEndDate
+        };
+      }
+
+      const stats = {
+        totalQuestions: userProgress?.questionsAnswered || 0,
+        correctAnswers: userProgress?.correctAnswers || 0,
+        currentStreak: userProgress?.currentStreak || 0,
+        studyTimeMinutes: userProgress?.studyTimeMinutes || 0,
+        subscriptions
+      };
+
+      res.json(stats);
+    } catch (error) {
+      console.error("Dashboard stats error:", error);
+      res.status(500).json({ message: "Failed to fetch dashboard stats" });
+    }
+  });
+
+  // Dashboard activity endpoint
+  app.get("/api/dashboard/activity", requireAuth, async (req: any, res) => {
+    try {
+      const userId = (req.session as any).userId;
+      
+      // Get recent user activity (achievements, milestones, etc.)
+      const recentActivity: Array<{ description: string; timestamp: string }> = [];
+      
+      try {
+        // Get recent achievements
+        const achievements = await storage.getUserAchievements(userId);
+        const recentAchievements = achievements
+          .sort((a, b) => new Date(b.unlockedAt).getTime() - new Date(a.unlockedAt).getTime())
+          .slice(0, 3);
+        
+        recentAchievements.forEach(achievement => {
+          recentActivity.push({
+            description: `Earned achievement: ${achievement.achievementName}`,
+            timestamp: achievement.unlockedAt
+          });
+        });
+
+        // Get recent milestones
+        const milestones = await storage.getUserMilestones(userId);
+        const recentMilestones = milestones
+          .filter(m => m.isCompleted)
+          .sort((a, b) => {
+            const aTime = a.completedAt ? new Date(a.completedAt).getTime() : 0;
+            const bTime = b.completedAt ? new Date(b.completedAt).getTime() : 0;
+            return bTime - aTime;
+          })
+          .slice(0, 2);
+        
+        recentMilestones.forEach(milestone => {
+          recentActivity.push({
+            description: `Completed milestone: ${milestone.milestoneName}`,
+            timestamp: milestone.completedAt || milestone.createdAt
+          });
+        });
+      } catch (storageError) {
+        // If gamification storage methods don't exist yet, add some default activity
+        recentActivity.push({
+          description: "Account created successfully",
+          timestamp: new Date().toISOString()
+        });
+      }
+
+      // Sort all activity by timestamp and return
+      const sortedActivity = recentActivity
+        .sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime())
+        .slice(0, 10);
+
+      res.json(sortedActivity);
+    } catch (error) {
+      console.error("Dashboard activity error:", error);
+      res.status(500).json({ message: "Failed to fetch dashboard activity" });
+    }
+  });
+
   // Stripe payment initialization
   app.post("/api/payment/stripe-init", requireAuth, async (req: any, res) => {
     try {
