@@ -42,6 +42,7 @@ const EmailPreferences = lazy(() => import("@/pages/email-preferences"));
 
 
 const CheckoutPage = lazy(() => import("@/pages/checkout"));
+const MultiStepCheckout = lazy(() => import("@/components/MultiStepCheckout"));
 const PaymentSuccessPage = lazy(() => import("@/pages/payment-success"));
 
 // Test components (development only) - separate from imported ones
@@ -194,7 +195,7 @@ function Router() {
           </Route>
 
           <Route path="/checkout">
-            {() => <SafeRoute><Suspense fallback={<LoadingScreen />}><CheckoutPage /></Suspense></SafeRoute>}
+            {() => <SafeRoute><Suspense fallback={<LoadingScreen />}><MultiStepCheckout /></Suspense></SafeRoute>}
           </Route>
           <Route path="/payment-success">
             {() => <SafeRoute><Suspense fallback={<LoadingScreen />}><PaymentSuccessPage /></Suspense></SafeRoute>}
@@ -234,7 +235,7 @@ function Router() {
             {() => <SafeRoute><Register /></SafeRoute>}
           </Route>
           <Route path="/simplified-checkout">
-            {() => <SafeRoute><Suspense fallback={<LoadingScreen />}><CheckoutPage /></Suspense></SafeRoute>}
+            {() => <SafeRoute><Suspense fallback={<LoadingScreen />}><MultiStepCheckout /></Suspense></SafeRoute>}
           </Route>
           <Route>
             {() => <SafeRoute><NotFound /></SafeRoute>}
