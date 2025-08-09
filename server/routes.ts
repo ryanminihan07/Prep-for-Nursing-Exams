@@ -83,6 +83,10 @@ async function requirePaymentVerification(req: any, res: any, next: any) {
 }
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Setup session middleware first - this is critical for authentication
+  const sessionMiddleware = getSession();
+  app.use(sessionMiddleware);
+  
   // Health check
   app.get("/api/health", (req, res) => {
     res.json({ status: "ok", timestamp: new Date().toISOString() });
@@ -200,7 +204,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       console.log('✅ User created:', newUser.id);
 
-      // Create session synchronously
+      // Initialize session if not exists and set userId synchronously
+      if (!req.session) {
+        console.error('❌ Session is undefined - session middleware may not be working');
+        return res.status(500).json({ message: "Session initialization failed" });
+      }
+      
       (req.session as any).userId = newUser.id;
       (req.session as any).userEmail = newUser.email;
       

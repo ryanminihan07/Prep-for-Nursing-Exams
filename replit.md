@@ -4,6 +4,7 @@
 Prep for Nursing Exams is a comprehensive online education platform designed for NCLEX, TEAS, and HESI exam preparation. It targets nursing students in Kenya and internationally, providing practice questions, courses, and study materials. The platform aims to be a leading resource for nursing exam success, featuring extensive study guides and practice content, supported by integrated payment processing.
 
 ## Recent Changes (August 2025)
+- **✅ REGISTRATION ERROR FIXED** - Resolved "Cannot set properties of undefined (setting 'userId')" error by properly initializing session middleware in registerRoutes function (August 2025)
 - **✅ INTASEND COMPLETELY REMOVED** - All IntaSend code, dependencies, and references removed from the entire codebase, replaced with clean Stripe-only implementation (August 2025)
 
 ## Previous Changes (January 2025)
