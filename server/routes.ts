@@ -388,7 +388,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         recentAchievements.forEach(achievement => {
           recentActivity.push({
             description: `Earned achievement: ${achievement.achievementName}`,
-            timestamp: achievement.unlockedAt || new Date().toISOString()
+            timestamp: typeof achievement.unlockedAt === 'string' ? achievement.unlockedAt : new Date().toISOString()
           });
         });
 
@@ -406,7 +406,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
         recentMilestones.forEach(milestone => {
           recentActivity.push({
             description: `Completed milestone: ${milestone.milestoneName}`,
-            timestamp: milestone.completedAt || milestone.createdAt || new Date().toISOString()
+            timestamp: typeof milestone.completedAt === 'string' ? milestone.completedAt : 
+                      typeof milestone.createdAt === 'string' ? milestone.createdAt : 
+                      new Date().toISOString()
           });
         });
       } catch (storageError) {
