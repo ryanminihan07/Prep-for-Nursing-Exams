@@ -33,11 +33,12 @@ export function PaymentModal({ product, subscriptionType, price, onClose, onSucc
 
     console.log('🔧 Loading IntaSend SDK...');
     const script = document.createElement('script');
-    script.src = 'https://unpkg.com/intasend-inlinejs-sdk@3.0.7/build/intasend-inline.js';
+    script.src = 'https://unpkg.com/intasend-inlinejs-sdk@3.0.4/build/intasend-inline.js';
     script.async = true;
     script.charset = 'UTF-8';
     script.onload = () => {
       console.log('✅ IntaSend SDK loaded successfully');
+      console.log('IntaSend object available:', !!(window as any).IntaSend);
       setSdkLoaded(true);
     };
     script.onerror = () => {
@@ -116,8 +117,8 @@ export function PaymentModal({ product, subscriptionType, price, onClose, onSucc
         setPaymentData(data);
         setShowPaymentForm(true);
         
-        // Initialize embedded IntaSend checkout
-        setTimeout(() => initializeEmbeddedCheckout(data), 100);
+        // Create embedded checkout using server-provided data
+        setTimeout(() => createEmbeddedCheckout(data), 100);
 
       } else {
         throw new Error(data?.error || 'Failed to initialize payment');
@@ -140,148 +141,169 @@ export function PaymentModal({ product, subscriptionType, price, onClose, onSucc
     }
   };
 
-  const initializeEmbeddedCheckout = async (data: any) => {
+  const createEmbeddedCheckout = async (data: any) => {
     try {
       if (!paymentContainerRef.current) {
         console.error('❌ Payment container not found');
         return;
       }
 
-      console.log('🎨 Initializing truly embedded IntaSend checkout');
+      console.log('🎨 Creating embedded checkout with server data');
       console.log('📋 Payment data:', data);
 
-      // Clear container
+      // Clear container first
       paymentContainerRef.current.innerHTML = '';
 
-      // Check if IntaSend global object is available
-      if (typeof window !== 'undefined' && (window as any).IntaSend) {
-        const IntaSendObj = (window as any).IntaSend;
-        
-        console.log('✅ IntaSend global object found');
-        
-        // Create embedded checkout that renders directly in the container
-        const checkout = new IntaSendObj({
-          publicAPIKey: data.publicKey || import.meta.env.VITE_INTASEND_PUBLIC_KEY,
-          live: true, // Use live mode for production
-        });
-
-        console.log('🚀 Creating truly embedded payment form...');
-        
-        // Initialize the checkout events
-        checkout.on('COMPLETE', async (results: any) => {
-          console.log('✅ Payment completed:', results);
-          
-          try {
-            // Complete payment server-side to activate subscription
-            console.log('🔄 Completing payment server-side...');
-            const completionResult = await safePaymentFetch('/api/payment/complete-embedded', {
-              method: 'POST',
-              body: {
-                apiRef: data.apiRef,
-                results: results
-              }
-            });
-            
-            if (completionResult.success && completionResult.data?.success) {
-              console.log('✅ Payment completion successful:', completionResult.data);
-              
-              toast({
-                title: "Payment Successful!",
-                description: "Your subscription has been activated. Redirecting to dashboard...",
-              });
-              
-              // Redirect to dashboard after successful payment completion
-              setTimeout(() => {
-                window.location.href = '/dashboard';
-              }, 1500);
-            } else {
-              throw new Error(completionResult.data?.error || 'Failed to activate subscription');
-            }
-          } catch (completionError: any) {
-            console.error('❌ Payment completion error:', completionError);
-            toast({
-              title: "Payment Completed",
-              description: "Payment successful, but subscription activation failed. Please contact support.",
-              variant: "destructive",
-            });
-            setError('Payment completed but subscription activation failed. Please contact support.');
+      try {
+        // First, create a checkout URL on the server using the data we have
+        console.log('🔄 Creating IntaSend checkout URL...');
+        const checkoutResult = await safePaymentFetch('/api/payment/create-checkout-url', {
+          method: 'POST',
+          body: {
+            apiRef: data.apiRef,
+            amount: data.amount,
+            currency: data.currency,
+            email: data.customerEmail,
+            firstName: data.customerFirstName,
+            lastName: data.customerLastName,
+            phone: data.customerPhone,
+            narrative: data.narrative
           }
         });
 
-        checkout.on('FAILED', (results: any) => {
-          console.error('❌ Payment failed:', results);
-          toast({
-            title: "Payment Failed",
-            description: "Please try again or contact support.",
-            variant: "destructive",
-          });
-          setError('Payment failed. Please try again.');
-        });
+        if (checkoutResult.success && checkoutResult.data?.checkoutUrl) {
+          console.log('✅ Checkout URL created:', checkoutResult.data.checkoutUrl);
+          
+          // Create an embedded iframe with the checkout URL
+          const iframe = document.createElement('iframe');
+          iframe.src = checkoutResult.data.checkoutUrl;
+          iframe.style.width = '100%';
+          iframe.style.height = '600px';
+          iframe.style.border = 'none';
+          iframe.style.borderRadius = '8px';
+          iframe.style.backgroundColor = '#ffffff';
+          iframe.setAttribute('allow', 'payment');
+          iframe.setAttribute('sandbox', 'allow-forms allow-scripts allow-same-origin allow-top-navigation');
+          
+          // Add loading state
+          const loadingDiv = document.createElement('div');
+          loadingDiv.innerHTML = `
+            <div style="display: flex; items-center: justify-center; height: 200px; flex-direction: column;">
+              <div style="width: 32px; height: 32px; border: 3px solid #f3f4f6; border-top: 3px solid #16a34a; border-radius: 50%; animation: spin 1s linear infinite;"></div>
+              <p style="margin-top: 16px; color: #6b7280;">Loading secure payment form...</p>
+            </div>
+          `;
+          
+          paymentContainerRef.current.appendChild(loadingDiv);
+          
+          // Handle iframe load
+          iframe.onload = () => {
+            console.log('✅ Payment iframe loaded successfully');
+            if (paymentContainerRef.current?.contains(loadingDiv)) {
+              paymentContainerRef.current.removeChild(loadingDiv);
+            }
+            setLoading(false);
+          };
 
-        checkout.on('IN-PROGRESS', (results: any) => {
-          console.log('⏳ Payment in progress:', results);
-        });
+          // Add iframe to container
+          paymentContainerRef.current.appendChild(iframe);
+          
+          // Set up message listener for payment completion
+          const handlePaymentMessage = (event: MessageEvent) => {
+            // Only accept messages from IntaSend domain
+            if (!event.origin.includes('intasend.com')) return;
+            
+            console.log('📨 Message received from payment iframe:', event.data);
+            
+            if (event.data.status === 'COMPLETE' || event.data.type === 'payment_success') {
+              console.log('✅ Payment completed via iframe');
+              
+              // Complete payment server-side
+              handlePaymentCompletion(data.apiRef);
+            } else if (event.data.status === 'FAILED' || event.data.type === 'payment_error') {
+              console.error('❌ Payment failed via iframe');
+              toast({
+                title: "Payment Failed",
+                description: "Please try again or contact support.",
+                variant: "destructive",
+              });
+              setError('Payment failed. Please try again.');
+            }
+          };
 
-        // Create truly embedded payment form using inline collection
-        const collection = checkout.collection();
-        
-        console.log('🎯 Initializing inline checkout with data:', {
-          amount: data.amount,
-          currency: data.currency,
-          api_ref: data.apiRef,
-          email: data.customerEmail,
-          first_name: data.customerFirstName,
-          last_name: data.customerLastName
-        });
-        
-        // Render embedded payment form directly in container
-        collection.checkout({
-          container: paymentContainerRef.current,
-          amount: data.amount,
-          currency: data.currency,
-          api_ref: data.apiRef,
-          email: data.customerEmail,
-          first_name: data.customerFirstName || '',
-          last_name: data.customerLastName || '',
-          phone_number: data.customerPhone || '',
-          narrative: data.narrative,
-          styles: {
-            componentBackgroundColor: '#FFFFFF',
-            unselectedCardBackgroundColor: '#F9FAFB',
-            selectedCardBackgroundColor: '#FFFFFF',
-            selectedBorderColor: '2px solid #16a34a',
-            unselectedBorderColor: '1px solid #D1D5DB',
-            selectedFontColor: '#16a34a',
-            unselectedFontColor: '#374151',
-            borderRadius: '8px',
-            inputLabelColor: '#374151',
-            inputTextColor: '#111827',
-            inputBackgroundColor: '#FFFFFF',
-            inputBorderColor: '#D1D5DB',
-            inputBorderRadius: '6px',
-            ctaBgColor: '#16a34a',
-            ctaFontColor: '#ffffff',
-            fontFamily: 'Inter, system-ui, sans-serif'
-          },
-          methods: ['card', 'apple-pay', 'google-pay']
-        }).then((response: any) => {
-          console.log('🎉 Inline checkout initialized successfully:', response);
-          setLoading(false); // Hide loading spinner once form is rendered
-        }).catch((error: any) => {
-          console.error('❌ Inline checkout error:', error);
-          setError('Failed to load payment form. Please try again.');
-          setLoading(false);
-        });
+          window.addEventListener('message', handlePaymentMessage);
+          
+          // Poll for payment status every 5 seconds as backup
+          const statusInterval = setInterval(async () => {
+            try {
+              const statusCheck = await safePaymentFetch(`/api/payment/check-status/${data.apiRef}`);
+              if (statusCheck.success && statusCheck.data?.status === 'COMPLETED') {
+                clearInterval(statusInterval);
+                window.removeEventListener('message', handlePaymentMessage);
+                handlePaymentCompletion(data.apiRef);
+              }
+            } catch (err) {
+              console.log('Status check failed:', err);
+            }
+          }, 5000);
 
-      } else {
-        console.error('❌ IntaSend SDK not loaded');
-        setError('Payment system not ready. Please refresh the page.');
+          // Clean up after 10 minutes
+          setTimeout(() => {
+            clearInterval(statusInterval);
+            window.removeEventListener('message', handlePaymentMessage);
+          }, 600000);
+          
+        } else {
+          throw new Error(checkoutResult.data?.error || 'Failed to create checkout URL');
+        }
+
+      } catch (checkoutError: any) {
+        console.error('❌ Checkout creation error:', checkoutError);
+        setError('Failed to load payment form. Please try again.');
         setLoading(false);
       }
 
     } catch (err: any) {
-      console.error('💥 Error initializing embedded checkout:', err);
+      console.error('💥 Error creating embedded checkout:', err);
       setError('Failed to load payment form. Please try again.');
+      setLoading(false);
+    }
+  };
+
+  const handlePaymentCompletion = async (apiRef: string) => {
+    try {
+      console.log('🔄 Completing payment server-side...');
+      const completionResult = await safePaymentFetch('/api/payment/complete-embedded', {
+        method: 'POST',
+        body: {
+          apiRef: apiRef,
+          results: { status: 'COMPLETED' }
+        }
+      });
+      
+      if (completionResult.success && completionResult.data?.success) {
+        console.log('✅ Payment completion successful:', completionResult.data);
+        
+        toast({
+          title: "Payment Successful!",
+          description: "Your subscription has been activated. Redirecting to dashboard...",
+        });
+        
+        // Redirect to dashboard after successful payment completion
+        setTimeout(() => {
+          window.location.href = '/dashboard';
+        }, 1500);
+      } else {
+        throw new Error(completionResult.data?.error || 'Failed to activate subscription');
+      }
+    } catch (completionError: any) {
+      console.error('❌ Payment completion error:', completionError);
+      toast({
+        title: "Payment Completed",
+        description: "Payment successful, but subscription activation failed. Please contact support.",
+        variant: "destructive",
+      });
+      setError('Payment completed but subscription activation failed. Please contact support.');
     }
   };
 

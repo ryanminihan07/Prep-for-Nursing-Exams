@@ -960,6 +960,84 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Create checkout URL for embedded iframe
+  app.post("/api/payment/create-checkout-url", requireAuth, async (req: any, res) => {
+    try {
+      console.log('🔗 Creating checkout URL for embedded payment');
+      
+      const { apiRef, amount, currency, email, firstName, lastName, phone, narrative } = req.body;
+      const userId = (req.session as any).userId;
+      
+      console.log('📋 Checkout URL request data:', { apiRef, amount, currency, email, firstName, lastName });
+      
+      // Create checkout using existing IntaSend module
+      const checkoutData = {
+        amount: amount,
+        currency: currency,
+        email: email,
+        first_name: firstName || 'Student',
+        last_name: lastName || 'User',
+        phone_number: phone || '+1234567890',
+        api_ref: apiRef,
+        redirect_url: `${req.protocol}://${req.get('host')}/payment-success`,
+        comment: narrative || 'Subscription payment'
+      };
+
+      console.log('💳 Creating IntaSend checkout with data:', checkoutData);
+
+      // Use the improved IntaSend module
+      const { createPaymentCheckout } = await import('./intasend');
+      const result = await createPaymentCheckout(checkoutData);
+      
+      if (result.success) {
+        console.log('✅ Checkout URL created successfully:', result.checkout_url);
+        res.json({
+          success: true,
+          checkoutUrl: result.checkout_url,
+          checkoutId: result.checkout_id
+        });
+      } else {
+        console.error('❌ Checkout URL creation failed:', result.error);
+        res.status(400).json({
+          success: false,
+          error: result.error || 'Failed to create checkout URL'
+        });
+      }
+      
+    } catch (error: unknown) {
+      const errorMessage = error instanceof Error ? error.message : "Failed to create checkout URL";
+      console.error("Checkout URL creation error:", errorMessage);
+      res.status(500).json({
+        success: false,
+        error: errorMessage
+      });
+    }
+  });
+
+  // Check payment status by API reference
+  app.get("/api/payment/check-status/:apiRef", requireAuth, async (req: any, res) => {
+    try {
+      const { apiRef } = req.params;
+      console.log('🔍 Checking payment status for API ref:', apiRef);
+      
+      // For now, return pending status - in production you'd check with IntaSend
+      // This is mainly used as a backup polling mechanism
+      res.json({
+        success: true,
+        status: 'PENDING',
+        message: 'Payment status check not implemented yet'
+      });
+      
+    } catch (error: unknown) {
+      const errorMessage = error instanceof Error ? error.message : "Failed to check payment status";
+      console.error("Payment status check error:", errorMessage);
+      res.status(500).json({
+        success: false,
+        error: errorMessage
+      });
+    }
+  });
+
   // Embedded payment completion handler
   app.post("/api/payment/complete-embedded", requireAuth, async (req: any, res) => {
     try {
