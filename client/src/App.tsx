@@ -233,8 +233,8 @@ function Router() {
           <Route path="/register">
             {() => <SafeRoute><Register /></SafeRoute>}
           </Route>
-          <Route path="/checkout-summary">
-            {() => <SafeRoute><CheckoutSummary /></SafeRoute>}
+          <Route path="/simplified-checkout">
+            {() => <SafeRoute><Suspense fallback={<LoadingScreen />}><CheckoutPage /></Suspense></SafeRoute>}
           </Route>
           <Route>
             {() => <SafeRoute><NotFound /></SafeRoute>}

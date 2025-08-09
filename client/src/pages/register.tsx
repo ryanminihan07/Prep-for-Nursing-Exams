@@ -131,7 +131,7 @@ export default function Register() {
 
       // Small delay to ensure session is fully saved before redirect
       setTimeout(() => {
-        window.location.href = `/simplified-checkout?product=${productData.product}&type=${productData.subscriptionType}`;
+        window.location.href = `/checkout?product=${productData.product}&type=${productData.subscriptionType}`;
       }, 2000); // Increased delay to ensure session persistence
       
     } catch (error: any) {
