@@ -197,6 +197,9 @@ function Router() {
           <Route path="/checkout">
             {() => <SafeRoute><Suspense fallback={<LoadingScreen />}><MultiStepCheckout /></Suspense></SafeRoute>}
           </Route>
+          <Route path="/multi-step-checkout">
+            {() => <SafeRoute><Suspense fallback={<LoadingScreen />}><MultiStepCheckout /></Suspense></SafeRoute>}
+          </Route>
           <Route path="/payment-success">
             {() => <SafeRoute><Suspense fallback={<LoadingScreen />}><PaymentSuccessPage /></Suspense></SafeRoute>}
           </Route>
