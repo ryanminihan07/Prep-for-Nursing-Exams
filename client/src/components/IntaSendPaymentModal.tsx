@@ -128,6 +128,14 @@ export function IntaSendPaymentModal({ product, subscriptionType, price, onClose
 
         setIntasendReady(true);
         setLoading(false);
+        
+        // Give the button a moment to render, then manually initialize if needed
+        setTimeout(() => {
+          const button = document.querySelector('.intaSendPayButton');
+          if (button && window.IntaSend) {
+            console.log('💡 IntaSend button found, SDK should handle click events automatically');
+          }
+        }, 100);
       } catch (err: any) {
         console.error("IntaSend initialization error:", err);
         setError(err.message);
@@ -216,6 +224,10 @@ export function IntaSendPaymentModal({ product, subscriptionType, price, onClose
                   data-currency="USD"
                   data-api-ref={apiRef}
                   data-comment={`${product} ${subscriptionType} subscription`}
+                  data-method="CARD-PAYMENT"
+                  data-email=""
+                  data-phone=""
+                  data-country="US"
                 >
                   <CreditCard className="h-5 w-5 mr-2" />
                   Pay {formatPrice(price)} Now
