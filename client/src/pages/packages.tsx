@@ -100,12 +100,33 @@ export default function Packages() {
     }
   ];
 
-  const handlePurchase = (productId: string, packageId: string) => {
-    const params = new URLSearchParams({
-      product: productId,
-      package: packageId
-    });
-    window.location.href = `/register?${params.toString()}`;
+  const handlePurchase = async (productId: string, packageId: string) => {
+    try {
+      // Check if user is already authenticated
+      const response = await fetch('/api/auth/me', {
+        credentials: 'include'
+      });
+      
+      const params = new URLSearchParams({
+        product: productId,
+        type: packageId // Change 'package' to 'type' to match MultiStepCheckout expectations
+      });
+      
+      if (response.ok) {
+        // User is authenticated, skip registration and go directly to checkout
+        window.location.href = `/multi-step-checkout?${params.toString()}`;
+      } else {
+        // User not authenticated, redirect to login with checkout redirect
+        window.location.href = `/login?${params.toString()}`;
+      }
+    } catch (error) {
+      // If auth check fails, default to login page
+      const params = new URLSearchParams({
+        product: productId,
+        type: packageId
+      });
+      window.location.href = `/login?${params.toString()}`;
+    }
   };
 
   return (

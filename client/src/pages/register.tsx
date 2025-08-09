@@ -310,7 +310,7 @@ export default function Register() {
             <div className="mt-4 text-center">
               <p className="theme-text-secondary text-sm">
                 Already have an account?{" "}
-                <Link href="/login" className="form-link font-medium">
+                <Link href={`/login${window.location.search}`} className="form-link font-medium">
                   Login now
                 </Link>
               </p>

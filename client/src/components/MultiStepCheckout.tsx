@@ -404,6 +404,19 @@ export default function MultiStepCheckout() {
         Create Account & Continue
         <ChevronRight className="ml-2 h-4 w-4" />
       </Button>
+      
+      {/* Login option for existing users */}
+      <div className="text-center mt-4 pt-4 border-t border-gray-200">
+        <p className="text-sm text-gray-600">
+          Already have an account?{" "}
+          <button
+            onClick={() => navigate(`/login?product=${formData.product}&type=${formData.subscriptionType}`)}
+            className="text-green-600 hover:text-green-700 font-medium underline"
+          >
+            Login here
+          </button>
+        </p>
+      </div>
     </div>
   );
 

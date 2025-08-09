@@ -37,7 +37,23 @@ export default function Login() {
         title: "Welcome back!",
         description: "You've been logged in successfully",
       });
-      navigate("/dashboard");
+      
+      // Check if user was redirected from checkout/payment flow
+      const urlParams = new URLSearchParams(window.location.search);
+      const redirectUrl = urlParams.get('redirect');
+      const product = urlParams.get('product');
+      const type = urlParams.get('type');
+      
+      if (redirectUrl) {
+        // Redirect back to the original page
+        navigate(decodeURIComponent(redirectUrl));
+      } else if (product && type) {
+        // Redirect to multi-step checkout with product info
+        navigate(`/multi-step-checkout?product=${product}&type=${type}`);
+      } else {
+        // Default redirect to dashboard
+        navigate("/dashboard");
+      }
     }
   };
 
@@ -143,7 +159,7 @@ export default function Login() {
               <div className="text-center">
                 <p className="text-sm text-gray-600">
                   Don't have an account?{" "}
-                  <Link href="/register">
+                  <Link href={`/register${window.location.search}`}>
                     <span className="text-brand-blue hover:text-brand-blue-alt font-medium cursor-pointer">
                       Create Account
                     </span>
