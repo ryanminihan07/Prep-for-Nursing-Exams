@@ -31,11 +31,11 @@ export function IntaSendPaymentModal({ product, subscriptionType, price, onClose
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include",
-        body: JSON.stringify({
+        body: {
           product,
           subscriptionType,
           amount: Math.round(price * 100), // Convert to cents for consistency
-        }),
+        },
       });
 
       if (!response.success) {
@@ -44,14 +44,14 @@ export function IntaSendPaymentModal({ product, subscriptionType, price, onClose
 
       const data = response.data;
       
-      if (data.success) {
+      if (data && (data.success || data.checkout_url)) {
         setCheckoutUrl(data.checkout_url);
         setCheckoutId(data.checkout_id);
         // Open payment in new tab
         window.open(data.checkout_url, '_blank', 'width=600,height=700');
         startPolling(data.checkout_id);
       } else {
-        throw new Error(data.error || "Payment initialization failed");
+        throw new Error(data?.error || "Payment initialization failed");
       }
     } catch (err: any) {
       setError(err.message);
