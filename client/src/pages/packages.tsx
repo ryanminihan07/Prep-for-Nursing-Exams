@@ -183,10 +183,10 @@ export default function Packages() {
                       Monthly Plan
                     </CardTitle>
                     <div className="text-5xl font-bold text-green-600 mb-2">
-                      ${product.packages[0].price}
+                      ${product.packages[0].price.toFixed(2)}
                     </div>
                     <p className="text-sm text-gray-500">
-                      ${product.packages[0].price}/month • 30 days access
+                      ${product.packages[0].price.toFixed(2)}/month • 30 days access
                     </p>
                   </CardHeader>
                   <CardContent className="pt-4">
@@ -202,7 +202,7 @@ export default function Packages() {
                       onClick={() => handlePurchase(product.id, '1-month')}
                       className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-4 text-lg rounded-lg transition-colors"
                     >
-                      Start 1-Month Plan - ${product.packages[0].price}
+                      Start 1-Month Plan - ${product.packages[0].price.toFixed(2)}
                     </Button>
                   </CardContent>
                 </Card>
@@ -212,7 +212,7 @@ export default function Packages() {
                   <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
                     <Badge className="bg-green-600 text-white text-sm font-bold px-4 py-2 rounded-full shadow-lg">
                       <Zap className="h-3 w-3 mr-1" />
-                      BEST VALUE - SAVE ${(product.packages[0].price * 3) - product.packages[1].price}
+                      BEST VALUE - SAVE ${((product.packages[0].price * 3) - product.packages[1].price).toFixed(2)}
                     </Badge>
                   </div>
                   <CardHeader className="text-center pb-4 pt-8">
@@ -225,13 +225,13 @@ export default function Packages() {
                       Quarterly Plan
                     </CardTitle>
                     <div className="text-5xl font-bold text-green-600 mb-2">
-                      ${product.packages[1].price}
+                      ${product.packages[1].price.toFixed(2)}
                     </div>
                     <p className="text-sm text-gray-500">
-                      ${Math.round(product.packages[1].price / 3)}/month • 90 days access
+                      ${(product.packages[1].price / 3).toFixed(2)}/month • 90 days access
                     </p>
                     <div className="text-xs text-green-600 font-medium mt-2">
-                      Save ${(product.packages[0].price * 3) - product.packages[1].price} vs monthly billing
+                      Save ${((product.packages[0].price * 3) - product.packages[1].price).toFixed(2)} vs monthly billing
                     </div>
                   </CardHeader>
                   <CardContent className="pt-4">
@@ -251,7 +251,7 @@ export default function Packages() {
                       onClick={() => handlePurchase(product.id, '3-month')}
                       className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-4 text-lg rounded-lg transition-colors"
                     >
-                      Start 3-Month Plan - ${product.packages[1].price}
+                      Start 3-Month Plan - ${product.packages[1].price.toFixed(2)}
                     </Button>
                   </CardContent>
                 </Card>

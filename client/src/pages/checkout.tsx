@@ -132,7 +132,7 @@ export default function CheckoutPage() {
                   <Badge variant="outline">{subscriptionType} access</Badge>
                 </div>
                 <div className="text-right">
-                  <div className="text-2xl font-bold text-green-600">${pricing.price}</div>
+                  <div className="text-2xl font-bold text-green-600">${(pricing.price / 100).toFixed(2)}</div>
                   <div className="text-sm text-gray-500">{subscriptionType}</div>
                 </div>
               </div>
@@ -164,7 +164,7 @@ export default function CheckoutPage() {
               <div className="border-t pt-4">
                 <div className="flex justify-between items-center text-lg">
                   <span className="font-semibold">Total Amount:</span>
-                  <span className="font-bold text-green-600">${pricing.price}</span>
+                  <span className="font-bold text-green-600">${(pricing.price / 100).toFixed(2)}</span>
                 </div>
                 <p className="text-sm text-gray-500 mt-1">
                   Billed once for {subscriptionType} access

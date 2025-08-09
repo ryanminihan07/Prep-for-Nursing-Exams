@@ -407,7 +407,7 @@ export default function MultiStepCheckout() {
       <Card className="border-2 border-green-200">
         <CardHeader className="bg-gray-50">
           <CardTitle className="text-center">
-            Selected Package: {formData.product} Premium (${formData.pricing.price / 100})
+            Selected Package: {formData.product} Premium (${(formData.pricing.price / 100).toFixed(2)})
           </CardTitle>
         </CardHeader>
         <CardContent className="p-6">
