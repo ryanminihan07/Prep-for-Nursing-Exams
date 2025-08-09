@@ -26,7 +26,7 @@ export function registerProductRoutes(app: Express, requireProductAccess: any, r
     }
   });
 
-  // Legacy payment endpoints - deprecated in favor of Stripe (completely removed)
+  // Legacy payment endpoints - migrated to IntaSend payment system
 
   // Protected routes - require specific product access
   app.get("/api/questions/hesi", requireProductAccess('HESI'), async (req: Request, res: Response) => {

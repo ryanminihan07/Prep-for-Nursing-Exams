@@ -101,8 +101,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     // Check all required environment variables
     const requiredEnvVars = [
       'DATABASE_URL',
-      'STRIPE_SECRET_KEY',
-      'VITE_STRIPE_PUBLIC_KEY'
+      'INTASEND_SECRET_KEY'
     ];
 
     const envStatus = requiredEnvVars.reduce((acc, key) => {

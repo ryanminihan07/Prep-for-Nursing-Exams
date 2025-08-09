@@ -23,7 +23,7 @@ export const HesiA2TestPrep = lazy(() => import('@/pages/hesi-a2-test-prep'));
 export const HesiTestPrep = lazy(() => import('@/pages/hesi-test-prep'));
 
 // Payment pages (defer until needed)
-// Note: Old IntaSend payment pages have been removed - using Stripe only
+// Note: Payment system uses IntaSend integration
 
 export const PaymentSuccess = lazy(() => import('@/pages/payment-success'));
 export const Register = lazy(() => import('@/pages/register'));
