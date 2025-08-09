@@ -3,6 +3,7 @@ import express from "express";
 import { createServer, type Server } from "http";
 import IntaSend from "intasend-node";
 import bcrypt from "bcrypt";
+import fetch from "node-fetch";
 import { storage } from "./storage";
 import { freeTrialStorage } from "./freeTrialStorage";
 // Session configuration
@@ -26,7 +27,7 @@ if (process.env.INTASEND_SECRET_KEY) {
   intasend = new IntaSend(
     process.env.INTASEND_PUBLISHABLE_KEY || '',
     process.env.INTASEND_SECRET_KEY,
-    process.env.NODE_ENV === 'production' // Use live mode in production
+    process.env.NODE_ENV !== 'production' // Use test mode in development
   );
   console.log('✅ IntaSend initialized successfully');
 } else {
@@ -460,27 +461,41 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Generate unique API reference
       const apiRef = `${product}_${subscriptionType}_${userId}_${Date.now()}`;
       
-      // Create IntaSend payment request using collection service
-      const collection = intasend.collection();
-      
-      const checkout = await collection.checkout({
+      // Create IntaSend checkout session using direct API call
+      const checkoutData = {
+        public_key: process.env.INTASEND_PUBLISHABLE_KEY,
         amount: amount / 100, // IntaSend expects amount in dollars, not cents
         currency: 'USD',
-        email: user.email || undefined,
-        phone_number: user.phoneNumber || undefined,
-        api_ref: apiRef,
+        email: user.email,
+        first_name: user.firstName || 'Customer',
+        last_name: user.lastName || '',
+        country: 'US', // Default country
         redirect_url: `${req.protocol}://${req.get('host')}/payment-success?product=${product}&type=${subscriptionType}`,
-        failed_url: `${req.protocol}://${req.get('host')}/payment-failed`,
-        webhook_url: `${req.protocol}://${req.get('host')}/api/payment/intasend-webhook`,
-        narrative: `${product} ${subscriptionType} subscription for ${user.email}`,
-        extra: {
-          userId: userId,
-          product: product,
-          subscriptionType: subscriptionType
-        }
+        phone_number: user.phoneNumber || undefined
+      };
+      
+      // Use IntaSend's direct checkout API
+      const isTestMode = process.env.NODE_ENV !== 'production';
+      const checkoutUrl = isTestMode 
+        ? 'https://sandbox.intasend.com/api/v1/checkout/'
+        : 'https://payment.intasend.com/api/v1/checkout/';
+      
+      const response = await fetch(checkoutUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${process.env.INTASEND_SECRET_KEY}`
+        },
+        body: JSON.stringify(checkoutData)
       });
+      
+      if (!response.ok) {
+        throw new Error(`IntaSend API error: ${response.status} ${response.statusText}`);
+      }
+      
+      const checkout = await response.json();
 
-      console.log('✅ IntaSend checkout created:', checkout.id);
+      console.log('✅ IntaSend checkout created:', checkout);
 
       res.json({
         success: true,
@@ -576,8 +591,24 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ error: 'Checkout ID required' });
       }
 
-      const collection = intasend.collection();
-      const status = await collection.status(checkout_id);
+      // Check payment status using direct API call
+      const isTestMode = process.env.NODE_ENV !== 'production';
+      const statusUrl = isTestMode 
+        ? `https://sandbox.intasend.com/api/v1/checkout/status/${checkout_id}/`
+        : `https://payment.intasend.com/api/v1/checkout/status/${checkout_id}/`;
+      
+      const statusResponse = await fetch(statusUrl, {
+        method: 'GET',
+        headers: {
+          'Authorization': `Bearer ${process.env.INTASEND_SECRET_KEY}`
+        }
+      });
+      
+      if (!statusResponse.ok) {
+        throw new Error(`Status check failed: ${statusResponse.status} ${statusResponse.statusText}`);
+      }
+      
+      const status = await statusResponse.json();
       
       res.json({ 
         status: status.state,
