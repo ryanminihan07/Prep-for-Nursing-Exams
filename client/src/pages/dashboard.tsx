@@ -293,6 +293,37 @@ export default function Dashboard() {
                     </Button>
                   </div>
                 )}
+                
+                {/* Quick Access to Purchased Content */}
+                {(stats?.subscriptions?.hesi || stats?.subscriptions?.teas || stats?.subscriptions?.nclex) && (
+                  <div className="space-y-3 mt-4">
+                    <div className="text-sm font-medium text-gray-900 mb-2">Quick Access</div>
+                    {stats?.subscriptions?.hesi && (
+                      <Button asChild variant="outline" className="w-full justify-start">
+                        <Link href="/practice-topics?exam=HESI">
+                          <BookOpen className="h-4 w-4 mr-2" />
+                          HESI Practice Questions
+                        </Link>
+                      </Button>
+                    )}
+                    {stats?.subscriptions?.teas && (
+                      <Button asChild variant="outline" className="w-full justify-start">
+                        <Link href="/practice-topics?exam=TEAS">
+                          <BookOpen className="h-4 w-4 mr-2" />
+                          TEAS Practice Questions
+                        </Link>
+                      </Button>
+                    )}
+                    {stats?.subscriptions?.nclex && (
+                      <Button asChild variant="outline" className="w-full justify-start">
+                        <Link href="/practice-topics?exam=NCLEX">
+                          <BookOpen className="h-4 w-4 mr-2" />
+                          NCLEX Practice Questions
+                        </Link>
+                      </Button>
+                    )}
+                  </div>
+                )}
               </CardContent>
             </Card>
 

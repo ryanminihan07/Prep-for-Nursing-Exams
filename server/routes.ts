@@ -381,13 +381,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
         // Get recent achievements
         const achievements = await storage.getUserAchievements(userId);
         const recentAchievements = achievements
-          .sort((a, b) => new Date(b.unlockedAt).getTime() - new Date(a.unlockedAt).getTime())
+          .sort((a, b) => new Date(b.unlockedAt || 0).getTime() - new Date(a.unlockedAt || 0).getTime())
           .slice(0, 3);
         
         recentAchievements.forEach(achievement => {
           recentActivity.push({
             description: `Earned achievement: ${achievement.achievementName}`,
-            timestamp: achievement.unlockedAt
+            timestamp: achievement.unlockedAt || new Date().toISOString()
           });
         });
 
@@ -405,7 +405,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         recentMilestones.forEach(milestone => {
           recentActivity.push({
             description: `Completed milestone: ${milestone.milestoneName}`,
-            timestamp: milestone.completedAt || milestone.createdAt
+            timestamp: milestone.completedAt || milestone.createdAt || new Date().toISOString()
           });
         });
       } catch (storageError) {

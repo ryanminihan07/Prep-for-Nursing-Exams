@@ -11,6 +11,7 @@ import { ChevronLeft, ChevronRight, Eye, EyeOff, Shield, Lock } from "lucide-rea
 import { StripePaymentModal } from "@/components/StripePaymentModal";
 import { useToast } from "@/hooks/use-toast";
 import { getPricing } from "@shared/utils/pricing";
+import { queryClient } from "@/lib/queryClient";
 
 interface CheckoutData {
   // Account data
@@ -212,23 +213,40 @@ export default function MultiStepCheckout() {
     }
   };
 
-  const handlePaymentSuccess = () => {
+  const handlePaymentSuccess = async () => {
     setShowPaymentModal(false);
+    
+    // Force refresh user data to ensure subscription status is updated
+    try {
+      await queryClient.invalidateQueries({ queryKey: ['/api/auth/me'] });
+      await queryClient.invalidateQueries({ queryKey: ['/api/dashboard/stats'] });
+      await queryClient.invalidateQueries({ queryKey: ['/api/payment/verify'] });
+      console.log('✅ User data refreshed after payment success');
+    } catch (error) {
+      console.log('Cache refresh warning:', error);
+    }
     
     // Clear session storage data after successful payment
     sessionStorage.removeItem('user-registration');
     sessionStorage.removeItem('checkout-product');
     sessionStorage.removeItem('registration-complete');
     
+    // Add success indicator for immediate content access
+    sessionStorage.setItem('payment-success', 'true');
+    
     toast({
       title: "Payment Successful!",
-      description: "Your subscription is active. Redirecting to dashboard...",
+      description: "Your subscription is active. You now have full access to your content!",
     });
 
     // Log successful completion
     console.log('✅ Payment completed for user:', sessionStorage.getItem('user-data'));
     
     setTimeout(() => {
+      toast({
+        title: "Welcome to Your Dashboard!",
+        description: "Access your study materials and track your progress.",
+      });
       navigate('/dashboard');
     }, 2000);
   };
