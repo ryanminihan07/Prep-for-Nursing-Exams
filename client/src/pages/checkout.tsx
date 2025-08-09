@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Loader2, ArrowLeft, CheckCircle } from "lucide-react";
-import { StripePaymentModal } from "@/components/StripePaymentModal";
+import { IntaSendPaymentModal } from "@/components/IntaSendPaymentModal";
 import { useToast } from "@/hooks/use-toast";
 import { getPricing } from "@shared/utils/pricing";
 
@@ -182,7 +182,7 @@ export default function CheckoutPage() {
 
               {/* Security Notice */}
               <p className="text-xs text-gray-500 text-center">
-                🔒 Your payment is secured by Stripe with 256-bit SSL encryption
+                🔒 Your payment is secured by IntaSend with 256-bit SSL encryption
               </p>
             </CardContent>
           </Card>
@@ -190,7 +190,7 @@ export default function CheckoutPage() {
 
         {/* Payment Modal */}
         {showPaymentModal && (
-          <StripePaymentModal
+          <IntaSendPaymentModal
             product={product}
             subscriptionType={subscriptionType}
             price={pricing.price}

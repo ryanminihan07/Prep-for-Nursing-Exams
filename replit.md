@@ -4,6 +4,7 @@
 Prep for Nursing Exams is a comprehensive online education platform designed for NCLEX, TEAS, and HESI exam preparation. It targets nursing students in Kenya and internationally, providing practice questions, courses, and study materials. The platform aims to be a leading resource for nursing exam success, featuring extensive study guides and practice content, supported by integrated payment processing.
 
 ## Recent Changes (August 2025)
+- **✅ INTASEND PAYMENT INTEGRATION COMPLETED** - Successfully migrated entire payment system from Stripe to IntaSend, including payment initialization, webhooks, status checking, and subscription activation. Removed all Stripe dependencies and references (August 2025)
 - **✅ SECURE DATABASE AUTHENTICATION SYSTEM** - Implemented comprehensive PostgreSQL-based authentication with bcrypt password hashing, secure session management, and database-stored user credentials for both local and live deployment (August 2025)
 - **✅ USER DASHBOARD CREATED** - Built complete user dashboard with subscription status, progress tracking, study statistics, recent activity, and quick action buttons for authenticated users (August 2025) 
 - **✅ PRICING FORMAT STANDARDIZED** - Updated all pricing displays across packages, checkout, and multi-step checkout to show cents format ($56.00 instead of $56) for professional appearance (August 2025)
@@ -11,7 +12,6 @@ Prep for Nursing Exams is a comprehensive online education platform designed for
 - **✅ MULTI-STEP CHECKOUT SYSTEM IMPLEMENTED** - Created comprehensive 2-step checkout wizard matching user design requirements with account creation, package confirmation, and embedded payment processing (August 2025)
 - **✅ ENHANCED AUTHENTICATION & DATA STORAGE** - Improved user registration with immediate login, comprehensive data storage in sessionStorage, and authentication state verification for seamless user experience (August 2025)
 - **✅ REGISTRATION ERROR FIXED** - Resolved "Cannot set properties of undefined (setting 'userId')" error by properly initializing session middleware in registerRoutes function (August 2025)
-- **✅ INTASEND COMPLETELY REMOVED** - All IntaSend code, dependencies, and references removed from the entire codebase, replaced with clean Stripe-only implementation (August 2025)
 
 ## Previous Changes (January 2025)
 - **✅ STRIPE PAYMENTS IMPLEMENTED** - Complete embedded Stripe checkout within website modal, eliminating popup windows and external redirects for seamless payment experience (August 2025)
@@ -57,7 +57,7 @@ The application uses a full-stack architecture with distinct frontend and backen
 
 ### Key Components
 - **Database Schema (Drizzle ORM)**: Manages Users, Courses, Quizzes, Enrollments, and Quiz Attempts.
-- **Payment Integration**: Primarily uses Stripe for credit/debit cards, Apple Pay, Google Pay, and other payment methods, with USD currency support.
+- **Payment Integration**: Uses IntaSend payment gateway for credit/debit cards, M-PESA, bank transfers, and other payment methods, with USD currency support.
 - **UI/UX Design**: Features a medical blue (#3B82F6) theme, responsive mobile-first design, and consistent component styling using Radix primitives. SEO optimization includes meta tags and structured data.
 
 ### System Design Choices

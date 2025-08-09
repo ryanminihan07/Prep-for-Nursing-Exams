@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import express from "express";
 import { createServer, type Server } from "http";
-import { IntaSend } from "intasend-node";
+import IntaSend from "intasend-node";
 import bcrypt from "bcrypt";
 import { storage } from "./storage";
 import { freeTrialStorage } from "./freeTrialStorage";
@@ -21,11 +21,11 @@ import { gamificationService } from "./gamification";
 import { requireAuth, optionalAuth, requireAdmin } from "./middleware/auth";
 
 // Initialize IntaSend
-let intasend: IntaSend | null = null;
+let intasend: any = null;
 if (process.env.INTASEND_SECRET_KEY) {
   intasend = new IntaSend(
-    process.env.INTASEND_PUBLISHABLE_KEY!,
-    process.env.INTASEND_SECRET_KEY!,
+    process.env.INTASEND_PUBLISHABLE_KEY || '',
+    process.env.INTASEND_SECRET_KEY,
     process.env.NODE_ENV === 'production' // Use live mode in production
   );
   console.log('✅ IntaSend initialized successfully');
@@ -459,7 +459,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Generate unique API reference
       const apiRef = `${product}_${subscriptionType}_${userId}_${Date.now()}`;
       
-      // Create IntaSend payment request
+      // Create IntaSend payment request using collection service
       const collection = intasend.collection();
       
       const checkout = await collection.checkout({

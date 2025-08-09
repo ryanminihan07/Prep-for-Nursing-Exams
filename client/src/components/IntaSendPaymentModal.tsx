@@ -38,11 +38,11 @@ export function IntaSendPaymentModal({ product, subscriptionType, price, onClose
         }),
       });
 
-      if (!response.ok) {
-        throw new Error("Failed to initialize payment");
+      if (!response.success) {
+        throw new Error(response.error || "Failed to initialize payment");
       }
 
-      const data = await response.json();
+      const data = response.data;
       
       if (data.success) {
         setCheckoutUrl(data.checkout_url);
@@ -74,8 +74,8 @@ export function IntaSendPaymentModal({ product, subscriptionType, price, onClose
           credentials: "include",
         });
         
-        if (response.ok) {
-          const data = await response.json();
+        if (response.success) {
+          const data = response.data;
           
           if (data.status === 'COMPLETE') {
             clearInterval(pollInterval);
