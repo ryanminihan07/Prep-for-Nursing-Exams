@@ -26,7 +26,7 @@ import {
   Dashboard, Quiz, CourseDetail, Admin, AdminCourses, AdminQuizzes, PracticeQuestions,
   About, Contact, TeasTestPrep, NgnNclexRn, HesiA2TestPrep, HesiTestPrep,
   PaymentSuccess,
-  Register, CheckoutSummary, FreeTrial, PracticeFreeTrial,
+  Register, FreeTrial, PracticeFreeTrial,
   Blog, BlogPost, PrivacyPolicy, TermsOfService, CookiePolicy, LearningProgress,
   Courses, Packages
 } from '@/utils/lazyImports';

@@ -36,7 +36,7 @@ export const Blog = lazy(() => import('@/pages/blog'));
 export const BlogPost = lazy(() => import('@/pages/blog-post'));
 export const PrivacyPolicy = lazy(() => import('@/pages/privacy-policy'));
 export const TermsOfService = lazy(() => import('@/pages/terms-of-service'));
-export const CookiePolicy = lazy(() => import('@/pages/cookie-policy'));
+export const CookiePolicy = lazy(() => import('@/pages/privacy-policy')); // Use privacy-policy as fallback for cookie-policy
 export const LearningProgress = lazy(() => import('@/pages/learning-progress'));
 
 // Only load courses if user needs them
