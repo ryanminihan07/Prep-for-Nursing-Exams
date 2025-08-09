@@ -764,45 +764,24 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Create unique payment reference
       const apiRef = `${product}_${subscriptionType}_${userId}_${Date.now()}`;
       
-      // Convert cents to dollars for IntaSend (9800 cents = $98)
-      const checkoutData = {
-        amount: amount / 100, // Convert cents to dollars for IntaSend
+      // For embedded checkout, return payment data without creating external checkout
+      console.log('💰 Preparing embedded payment data');
+      
+      res.json({
+        success: true,
+        mode: 'embedded',
+        apiRef: apiRef,
+        amount: amount / 100, // Convert cents to dollars
         currency: 'USD',
-        email: user.email || 'student@example.com', // Ensure email is never null
-        first_name: user.firstName || 'Student',
-        last_name: user.lastName || 'User',
-        phone_number: user.phoneNumber || '+1234567890',
-        api_ref: apiRef,
-        redirect_url: `${req.protocol}://${req.get('host')}/payment-success`,
-        comment: `${product} ${subscriptionType} subscription`
-      };
-
-      console.log('💳 Checkout data prepared:', checkoutData);
-
-      // Use the improved IntaSend module instead of direct API call
-      const { createPaymentCheckout } = await import('./intasend');
-      console.log('📦 Using IntaSend module for payment creation');
-      
-      const result = await createPaymentCheckout(checkoutData);
-      
-      console.log('📤 IntaSend module result:', result);
-
-      if (result.success) {
-        console.log('✅ Payment checkout created successfully');
-        res.json({
-          success: true,
-          checkoutId: result.checkout_id,
-          checkoutUrl: result.checkout_url,
-          message: 'Payment checkout created successfully'
-        });
-      } else {
-        console.error('❌ Payment checkout failed:', result.error);
-        res.status(400).json({
-          success: false,
-          message: result.error || 'Payment initialization failed',
-          error: result.message || 'Failed to create payment checkout'
-        });
-      }
+        customerEmail: user.email,
+        customerFirstName: user.firstName,
+        customerLastName: user.lastName,
+        customerPhone: user.phoneNumber,
+        product: product,
+        subscriptionType: subscriptionType,
+        publicKey: process.env.INTASEND_PUBLIC_KEY,
+        narrative: `${product} ${subscriptionType} subscription`
+      });
 
     } catch (error: unknown) {
       const errorMessage = error instanceof Error ? error.message : "Payment initialization failed";
@@ -978,6 +957,110 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error with redirect payment:", error);
       res.redirect('/packages');
+    }
+  });
+
+  // Embedded payment completion handler
+  app.post("/api/payment/complete-embedded", requireAuth, async (req: any, res) => {
+    try {
+      console.log('🎉 Processing embedded payment completion');
+      
+      const { apiRef, results } = req.body;
+      const userId = (req.session as any).userId;
+      
+      console.log('📋 Payment completion data:', { apiRef, results, userId });
+      
+      // Parse the API reference to get product and subscription details
+      const refParts = apiRef.split('_');
+      if (refParts.length < 3) {
+        return res.status(400).json({
+          success: false,
+          error: 'Invalid payment reference format'
+        });
+      }
+      
+      const product = refParts[0];
+      const subscriptionType = refParts[1];
+      
+      console.log('📦 Parsed payment details:', { product, subscriptionType });
+      
+      // Get user details
+      const [user] = await db.select().from(users).where(eq(users.id, userId));
+      if (!user) {
+        return res.status(404).json({
+          success: false,
+          error: 'User not found'
+        });
+      }
+      
+      // Calculate subscription dates
+      const startDate = new Date();
+      const endDate = new Date();
+      const durationMonths = subscriptionType === '1-month' ? 1 : 3;
+      endDate.setMonth(endDate.getMonth() + durationMonths);
+      
+      // Get pricing info
+      const productKey = product.toUpperCase() as keyof typeof PRODUCT_PRICING;
+      const subscriptionKey = subscriptionType as keyof typeof PRODUCT_PRICING[typeof productKey];
+      const amount = PRODUCT_PRICING[productKey]?.[subscriptionKey]?.price;
+      
+      if (!amount) {
+        return res.status(400).json({
+          success: false,
+          error: 'Invalid pricing configuration'
+        });
+      }
+      
+      // Update user subscription based on product type
+      const updateData: any = {
+        paymentStatus: 'paid'
+      };
+      
+      if (product === 'HESI') {
+        updateData.hesiSubscriptionType = subscriptionType;
+        updateData.hesiSubscriptionPrice = amount;
+        updateData.hesiSubscriptionStartDate = startDate;
+        updateData.hesiSubscriptionEndDate = endDate;
+        updateData.hesiPaymentReference = apiRef;
+      } else if (product === 'TEAS') {
+        updateData.teasSubscriptionType = subscriptionType;
+        updateData.teasSubscriptionPrice = amount;
+        updateData.teasSubscriptionStartDate = startDate;
+        updateData.teasSubscriptionEndDate = endDate;
+        updateData.teasPaymentReference = apiRef;
+      } else if (product === 'NCLEX') {
+        updateData.nclexSubscriptionType = subscriptionType;
+        updateData.nclexSubscriptionPrice = amount;
+        updateData.nclexSubscriptionStartDate = startDate;
+        updateData.nclexSubscriptionEndDate = endDate;
+        updateData.nclexPaymentReference = apiRef;
+      }
+      
+      console.log('🔄 Updating user subscription:', updateData);
+      
+      // Update user subscription in database
+      await db.update(users).set(updateData).where(eq(users.id, userId));
+      
+      console.log('✅ User subscription updated successfully');
+      
+      res.json({
+        success: true,
+        message: 'Payment completed and subscription activated',
+        subscription: {
+          product,
+          subscriptionType,
+          startDate,
+          endDate
+        }
+      });
+      
+    } catch (error: unknown) {
+      const errorMessage = error instanceof Error ? error.message : "Payment completion failed";
+      console.error("Payment completion error:", errorMessage);
+      res.status(500).json({
+        success: false,
+        error: errorMessage
+      });
     }
   });
 
