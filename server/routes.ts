@@ -561,6 +561,103 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Get IntaSend public key for frontend
+  app.get("/api/payment/intasend-public-key", requireAuth, async (req: any, res: any) => {
+    try {
+      const publicKey = process.env.INTASEND_PUBLIC_KEY;
+      
+      if (!publicKey) {
+        return res.status(500).json({ 
+          success: false, 
+          error: 'IntaSend public key not configured' 
+        });
+      }
+
+      res.json({
+        success: true,
+        publicKey: publicKey
+      });
+
+    } catch (error: any) {
+      console.error('Public key fetch error:', error);
+      res.status(500).json({
+        success: false,
+        error: error.message || 'Failed to get public key'
+      });
+    }
+  });
+
+  // Process payment success from IntaSend payment button
+  app.post("/api/payment/intasend-success", requireAuth, async (req: any, res: any) => {
+    try {
+      const { results } = req.body;
+      const userId = req.session.userId;
+      
+      console.log('💳 IntaSend payment success event:', results);
+      
+      if (!results || !results.api_ref) {
+        return res.status(400).json({ 
+          success: false, 
+          error: 'Invalid payment results' 
+        });
+      }
+      
+      // Extract details from api_ref
+      const [product, subscriptionType] = results.api_ref.split('_');
+      
+      if (results.status === 'COMPLETE') {
+        console.log('🎉 Processing IntaSend payment success');
+        
+        // Get subscription configuration based on product and type
+        let subscriptionUpdate: any = {};
+        const now = new Date();
+        
+        if (product === 'HESI') {
+          subscriptionUpdate.hesiSubscriptionType = subscriptionType;
+          subscriptionUpdate.hesiSubscriptionStart = now;
+          subscriptionUpdate.hesiSubscriptionEnd = new Date(now.getTime() + (subscriptionType === '1-month' ? 30 : 90) * 24 * 60 * 60 * 1000);
+        } else if (product === 'TEAS') {
+          subscriptionUpdate.teasSubscriptionType = subscriptionType;
+          subscriptionUpdate.teasSubscriptionStart = now;
+          subscriptionUpdate.teasSubscriptionEnd = new Date(now.getTime() + (subscriptionType === '1-month' ? 30 : 90) * 24 * 60 * 60 * 1000);
+        } else if (product === 'NCLEX') {
+          subscriptionUpdate.nclexSubscriptionType = subscriptionType;
+          subscriptionUpdate.nclexSubscriptionStart = now;
+          subscriptionUpdate.nclexSubscriptionEnd = new Date(now.getTime() + (subscriptionType === '1-month' ? 30 : 90) * 24 * 60 * 60 * 1000);
+        }
+        
+        const [updatedUser] = await db
+          .update(users)
+          .set(subscriptionUpdate)
+          .where(eq(users.id, userId))
+          .returning();
+
+        if (updatedUser) {
+          console.log(`✅ ${product} subscription activated for user ${userId}`);
+          
+          res.json({ 
+            success: true, 
+            message: 'Subscription activated successfully' 
+          });
+        } else {
+          throw new Error('Failed to update user subscription');
+        }
+      } else {
+        res.status(400).json({ 
+          success: false, 
+          error: 'Payment not completed' 
+        });
+      }
+      
+    } catch (error: any) {
+      console.error('IntaSend success handler error:', error);
+      res.status(500).json({
+        success: false,
+        error: error.message || 'Payment processing failed'
+      });
+    }
+  });
+
   // IntaSend webhook endpoint for payment confirmation
   app.post('/api/payment/intasend-webhook', express.json(), async (req, res) => {
     try {

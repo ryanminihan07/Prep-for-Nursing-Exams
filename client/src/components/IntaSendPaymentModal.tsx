@@ -2,9 +2,14 @@ import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Loader2, CreditCard, X, ExternalLink } from "lucide-react";
+import { Loader2, CreditCard, X } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
-import { safeFetch } from "@/lib/safeFetch";
+
+declare global {
+  interface Window {
+    IntaSend: any;
+  }
+}
 
 interface IntaSendPaymentModalProps {
   product: string;
@@ -15,108 +20,127 @@ interface IntaSendPaymentModalProps {
 }
 
 export function IntaSendPaymentModal({ product, subscriptionType, price, onClose, onSuccess }: IntaSendPaymentModalProps) {
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [checkoutUrl, setCheckoutUrl] = useState<string | null>(null);
-  const [polling, setPolling] = useState(false);
-  const [checkoutId, setCheckoutId] = useState<string | null>(null);
+  const [intasendReady, setIntasendReady] = useState(false);
+  const [publicKey, setPublicKey] = useState<string | null>(null);
   const { toast } = useToast();
 
-  const initializePayment = async () => {
-    setLoading(true);
-    setError(null);
-
+  // Get the public key from our backend
+  const getPublicKey = async () => {
     try {
-      const response = await safeFetch("/api/payment/intasend-init", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        credentials: "include",
-        body: {
-          product,
-          subscriptionType,
-          amount: Math.round(price * 100), // Convert to cents for consistency
-        },
+      const response = await fetch("/api/payment/intasend-public-key", {
+        credentials: "include"
       });
-
-      if (!response.success) {
-        throw new Error(response.error || "Failed to initialize payment");
-      }
-
-      const data = response.data;
       
-      if (data && (data.success || data.checkout_url)) {
-        setCheckoutUrl(data.checkout_url);
-        setCheckoutId(data.checkout_id);
-        // Open payment in new tab
-        window.open(data.checkout_url, '_blank', 'width=600,height=700');
-        startPolling(data.checkout_id);
-      } else {
-        throw new Error(data?.error || "Payment initialization failed");
+      if (!response.ok) {
+        throw new Error("Failed to get public key");
       }
+      
+      const data = await response.json();
+      setPublicKey(data.publicKey);
+      return data.publicKey;
     } catch (err: any) {
       setError(err.message);
       toast({
-        title: "Payment Error",
-        description: err.message,
+        title: "Configuration Error",
+        description: "Failed to initialize payment system",
         variant: "destructive",
       });
-    } finally {
-      setLoading(false);
+      return null;
     }
   };
 
-  const startPolling = (id: string) => {
-    setPolling(true);
-    
-    const pollInterval = setInterval(async () => {
+  // Initialize IntaSend when component mounts
+  useEffect(() => {
+    const initializeIntaSend = async () => {
+      setLoading(true);
+      
       try {
-        const response = await safeFetch(`/api/payment/check-status?checkout_id=${id}`, {
-          credentials: "include",
-        });
+        // Wait for IntaSend script to load
+        let attempts = 0;
+        while (!window.IntaSend && attempts < 50) {
+          await new Promise(resolve => setTimeout(resolve, 100));
+          attempts++;
+        }
         
-        if (response.success) {
-          const data = response.data;
+        if (!window.IntaSend) {
+          throw new Error("IntaSend SDK failed to load");
+        }
+
+        const key = await getPublicKey();
+        if (!key) {
+          throw new Error("Failed to get public key");
+        }
+
+        // Initialize IntaSend with our configuration
+        new window.IntaSend({
+          publicAPIKey: key,
+          live: !key.includes('test'), // Use live mode if not a test key
+        })
+        .on("COMPLETE", async (results: any) => {
+          console.log("Payment completed:", results);
           
-          if (data.status === 'COMPLETE') {
-            clearInterval(pollInterval);
-            setPolling(false);
-            toast({
-              title: "Payment Successful!",
-              description: "Your subscription has been activated.",
+          // Call our backend to process the payment success
+          try {
+            const response = await fetch("/api/payment/intasend-success", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              credentials: "include",
+              body: JSON.stringify({ results })
             });
-            onSuccess();
-          } else if (data.status === 'FAILED') {
-            clearInterval(pollInterval);
-            setPolling(false);
-            setError("Payment failed. Please try again.");
+            
+            if (response.ok) {
+              toast({
+                title: "Payment Successful!",
+                description: "Your subscription has been activated.",
+              });
+              onSuccess();
+            } else {
+              const errorData = await response.json();
+              throw new Error(errorData.error || "Failed to activate subscription");
+            }
+          } catch (err: any) {
+            console.error("Payment processing error:", err);
             toast({
-              title: "Payment Failed",
-              description: "Please try again or contact support.",
+              title: "Payment Processing Error",
+              description: err.message || "Please contact support",
               variant: "destructive",
             });
           }
-        }
-      } catch (error) {
-        console.log('Polling error (will retry):', error);
-      }
-    }, 3000); // Poll every 3 seconds
+        })
+        .on("FAILED", (results: any) => {
+          console.log("Payment failed:", results);
+          toast({
+            title: "Payment Failed",
+            description: "Please try again or contact support.",
+            variant: "destructive",
+          });
+          setError("Payment failed. Please try again.");
+        })
+        .on("IN-PROGRESS", (results: any) => {
+          console.log("Payment in progress:", results);
+          toast({
+            title: "Processing Payment",
+            description: "Please complete the payment process.",
+          });
+        });
 
-    // Stop polling after 5 minutes
-    setTimeout(() => {
-      clearInterval(pollInterval);
-      if (polling) {
-        setPolling(false);
+        setIntasendReady(true);
+        setLoading(false);
+      } catch (err: any) {
+        console.error("IntaSend initialization error:", err);
+        setError(err.message);
+        setLoading(false);
         toast({
-          title: "Payment Timeout",
-          description: "Please refresh the page and try again if your payment was successful.",
+          title: "Payment Error",
+          description: err.message,
           variant: "destructive",
         });
       }
-    }, 300000);
-  };
+    };
 
-  useEffect(() => {
-    initializePayment();
+    initializeIntaSend();
   }, []);
 
   const formatPrice = (price: number) => {
@@ -127,6 +151,9 @@ export function IntaSendPaymentModal({ product, subscriptionType, price, onClose
       maximumFractionDigits: 2,
     }).format(price);
   };
+
+  // Create payment reference ID
+  const apiRef = `${product}_${subscriptionType}_${Date.now()}`;
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
@@ -153,54 +180,53 @@ export function IntaSendPaymentModal({ product, subscriptionType, price, onClose
           {loading && (
             <div className="text-center py-4">
               <Loader2 className="h-8 w-8 animate-spin mx-auto mb-2" />
-              <p className="text-gray-600">Initializing payment...</p>
+              <p className="text-gray-600">Initializing payment system...</p>
             </div>
           )}
 
-          {error && (
+          {error && !loading && (
             <div className="bg-red-50 border border-red-200 rounded-lg p-4">
               <p className="text-red-800 text-sm">{error}</p>
               <Button 
-                onClick={initializePayment} 
+                onClick={() => window.location.reload()} 
                 className="mt-2 w-full"
                 variant="outline"
               >
-                Try Again
+                Reload Page
               </Button>
             </div>
           )}
 
-          {checkoutUrl && !error && (
+          {/* IntaSend Payment Button - This is the key component copying naxlex.com's approach */}
+          {intasendReady && !error && (
             <div className="space-y-4">
-              <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+              <div className="bg-green-50 border border-green-200 rounded-lg p-4">
                 <div className="flex items-center space-x-2 mb-2">
-                  <CreditCard className="h-5 w-5 text-blue-600" />
-                  <span className="font-medium text-blue-800">Payment Window Opened</span>
+                  <CreditCard className="h-5 w-5 text-green-600" />
+                  <span className="font-medium text-green-800">Secure Payment</span>
                 </div>
-                <p className="text-blue-700 text-sm mb-3">
-                  A secure payment window has opened in a new tab. Complete your payment there.
+                <p className="text-green-700 text-sm mb-4">
+                  Click the button below to complete your payment securely through IntaSend.
                 </p>
-                <Button 
-                  onClick={() => window.open(checkoutUrl, '_blank', 'width=600,height=700')}
-                  className="w-full"
-                  variant="outline"
+                
+                {/* This is the actual IntaSend payment button following their documentation */}
+                <button 
+                  className="intaSendPayButton w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-4 rounded-lg transition duration-200 flex items-center justify-center"
+                  data-amount={price}
+                  data-currency="USD"
+                  data-api-ref={apiRef}
+                  data-comment={`${product} ${subscriptionType} subscription`}
                 >
-                  <ExternalLink className="h-4 w-4 mr-2" />
-                  Reopen Payment Window
-                </Button>
+                  <CreditCard className="h-5 w-5 mr-2" />
+                  Pay {formatPrice(price)} Now
+                </button>
               </div>
-
-              {polling && (
-                <div className="text-center py-4">
-                  <Loader2 className="h-6 w-6 animate-spin mx-auto mb-2" />
-                  <p className="text-gray-600 text-sm">
-                    Waiting for payment confirmation...
-                  </p>
-                  <p className="text-gray-500 text-xs mt-1">
-                    This page will update automatically when payment is complete
-                  </p>
-                </div>
-              )}
+              
+              <div className="text-center text-xs text-gray-500">
+                <p>✓ Secure 256-bit SSL encryption</p>
+                <p>✓ PCI DSS compliant payment processing</p>
+                <p>✓ Cards, M-Pesa, Bank transfers supported</p>
+              </div>
             </div>
           )}
 
