@@ -121,19 +121,22 @@ export function PaymentModal({ product, subscriptionType, price, onClose, onSucc
         setTimeout(() => createEmbeddedCheckout(data), 100);
 
       } else {
-        throw new Error(data?.error || 'Failed to initialize payment');
+        console.error('❌ Invalid payment data received:', data);
+        throw new Error(data?.error || 'Invalid payment response format');
       }
 
     } catch (err: any) {
       console.error('💥 Frontend: Payment error caught:', err);
-      console.error('💥 Frontend: Error message:', err.message);
-      console.error('💥 Frontend: Error stack:', err.stack);
+      console.error('💥 Frontend: Error type:', typeof err);
+      console.error('💥 Frontend: Error message:', err?.message);
+      console.error('💥 Frontend: Error stack:', err?.stack);
       
-      setError(err.message || 'Payment failed');
+      const errorMessage = err?.message || err || 'Payment failed';
+      setError(errorMessage);
       
       toast({
-        title: "Payment Error",
-        description: err.message || "Unable to process payment. Please try again.",
+        title: "Payment Error", 
+        description: errorMessage || "Unable to process payment. Please try again.",
         variant: "destructive",
       });
     } finally {
