@@ -461,49 +461,86 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Generate unique API reference
       const apiRef = `${product}_${subscriptionType}_${userId}_${Date.now()}`;
       
-      // Use appropriate keys based on environment
-      const isTestMode = process.env.NODE_ENV !== 'production';
-      const publicKey = isTestMode ? process.env.INTASEND_TEST_PUBLIC_KEY : process.env.INTASEND_PUBLIC_KEY;
-      const secretKey = isTestMode ? process.env.INTASEND_TEST_SECRET_KEY : process.env.INTASEND_SECRET_KEY;
+      // Determine if using test or live keys based on the key format
+      const publicKey = process.env.INTASEND_PUBLIC_KEY;
+      const secretKey = process.env.INTASEND_SECRET_KEY;
+      const isTestMode = secretKey?.includes('_test_') || false;
       
-      // Create IntaSend checkout session using direct API call
-      const checkoutData = {
-        public_key: publicKey,
-        amount: amount / 100, // IntaSend expects amount in dollars, not cents
-        currency: 'USD',
-        email: user.email,
-        first_name: user.firstName || 'Customer',
-        last_name: user.lastName || '',
-        country: 'US', // Default country
-        redirect_url: `${req.protocol}://${req.get('host')}/payment-success?product=${product}&type=${subscriptionType}`,
-        phone_number: user.phoneNumber || undefined
-      };
-      
-      // Use IntaSend's direct checkout API
-      const checkoutUrl = isTestMode 
-        ? 'https://sandbox.intasend.com/api/v1/checkout/'
-        : 'https://payment.intasend.com/api/v1/checkout/';
-      
-      console.log('Making IntaSend API request to:', checkoutUrl);
+      console.log('💳 Attempting IntaSend checkout with SDK...');
+      console.log('Using public key:', publicKey?.substring(0, 20) + '...');
       console.log('Using secret key:', secretKey?.substring(0, 20) + '...');
-      console.log('Checkout data:', JSON.stringify(checkoutData, null, 2));
+      console.log('Test mode:', isTestMode);
       
-      const response = await fetch(checkoutUrl, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${secretKey}`
-        },
-        body: JSON.stringify(checkoutData)
-      });
-      
-      if (!response.ok) {
-        const errorText = await response.text();
-        console.error('IntaSend API error response:', errorText);
-        throw new Error(`IntaSend API error: ${response.status} ${response.statusText} - ${errorText}`);
+      // Try using the IntaSend SDK directly
+      if (!intasend) {
+        throw new Error('IntaSend not initialized');
       }
       
-      const checkout = await response.json() as any;
+      let checkout: any;
+      
+      try {
+        // Use IntaSend SDK collection service
+        const collection = intasend.collection();
+        
+        const checkoutData = {
+          amount: amount / 100, // IntaSend expects amount in dollars
+          currency: 'USD',
+          email: user.email,
+          phone_number: user.phoneNumber || undefined,
+          api_ref: apiRef,
+          redirect_url: `${req.protocol}://${req.get('host')}/payment-success?product=${product}&type=${subscriptionType}`,
+          failed_url: `${req.protocol}://${req.get('host')}/payment-failed`,
+          webhook_url: `${req.protocol}://${req.get('host')}/api/payment/intasend-webhook`,
+          narrative: `${product} ${subscriptionType} subscription for ${user.email}`,
+        };
+        
+        console.log('SDK Checkout data:', JSON.stringify(checkoutData, null, 2));
+        
+        checkout = await collection.checkout(checkoutData);
+        
+        console.log('✅ SDK checkout response:', checkout);
+      } catch (sdkError: any) {
+        console.error('❌ SDK checkout failed:', sdkError);
+        
+        // Fallback to direct API call with different format
+        const checkoutData = {
+          public_key: publicKey,
+          amount: amount / 100, // IntaSend expects amount in dollars, not cents
+          currency: 'USD',
+          email: user.email,
+          first_name: user.firstName || 'Customer',
+          last_name: user.lastName || '',
+          country: 'US', // Default country
+          redirect_url: `${req.protocol}://${req.get('host')}/payment-success?product=${product}&type=${subscriptionType}`,
+          phone_number: user.phoneNumber || undefined
+        };
+        
+        // Use IntaSend's direct checkout API
+        const checkoutUrl = isTestMode 
+          ? 'https://sandbox.intasend.com/api/v1/checkout/'
+          : 'https://payment.intasend.com/api/v1/checkout/';
+        
+        console.log('Falling back to direct API call...');
+        console.log('Making IntaSend API request to:', checkoutUrl);
+        console.log('Checkout data:', JSON.stringify(checkoutData, null, 2));
+        
+        const response = await fetch(checkoutUrl, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${secretKey}`
+          },
+          body: JSON.stringify(checkoutData)
+        });
+        
+        if (!response.ok) {
+          const errorText = await response.text();
+          console.error('IntaSend API error response:', errorText);
+          throw new Error(`IntaSend API error: ${response.status} ${response.statusText} - ${errorText}`);
+        }
+        
+        checkout = await response.json() as any;
+      }
 
       console.log('✅ IntaSend checkout created:', checkout);
 
@@ -602,8 +639,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
 
       // Check payment status using direct API call
-      const isTestMode = process.env.NODE_ENV !== 'production';
-      const secretKey = isTestMode ? process.env.INTASEND_TEST_SECRET_KEY : process.env.INTASEND_SECRET_KEY;
+      const secretKey = process.env.INTASEND_SECRET_KEY;
+      const isTestMode = secretKey?.includes('_test_') || false;
       const statusUrl = isTestMode 
         ? `https://sandbox.intasend.com/api/v1/checkout/status/${checkout_id}/`
         : `https://payment.intasend.com/api/v1/checkout/status/${checkout_id}/`;
