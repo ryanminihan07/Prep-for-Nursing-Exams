@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import express from "express";
 import { createServer, type Server } from "http";
-import Stripe from "stripe";
+import { IntaSend } from "intasend-node";
 import bcrypt from "bcrypt";
 import { storage } from "./storage";
 import { freeTrialStorage } from "./freeTrialStorage";
@@ -20,15 +20,17 @@ import { generateChatResponse, generateConversationTitle } from "./openai";
 import { gamificationService } from "./gamification";
 import { requireAuth, optionalAuth, requireAdmin } from "./middleware/auth";
 
-// Initialize Stripe
-let stripe: Stripe | null = null;
-if (process.env.STRIPE_SECRET_KEY) {
-  stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
-    apiVersion: "2025-07-30.basil",
-  });
-  console.log('✅ Stripe initialized successfully');
+// Initialize IntaSend
+let intasend: IntaSend | null = null;
+if (process.env.INTASEND_SECRET_KEY) {
+  intasend = new IntaSend(
+    process.env.INTASEND_PUBLISHABLE_KEY!,
+    process.env.INTASEND_SECRET_KEY!,
+    process.env.NODE_ENV === 'production' // Use live mode in production
+  );
+  console.log('✅ IntaSend initialized successfully');
 } else {
-  console.warn('⚠️ STRIPE_SECRET_KEY not found, Stripe payments disabled');
+  console.warn('⚠️ IntaSend credentials not found, payments disabled');
 }
 
 // Payment verification middleware
@@ -428,22 +430,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Stripe payment initialization
-  app.post("/api/payment/stripe-init", requireAuth, async (req: any, res) => {
+  // IntaSend payment initialization
+  app.post("/api/payment/intasend-init", requireAuth, async (req: any, res) => {
     try {
-      console.log('💳 Stripe payment initialization started');
+      console.log('💳 IntaSend payment initialization started');
       
-      if (!stripe) {
+      if (!intasend) {
         return res.status(500).json({
           success: false,
-          error: 'Stripe not configured'
+          error: 'IntaSend not configured'
         });
       }
 
       const { product, subscriptionType, amount } = req.body;
       const userId = (req.session as any).userId;
       
-      console.log('📋 Stripe payment request:', { product, subscriptionType, amount, userId });
+      console.log('📋 IntaSend payment request:', { product, subscriptionType, amount, userId });
       
       // Get user details
       const [user] = await db.select().from(users).where(eq(users.id, userId));
@@ -457,31 +459,38 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Generate unique API reference
       const apiRef = `${product}_${subscriptionType}_${userId}_${Date.now()}`;
       
-      // Create payment intent
-      const paymentIntent = await stripe.paymentIntents.create({
-        amount: amount, // Amount already in cents
-        currency: 'usd',
-        receipt_email: user.email || undefined,
-        metadata: {
+      // Create IntaSend payment request
+      const collection = intasend.collection();
+      
+      const checkout = await collection.checkout({
+        amount: amount / 100, // IntaSend expects amount in dollars, not cents
+        currency: 'USD',
+        email: user.email || undefined,
+        phone_number: user.phoneNumber || undefined,
+        api_ref: apiRef,
+        redirect_url: `${req.protocol}://${req.get('host')}/payment-success?product=${product}&type=${subscriptionType}`,
+        failed_url: `${req.protocol}://${req.get('host')}/payment-failed`,
+        webhook_url: `${req.protocol}://${req.get('host')}/api/payment/intasend-webhook`,
+        narrative: `${product} ${subscriptionType} subscription for ${user.email}`,
+        extra: {
           userId: userId,
           product: product,
-          subscriptionType: subscriptionType,
-          apiRef: apiRef
-        },
-        description: `${product} ${subscriptionType} subscription for ${user.email}`
+          subscriptionType: subscriptionType
+        }
       });
 
-      console.log('✅ Stripe payment intent created:', paymentIntent.id);
+      console.log('✅ IntaSend checkout created:', checkout.id);
 
       res.json({
         success: true,
-        clientSecret: paymentIntent.client_secret,
+        checkout_url: checkout.url,
+        checkout_id: checkout.id,
         apiRef: apiRef
       });
       
     } catch (error: unknown) {
-      const errorMessage = error instanceof Error ? error.message : "Stripe payment initialization failed";
-      console.error("Stripe payment error:", errorMessage);
+      const errorMessage = error instanceof Error ? error.message : "IntaSend payment initialization failed";
+      console.error("IntaSend payment error:", errorMessage);
       res.status(500).json({
         success: false,
         error: errorMessage
@@ -489,79 +498,95 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Stripe webhook endpoint for payment confirmation
-  app.post('/api/payment/stripe-webhook', express.raw({ type: 'application/json' }), async (req, res) => {
-    const sig = req.headers['stripe-signature'];
-    
-    if (!stripe || !sig) {
-      return res.status(400).send('Webhook signature missing');
-    }
-
-    let event;
-
+  // IntaSend webhook endpoint for payment confirmation
+  app.post('/api/payment/intasend-webhook', express.json(), async (req, res) => {
     try {
-      // In production, you should set this from environment variable
-      const endpointSecret = process.env.STRIPE_WEBHOOK_SECRET;
-      if (endpointSecret) {
-        event = stripe.webhooks.constructEvent(req.body, sig, endpointSecret);
-      } else {
-        // For development, we'll process without verification
-        event = JSON.parse(req.body.toString());
-      }
-    } catch (err) {
-      console.log('Webhook signature verification failed:', err);
-      return res.status(400).send('Webhook signature verification failed');
-    }
-
-    if (event.type === 'payment_intent.succeeded') {
-      const paymentIntent = event.data.object;
-      const { userId, product, subscriptionType, apiRef } = paymentIntent.metadata;
+      console.log('📩 IntaSend webhook received:', req.body);
       
-      console.log('🎉 Stripe payment succeeded:', paymentIntent.id);
+      const { state, api_ref, checkout_id, account, value, failed_reason } = req.body;
       
-      try {
-        // Update user subscription in database
-        const startDate = new Date();
-        const endDate = new Date();
-        const durationMonths = subscriptionType === '1-month' ? 1 : 3;
-        endDate.setMonth(endDate.getMonth() + durationMonths);
+      if (state === 'COMPLETE') {
+        // Extract details from api_ref
+        const [product, subscriptionType, userId] = api_ref.split('_');
         
-        const updateData: any = {
-          paymentStatus: 'paid'
-        };
+        console.log('🎉 IntaSend payment succeeded:', checkout_id);
         
-        const amount = paymentIntent.amount / 100; // Convert from cents
-        
-        if (product === 'HESI') {
-          updateData.hesiSubscriptionType = subscriptionType;
-          updateData.hesiSubscriptionPrice = amount;
-          updateData.hesiSubscriptionStartDate = startDate;
-          updateData.hesiSubscriptionEndDate = endDate;
-          updateData.hesiPaymentReference = apiRef;
-        } else if (product === 'TEAS') {
-          updateData.teasSubscriptionType = subscriptionType;
-          updateData.teasSubscriptionPrice = amount;
-          updateData.teasSubscriptionStartDate = startDate;
-          updateData.teasSubscriptionEndDate = endDate;
-          updateData.teasPaymentReference = apiRef;
-        } else if (product === 'NCLEX') {
-          updateData.nclexSubscriptionType = subscriptionType;
-          updateData.nclexSubscriptionPrice = amount;
-          updateData.nclexSubscriptionStartDate = startDate;
-          updateData.nclexSubscriptionEndDate = endDate;
-          updateData.nclexPaymentReference = apiRef;
+        try {
+          // Update user subscription in database
+          const startDate = new Date();
+          const endDate = new Date();
+          const durationMonths = subscriptionType === '1-month' ? 1 : 3;
+          endDate.setMonth(endDate.getMonth() + durationMonths);
+          
+          const updateData: any = {
+            paymentStatus: 'paid'
+          };
+          
+          const amount = parseFloat(value); // IntaSend provides amount as string
+          
+          if (product === 'HESI') {
+            updateData.hesiSubscriptionType = subscriptionType;
+            updateData.hesiSubscriptionPrice = amount;
+            updateData.hesiSubscriptionStartDate = startDate;
+            updateData.hesiSubscriptionEndDate = endDate;
+            updateData.hesiPaymentReference = api_ref;
+          } else if (product === 'TEAS') {
+            updateData.teasSubscriptionType = subscriptionType;
+            updateData.teasSubscriptionPrice = amount;
+            updateData.teasSubscriptionStartDate = startDate;
+            updateData.teasSubscriptionEndDate = endDate;
+            updateData.teasPaymentReference = api_ref;
+          } else if (product === 'NCLEX') {
+            updateData.nclexSubscriptionType = subscriptionType;
+            updateData.nclexSubscriptionPrice = amount;
+            updateData.nclexSubscriptionStartDate = startDate;
+            updateData.nclexSubscriptionEndDate = endDate;
+            updateData.nclexPaymentReference = api_ref;
+          }
+          
+          await db.update(users).set(updateData).where(eq(users.id, userId));
+          
+          console.log('✅ User subscription activated:', userId);
+          
+        } catch (dbError) {
+          console.error('❌ Database update error:', dbError);
         }
-        
-        await db.update(users).set(updateData).where(eq(users.id, userId));
-        
-        console.log('✅ User subscription activated:', userId);
-        
-      } catch (dbError) {
-        console.error('❌ Database update error:', dbError);
+      } else if (state === 'FAILED') {
+        console.log('❌ IntaSend payment failed:', failed_reason);
       }
-    }
 
-    res.json({ received: true });
+      res.json({ status: 'success' });
+    } catch (error) {
+      console.error('IntaSend webhook error:', error);
+      res.status(500).json({ error: 'Webhook processing failed' });
+    }
+  });
+
+  // Check IntaSend payment status
+  app.get("/api/payment/check-status", requireAuth, async (req: any, res) => {
+    try {
+      if (!intasend) {
+        return res.status(500).json({ error: 'IntaSend not configured' });
+      }
+
+      const { checkout_id } = req.query;
+      
+      if (!checkout_id) {
+        return res.status(400).json({ error: 'Checkout ID required' });
+      }
+
+      const collection = intasend.collection();
+      const status = await collection.status(checkout_id);
+      
+      res.json({ 
+        status: status.state,
+        checkout_id: checkout_id 
+      });
+      
+    } catch (error) {
+      console.error('Payment status check error:', error);
+      res.status(500).json({ error: 'Failed to check payment status' });
+    }
   });
 
   // Get user subscription status

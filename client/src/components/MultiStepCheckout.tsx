@@ -8,7 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
 import { ChevronLeft, ChevronRight, Eye, EyeOff, Shield, Lock } from "lucide-react";
-import { StripePaymentModal } from "@/components/StripePaymentModal";
+import { IntaSendPaymentModal } from "@/components/IntaSendPaymentModal";
 import { useToast } from "@/hooks/use-toast";
 import { getPricing } from "@shared/utils/pricing";
 import { queryClient } from "@/lib/queryClient";
@@ -526,7 +526,7 @@ export default function MultiStepCheckout() {
 
       {/* Payment Modal */}
       {showPaymentModal && (
-        <StripePaymentModal
+        <IntaSendPaymentModal
           onClose={() => setShowPaymentModal(false)}
           onSuccess={handlePaymentSuccess}
           product={formData.product}
