@@ -71,7 +71,7 @@ export class CriticalCSSManager {
     if (!document.getElementById('critical-css')) {
       const style = document.createElement('style');
       style.id = 'critical-css';
-      style.innerHTML = criticalCSS;
+      style.textContent = criticalCSS;
       document.head.insertBefore(style, document.head.firstChild);
     }
   }
@@ -123,7 +123,7 @@ export class CriticalCSSManager {
     if (!this.criticalStyles.has(css)) {
       this.criticalStyles.add(css);
       const style = document.createElement('style');
-      style.innerHTML = css;
+      style.textContent = css;
       document.head.appendChild(style);
     }
   }
