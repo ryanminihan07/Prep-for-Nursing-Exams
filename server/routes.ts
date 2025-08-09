@@ -2,8 +2,20 @@ import type { Express } from "express";
 import express from "express";
 import { createServer, type Server } from "http";
 import IntaSend from "intasend-node";
+import Stripe from "stripe";
 import bcrypt from "bcrypt";
 import { storage } from "./storage";
+
+// Initialize Stripe
+let stripe: Stripe | null = null;
+if (process.env.STRIPE_SECRET_KEY) {
+  stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
+    apiVersion: "2024-06-20",
+  });
+  console.log('✅ Stripe initialized successfully');
+} else {
+  console.warn('⚠️ STRIPE_SECRET_KEY not found, Stripe payments disabled');
+}
 import { freeTrialStorage } from "./freeTrialStorage";
 // Session configuration
 import { getSession } from "./replitAuth";
@@ -958,6 +970,142 @@ export async function registerRoutes(app: Express): Promise<Server> {
       console.error("Error with redirect payment:", error);
       res.redirect('/packages');
     }
+  });
+
+  // Stripe payment initialization
+  app.post("/api/payment/stripe-init", requireAuth, async (req: any, res) => {
+    try {
+      console.log('💳 Stripe payment initialization started');
+      
+      if (!stripe) {
+        return res.status(500).json({
+          success: false,
+          error: 'Stripe not configured'
+        });
+      }
+
+      const { product, subscriptionType, amount } = req.body;
+      const userId = (req.session as any).userId;
+      
+      console.log('📋 Stripe payment request:', { product, subscriptionType, amount, userId });
+      
+      // Get user details
+      const [user] = await db.select().from(users).where(eq(users.id, userId));
+      if (!user) {
+        return res.status(404).json({
+          success: false,
+          error: 'User not found'
+        });
+      }
+
+      // Generate unique API reference
+      const apiRef = `${product}_${subscriptionType}_${userId}_${Date.now()}`;
+      
+      // Create payment intent
+      const paymentIntent = await stripe.paymentIntents.create({
+        amount: amount, // Amount already in cents
+        currency: 'usd',
+        customer_email: user.email,
+        metadata: {
+          userId: userId,
+          product: product,
+          subscriptionType: subscriptionType,
+          apiRef: apiRef
+        },
+        description: `${product} ${subscriptionType} subscription for ${user.email}`
+      });
+
+      console.log('✅ Stripe payment intent created:', paymentIntent.id);
+
+      res.json({
+        success: true,
+        clientSecret: paymentIntent.client_secret,
+        apiRef: apiRef
+      });
+      
+    } catch (error: unknown) {
+      const errorMessage = error instanceof Error ? error.message : "Stripe payment initialization failed";
+      console.error("Stripe payment error:", errorMessage);
+      res.status(500).json({
+        success: false,
+        error: errorMessage
+      });
+    }
+  });
+
+  // Stripe webhook endpoint for payment confirmation
+  app.post('/api/payment/stripe-webhook', express.raw({ type: 'application/json' }), async (req, res) => {
+    const sig = req.headers['stripe-signature'];
+    
+    if (!stripe || !sig) {
+      return res.status(400).send('Webhook signature missing');
+    }
+
+    let event;
+
+    try {
+      // In production, you should set this from environment variable
+      const endpointSecret = process.env.STRIPE_WEBHOOK_SECRET;
+      if (endpointSecret) {
+        event = stripe.webhooks.constructEvent(req.body, sig, endpointSecret);
+      } else {
+        // For development, we'll process without verification
+        event = JSON.parse(req.body.toString());
+      }
+    } catch (err) {
+      console.log('Webhook signature verification failed:', err);
+      return res.status(400).send('Webhook signature verification failed');
+    }
+
+    if (event.type === 'payment_intent.succeeded') {
+      const paymentIntent = event.data.object;
+      const { userId, product, subscriptionType, apiRef } = paymentIntent.metadata;
+      
+      console.log('🎉 Stripe payment succeeded:', paymentIntent.id);
+      
+      try {
+        // Update user subscription in database
+        const startDate = new Date();
+        const endDate = new Date();
+        const durationMonths = subscriptionType === '1-month' ? 1 : 3;
+        endDate.setMonth(endDate.getMonth() + durationMonths);
+        
+        const updateData: any = {
+          paymentStatus: 'paid'
+        };
+        
+        const amount = paymentIntent.amount / 100; // Convert from cents
+        
+        if (product === 'HESI') {
+          updateData.hesiSubscriptionType = subscriptionType;
+          updateData.hesiSubscriptionPrice = amount;
+          updateData.hesiSubscriptionStartDate = startDate;
+          updateData.hesiSubscriptionEndDate = endDate;
+          updateData.hesiPaymentReference = apiRef;
+        } else if (product === 'TEAS') {
+          updateData.teasSubscriptionType = subscriptionType;
+          updateData.teasSubscriptionPrice = amount;
+          updateData.teasSubscriptionStartDate = startDate;
+          updateData.teasSubscriptionEndDate = endDate;
+          updateData.teasPaymentReference = apiRef;
+        } else if (product === 'NCLEX') {
+          updateData.nclexSubscriptionType = subscriptionType;
+          updateData.nclexSubscriptionPrice = amount;
+          updateData.nclexSubscriptionStartDate = startDate;
+          updateData.nclexSubscriptionEndDate = endDate;
+          updateData.nclexPaymentReference = apiRef;
+        }
+        
+        await db.update(users).set(updateData).where(eq(users.id, userId));
+        
+        console.log('✅ User subscription activated:', userId);
+        
+      } catch (dbError) {
+        console.error('❌ Database update error:', dbError);
+      }
+    }
+
+    res.json({ received: true });
   });
 
   // Create checkout URL for embedded iframe
