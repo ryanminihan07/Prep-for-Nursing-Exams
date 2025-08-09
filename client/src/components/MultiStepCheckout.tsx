@@ -59,6 +59,31 @@ export default function MultiStepCheckout() {
     pricing: getPricing(product, subscriptionType)
   });
 
+  // Check if user is already logged in and skip step 1
+  useEffect(() => {
+    const checkExistingAuth = async () => {
+      try {
+        const response = await fetch('/api/auth/me', {
+          credentials: 'include'
+        });
+        
+        if (response.ok) {
+          const userData = await response.json();
+          console.log('👤 User already authenticated, skipping to step 2:', userData);
+          
+          // Store user data and move to step 2
+          sessionStorage.setItem('user-data', JSON.stringify(userData));
+          sessionStorage.setItem('authenticated', 'true');
+          setCurrentStep(2);
+        }
+      } catch (error) {
+        console.log('No existing authentication, starting with step 1');
+      }
+    };
+
+    checkExistingAuth();
+  }, []);
+
   // Generate captcha on component mount
   useEffect(() => {
     generateCaptcha();
@@ -140,17 +165,40 @@ export default function MultiStepCheckout() {
 
       const data = await response.json();
       
-      // Store user data for next step
-      sessionStorage.setItem('user-data', JSON.stringify(data.user));
+      // Verify user authentication immediately after registration
+      const authResponse = await fetch("/api/auth/me", {
+        credentials: "include"
+      });
+      
+      let authenticatedUser = data.user;
+      if (authResponse.ok) {
+        authenticatedUser = await authResponse.json();
+        console.log('✅ User authenticated after registration:', authenticatedUser);
+      }
+      
+      // Store comprehensive user data for next step
+      sessionStorage.setItem('user-data', JSON.stringify(authenticatedUser));
+      sessionStorage.setItem('user-registration', JSON.stringify(registrationData));
       sessionStorage.setItem('checkout-product', JSON.stringify({
         product: formData.product,
         subscriptionType: formData.subscriptionType,
         pricing: formData.pricing
       }));
+      
+      // Store authentication state
+      sessionStorage.setItem('authenticated', 'true');
+      sessionStorage.setItem('registration-complete', 'true');
 
       toast({
         title: "Account Created Successfully!",
-        description: `Welcome ${data.user.firstName}! Proceeding to package confirmation...`,
+        description: `Welcome ${authenticatedUser.firstName}! You're now logged in. Proceeding to package confirmation...`,
+      });
+
+      console.log('📊 User data stored:', {
+        user: authenticatedUser,
+        product: formData.product,
+        subscriptionType: formData.subscriptionType,
+        pricing: formData.pricing
       });
 
       setCurrentStep(2);
@@ -167,11 +215,19 @@ export default function MultiStepCheckout() {
   const handlePaymentSuccess = () => {
     setShowPaymentModal(false);
     
+    // Clear session storage data after successful payment
+    sessionStorage.removeItem('user-registration');
+    sessionStorage.removeItem('checkout-product');
+    sessionStorage.removeItem('registration-complete');
+    
     toast({
       title: "Payment Successful!",
       description: "Your subscription is active. Redirecting to dashboard...",
     });
 
+    // Log successful completion
+    console.log('✅ Payment completed for user:', sessionStorage.getItem('user-data'));
+    
     setTimeout(() => {
       navigate('/dashboard');
     }, 2000);

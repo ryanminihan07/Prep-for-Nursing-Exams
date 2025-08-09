@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Complete Authentication Flow</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .test-section { border: 1px solid #ddd; padding: 15px; margin: 10px 0; border-radius: 5px; }
+        .success { background-color: #d4edda; border-color: #c3e6cb; }
+        .error { background-color: #f8d7da; border-color: #f5c6cb; }
+        .info { background-color: #d1ecf1; border-color: #bee5eb; }
+        pre { background: #f8f9fa; padding: 10px; border-radius: 3px; overflow-x: auto; }
+        button { padding: 10px 15px; margin: 5px; cursor: pointer; }
+        input { padding: 8px; margin: 5px; width: 200px; }
+    </style>
+</head>
+<body>
+    <h1>Complete Authentication & User Storage Test</h1>
+    
+    <div class="test-section info">
+        <h3>Test 1: New User Registration with Data Storage</h3>
+        <input type="text" id="firstName" placeholder="First Name" value="TestUser">
+        <input type="text" id="lastName" placeholder="Last Name" value="Complete">
+        <input type="email" id="email" placeholder="Email" value="testcomplete@example.com">
+        <input type="tel" id="phone" placeholder="Phone" value="0712345678">
+        <input type="password" id="password" placeholder="Password" value="secure123">
+        <button onclick="testRegistration()">Test Registration & Login</button>
+        <pre id="registrationResult"></pre>
+    </div>
+
+    <div class="test-section info">
+        <h3>Test 2: Authentication Verification</h3>
+        <button onclick="testAuthentication()">Check Current Auth Status</button>
+        <pre id="authResult"></pre>
+    </div>
+
+    <div class="test-section info">
+        <h3>Test 3: User Data Retrieval</h3>
+        <button onclick="testUserData()">Get User Profile</button>
+        <pre id="userDataResult"></pre>
+    </div>
+
+    <div class="test-section info">
+        <h3>Test 4: Session Persistence</h3>
+        <button onclick="testSessionPersistence()">Test Session After Reload</button>
+        <pre id="sessionResult"></pre>
+    </div>
+
+    <script>
+        // Helper function to log results
+        function logResult(elementId, title, data, isSuccess = true) {
+            const element = document.getElementById(elementId);
+            const timestamp = new Date().toLocaleTimeString();
+            element.innerHTML = `[${timestamp}] ${title}:\n${JSON.stringify(data, null, 2)}`;
+            element.parentElement.className = `test-section ${isSuccess ? 'success' : 'error'}`;
+        }
+
+        // Test 1: Registration with full data storage
+        async function testRegistration() {
+            try {
+                const registrationData = {
+                    firstName: document.getElementById('firstName').value,
+                    lastName: document.getElementById('lastName').value,
+                    email: document.getElementById('email').value,
+                    phoneNumber: '+254' + document.getElementById('phone').value,
+                    password: document.getElementById('password').value,
+                    joinMailingList: false,
+                    product: 'HESI',
+                    subscriptionType: '1-month',
+                    captcha: '25' // 20 + 5
+                };
+
+                console.log('📝 Starting registration test with:', registrationData);
+
+                const response = await fetch('/api/auth/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify(registrationData)
+                });
+
+                const result = await response.json();
+                
+                if (response.ok) {
+                    // Immediately check authentication
+                    const authCheck = await fetch('/api/auth/me', {
+                        credentials: 'include'
+                    });
+                    
+                    const authData = authCheck.ok ? await authCheck.json() : null;
+                    
+                    logResult('registrationResult', 'Registration & Auto-Login Success', {
+                        registration: result,
+                        immediateAuth: authData,
+                        isAuthenticated: authCheck.ok
+                    });
+                } else {
+                    logResult('registrationResult', 'Registration Failed', result, false);
+                }
+            } catch (error) {
+                logResult('registrationResult', 'Registration Error', error.message, false);
+            }
+        }
+
+        // Test 2: Authentication verification
+        async function testAuthentication() {
+            try {
+                const response = await fetch('/api/auth/me', {
+                    credentials: 'include'
+                });
+
+                if (response.ok) {
+                    const userData = await response.json();
+                    logResult('authResult', 'Authentication Status - LOGGED IN', userData);
+                } else {
+                    logResult('authResult', 'Authentication Status - NOT LOGGED IN', 
+                        { status: response.status, message: 'User not authenticated' }, false);
+                }
+            } catch (error) {
+                logResult('authResult', 'Authentication Check Error', error.message, false);
+            }
+        }
+
+        // Test 3: User data retrieval
+        async function testUserData() {
+            try {
+                const response = await fetch('/api/auth/me', {
+                    credentials: 'include'
+                });
+
+                if (response.ok) {
+                    const userData = await response.json();
+                    
+                    // Check session storage data
+                    const sessionData = {
+                        userStorage: sessionStorage.getItem('user-data'),
+                        authenticated: sessionStorage.getItem('authenticated'),
+                        checkoutProduct: sessionStorage.getItem('checkout-product')
+                    };
+
+                    logResult('userDataResult', 'Complete User Data', {
+                        serverData: userData,
+                        sessionStorage: sessionData,
+                        cookiesEnabled: navigator.cookieEnabled
+                    });
+                } else {
+                    logResult('userDataResult', 'User Data Unavailable', 
+                        { status: response.status, message: 'Please log in first' }, false);
+                }
+            } catch (error) {
+                logResult('userDataResult', 'User Data Error', error.message, false);
+            }
+        }
+
+        // Test 4: Session persistence
+        async function testSessionPersistence() {
+            try {
+                // Store current timestamp
+                sessionStorage.setItem('test-timestamp', Date.now().toString());
+                
+                const response = await fetch('/api/auth/me', {
+                    credentials: 'include'
+                });
+
+                const sessionData = {
+                    isAuthenticated: response.ok,
+                    userData: response.ok ? await response.json() : null,
+                    sessionStorage: {
+                        userAuth: sessionStorage.getItem('authenticated'),
+                        testTimestamp: sessionStorage.getItem('test-timestamp')
+                    },
+                    cookies: document.cookie ? 'Present' : 'None'
+                };
+
+                logResult('sessionResult', 'Session Persistence Check', sessionData);
+            } catch (error) {
+                logResult('sessionResult', 'Session Test Error', error.message, false);
+            }
+        }
+
+        // Auto-run authentication check on page load
+        window.addEventListener('load', () => {
+            console.log('🔍 Auto-checking authentication status...');
+            testAuthentication();
+        });
+    </script>
+</body>
+</html>
